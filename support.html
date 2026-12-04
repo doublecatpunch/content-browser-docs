@@ -3,19 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Content Browser Pro and Plus support</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --sunken: #f3f4f5; --text: #1c2026; --muted: #5a6370; --border: #e3e5e8;
+  --accent: #2563c9; --accent-soft: #e8effb; --accent-text: #1d4fa3; --on-accent: #ffffff; --warn: #b7700c;
+  --shadow: 0 8px 28px rgba(20, 24, 31, .12);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans",
+    "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317; --surface: #171a1f; --sunken: #1c2026; --text: #e4e7eb; --muted: #a0a8b3; --border: #2a2f37;
+    --accent: #6fa3ff; --accent-soft: #1b2638; --accent-text: #9cc0ff; --on-accent: #0b1220; --warn: #e3a645;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); }
+a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--surface); padding: 6px 12px; }
+.skip:focus { left: 8px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.top { display: flex; align-items: center; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; letter-spacing: -.01em; }
+.brand:hover { color: var(--text); }
+.brand svg { width: 24px; height: 24px; stroke: var(--muted); }
+.brand svg .accent { stroke: var(--accent); fill: var(--accent-soft); }
+main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 48px 24px 32px; }
+.hero { max-width: 720px; margin: 0 auto 36px; text-align: center; }
+.hero .logo { width: 56px; height: 56px; stroke: var(--muted); stroke-width: 1.2; }
+.hero .logo .accent { stroke: var(--accent); fill: var(--accent-soft); }
+h1 { margin: 12px 0 0; font-size: 36px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
+.lead { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+.editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card {
+  display: flex; flex-direction: column; padding: 24px 24px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+}
+.card h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 23px; line-height: 1.3; letter-spacing: -.01em; font-weight: 680; }
+.badge { display: inline-block; padding: 1px 9px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.badge.pro { border-color: transparent; background: var(--accent-soft); color: var(--accent-text); }
+.price { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.card .summary { margin: 14px 0 0; }
+.highlights { margin: 16px 0 0; padding: 0; list-style: none; }
+.highlights li { position: relative; margin: 0 0 8px; padding-left: 24px; font-size: 15px; line-height: 1.5; }
+.highlights li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.highlights strong { font-weight: 600; }
+.highlights a { text-decoration: none; }
+.highlights a:hover { text-decoration: underline; }
+.facts { margin: auto 0 0; padding-top: 12px; font-size: 14px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); color: var(--text); }
+.btn.primary { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-text); color: var(--on-accent); }
+.langs { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+.langs ul { display: inline; margin: 0; padding: 0; list-style: none; }
+.langs li { display: inline-block; white-space: nowrap; }
+.langs li:not(:last-child)::after { content: "\00b7"; margin: 0 6px; color: var(--muted); }
+.panel { max-width: 720px; margin: 0 auto; }
+.panel h1 { margin-top: 0; }
+.channels { margin: 20px 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.channels li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.channels strong { display: block; }
+.channels span { display: block; color: var(--muted); font-size: 14px; }
+.warn { margin: 0 0 16px; padding: 10px 14px 10px 16px; border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; background: var(--sunken); }
+.back { margin-top: 28px; }
+.foot { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.foot div { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: 1040px; margin: 0 auto; padding: 18px 24px 28px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.foot .copy { margin-left: auto; }
+@media (max-width: 760px) {
+  main { padding: 32px 16px 24px; }
+  h1 { font-size: 28px; }
+  .lead { font-size: 16.5px; }
+  .editions { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 20px 18px 18px; }
+  .foot div { padding: 16px; }
+  .foot .copy { margin-left: 0; }
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro &amp; Plus</span></a>
+</header>
+<main id="main">
+<article class="panel">
 <h1>Support</h1>
-<p>Questions, bug reports and feature requests for Content Browser Pro and Content Browser Plus:</p>
-<ul>
-<li><a href="https://github.com/doublecatpunch/content-browser-docs/issues">GitHub Issues</a></li>
-<li>Email: <a href="mailto:doublecatpunchstore@gmail.com">doublecatpunchstore@gmail.com</a></li>
+<p class="lead">Questions, bug reports and feature requests for Content Browser Pro and Content Browser Plus.</p>
+<ul class="channels">
+<li><a href="https://github.com/doublecatpunch/content-browser-docs/issues"><strong>GitHub Issues</strong></a><span>Public: search, report and follow issues.</span></li>
+<li><strong>Email</strong><span><a href="mailto:doublecatpunchstore@gmail.com">doublecatpunchstore@gmail.com</a></span></li>
 </ul>
 <p>Please include your Unreal Engine version and, in Content Browser Pro, the report from
 <strong>Content Browser Pro &gt; Diagnostics... &gt; Copy Diagnostics</strong>.</p>
-<p><strong>GitHub Issues are public.</strong> Read the Diagnostics report before you post it and remove the project,
-folder and asset names you cannot share, or send the report by email instead.</p>
-<p><a href="index.html">Documentation</a></p>
+<p class="warn"><strong>GitHub Issues are public.</strong> Read the Diagnostics report before you post it and remove the
+project, folder and asset names you cannot share, or send the report by email instead.</p>
+<p class="back"><a href="index.html">&larr; Documentation</a></p>
+</article>
+</main>
+<footer class="foot">
+  <div>
+    <nav aria-label="Help">
+      <a href="support.html">Support</a>
+      <a href="https://github.com/doublecatpunch/content-browser-docs/issues">GitHub Issues</a>
+    </nav>
+    <span class="copy">&copy; 2026 Double Cat Punch</span>
+  </div>
+</footer>
 </body>
 </html>
