@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="favorites">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Favorites · Content Browser Pro</title>
+<meta name="description" content="Oznaczaj zasoby gwiazdką, filtruj je i porządkuj zasoby oraz foldery w kolorowe grupy, własne lub wspólne dla zespołu.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../favorites.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/favorites.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/favorites.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/favorites.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/favorites.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/favorites.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/favorites.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/favorites.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/favorites.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/favorites.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/favorites.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html" aria-current="page">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Favorites</h1>
+        <p class="lead">Oznaczaj zasoby gwiazdką, filtruj je i porządkuj zasoby oraz foldery w kolorowe grupy, własne lub wspólne dla zespołu.</p>
+      </header>
+      <p>Gwiazdki i grupy są przechowywane w plikach tekstowych obok projektu, nie w zasobach: oznaczenie gwiazdką nigdy nie otwiera zasobu do edycji (check out), nie oznacza go jako zmienionego i nie zapisuje go ponownie.</p>
+
+<h2 id="where">Gdzie to znaleźć</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Gdzie</th><th>Pozycje</th></tr></thead>
+<tbody>
+<tr><td>Menu kontekstowe zasobu, sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Add to Favorites</span> / <span class="ui">Remove from Favorites</span>, <span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">New Group...</span>, <span class="ui">Team Groups</span>)</td></tr>
+<tr><td>Menu kontekstowe folderu, sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">Team Groups</span>, <span class="ui">Remove</span>)</td></tr>
+<tr><td>Przycisk <span class="ui">Content Browser Pro</span> na pasku narzędzi Content Browser</td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>: <span class="ui">New Favorite Group...</span>, <span class="ui">Show Favorite Group</span>, <span class="ui">Share Favorite Group</span>, <span class="ui">Team Favorite Groups</span>, <span class="ui">Clean Up Missing Favorites...</span></td></tr>
+<tr><td>Menu główne</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups</span></span></td></tr>
+<tr><td>Panel Sources</td><td>sekcje <span class="ui">Favorite Groups</span> (gdy masz już grupę) i <span class="ui">Team Favorite Groups</span> (gdy projekt ma grupy zespołu)</td></tr>
+<tr><td><span class="ui">Add Filter</span> w Content Browser</td><td><span class="menu"><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span></td></tr>
+<tr><td>Menu ustawień Content Browser (koło zębate), sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Show Favorite Groups Section</span>, <span class="ui">Show Team Favorite Groups Section</span></td></tr>
+<tr><td>Menu Add New w Content Browser</td><td><span class="ui">Favorites</span> i <span class="ui">Recent</span> na górze</td></tr>
+<tr><td>Klawiatura</td><td><span class="ui">Toggle Favorite</span>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (zmienisz go w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Favorites</span></span>)</td></tr>
+</tbody>
+</table></div>
+<p><span class="ui">Share Favorite Group</span> i <span class="ui">Team Favorite Groups</span> pojawiają się tylko wtedy, gdy projekt zezwala na grupy zespołu; <span class="ui">Team Favorite Groups</span> wymaga też co najmniej jednej grupy zespołu.</p>
+
+<h2 id="stars">Oznaczanie zasobów gwiazdką</h2>
+<ol class="steps">
+<li>Zaznacz zasoby w Content Browser.</li>
+<li>Kliknij prawym przyciskiem myszy i wybierz <span class="ui">Add to Favorites</span> albo naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/favorites_stars.png" width="1000" height="331" alt="Kafelki zasobów z plakietkami gwiazdki i włączonym filtrem Pro Favorites na pasku filtrów" loading="lazy" decoding="async">
+<figcaption>Plakietki gwiazdki i filtr <span class="ui">Pro Favorites</span>.</figcaption>
+</figure>
+<ul>
+<li>Skrót usuwa gwiazdki z zaznaczenia, gdy każdy zaznaczony zasób jest ulubiony; w przeciwnym razie oznacza gwiazdką te, które jeszcze jej nie mają.</li>
+<li><span class="ui">Remove from Favorites</span> usuwa też zasoby z Twoich grup (grupy zespołu je zachowują).</li>
+<li>Klasy C++, elementy External Libraries (najpierw je zaimportuj) i redirectory (oznacz gwiazdką zasób, do którego prowadzą) są pomijane z ostrzeżeniem.</li>
+<li>Gwiazdki są tylko Twoje. <kbd>Ctrl</kbd>+<kbd>Z</kbd> ich nie cofa: użyj <span class="ui">Remove from Favorites</span>.</li>
+</ul>
+
+<h3 id="badge">Plakietka z gwiazdką</h3>
+<ul>
+<li>Wiersze zasobów w widokach Tile i List pokazują wypełnioną gwiazdkę: w kolorze pierwszej Twojej grupy, do której należy zasób, a w przeciwnym razie w kolorze ustawionym w <span class="ui">Star Color</span>.</li>
+<li>Gwiazdka z samym konturem oznacza zasób, który jest tylko w grupach zespołu.</li>
+<li>Podpowiedź pokazuje <span class="ui">One of your favorites</span> lub <span class="ui">In a team favorite group</span> i wymienia <span class="ui">Your groups: ...</span> oraz <span class="ui">Team groups: ...</span>.</li>
+</ul>
+
+<h3 id="filter">Filtr Pro Favorites</h3>
+<p><span class="menu"><span class="ui">Add Filter</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span> pokazuje zasoby oznaczone przez Ciebie gwiazdką. Gdy filtr jest włączony, foldery, elementy External Libraries i klasy C++ są ukryte. Kliknij filtr prawym przyciskiem myszy, aby wybrać <span class="ui">My Favorites</span> (domyślnie) lub <span class="ui">My Favorites and Team Groups</span>; filtr ma wtedy etykietę <span class="ui">Pro Favorites + Team</span>. Każdy Content Browser zachowuje własny wybór.</p>
+
+<h2 id="groups">Moje grupy</h2>
+<ol class="steps">
+<li>Wybierz <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Favorite Group...</span></span> albo, przy zaznaczonych zasobach, <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Group...</span></span> w menu zasobu (dodaje je też do grupy).</li>
+<li>Wpisz nazwę o długości najwyżej 64 znaków. Nazwy podlegają regułom kolekcji silnika: litery, cyfry, <code>_</code> i <code>-</code>; bez spacji i znaków takich jak <code>. , / : ( )</code>.</li>
+<li>Grupa pojawia się w sekcji <span class="ui">Favorite Groups</span> panelu Sources.</li>
+</ol>
+<ul>
+<li>Twoje grupy to kolekcje silnika: działa na nich przycisk <strong>+</strong> sekcji, zmiana nazwy, kolor, grupy podrzędne, przeciąganie i upuszczanie zasobów oraz <span class="ui">Manage Collections</span>.</li>
+<li>Dodanie zasobu do jednej z Twoich grup oznacza go gwiazdką.</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span> ma podmenu dla każdej grupy: <span class="ui">Select Group</span> zaznacza ją w panelu Sources; poniżej wymienione są foldery grupy.</li>
+</ul>
+
+<h2 id="team">Grupy zespołu</h2>
+<p>Grupa zespołu jest udostępniana przez kontrolę wersji: jeden plik na grupę w <code>Config/ContentBrowserPro/Favorites/Groups/</code>. Jest widoczna tylko do odczytu w sekcji <span class="ui">Team Favorite
+Groups</span> i aktualizuje się sama po synchronizacji.</p>
+<ol class="steps">
+<li>Wybierz <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Share Favorite Group</span></span> i wskaż jedną ze swoich grup. Potwierdź: jej kopia staje się grupą zespołu; Twoja własna grupa zostaje.</li>
+<li>Dodawaj lub usuwaj zasoby za pomocą <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add to &lt;group&gt;</span></span> (lub <span class="ui">Remove from &lt;group&gt;</span>) pod nagłówkiem Team Groups w menu zasobu lub folderu.</li>
+<li>W <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Team Favorite Groups</span></span> każda grupa ma <span class="ui">Rename...</span>, <span class="ui">Set Color...</span>, <span class="ui">Copy to My Groups</span> i <span class="ui">Delete...</span>.</li>
+</ol>
+<ul>
+<li>Grupę zespołu może edytować każdy, komu kontrola wersji pozwala otworzyć plik do edycji. Zmiana pliku zablokowanego przez kogoś innego jest odrzucana i nic się nie zmienia.</li>
+<li><span class="ui">Delete...</span> oznacza plik do usunięcia; po przesłaniu (submit) grupa znika dla całego zespołu (historia kontroli wersji pozwala ją przywrócić).</li>
+<li>W przypadku Gita lub Subversion przesyłaj pliki poleceniem <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span>.</li>
+</ul>
+
+<h2 id="folders">Foldery w grupach</h2>
+<p>Grupa (Twoja lub zespołu) może zawierać foldery zawartości jako zakładki.</p>
+<ol class="steps">
+<li>Kliknij prawym przyciskiem myszy jeden lub więcej folderów i otwórz <span class="ui">Favorite Groups</span>.</li>
+<li>Wybierz jedną ze swoich grup, <span class="ui">New Group...</span> albo <span class="ui">Add to &lt;group&gt;</span> grupy zespołu (pod nagłówkiem Team Groups).</li>
+<li>Aby usunąć folder z grupy, użyj <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Remove Folder from &lt;group&gt;</span></span> (pod nagłówkiem Remove).</li>
+</ol>
+<ul>
+<li>Folder jest oznaczony gwiazdką za jego nazwą w drzewie folderów oraz na kafelkach i w wierszach folderów; jej podpowiedź wymienia grupy.</li>
+<li>Zaznaczenie grupy w panelu Sources pokazuje jej foldery obok jej zasobów. To są rzeczywiste foldery: <strong>Delete w tym miejscu usuwa rzeczywisty folder i jego zasoby</strong> (silnik najpierw pyta). Zmiana nazwy jest tam niedostępna.</li>
+<li>Panel Sources pokazuje liczbę folderów obok liczby zasobów grupy.</li>
+<li>Kliknij grupę prawym przyciskiem myszy w panelu Sources, aby otworzyć <span class="ui">Favorite Group Folders</span>: każdą grupę, która zawiera foldery, z jej folderami i pozycją <span class="ui">Open in Favorite Groups Panel</span>.</li>
+<li>Folder w grupie niczego nie oznacza gwiazdką. Jego zasoby przechodzą przez filtr Pro Favorites tylko wtedy, gdy włączona jest opcja <span class="ui">Folders in Groups Pass the Filter</span>.</li>
+<li>Nie można dodawać folderów External Libraries, folderów klas ani folderów wirtualnych.</li>
+</ul>
+
+<h2 id="panel">Panel Favorite Groups</h2>
+<p>Otwórz go za pomocą <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>. Jest to karta, którą możesz zadokować.</p>
+<figure class="shot">
+<img src="../images/favorites_panel.png" width="906" height="357" alt="Panel Favorite Groups z dwiema grupami osobistymi, grupą zespołu oraz folderami i zasobami wybranej grupy" loading="lazy" decoding="async">
+<figcaption>Panel <span class="ui">Favorite Groups</span>.</figcaption>
+</figure>
+<ul>
+<li>Po lewej: <span class="ui">My Groups</span> i <span class="ui">Team Groups</span>, każda grupa z kolorem i licznikami, na przykład <span class="ui">2 folders, 10 assets, 1 missing</span>.</li>
+<li>Po prawej: foldery wybranej grupy, a potem jej zasoby, z kolumnami <span class="ui">Name</span>, <span class="ui">Path</span> i <span class="ui">State</span> (na przykład <span class="ui">Missing (kept)</span>, <span class="ui">Folder not found (kept)</span>), oraz pole wyszukiwania. <span class="ui">Missing (kept)</span> oznacza członka, którego zasobu już nie było w chwili wczytania grupy, albo członka grupy zespołu.</li>
+<li>Kliknij dwukrotnie folder, aby pokazać go w Content Browser, lub zasób, aby go tam zaznaczyć.</li>
+<li>Kliknij wiersze prawym przyciskiem myszy: <span class="ui">Browse to Folder</span> / <span class="ui">Browse to Asset</span>, <span class="ui">Remove from Group</span>, <span class="ui">Copy Path</span>. Kliknij grupę prawym przyciskiem myszy: <span class="ui">Select in Sources Panel</span>, <span class="ui">Rename...</span>, <span class="ui">Set Color...</span>, <span class="ui">Delete...</span>.</li>
+<li>Upuść zasoby lub foldery z Content Browser na grupę, aby je dodać.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> gdy <span class="ui">Select Group</span> (<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span>) lub <span class="ui">Select in Sources Panel</span> pokazuje grupę w Content Browser, każdy otwarty Content Browser raz przebudowuje swoją sekcję <span class="ui">Favorite Groups</span> (<span class="ui">Team Favorite Groups</span> w przypadku grupy zespołu), co czyści tekst wyszukiwania tej sekcji i wpisy historii Wstecz/Dalej, które do niej prowadzą. Samodzielne zaznaczenie grupy w panelu Sources tego nie robi.</div>
+<p>Inne funkcje, takie jak <a href="asset_zoo.html">Asset Zoo</a>, mogą używać grupy jako listy zasobów (źródło <span class="ui">Favorites group</span>).</p>
+
+<h2 id="add_new">Ulubione w menu Add New</h2>
+<p>Menu Add New w Content Browser (kliknięcie prawym przyciskiem myszy pustego miejsca, przycisk <span class="ui">Add</span>, pozycja folderu <span class="ui">Add/Import Content</span>) zaczyna się od dwóch wierszy:</p>
+<figure class="shot">
+<img src="../images/favorites_add_new.png" width="419" height="480" alt="Menu Add New w Content Browser z Favorites i Recent na górze oraz otwartym podmenu Favorites" loading="lazy" decoding="async">
+<figcaption>Ulubione w menu <span class="ui">Add New</span>.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">Favorites</span>: Twoje foldery typów zasobów, następnie pozostałe ulubione typy, a na końcu <span class="ui">Edit Favorites...</span>. Tworzenie z tego menu to standardowe tworzenie zasobów przez silnik.</li>
+<li><span class="ui">Recent</span> (gdy utworzysz już coś przez menu Add New): 5 ostatnich typów utworzonych przez to menu, od najnowszego, oraz <span class="ui">Clear Recent</span>. Importy i zasoby tworzone przez skrypty nie są liczone.</li>
+</ul>
+<ol class="steps">
+<li>Wybierz <span class="menu"><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Edit Favorites...</span></span>.</li>
+<li>W <span class="ui">All Types</span> wyszukaj typ i kliknij jego gwiazdkę, aby go dodać.</li>
+<li>W <span class="ui">My Favorites</span> kliknij <span class="ui">New Folder</span>, zmień jego nazwę (<kbd>F2</kbd>) i przeciągnij do niego typy. Usunięcie folderu przenosi jego typy do <span class="ui">Not in a Folder</span>.</li>
+</ol>
+<p>Każda zmiana jest zapisywana od razu. Lista jest osobna dla każdego użytkownika i projektu.</p>
+
+<h2 id="moves">Przeniesienia, zmiany nazw i usunięcia</h2>
+<ul>
+<li>Gwiazdki, członkowie grup i foldery grup podążają za przeniesieniami i zmianami nazw w edytorze, <a href="safe_move.html">Safe Move</a>, naprawami redirectorów oraz cofaniem i ponawianiem przeniesień w Operation Journal.</li>
+<li>Zasób należący do grupy zachowuje redirector, gdy zostanie przeniesiony poleceniem Move Here edytora, przeciąganiem i upuszczaniem lub klawiszem <kbd>F2</kbd> (reguła silnika dla członków kolekcji). Safe Move z naprawą redirectorów i Fix Up Redirectors go usuwają.</li>
+<li>Usunięte zasoby zachowują gwiazdkę, a grupy zespołu i foldery w grupach zachowują je jako brakujące. Twoje własne grupy tracą usunięty zasób od razu, jak każda kolekcja: panel i Clean Up przestają go wymieniać, a plik grupy pomija go przy następnym zapisie grupy. Zasób usunięty, gdy edytor był zamknięty (na przykład przez synchronizację), pozostaje w Twoich grupach jako brakujący. <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Clean Up Missing Favorites...</span></span> wymienia brakujące ulubione, członków i foldery, a po potwierdzeniu je usuwa. Członkowie i foldery grup zespołu są usuwani tylko po zaznaczeniu <span class="ui">Also remove them from the team groups: ...</span>, dla całego zespołu po przesłaniu zmian. Pozostaw tę opcję wyłączoną, gdy jakaś wtyczka nie jest tu włączona lub Twój obszar roboczy nie jest zsynchronizowany.</li>
+<li>Przeniesienia wykonane, gdy funkcja jest wyłączona, są rejestrowane i stosowane po jej ponownym włączeniu.</li>
+</ul>
+
+<h2 id="engine_favorites">Ulubione samego silnika</h2>
+<p>Ulubione foldery silnika (własna sekcja <span class="ui">Favorites</span> panelu Sources) to osobna lista. Asset Favorites ich nie odczytuje ani nie zmienia, a <span class="ui">Pro Favorites</span> to inny filtr niż filtr silnika.</p>
+<p>Skrypty: zobacz <a href="scripting.html#favorites">Skrypty i CI</a>.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p>Dla każdego użytkownika osobno: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show My Groups Section</span></td><td>Wł.</td><td>Pokazuje sekcję <span class="ui">Favorite Groups</span>. Grupy, plakietka i filtr działają niezależnie od tego ustawienia.</td></tr>
+<tr><td><span class="ui">Show Team Groups Section</span></td><td>Wł.</td><td>Pokazuje sekcję <span class="ui">Team Favorite Groups</span>.</td></tr>
+<tr><td><span class="ui">Show Folder Count in Favorite Groups</span></td><td>Wł.</td><td>Liczba folderów obok grupy w panelu Sources.</td></tr>
+<tr><td><span class="ui">Star Color</span></td><td>Złoty</td><td>Kolor plakietki ulubionego zasobu, który nie należy do żadnej z Twoich grup; kolor nowej grupy utworzonej bez koloru.</td></tr>
+<tr><td><span class="ui">Show Team Members Badge</span></td><td>Wł.</td><td>Gwiazdka z konturem na zasobach i folderach, które należą tylko do grup zespołu.</td></tr>
+<tr><td><span class="ui">Folders in Groups Pass the Filter</span></td><td>Wył.</td><td>Pro Favorites pokazuje też zasoby w folderach Twoich grup i ich podfolderach.</td></tr>
+<tr><td><span class="ui">Favorites in the Add New Menu</span></td><td>Wł.</td><td>Wiersz <span class="ui">Favorites</span> w menu Add New.</td></tr>
+<tr><td><span class="ui">Recently Created Types in the Add New Menu</span></td><td>Wł.</td><td>Wiersz <span class="ui">Recent</span>. Wył.: nic nie jest rejestrowane.</td></tr>
+</tbody>
+</table></div>
+<p>Reguła zespołu: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>, zapisywana w <code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allow Team Groups</span></td><td>Wł.</td><td>Wył.: brak sekcji zespołu, menu i udostępniania; pliki pozostają nietknięte.</td></tr>
+</tbody>
+</table></div>
+<p>Funkcję wyłączysz w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset
+Favorites</span></span>. Pliki pozostają bez zmian.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li>Tylko zasoby: brak gwiazdek na elementach External Libraries, klasach C++ i redirectorach.</li>
+<li>Zmiany ulubionych nie trafiają do Operation Journal i nie można ich cofnąć.</li>
+<li>Brak plakietki z gwiazdką w widoku Column i w wierszach External Libraries.</li>
+<li>Twoje grupy są identyfikowane po nazwie: zmiana nazwy grupy zmienia sposób, w jaki odwołują się do niej skrypty i inne funkcje.</li>
+<li>Gdy widoczna jest sekcja ulubionych, część kolekcji w menu <span class="ui">Save Search</span> silnika jest dzielona na osobne podmenu dla każdej sekcji, pod nagłówkiem <span class="ui">Collection Containers</span>.</li>
+<li>Content Browser otwarty, gdy funkcja była wyłączona, dostaje skrót dopiero po ponownym otwarciu.</li>
+<li>Selektory zasobów nie pokazują grup.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="redirectors.html"><span>Poprzednia</span>Redirector Dashboard</a><a class="next" href="validator.html"><span>Następna</span>Naming Validator</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#stars">Oznaczanie zasobów gwiazdką</a></li><li><a href="#groups">Moje grupy</a></li><li><a href="#team">Grupy zespołu</a></li><li><a href="#folders">Foldery w grupach</a></li><li><a href="#panel">Panel Favorite Groups</a></li><li><a href="#add_new">Ulubione w menu Add New</a></li><li><a href="#moves">Przeniesienia, zmiany nazw i usunięcia</a></li><li><a href="#engine_favorites">Ulubione samego silnika</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

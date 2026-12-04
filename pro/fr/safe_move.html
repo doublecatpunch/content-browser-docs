@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Déplacez et renommez des assets et des dossiers avec un plan préalable, une vérification, un retour arrière automatique et l’annulation.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Onglets et Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="general.html">Interrupteurs et badges</a></li><li><a href="scripting.html">Scripts et CI</a></li><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Déplacez et renommez des assets et des dossiers avec un plan préalable, une vérification, un retour arrière automatique et l’annulation.</p>
+      </header>
+      <h2 id="where">Où la trouver</h2>
+<ul>
+  <li>Clic droit sur des assets ou des dossiers dans le Navigateur de contenu (vue des assets ou arborescence des dossiers) :
+    <span class="ui">Safe Move / Rename...</span> dans la section <span class="ui">Content Browser Pro</span>. Assets et
+    dossiers peuvent être sélectionnés ensemble. L’entrée est masquée quand rien dans la sélection ne peut être déplacé.</li>
+  <li>Faites glisser des assets ou des dossiers sur un dossier : <span class="ui">Safe Move Here</span>, à côté des commandes Move Here et
+    Copy Here du moteur. Cela ouvre le plan avec ce dossier comme destination et laisse de côté les éléments qui s’y trouvent déjà.</li>
+  <li>Barre d’outils du Navigateur de contenu : <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> avec
+    <span class="ui">Undo Last Safe Move...</span> et <span class="ui">Recent Safe Moves</span>.</li>
+</ul>
+<p>Seuls le contenu du projet et les plugins du projet peuvent être déplacés. Tant que l’éditeur découvre encore les assets, les entrées affichent une
+notification au lieu de la boîte de dialogue : réessayez quand la découverte est terminée.</p>
+
+<h2 id="plan">Planifier un déplacement ou un renommage</h2>
+<ol class="steps">
+  <li>Ouvrez <span class="ui">Safe Move / Rename...</span>. La boîte de dialogue ne modifie rien avant
+    <span class="ui">Execute</span>.</li>
+  <li>Choisissez la destination à gauche (voir <a href="#destination">Destination</a>). Pour un seul asset ou dossier, vous
+    pouvez aussi taper un nouveau nom dans le champ <span class="ui">Name:</span> (<span class="ui">Folder name:</span> pour un
+    dossier) ; un renommage est un déplacement dans le même dossier.</li>
+  <li>Examinez les onglets et les listes <span class="ui">Blockers</span> et <span class="ui">Warnings</span>. Le plan est
+    recalculé après chaque modification ; la ligne d’état indique
+    <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (nombres d’exemple) ou pourquoi il ne peut pas s’exécuter.</li>
+  <li>Choisissez <span class="ui">Save</span> ou <span class="ui">Skip</span> pour chaque package comportant des modifications non enregistrées (voir
+    <a href="#save-or-skip">Save ou Skip</a>).</li>
+  <li>Appuyez sur <span class="ui">Execute</span>. Le bouton reste désactivé tant qu’un blocage subsiste. <span class="ui">Cancel</span> ou
+    <kbd>Esc</kbd> ferme la boîte de dialogue sans rien modifier.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="La fenêtre du plan de Safe Move : l’arborescence du dossier de destination, les options et l’onglet Moves listant huit props qui vont dans /Game/Archive, avec des onglets pour les dossiers, les référenceurs, les maps, les assets ignorés et les assets liés" loading="lazy" decoding="async">
+<figcaption>Un plan de Safe Move avant son exécution.</figcaption>
+</figure>
+
+<h3 id="destination">Destination</h3>
+<ul>
+  <li><strong>Champ de chemin</strong> : tapez ou collez un dossier (<code>/Game/Env/Props</code>), un chemin du Navigateur de contenu
+    (<code>/All/Game/Env/Props</code>), ou le chemin ou la référence copiée d’un asset, qui désigne le dossier de cet asset.
+    Appuyez sur <kbd>Enter</kbd> pour l’appliquer (Execute l’applique aussi). Un dossier qui n’existe pas encore est créé par le déplacement.
+    Ce que le champ ne peut pas utiliser est expliqué en dessous pendant la saisie.</li>
+  <li><span class="ui">Recent</span> : les 10 derniers dossiers dans lesquels vous avez déplacé des assets et qui existent encore.
+    <span class="ui">Clear Recent Destinations</span> efface la liste. La liste est propre à chaque utilisateur et à chaque projet.</li>
+  <li><span class="ui">New Folder</span> : crée un dossier dans le dossier de destination, nommé dans l’arborescence comme avec la
+    commande New Folder de l’arborescence elle-même. Le nouveau dossier devient la destination.</li>
+  <li><strong>Arborescence des dossiers</strong> : cliquez sur un dossier pour en faire la destination.</li>
+</ul>
+
+<h3 id="tabs">Ce que liste le plan</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Onglet ou liste</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Chaque asset déplacé, avec From, To, Class et Notes. Le contenu des dossiers,
+      les sous-dossiers, le <code>_BuiltData</code> d’une map et les variantes localisées sont inclus.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Chaque dossier déplacé : ceux demandés et leurs
+      sous-dossiers.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Chaque package hors du déplacement qui référence un asset déplacé,
+      avec son type, son état et qui l’enregistre : <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> ou <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Chaque map touchée par le déplacement : World Partition, ouverte, modifications non enregistrées,
+      et ses acteurs qui référencent des assets déplacés.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>Ce qu’utilisent les assets déplacés, que vous pouvez déplacer avec eux (voir
+      <a href="#related">Assets liés</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Seulement quand le plan en contient : les paramètres du projet qui nomment un asset
+      déplacé (voir <a href="#config">Fichiers de configuration</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>Tout ce qui, dans la demande, reste à sa place, avec la destination
+      prévue et la raison.</td></tr>
+  </tbody>
+</table></div>
+<p>Cliquez sur un en-tête de colonne pour trier. Le champ de recherche et <span class="ui">Needs attention only</span> (modifications non enregistrées,
+redirecteurs, fichiers en lecture seule, problèmes de contrôle de révision, éléments qui restent) filtrent les lignes ; les filtres ne modifient jamais le plan.
+Sélectionner des déplacements filtre Referencers sur leurs référenceurs. <span class="ui">Copy Plan</span> copie le plan au format
+Markdown. <span class="ui">Refresh</span> recalcule le plan, par exemple après avoir enregistré ou extrait des fichiers, ou fermé une
+map.</p>
+
+<h3 id="choose">Choisir ce qui est déplacé</h3>
+<ul>
+  <li>Chaque ligne de <span class="ui">Moves</span> et <span class="ui">Folders</span> a une case à cocher, cochée au départ.
+    Décochez un asset pour le laisser à sa place ; décochez un dossier pour le laisser avec tout son contenu. Les éléments décochés restent
+    listés, grisés, avec la raison.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> et <span class="ui">Invert</span> agissent sur
+    les lignes affichées. <kbd>Space</kbd> coche ou décoche les lignes sélectionnées.</li>
+  <li>Une map et ses données de build forment une unité. Les variantes localisées n’ont pas de case à cocher : elles suivent leur asset source.</li>
+</ul>
+
+<h3 id="related">Assets liés</h3>
+<p>L’onglet <span class="ui">Related</span> liste ce qu’utilisent les assets déplacés (textures, matériaux, meshes, données), jusqu’à
+trois niveaux de distance et 300 assets au plus. Rien n’y est déplacé si vous ne le cochez pas.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span> : rien d’autre ne les utilise ; les déplacer ne laisse donc aucune référence
+    derrière. <span class="ui">Select All Exclusive</span> coche ce groupe.</li>
+  <li><span class="ui">Also used by other assets</span> : <span class="ui">Others</span> compte les autres référenceurs,
+    <span class="ui">Also used by</span> nomme le premier.</li>
+  <li><span class="ui">Stays where it is</span> : tout ce qu’ils utilisent d’autre, avec <span class="ui">Why</span>, par exemple
+    <span class="ui">Engine content</span> ou <span class="ui">Already in the destination</span>. Le contenu du moteur s’affiche
+    avec <span class="ui">Show engine content</span>.</li>
+</ul>
+<p>Un asset coché va à sa <span class="ui">Suggested destination</span>, placée par rapport à l’asset indiqué dans
+<span class="ui">Used by</span> : une texture située à côté de son matériau se retrouve de nouveau à côté de lui. Les maps, les redirecteurs, le contenu du moteur
+et les assets d’une autre racine de contenu ne sont jamais proposés. Seul ce que référencent les fichiers enregistrés est trouvé : enregistrez les nouveaux assets,
+puis rouvrez Safe Move. Une ligne qui ne peut pas être déplacée avec les autres est grisée et en donne la raison.</p>
+
+<h3 id="config">Fichiers de configuration</h3>
+<p>Les assets nommés par les paramètres du projet (Game Default Map, Editor Startup Map, Default GameMode, Game Instance Class, Maps
+To Cook, paramètres de vos propres classes C++) peuvent être déplacés quand la valeur se trouve dans l’un des fichiers
+<code>Config/Default*.ini</code> du projet. Avec <span class="ui">Rewrite Config References</span> activé, le déplacement extrait le
+fichier, le sauvegarde, réécrit la valeur et la relit ; la colonne d’état indique <span class="ui">Will
+rewrite</span> ou pourquoi ce n’est pas possible. Une valeur que Safe Move ne peut pas réécrire (définie dans du code C++, dans des fichiers <code>.ini</code> du moteur, d’un plugin ou d’une plateforme,
+à l’intérieur d’une struct, dans un fichier en lecture seule) bloque le déplacement. Un paramètre texte comme Maps To Cook qui
+ne peut pas être réécrit donne seulement un avertissement : corrigez-le à la main. L’annulation rétablit les valeurs.</p>
+
+<h3 id="options">Options</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> et
+<span class="ui">Delete Empty Source Folders</span> reprennent vos <a href="#settings">paramètres</a>.
+<span class="ui">Move Localized Variants</span> reprend
+<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span> ; désactivé,
+les variantes restent à leur place et un avertissement nomme chacune d’elles. Fix Up Redirectors active aussi Resave
+Referencers.</p>
+
+<h3 id="save-or-skip">Save ou Skip</h3>
+<p>La liste <span class="ui">Unsaved changes</span> affiche chaque package comportant des modifications non enregistrées que le déplacement écrirait.
+Rien n’est enregistré sans votre choix, et un package sans choix bloque le déplacement. <span class="ui">Save All</span>
+et <span class="ui">Skip All</span> règlent toutes les lignes.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Le package est</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>Un asset déplacé</td><td>Enregistré à son nouveau chemin avec toutes ses modifications non enregistrées.</td><td>Il n’est pas
+      déplacé.</td></tr>
+    <tr><td>Un référenceur que le renommage du moteur enregistre</td><td>Enregistré avec toutes ses modifications non enregistrées.</td><td>Les assets qu’il
+      référence ne sont pas déplacés.</td></tr>
+    <tr><td>Un référenceur que seul Safe Move réenregistre</td><td>Réenregistré après le renommage.</td><td>Non réenregistré ; il continue de pointer
+      vers le redirecteur, qui reste.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Actions sur les lignes</h3>
+<p>Faites un clic droit sur des lignes (Shift et Ctrl en sélectionnent plusieurs) pour <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>,
+séparées par des tabulations, avec une ligne d’en-tête), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>,
+<span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span>
+(<span class="ui">Browse to Folder</span> pour les dossiers),
+<span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>,
+<span class="ui">Exclude</span> et <span class="ui">Include</span>, et dans Related <span class="ui">Move Along</span>
+et <span class="ui">Leave Where It Is</span>. La boîte de dialogue est modale ; Browse to Asset demande donc d’abord confirmation :
+<span class="ui">Close and Browse</span> ferme la boîte de dialogue (le plan n’est pas conservé) et sélectionne les éléments. Cette commande n’est pas
+proposée dans le plan d’une annulation ou d’un rétablissement.</p>
+
+<h2 id="execute">Exécution et résultat</h2>
+<ol class="steps">
+  <li>Execute recalcule le plan. Si le projet a changé depuis que vous avez consulté le plan, il refuse : examinez le nouveau plan et
+    relancez-le.</li>
+  <li>Une fenêtre de progression avec <span class="ui">Cancel</span> couvre les vérifications et le chargement ; Cancel à ce stade ne modifie
+    rien. Une fois que le déplacement commence à modifier le projet, la fenêtre n’a plus de Cancel.</li>
+  <li>Tout est déplacé en un seul renommage. Chaque asset est vérifié à son nouveau chemin. Si une vérification échoue, tout est remis
+    en place et la notification indique ce qui n’a pas pu être restauré et où cela se trouve.</li>
+  <li>Selon les options, les référenceurs que le moteur n’enregistre pas (maps, acteurs World Partition) sont réenregistrés,
+    les redirecteurs que plus rien n’utilise sont supprimés et les dossiers sources devenus vides sont retirés. Les couleurs de dossier suivent
+    les dossiers déplacés.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="La notification après un Safe Move : 8 assets déplacés vers /Game/Archive et 1 référenceur enregistré, avec les boutons Undo, Show Moved et Copy Result" loading="lazy" decoding="async">
+<figcaption>Le résultat d’un Safe Move, avec <span class="ui">Undo</span>.</figcaption>
+</figure>
+<p>La notification affichée après le déplacement propose <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (sélectionne ce qui
+a été déplacé dans le Navigateur de contenu) et <span class="ui">Copy Result</span> (le résultat au format Markdown, également écrit dans
+l’Output Log). Quand le déplacement a conservé des redirecteurs et que le <a href="redirectors.html">Redirector Dashboard</a> est activé,
+<span class="ui">Fix Redirectors (2)...</span> (nombre d’exemple) ouvre son plan pour ces redirecteurs. Juste après le déplacement, le Navigateur
+de contenu sélectionne ce qui a été déplacé (au-delà de 200 assets, il ouvre le dossier où la plupart sont allés).</p>
+<div class="note">Avec les sauvegardes de packages activées dans les <a href="journal.html#settings">paramètres de l’Operation Journal</a>, les
+fichiers des assets déplacés et des référenceurs réenregistrés sont sauvegardés avant le déplacement.</div>
+
+<h2 id="undo">Annuler et rétablir</h2>
+<ul>
+  <li><span class="ui">Undo</span> dans la notification (elle reste affichée 30 s par défaut).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span> : votre déplacement le plus récent
+    non annulé, y compris après un redémarrage.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span> : vos 5 derniers déplacements
+    non annulés, avec leur nom et l’heure locale. <span class="ui">Show All in Operation Journal</span> termine la liste tant que
+    l’Operation Journal est activé.</li>
+  <li><a href="journal.html">Operation Journal</a> : Undo, et Redo d’un déplacement annulé.</li>
+</ul>
+<p>La boîte de dialogue <span class="ui">Undo Safe Move</span> liste ce qui revient en place (<span class="ui">Asset</span>,
+<span class="ui">Now at</span>, <span class="ui">Moves back to</span>) et indique pourquoi l’annulation est impossible pour l’instant, le cas échéant. Quand
+seules des modifications non enregistrées bloquent l’annulation, son bouton devient <span class="ui">Save and Undo</span>, qui enregistre ces packages
+avec toutes leurs modifications non enregistrées.</p>
+<p>L’annulation est un Safe Move inverse, planifié et vérifié comme tout déplacement. Elle recrée les dossiers sources, retire les
+dossiers créés par le déplacement s’ils sont vides et rétablit les valeurs de configuration. L’annulation est refusée quand :</p>
+<ul>
+  <li>un asset déplacé a changé depuis le déplacement (une modification enregistrée hors d’un Safe Move, une suppression) ;</li>
+  <li>un asset déplacé a été renommé ou déplacé de nouveau avec le Rename de l’éditeur (<kbd>F2</kbd>) ou par glisser-déposer : le message
+    indique comment le remettre en place, par exemple avec <span class="ui">Safe Move / Rename...</span>, puis annulez depuis
+    <span class="ui">Recent Safe Moves</span> ;</li>
+  <li>quelque chose de nouveau se trouve à un ancien chemin, ou le plan inverse comporte un blocage (une map ouverte, Play In Editor...).</li>
+</ul>
+<p>Annulez d’abord les déplacements plus récents quand ils ont déplacé les mêmes assets. Un rétablissement replanifie la demande du déplacement avec toutes les vérifications et
+l’exécute comme un nouveau déplacement, <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (nom d’exemple).</p>
+
+<h2 id="blocked">Ce qui est bloqué et pourquoi</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Bloqué</th><th>Que faire</th></tr></thead>
+  <tbody>
+    <tr><td>Contenu du moteur, plugins installés avec le moteur, éléments External Libraries, dossiers que la politique d’écriture du projet
+      met en lecture seule</td><td>Seuls le contenu du projet et les plugins du projet peuvent être déplacés.</td></tr>
+    <tr><td>Une map ouverte dans l’éditeur</td><td>Ouvrez d’abord une autre map. Les assets que la map ouverte référence peuvent
+      être déplacés.</td></tr>
+    <tr><td>Une map World Partition chargée sans tous ses acteurs</td><td>Redémarrez l’éditeur, puis déplacez-la.</td></tr>
+    <tr><td>Une map dont des acteurs sont dans un autre dossier de contenu (External Data Layers, Content Bundles), ou dont les fichiers d’acteurs
+      sont verrouillés, pas à jour ou en lecture seule</td><td>Non pris en charge, ou corrigez d’abord l’état du contrôle de révision.</td></tr>
+    <tr><td>Un asset référencé par les valeurs par défaut d’une classe C++, sauf les valeurs que Safe Move réécrit</td><td>Modifiez la
+      référence à la main, puis déplacez l’asset.</td></tr>
+    <tr><td>Play In Editor ou Simulate en cours</td><td>Arrêtez-le d’abord.</td></tr>
+    <tr><td>Découverte des assets encore en cours</td><td>Attendez qu’elle soit terminée.</td></tr>
+    <tr><td>Contrôle de révision non connecté ; une source extraite par quelqu’un d’autre, pas à la dernière révision, en
+      conflit, marquée pour suppression ou en lecture seule</td><td>Connectez-vous, récupérez la dernière révision, résolvez ou annulez d’abord les modifications (revert).</td></tr>
+    <tr><td>Un renommage qui ne change que la casse sous contrôle de révision, ou celui d’une map qui stocke ses acteurs dans des fichiers séparés</td>
+      <td>Renommez vers un autre nom, puis renommez de nouveau.</td></tr>
+    <tr><td>Quelque chose existe déjà à la destination ; deux éléments ont la même destination</td><td>Choisissez un autre nom ou
+      dossier, ou déplacez en deux étapes.</td></tr>
+    <tr><td>Une racine de contenu, les dossiers <code>Collections</code> ou <code>Developers</code>, un dossier qui contient les fichiers d’acteurs
+      de maps, un redirecteur, une classe C++, un package cooké</td><td>Ils ne peuvent pas être déplacés. Corrigez plutôt un redirecteur ; le
+      dossier d’acteurs d’une map se déplace avec sa map.</td></tr>
+    <tr><td>Un nouveau chemin de plus de 1023 caractères, ou un nouveau chemin de fichier sur le disque plus long que ce que le système autorise (260
+      caractères sous Windows sans chemins longs)</td><td>Utilisez un nom ou un dossier plus court.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Paramètres</h2>
+<p>Par utilisateur : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. Les quatre premiers sont
+les valeurs par défaut des options de la boîte de dialogue.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>Activé</td><td>Supprime les redirecteurs laissés par un déplacement une fois
+      que plus rien ne les référence (les référenceurs sont réenregistrés d’abord).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>Activé</td><td>Réenregistre les référenceurs que le renommage du moteur
+      n’enregistre pas (maps, acteurs World Partition), pour qu’ils pointent vers les nouveaux chemins.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>Activé</td><td>Supprime les dossiers déplacés qui sont vides
+      ensuite. Un dossier qui contient encore un fichier quelconque est conservé.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Désactivé</td><td>Coche les
+      assets liés que seuls les assets déplacés utilisent quand la boîte de dialogue les liste pour la première fois. Les assets partagés ne sont jamais cochés à
+      votre place.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>Activé</td><td>Après un déplacement et après son annulation, sélectionne
+      ce qui a été déplacé dans le Navigateur de contenu. Désactivé : le Navigateur de contenu reste où il est ; Show Moved fonctionne toujours.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 s</td><td>Durée d’affichage de la notification avec Undo
+      (0 : jusqu’à ce que vous la fermiez ; 600 s au plus).</td></tr>
+  </tbody>
+</table></div>
+<p>Règle d’équipe : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>, enregistrée dans
+<code>Config/DefaultEditor.ini</code> et partagée via le contrôle de source.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>Activé</td><td>Désactivé : les déplacements conservent tous les redirecteurs et chaque
+      plan l’indique. Pour les équipes qui travaillent dans plusieurs branches ou streams susceptibles de référencer encore les anciens
+      chemins.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move peut être désactivé dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(voir <a href="general.html">Interrupteurs de fonctionnalités</a>). Blueprint et Python : voir
+<a href="scripting.html#safe_move">Scripts</a>.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Pas de renommage par motif ou par expression régulière : un nom par renommage.</li>
+  <li>Les maps ouvertes ne peuvent pas être déplacées. Les acteurs non chargés de la map World Partition ouverte ne sont pas réenregistrés et conservent le
+    redirecteur.</li>
+  <li>Déplacer un asset que vous avez modifié pendant cette session peut effacer l’historique d’annulation de l’éditeur (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) ; le
+    plan vous en avertit.</li>
+  <li>Assets liés : 300 au plus, sur trois niveaux ; les dépendances situées derrière un redirecteur ne sont pas suivies.</li>
+  <li>Fichiers de configuration : seuls les fichiers <code>Config/Default*.ini</code> du projet sont réécrits, jamais ceux du moteur, des plugins,
+    des plateformes ni de <code>Saved/Config</code>.</li>
+  <li>L’annulation depuis la notification ou depuis la boîte de dialogue d’annulation ne peut pas proposer Skip : enregistrez les packages qu’elle nomme, ou utilisez
+    <span class="ui">Undo with Plan...</span> de l’Operation Journal.</li>
+  <li>Un déplacement que le journal ne conserve plus (voir ses paramètres de rétention) ne peut pas être annulé.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Précédent</span>External Libraries</a><a class="next" href="tags.html"><span>Suivant</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#where">Où la trouver</a></li><li><a href="#plan">Planifier un déplacement ou un renommage</a></li><li><a href="#execute">Exécution et résultat</a></li><li><a href="#undo">Annuler et rétablir</a></li><li><a href="#blocked">Ce qui est bloqué et pourquoi</a></li><li><a href="#settings">Paramètres</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

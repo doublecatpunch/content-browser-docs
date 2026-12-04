@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="Wtyczka do Unreal Editora, która rozszerza Content Browser: przeglądaj zewnętrzne biblioteki zasobów i bezpiecznie zarządzaj zawartością projektu.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html" aria-current="page">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">Wtyczka do Unreal Editora, która rozszerza Content Browser: przeglądaj zewnętrzne biblioteki zasobów i bezpiecznie zarządzaj zawartością projektu.</p>
+      </header>
+      <p>Content Browser Pro dodaje narzędzia do wbudowanego w Unreal Editor panelu Content Browser (przeglądarki zawartości). Pierwsza funkcja, External Libraries, pokazuje w Content Browser foldery z zasobami (assetami) spoza projektu i na żądanie kopiuje te zasoby do projektu. Edycja Pro dodaje narzędzia do przenoszenia, tagowania, sprawdzania i porządkowania zawartości projektu.</p>
+
+<h2 id="requirements">Wymagania</h2>
+<ul>
+  <li>Unreal Engine 5.7, 5.8 lub 5.9.</li>
+  <li>Windows (Win64).</li>
+  <li>Tylko edytor: żadna część wtyczki nie działa w spakowanej grze ani na serwerze. Nie jest przeznaczona do gry wieloosobowej ani do użytku w czasie działania gry.</li>
+  <li>Bez dostępu do sieci: wtyczka nie nawiązuje żadnych połączeń sieciowych i nie zbiera danych. Ta dokumentacja jest częścią wtyczki: <span class="ui">Documentation</span> otwiera ją z folderu wtyczki, na karcie edytora albo w przeglądarce internetowej.</li>
+</ul>
+
+<h2 id="install">Instalacja</h2>
+<ol class="steps">
+  <li>Zainstaluj wtyczkę z Fab dla swojej wersji silnika. Launcher instaluje ją jako wtyczkę silnika.</li>
+  <li>Otwórz projekt i wybierz <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>. Wyszukaj „Content Browser Pro” i włącz wtyczkę.</li>
+  <li>Uruchom ponownie edytor.</li>
+  <li>Na pasku narzędzi Content Browser pojawia się przycisk <span class="ui">Content Browser Pro</span>. Jego menu otwiera funkcje wtyczki, jej ustawienia i tę dokumentację; wszystkie pozostałe miejsca opisuje strona <a href="menus.html">Gdzie co jest</a>.</li>
+</ol>
+
+<h2 id="quick_start">Szybki start</h2>
+<ol class="steps">
+  <li>Na pasku narzędzi Content Browser otwórz <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> i wybierz folder z zasobami Unreala (inny projekt, pobraną paczkę, folder z plikami <code>.uasset</code>).</li>
+  <li>Folder pojawia się w Content Browser w gałęzi <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span>. Przeglądaj go jak zawartość projektu: miniatury, podpowiedzi i dźwięki odtwarzane bez importowania.</li>
+  <li>Kliknij zasób biblioteki prawym przyciskiem myszy i wybierz <span class="ui">Add to Project...</span> albo przeciągnij go do folderu projektu lub do viewportu poziomu. Zanim cokolwiek zostanie skopiowane, okno importu pokazuje pakiety, ich zależności i ewentualne konflikty.</li>
+  <li data-edition="pro">Kliknij prawym przyciskiem myszy zasoby projektu. Sekcja <span class="ui">Content Browser Pro</span> w menu zawiera na przykład <span class="ui">Safe Move / Rename...</span>, <span class="ui">Assign Tags...</span> i <span class="ui">Add to Favorites</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>).</li>
+  <li data-edition="pro">Zatrzymaj kursor nad zasobem, aby zobaczyć kartę Rich Hover, albo zaznacz go i naciśnij <kbd>Shift</kbd>+<kbd>Space</kbd>, aby otworzyć Quick Look.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> otwiera wszystkie strony ustawień wtyczki.</li>
+</ol>
+
+
+<h2 id="features">Funkcje</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>Przeglądaj w Content Browser foldery z zasobami spoza projektu i dodawaj zasoby razem z ich zależnościami, kiedy ich potrzebujesz.</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>Przenoś zasoby i foldery oraz zmieniaj ich nazwy z planem, weryfikacją, automatycznym wycofaniem zmian i możliwością cofnięcia.</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>Nadawaj zasobom tagi typu klucz/wartość, znajduj je za pomocą tag= i filtrów oraz zarządzaj nimi dla całego zespołu.</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>Znajduj zasoby, których nic w buildzie nie używa, sprawdzaj dlaczego, przenoś je do kwarantanny z możliwością cofnięcia i usuwaj po wykonaniu kopii zapasowej.</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>Sprawdzaj rozmiary na dysku, rozmiary z twardymi referencjami, liczbę referencji oraz wzmianki w konfiguracji lub kodzie dla każdego zasobu i folderu.</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>Przeglądaj każdy redirector z jego łańcuchem, celem i odwołującymi się pakietami oraz naprawiaj je partiami, z planem i możliwością cofnięcia.</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>Oznaczaj zasoby gwiazdką, filtruj je i porządkuj zasoby oraz foldery w kolorowe grupy, własne lub wspólne dla zespołu.</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>Sprawdzaj nazwy zasobów i folderów pod kątem reguł nazewnictwa zespołu, otrzymuj ostrzeżenia i poprawiaj nazwy z planem i możliwością cofnięcia.</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>Jednym krokiem twórz opisany i oświetlony poziom prezentacyjny z folderu, kolekcji, tagu lub zaznaczenia, a potem w razie potrzeby go cofnij.</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>Przeglądaj każdą operację Content Browser Pro oraz każdą zmianę nazwy lub przeniesienie w edytorze, a następnie cofaj je lub ponawiaj, nawet po ponownym uruchomieniu.</span></a></li><li><a href="tabs.html"><strong>Karty i Drag Selection</strong><span>Trzymaj wiele przeglądarek Content Browser na kartach jak w przeglądarce internetowej, dodaj karty lokalizacji do Content Drawer i zaznaczaj elementy prostokątem.</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>Sprawdzaj w wierszach zasobów, co używa danego zasobu i ile on wciąga, wyłapuj ciężkie Blueprinty i przeglądaj referencje w panelu.</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>Wyszukuj według rozmiaru i referencji w polu wyszukiwania Content Browser, buduj wyszukiwania z wierszy i zapisuj je jako Smart Folders.</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>Znajduj zasoby po inicjałach, z literówkami, po słowach CamelCase i synonimach zespołu we własnym polu wyszukiwania Content Browser.</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>Najedź kursorem na zasób, aby zobaczyć kartę z podglądem 3D na żywo, statystykami danego typu i szczegółami; naciśnij Shift+Space, aby otworzyć Quick Look.</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>Wyświetlaj inne poziomy na kartach palety obok swojego poziomu i przeciągaj z nich aktorów jako pełne kopie.</span></a></li></ul>
+<p>Wszystkie pozycje menu, panele, strony ustawień i skróty wtyczki są wymienione na stronie <a href="menus.html">Gdzie co jest</a>.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="Content Browser z trzema kartami, kolorowymi etykietami tagów, gwiazdkami ulubionych, plakietkami zależności i oznaczeniami rozmiaru folderów w drzewie folderów" loading="lazy" decoding="async">
+<figcaption>Jeden Content Browser z kilkoma działającymi funkcjami Pro.</figcaption>
+</figure>
+
+<h2 id="editions">Edycje</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>Edycja</th><th>Zawartość</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus (bezpłatna)</td><td>Przycisk <span class="ui">Content Browser Plus</span> na pasku narzędzi z pozycjami ustawień i dokumentacji oraz External Libraries.</td></tr>
+    <tr><td>Content Browser Pro (płatna)</td><td>Wszystko, co zawiera Plus, oraz każda inna funkcja opisana w tej dokumentacji.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Gdy obie edycje są włączone w jednym projekcie, Plus pozostaje nieaktywna i wyświetla powiadomienie: Content Browser Pro zawiera już wszystko, co oferuje Plus.</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Przejście z Content Browser Plus</h3>
+<ol class="steps">
+  <li>Zainstaluj Content Browser Pro i włącz ją w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</li>
+  <li>W tym samym oknie wyłącz Content Browser Plus.</li>
+  <li>Uruchom ponownie edytor.</li>
+</ol>
+<p>Przy pierwszym uruchomieniu w projekcie Pro importuje lokalne biblioteki, historię importu i pamięć podręczną skanowania z Plus, a także jej ustawienia External Libraries, jeśli Pro nie ma jeszcze własnych. Dzieje się to raz na projekt i użytkownika. Dane Plus są tylko odczytywane, nigdy zmieniane. Biblioteki globalne są już wspólne dla obu edycji.</p>
+<p>Aby zaimportować dane ponownie później, otwórz <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> i użyj <span class="ui">Import from Content Browser Plus...</span>. Ta opcja dodaje biblioteki i wpisy historii importu, których Pro jeszcze nie ma, i zachowuje Twoje ustawienia Pro.</p>
+</section>
+
+<h2 id="data">Gdzie są przechowywane dane</h2>
+<p>Wtyczka nigdy nie zapisuje niczego we własnym folderze. Jej dane znajdują się w projekcie i w folderze użytkownika:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Co</th><th>Gdzie</th></tr></thead>
+  <tbody>
+    <tr><td>Twoje ustawienia</td><td>Ustawienia edytora projektu dla danego użytkownika (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>).</td></tr>
+    <tr><td>Biblioteki lokalne</td><td>Ustawienia edytora projektu dla danego użytkownika.</td></tr>
+    <tr><td>Biblioteki globalne (z pamięcią podręczną skanowania)</td><td><code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code> w folderze ustawień użytkownika (<code>%LOCALAPPDATA%</code>), wspólne dla wszystkich projektów na tym komputerze.</td></tr>
+    <tr><td>Pamięć podręczna skanowania bibliotek lokalnych, historia importu, kopie zapasowe importu</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> i <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>.</td></tr>
+    <tr data-edition="pro"><td>Twoje dane funkcji Pro (dziennik, kopie zapasowe, pamięci podręczne)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>. Nie są przeznaczone do kontroli wersji.</td></tr>
+    <tr data-edition="pro"><td>Dane zespołu funkcji Pro</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>. Przeznaczone do kontroli wersji; nie trafiają do cookowanych gier.</td></tr>
+    <tr data-edition="pro"><td>Reguły zespołu</td><td><code>Config/DefaultEditor.ini</code> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>). Przeznaczone do kontroli wersji.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Jak pliki zespołu są otwierane do edycji (check out) i przesyłane (submit): <a href="general.html#team_data">Dane zespołu i kontrola wersji</a>.</p>
+
+<h2 id="reference">Informacje</h2>
+<ul class="cards"><li><a href="general.html"><strong>Przełączniki i plakietki</strong><span>Włączaj i wyłączaj funkcje Pro, konfiguruj plakietki i oznaczenia folderów, kopie zapasowe, kwarantannę i dane zespołu oraz zbieraj dane diagnostyczne.</span></a></li><li><a href="scripting.html"><strong>Skrypty i CI</strong><span>Steruj każdą funkcją Pro z Blueprintów edytora i Pythona oraz uruchamiaj raporty i naprawy na maszynach buildów za pomocą commandletów.</span></a></li><li><a href="troubleshooting.html"><strong>Rozwiązywanie problemów</strong><span>Odpowiedzi na częste pytania i problemy oraz informacje, które warto dołączyć do zgłoszenia do pomocy technicznej.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>Następna</span>Gdzie co jest</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#requirements">Wymagania</a></li><li><a href="#install">Instalacja</a></li><li><a href="#quick_start">Szybki start</a></li><li><a href="#features">Funkcje</a></li><li><a href="#editions">Edycje</a></li><li><a href="#data">Gdzie są przechowywane dane</a></li><li><a href="#reference">Informacje</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

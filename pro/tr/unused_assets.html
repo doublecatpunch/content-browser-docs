@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="unused_assets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Assets ve karantina · Content Browser Pro</title>
+<meta name="description" content="Derlemenizde hiçbir şeyin kullanmadığı varlıkları bulun, nedenini görün, geri alınabilir şekilde karantinaya alın ve yedekledikten sonra silin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../unused_assets.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/unused_assets.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/unused_assets.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/unused_assets.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/unused_assets.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/unused_assets.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/unused_assets.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/unused_assets.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/unused_assets.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/unused_assets.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/unused_assets.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html" aria-current="page">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Unused Assets ve karantina</h1>
+        <p class="lead">Derlemenizde hiçbir şeyin kullanmadığı varlıkları bulun, nedenini görün, geri alınabilir şekilde karantinaya alın ve yedekledikten sonra silin.</p>
+      </header>
+      <p>Unused Assets, bir cook işleminin almayacağı proje varlıklarını <span class="ui">High</span>, <span class="ui">Medium</span> veya <span class="ui">Low</span> olarak derecelendirip listeler. Hiçbir şey anında silinmez: önce karantinaya alırsınız, sonra kalıcı olarak temizlersiniz (purge).</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets...</span></span>, <span class="ui">Unused Assets</span> sekmesini açar; aynı alt menüdeki <span class="ui">Quarantine...</span> sekmenin karantina sayfasını açar.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> sekmeyi açar.</li>
+  <li>Tek bir proje klasörüne sağ tıklayın: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets in Folder</span></span>, sekmeyi o klasör ve alt klasörleri için açar.</li>
+  <li>Varlıklara sağ tıklayın: <span class="ui">Unused Assets</span> alt menüsü <span class="ui">Why Is This Used?</span>, <span class="ui">Quarantine...</span>, <span class="ui">Treat as Used</span> ve <span class="ui">Restore from Quarantine...</span> komutlarını içerir.</li>
+</ul>
+<p>Özellik Safe Move &amp; Rename'e ihtiyaç duyar: onu kapatmak Unused Assets'i de kapatır (<a href="general.html">Özellik anahtarları</a>). Sekmeyi açmak tarama başlatmaz.</p>
+
+<h2 id="how-it-decides">Nasıl karar verir</h2>
+<p>Tarama, <em>cook köklerinden</em> (cook roots), yani bir cook işleminin kendiliğinden aldıklarından başlar: harita listeleri, her zaman cook edilen klasörler (projenin ve etkin eklentilerin), oyun varsayılanları, Asset Manager kuralları, config'teki yumuşak (soft) yollar, C++ sınıf varsayılanları, Game Feature verileri ve sizin <span class="ui">Always Used Folders</span> ile <span class="ui">Always Used Assets</span> ayarlarınız. Cook'un izlediği şeyi izler (sabit ve yumuşak referanslar, bir haritanın aktörleri, yerelleştirilmiş varyantlar, bundle'lar); Directories to never cook taramayı durdurur. Bir varlığı adıyla anan metin daha zayıf bir kanıttır: <a href="project_index.html">Project Index</a>'in bulduğu config ve kod satırları, CSV/JSON kaynak dosyalarıyla DataTable ve StringTable'lar ve cook edilmeyen Primary Asset Label'lar.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Kural</th><th>Güven</th><th>Anlamı</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Unreferenced</span></td><td>High</td><td>Cook'un aldığı hiçbir şey onu kullanmıyor, hiçbir şey onu adıyla anmıyor ve tüm kanıtlar mevcuttu. Karantinaya almak güvenlidir.</td></tr>
+    <tr><td><span class="ui">Unreferenced</span></td><td>Medium</td><td>Aynısı, ancak bazı kanıtlar eksikti (aşağıya bakın). Haritalar her zaman Medium'dur: adlarıyla açılabilirler.</td></tr>
+    <tr><td><span class="ui">Weakly used</span></td><td>Medium</td><td>Config, kod, bir tablo veya bir etiket onu adıyla anıyor ya da onu yalnızca cook'un almadığı bir harita kullanıyor. Nedendeki dosya ve satırı denetleyin.</td></tr>
+    <tr><td><span class="ui">Orphan localized variant</span></td><td>Medium</td><td>Kaynak varlığı artık bulunmayan yerelleştirilmiş bir varyant.</td></tr>
+    <tr><td><span class="ui">Editor only</span></td><td>Low</td><td>Onu yalnızca editör kullanıyor (bir editör aracı, bir editör ayarı veya cook edilen bir varlığın yalnızca editöre ait bir referansı). Asla cook edilmez.</td></tr>
+  </tbody>
+</table></div>
+<p>Editör araçları <span class="ui">Editor tool</span> olarak listelenir ve korunur. Hiç cook edilmeyen içeriğe referans veren, cook edilmiş bir varlık <span class="ui">References never-cooked content</span> olarak listelenir (sabit referans için bu bir hatadır: derlemede eksik kalır).</p>
+<p><strong>Neden hiçbir şey High değil?</strong> High için kanıtların eksiksiz olması gerekir. Aksi hâlde <span class="ui">Why nothing is High</span> başlığı her sorunu ve yapılması gerekeni belirtir: Project Index kapalı veya güncel değil; betik dosyaları (<code>.py</code>, <code>.json</code>, <code>.csv</code>, <code>.lua</code>, <code>.js</code>, <code>.ts</code>) dizinin aramadığı yerlerde bulunuyor (<span class="ui">Search .py files too</span> düğmesine tıklayın); <span class="ui">Read DataTables</span> kapalı; keşif hâlâ sürüyor; varlık adı içerebilecek dosyalar <span class="ui">Max File Size KB</span> değerinden büyük veya okunamıyor; bazı cook kuralları okunamadı (<span class="ui">Roots</span> sayfası hangileri olduğunu söyler); etkin bir Game Feature eklentisi bağlanmamış (mount edilmemiş); proje her şeyi cook ediyor (Cook everything açık veya hiç harita listelenmemiş) ya da bunun bilinmesi mümkün değil; veya kod bir ModifyCook delegate'ine bağlanıyor.</p>
+<p><strong>Boyut</strong>, diskteki paket artı bir haritanın build verileri ve aktörleridir; sanallaştırılmış (virtualized) yükler sayılmaz. <strong>Asla listelenmeyenler:</strong> redirector'lar (yönlendiriciler), bir haritanın aktör paketleri ve build verileri, Primary Asset Label'lar, karantinadaki ve hiç cook edilmeyen içerik, <span class="ui">Ignored Folders</span> ve proje dışındaki her şey.</p>
+
+<h2 id="scan">Tarama ve sonuçları okuma</h2>
+<ol class="steps">
+  <li>Sekmeyi açın ve <span class="ui">Scan</span> düğmesine tıklayın. Tarama bir ilerleme çubuğuyla arka planda çalışır; <span class="ui">Cancel</span> önceki sonucu korur. Play In Editor sırasında reddedilir.</li>
+  <li>Durum satırı Project Index durumunu ve son taramayı gösterir; değişikliklerden sonra <span class="ui">Content changed since the scan: scan again to rate it anew.</span> yazısı görünür.</li>
+  <li><span class="ui">Candidates</span>, <span class="ui">Quarantine</span> ve <span class="ui">Roots</span> sayfalarını kullanın (her biri kendi sayısıyla, örneğin <span class="ui">Candidates (34)</span>).</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_results.png" width="966" height="626" alt="Taramadan sonra kullanılmayan varlıkları boyutları ve nedenleriyle listeleyen Unused Assets sekmesi" loading="lazy" decoding="async">
+<figcaption><span class="ui">Unused Assets</span> sekmesindeki tarama sonuçları.</figcaption>
+</figure>
+<p>Her sayfada arama, önem derecesi filtreleri, sıralanabilir sütunlar, <kbd>Ctrl</kbd>+<kbd>C</kbd>, <span class="ui">Export...</span> (JSON, JUnit XML, CSV) ve <kbd>F5</kbd> (Candidates ve Roots: yeniden tara; Quarantine: listeyi yeniden yükle) bulunur. Birbirine referans veren adaylar gruplanır: onları birlikte karantinaya alın. Varlığı seçmek için bir satıra çift tıklayın. <span class="ui">Roots</span>, her cook kökünü <span class="ui">Source</span>, <span class="ui">Setting</span>, <span class="ui">File</span> ve <span class="ui">Keeps</span> (onun üzerinden ulaşılan paketler) bilgileriyle listeler.</p>
+
+<h2 id="why-used">Why Is This Used?</h2>
+<p>Tek bir varlığa sağ tıklayın › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Why Is This Used?</span></span> ya da Candidates satır menüsünü kullanın. Pencere bir durum (örneğin <span class="ui">Used: the cook takes it</span>), <span class="ui">Root</span> (cook kökü, proje kuralı veya onu adıyla anan metin) ve oradan varlığa kadar her adımı gösterir; seçmek için bir pakete tıklayın. Tarama yoksa önce arka planda bir tarama çalışır.</p>
+<figure class="shot">
+<img src="../images/unused_why_used.png" width="756" height="340" alt="Bir varlığı kullanımda tutan referans zincirini gösteren Why Is This Used? penceresi" loading="lazy" decoding="async">
+<figcaption>Kullanımda olan bir varlık için <span class="ui">Why Is This Used?</span>.</figcaption>
+</figure>
+
+<h2 id="treat-as-used">Treat as Used</h2>
+<p>Kodun hiçbir denetimin görmediği bir adla yüklediği içerik için: adayları seçin ve <span class="ui">Treat Selected as Used</span> düğmesine (veya bir menüde <span class="ui">Treat as Used</span> komutuna) tıklayın. Varlıklar <span class="ui">Always Used Assets</span> ekip kuralına eklenir (<code>Config/DefaultEditor.ini</code>, check out edilir veya eklemeye işaretlenir) ve kullandıklarıyla birlikte aday listesinden çıkar. Bildirim <span class="ui">Undo</span> ve <span class="ui">Open Rules</span> seçeneklerini sunar.</p>
+
+<h2 id="quarantine">Karantina</h2>
+<ol class="steps">
+  <li>Adayları seçip <span class="ui">Quarantine Selected...</span> veya <span class="ui">Quarantine All High...</span> (filtreler ne gösterirse göstersin tüm High adaylar) düğmesine tıklayın ya da varlıklara sağ tıklayın › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine...</span></span>.</li>
+  <li>Karantinaya alınamayan varlıklar nedenleriyle belirtilir (redirector'lar, motor içeriği, çok uzun yollar). Son taramanın kullanılıyor bulduğu varlıklar için ve taramadan bu yana içerik değiştiyse önce size sorulur.</li>
+  <li>Safe Move'un incelemesi, örneğin <span class="ui">Quarantine 12 Assets</span>, neyin nereye taşınacağını gösterir. <span class="ui">Quarantine</span> veya <span class="ui">Cancel</span> düğmesine tıklayın.</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_quarantine.png" width="1016" height="386" alt="Karantinadaki varlıkları Restore ve Purge eylemleriyle listeleyen karantina sayfası" loading="lazy" decoding="async">
+<figcaption>Karantina sayfası.</figcaption>
+</figure>
+<p>Varlıklar klasör yapılarını koruyarak kendi içerik köklerinin karantina klasörüne taşınır: <code>/Game/Props/SM_Chair</code>, <code>/Game/_Quarantine/2026-11-23/Props/SM_Chair</code> konumuna gider (bugünün tarihi; oradaki bir hedef zaten doluysa grup <code>2026-11-23_2</code>, <code>_3</code>... klasörüne gider). Bir eklentinin varlıkları eklentide kalır. Ayarlar karantinayı gösterecek şekilde asla yeniden yazılmaz. Her karantina işlemi, her varlığın nereden geldiğine dair bir kaydı <code>Config/ContentBrowserPro/Unused/Quarantine/</code> klasörüne yazar: bu, kaynak kontrolünde tutulacak ekip verisidir; taşımayla birlikte submit edin. Kaynak kontrolünün bıraktığı redirector'lar, hiçbir şey onlara referans vermiyorsa kaldırılır (diğerleri için: <a href="redirectors.html">Redirector Dashboard</a>).</p>
+
+<h2 id="restore">Geri yükleme</h2>
+<p><span class="ui">Quarantine</span> sayfasında varlıkları seçin ve <span class="ui">Restore Selected...</span> düğmesine tıklayın (ya da satır menüsünde <span class="ui">Restore...</span> veya sağ tık › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Restore from Quarantine...</span></span>). İncelemeden sonra varlıklar, kayıtlarında belirtilen yere geri taşınır. Karantinaya elle taşınan bir varlığın kaydı yoktur: temizlenebilir, ama geri yüklenemez. <span class="ui">Forget</span>, artık var olmayan bir varlığın kaydını kaldırır.</p>
+
+<h2 id="purge">Kalıcı temizleme (purge)</h2>
+<ul>
+  <li><span class="ui">Purge Due Assets (5)...</span>, <span class="ui">Purge After (Days)</span> değerinden daha eski her kayıtlı varlığı önerir.</li>
+  <li><span class="ui">Purge Selected Now...</span> ve <span class="ui">Purge Now...</span>, yaşları ne olursa olsun seçili varlıkları alır.</li>
+</ul>
+<ol class="steps">
+  <li><span class="ui">Purge Quarantined Assets</span> iletişim kutusu her varlığı boyutu, yaşı ve nedeniyle, ayrıca silinemiyorsa nedenini (bu satırlar işaretlenemez) listeler.</li>
+  <li><span class="ui">Delete 5 Assets</span> düğmesine tıklayın. Her dosya yedeklenir, ardından editörün silme işlemiyle silinir (kaynak kontrolünde silinmek üzere işaretlenir); biri başarısız olursa her şey geri konur.</li>
+</ol>
+<p>Temizlenmeyenler: temizleme dışındaki bir şeyin referans verdiği, açık veya kaydedilmemiş varlıklar; başkaları tarafından kilitlenmiş veya check out edilmiş, en son revizyonda olmayan, sizin check out ettiğiniz (Git: değiştirilmiş) veya eklenmiş ama submit edilmemiş dosyalar ve World Partition haritaları.</p>
+<p>Yedekler siz silene kadar <code>Saved/ContentBrowserPro/_Core/Backups/</code> klasöründe kalır: <span class="ui">Backups of Purged Assets...</span>, <span class="ui">Backups of Deleted Assets</span> penceresini açar (<span class="ui">Delete Selected Backups...</span>, <span class="ui">Keep for 90 More Days</span>). Daha eski yedekler editör açılışında <span class="ui">Review...</span> için önerilir.</p>
+
+<h2 id="exclude-from-builds">Karantinayı derlemelerin dışında tutma</h2>
+<p>Bir cook işlemi, cook edilen bir şeyin kullandığı karantinadaki varlıkları yine de alır. <span class="ui">Exclude Quarantine from Builds...</span> (Quarantine sayfası), <code>Config/DefaultGame.ini</code> içindeki Directories to never cook ayarına ekleyeceği satırları tam olarak gösterir ve karantinadaki varlıkları hâlâ kullanan cook edilmiş varlıklar hakkında uyarır. <span class="ui">Add to Directories To Never Cook</span> bu satırları yazar.</p>
+
+<h2 id="undo">Geri alma</h2>
+<p>Quarantine, Restore, Purge, Treat as Used ve Exclude from Builds, her biri <span class="ui">Undo</span> içeren tek bir <a href="journal.html">Operation Journal</a> işlemidir; yeniden başlatmadan sonra da geçerlidir. Bir temizlemeyi geri almak dosyaları ve kayıtları yedekten geri yükler. Bir temizleme veya hariç tutma işlemi günlükten asla yinelenmez.</p>
+<p>Betik yazımı: <a href="scripting.html#unused_assets">Python ve Blueprint'ten Unused Assets</a>. CI raporu: <a href="scripting.html#cmd-unused">commandlet'ler</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Read DataTables</span></td><td>Açık</td><td>DataTable, StringTable ve bunların kaynak dosyalarını okur. Kapalı: daha hızlı, ancak hiçbir şey High olmaz.</td></tr>
+    <tr><td><span class="ui">Include Plugin Content</span></td><td>Açık</td><td>Projenin kendi eklentilerinin kullanılmayan varlıklarını da listeler.</td></tr>
+  </tbody>
+</table></div>
+<p>Ekip kuralları: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> (<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Always Used Folders</span></td><td>Yok</td><td>Bu klasörlerdeki varlıklar ve kullandıkları şeyler kullanılıyor sayılır.</td></tr>
+    <tr><td><span class="ui">Always Used Assets</span></td><td>Yok</td><td>Tek tek varlıklar için aynısı. <span class="ui">Treat as Used</span> buraya ekler.</td></tr>
+    <tr><td><span class="ui">Ignored Folders</span></td><td>Yok</td><td>Asla listelenmez (deneme alanları, süren çalışmalar); kök değildir.</td></tr>
+  </tbody>
+</table></div>
+<p>Ekip kuralları: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>Karantinaya alınan varlıkların gittiği yer; her gün için bir alt klasör. Değiştirmek orada zaten bulunan varlıkları taşımaz.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td><span class="ui">Purge Due Assets</span> onu önermeden önce bir varlığın ne kadar süre kalacağı (0: hemen).</td></tr>
+  </tbody>
+</table></div>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span>: <span class="ui">Keep Backups of Deleted Assets (Days)</span>, varsayılan 90.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Cook kökleri bir cook çalıştırılmadan belirlenir: komut satırındaki haritalar, açılışta kodun yüklediği paketler ve ModifyCook eklemeleri bilinmez. Bunları Always Used altında listeleyin.</li>
+  <li>Çalışma zamanında oluşturulan adlar ve Data Asset'ler ile Blueprint'lerin içindeki dizeler görülmez.</li>
+  <li>Haritalar asla High olmaz.</li>
+  <li>Son tarama yalnızca bellekte tutulur: yeniden başlatmadan sonra yeniden tarayın.</li>
+  <li>Directories to never cook yalnızca cook by the book için geçerlidir.</li>
+  <li>Commandlet yalnızca rapor verir; karantina ve temizleme editörde veya bir betikten çalışır.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tags.html"><span>Önceki</span>Tag Manager</a><a class="next" href="project_index.html"><span>Sonraki</span>Project Index</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#how-it-decides">Nasıl karar verir</a></li><li><a href="#scan">Tarama ve sonuçları okuma</a></li><li><a href="#why-used">Why Is This Used?</a></li><li><a href="#treat-as-used">Treat as Used</a></li><li><a href="#quarantine">Karantina</a></li><li><a href="#restore">Geri yükleme</a></li><li><a href="#purge">Kalıcı temizleme (purge)</a></li><li><a href="#exclude-from-builds">Karantinayı derlemelerin dışında tutma</a></li><li><a href="#undo">Geri alma</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

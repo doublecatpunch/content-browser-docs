@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" data-page="menus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde está cada cosa · Content Browser Pro</title>
+<meta name="description" content="Todas las entradas de menú, paneles, páginas de configuración y atajos que el plugin añade al editor, y dónde encontrarlos.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../menus.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/menus.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/menus.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/menus.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/menus.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/menus.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/menus.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/menus.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/menus.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/menus.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/menus.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html" aria-current="page">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Dónde está cada cosa</h1>
+        <p class="lead">Todas las entradas de menú, paneles, páginas de configuración y atajos que el plugin añade al editor, y dónde encontrarlos.</p>
+      </header>
+      <p>Las entradas marcadas con «solo ...» aparecen únicamente en ese caso.</p>
+<p data-edition="pro">Una función desactivada no muestra ninguna de sus entradas (<a href="general.html#features">Interruptores de funciones</a>).</p>
+
+<h2 id="toolbar">Menú de la barra de herramientas Content Browser Pro</h2>
+<p>El botón <span class="ui">Content Browser Pro</span> está en la barra de herramientas del Explorador de contenido. Su menú se abre con un cuadro de búsqueda: escribe parte del nombre de una entrada para encontrarla, también dentro de los submenús. En el resto de esta documentación, una ruta como <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> incluye como paso un encabezado de sección del menú, aunque sea un encabezado y no un submenú.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/menu_toolbar.png" width="273" height="617" alt="El menú de la barra de herramientas Content Browser Pro abierto bajo su botón, con sus secciones External Libraries, Panels, Actions y general" loading="lazy" decoding="async">
+<figcaption>El menú de la barra de herramientas <span class="ui">Content Browser Pro</span>.</figcaption>
+</figure>
+<ul class="menu-map">
+  <li><span class="ui">Settings...</span> <span class="what">todas las páginas de configuración del plugin</span></li>
+  <li><span class="ui sub">Documentation</span> <span class="what">esta documentación, en el idioma del editor cuando está disponible</span>
+    <ul>
+      <li><span class="ui">In the Editor</span> <span class="what">en una pestaña del editor</span></li>
+      <li><span class="ui">In a Web Browser</span> <span class="what">en tu navegador web predeterminado</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui">Diagnostics...</span> <span class="what">versiones, funciones, costes, Copy Diagnostics</span> <a href="general.html#diagnostics">Diagnóstico</a></li>
+  <li><span class="head">External Libraries</span></li>
+  <li><span class="ui">Add Local Library...</span> <span class="what">una carpeta solo para este proyecto</span> <a href="external_libraries.html">External Libraries</a></li>
+  <li><span class="ui">Add Global Library...</span> <span class="what">una carpeta para todos los proyectos de este equipo</span></li>
+  <li><span class="ui">Rescan All Libraries</span> <span class="what">vuelve a indexar todas las bibliotecas activadas</span></li>
+  <li><span class="ui">Cancel Indexing</span> <span class="what">solo mientras se indexa una biblioteca</span></li>
+  <li data-edition="pro"><span class="head">Panels</span></li>
+  <li data-edition="pro"><span class="ui">Tag Manager</span> <span class="what">todas las etiquetas con sus recursos</span> <a href="tags.html">Tag Manager</a></li>
+  <li data-edition="pro"><span class="ui">Project Index...</span> <span class="what">tamaños y referencias de la carpeta actual</span> <a href="project_index.html">Project Index</a></li>
+  <li data-edition="pro"><span class="ui">Redirector Dashboard</span> <span class="what">todos los redireccionadores, corregidos con un plan</span> <a href="redirectors.html">Redirector Dashboard</a></li>
+  <li data-edition="pro"><span class="ui">Favorite Groups...</span> <span class="what">las carpetas y los recursos de cada grupo</span> <a href="favorites.html">Asset Favorites</a></li>
+  <li data-edition="pro"><span class="ui">Naming Report</span> <span class="what">nombres que incumplen las reglas de nomenclatura</span> <a href="validator.html">Naming Validator</a></li>
+  <li data-edition="pro"><span class="ui">Operation Journal</span> <span class="what">todas las operaciones, con Undo y Redo</span> <a href="journal.html">Operation Journal</a></li>
+  <li data-edition="pro"><span class="ui">Dependency Insights...</span> <span class="what">qué usa la selección y qué la usa a ella</span> <a href="dependencies.html">Dependency Insights</a></li>
+  <li data-edition="pro"><span class="head">Actions</span></li>
+  <li data-edition="pro"><span class="ui sub">Safe Move</span> <a href="safe_move.html">Safe Move &amp; Rename</a>
+    <ul>
+      <li><span class="ui">Undo Last Safe Move...</span> <span class="what">deshace tu Safe Move más reciente</span></li>
+      <li><span class="ui sub">Recent Safe Moves</span> <span class="what">hasta 5 movimientos para deshacer y luego Show All in Operation Journal</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui sub">Tags</span> <a href="tags.html">Tag Manager</a>
+    <ul>
+      <li><span class="ui">Import Tags from CSV...</span> <span class="what">aplica etiquetas desde un archivo de hoja de cálculo</span></li>
+      <li><span class="ui">Export All Tags to CSV...</span> <span class="what">todos los recursos etiquetados, una fila por recurso</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui sub">Unused Assets</span> <a href="unused_assets.html">Unused Assets</a>
+    <ul>
+      <li><span class="ui">Find Unused Assets...</span> <span class="what">abre el panel Unused Assets</span></li>
+      <li><span class="ui">Quarantine...</span> <span class="what">los recursos de las carpetas de cuarentena</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui sub">Favorites</span> <a href="favorites.html">Asset Favorites</a>
+    <ul>
+      <li><span class="ui">New Favorite Group...</span> <span class="what">crea uno de tus grupos</span></li>
+      <li><span class="ui sub">Show Favorite Group</span> <span class="what">permite seleccionar un grupo o ir a una de sus carpetas</span></li>
+      <li><span class="ui sub">Share Favorite Group</span> <span class="what">solo si se permiten grupos del equipo</span></li>
+      <li><span class="ui sub">Team Favorite Groups</span> <span class="what">solo si existen grupos del equipo: renombrar, colorear, copiar, eliminar</span></li>
+      <li><span class="ui">Clean Up Missing Favorites...</span> <span class="what">quita los favoritos que ya no existen</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui">Create Asset Zoo...</span> <span class="what">un nivel con un actor por cada recurso seleccionado</span> <a href="asset_zoo.html">Asset Zoo</a></li>
+  <li data-edition="pro"><span class="ui sub">Tabs</span> <a href="tabs.html">Content Browser Tabs</a>
+    <ul>
+      <li><span class="ui">Open Content Browser Tabs</span> <span class="what">abre el panel de pestañas</span></li>
+      <li><span class="ui">Open This Folder in a New Tab</span> <span class="what">solo si el menú conoce la carpeta actual</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui sub">Smart Search</span> <a href="smart_search.html">Smart Search</a>
+    <ul>
+      <li><span class="ui">Smart Search Builder...</span> <span class="what">construye una búsqueda a partir de filas</span></li>
+      <li><span class="ui">New Smart Folder...</span> <span class="what">guarda la búsqueda de este explorador</span></li>
+    </ul>
+  </li>
+  <li data-edition="pro"><span class="ui">New Palette Tab</span> <span class="what">abre un nivel en una pestaña de Actor Palette</span> <a href="actor_palette.html">Actor Palette</a></li>
+</ul>
+
+<section data-edition="pro">
+<h2 id="asset_menu">Menú contextual de recursos</h2>
+<p>Haz clic derecho en uno o varios recursos del proyecto. La sección <span class="ui">Content Browser Pro</span> aparece justo después de la sección Common del motor. La mayoría de las funciones añaden una o dos filas; el resto está en su submenú o en <span class="ui">Inspect</span>.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/menu_asset.png" width="513" height="330" alt="La sección Content Browser Pro del menú contextual de un recurso, con su submenú Inspect abierto" loading="lazy" decoding="async">
+<figcaption>El menú contextual de recursos con el submenú <span class="ui">Inspect</span>.</figcaption>
+</figure>
+<ul class="menu-map">
+  <li><span class="ui">Safe Move / Rename...</span> <span class="what">planifica antes un movimiento o un cambio de nombre</span> <a href="safe_move.html">Safe Move &amp; Rename</a></li>
+  <li><span class="ui">Assign Tags...</span> <span class="what">añade o quita etiquetas, se puede deshacer</span> <a href="tags.html">Tag Manager</a></li>
+  <li><span class="ui sub">Quick Tags</span> <span class="what">tus etiquetas recientes, un clic cada una</span></li>
+  <li><span class="ui">Add to Favorites</span> <span class="what">solo si algún recurso seleccionado aún no tiene estrella; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></span> <a href="favorites.html">Asset Favorites</a></li>
+  <li><span class="ui">Remove from Favorites</span> <span class="what">solo si algún recurso seleccionado tiene estrella</span></li>
+  <li><span class="ui sub">Favorite Groups</span> <span class="what">My Groups, New Group..., Team Groups</span></li>
+  <li><span class="ui">Create Asset Zoo...</span> <span class="what">un nivel con los recursos seleccionados</span> <a href="asset_zoo.html">Asset Zoo</a></li>
+  <li><span class="ui sub">Unused Assets</span> <a href="unused_assets.html">Unused Assets</a>
+    <ul>
+      <li><span class="ui">Why Is This Used?</span> <span class="what">solo para un recurso</span></li>
+      <li><span class="ui">Quarantine...</span> <span class="what">mueve a la carpeta de cuarentena; para recursos del proyecto fuera de la cuarentena</span></li>
+      <li><span class="ui">Treat as Used</span> <span class="what">añade a los Always Used Assets del equipo; para recursos del proyecto fuera de la cuarentena</span></li>
+      <li><span class="ui">Restore from Quarantine...</span> <span class="what">solo si todos los recursos seleccionados están en cuarentena</span></li>
+    </ul>
+  </li>
+  <li><span class="ui">Open in Palette Tab</span> <span class="what">solo si todos los recursos seleccionados son mapas; «Open in Palette Tabs» para varios; desactivada para mapas World Partition</span> <a href="actor_palette.html">Actor Palette</a></li>
+  <li><span class="ui sub">Inspect</span> <span class="what">solo si tiene alguna entrada para la selección</span>
+    <ul>
+      <li><span class="head">Show In</span></li>
+      <li><span class="ui">Show in Project Index</span> <span class="what">la carpeta del recurso, con el recurso seleccionado</span> <a href="project_index.html">Project Index</a></li>
+      <li><span class="ui">Show in Operation Journal</span> <span class="what">las operaciones que cambiaron la selección</span> <a href="journal.html">Operation Journal</a></li>
+      <li><span class="ui">Show Dependencies</span> <span class="what">el panel Dependencies con la selección</span> <a href="dependencies.html">Dependency Insights</a></li>
+      <li><span class="head">Data</span></li>
+      <li><span class="ui">Export Tags to CSV...</span> <span class="what">las etiquetas de la selección, una fila por recurso</span></li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section data-edition="pro">
+<h2 id="folder_menu">Menú contextual de carpetas</h2>
+<p>Haz clic derecho en una o varias carpetas del proyecto, en el árbol de carpetas o en la vista de recursos. La sección <span class="ui">Content Browser Pro</span> aparece después de las opciones de carpeta del motor.</p>
+<ul class="menu-map">
+  <li><span class="ui">Remove Folder from <em>Group</em></span> <span class="what">solo en la vista de un grupo de favoritos; la primera de la sección, una fila por grupo</span> <a href="favorites.html">Asset Favorites</a></li>
+  <li><span class="ui">Safe Move / Rename...</span> <span class="what">planifica antes el movimiento de las carpetas</span> <a href="safe_move.html">Safe Move &amp; Rename</a></li>
+  <li><span class="ui">Assign Tags to Folder Contents...</span> <span class="what">etiqueta todos los recursos de la carpeta y sus subcarpetas</span> <a href="tags.html">Tag Manager</a></li>
+  <li><span class="ui sub">Favorite Groups</span> <span class="what">añade las carpetas a un grupo o las quita de él</span></li>
+  <li><span class="ui">Create Asset Zoo...</span> <span class="what">un nivel con los recursos de las carpetas</span> <a href="asset_zoo.html">Asset Zoo</a></li>
+  <li><span class="ui">Open in New Tab</span> <span class="what">«Open in 3 New Tabs» para tres carpetas; en el Content Drawer, una pestaña de ubicación</span> <a href="tabs.html">Content Browser Tabs</a></li>
+  <li><span class="ui sub">Inspect</span> <span class="what">solo si tiene alguna entrada para la selección</span>
+    <ul>
+      <li><span class="head">Show In</span></li>
+      <li><span class="ui">Show in Project Index</span> <span class="what">tamaños y referencias de la carpeta</span> <a href="project_index.html">Project Index</a></li>
+      <li><span class="ui">Find Unused Assets in Folder</span> <span class="what">solo para una carpeta del proyecto</span> <a href="unused_assets.html">Unused Assets</a></li>
+      <li><span class="ui">Redirectors in This Folder</span> <span class="what">solo para una carpeta del proyecto</span> <a href="redirectors.html">Redirector Dashboard</a></li>
+      <li><span class="ui">Check Naming in Folder</span> <span class="what">«Check Naming in Folders» para varias</span> <a href="validator.html">Naming Validator</a></li>
+      <li><span class="head">Data</span></li>
+      <li><span class="ui">Rescan Project Folder</span> <span class="what">vuelve a leer la carpeta desde el disco</span></li>
+      <li><span class="ui">Export Folder Tags to CSV...</span> <span class="what">etiquetas de todos los recursos de la carpeta y sus subcarpetas</span></li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<h2 id="library_menus">Menús de External Libraries</h2>
+<p>Los elementos de las bibliotecas tienen su propia sección <span class="ui">External Libraries</span>, la primera de su menú contextual. Las opciones Rename, Duplicate, Save y Delete del motor se ocultan para los recursos de las bibliotecas: son de solo lectura hasta que se añaden. Detalles: <a href="external_libraries.html">External Libraries</a>.</p>
+<figure class="shot">
+<img src="../images/menu_library.png" width="448" height="471" alt="El menú contextual de una malla de biblioteca con la sección External Libraries arriba" loading="lazy" decoding="async">
+<figcaption>El menú contextual de un recurso de biblioteca.</figcaption>
+</figure>
+<ul class="menu-map">
+  <li><span class="head">En External Libraries, Local o Global</span></li>
+  <li><span class="ui">Add Local Library...</span></li>
+  <li><span class="ui">Add Global Library...</span></li>
+  <li><span class="ui">Rescan All Libraries</span></li>
+  <li><span class="ui">Cancel Indexing</span> <span class="what">disponible mientras se indexa una biblioteca</span></li>
+  <li><span class="ui">Open Content Browser Pro Settings...</span> <span class="what">la página de configuración de External Libraries</span></li>
+  <li><span class="head">En una carpeta de biblioteca</span></li>
+  <li><span class="ui">Add Folder to Project...</span> <span class="what">copia la carpeta con sus dependencias</span></li>
+  <li><span class="ui">Add to Folder...</span> <span class="what">copia en la carpeta del proyecto que elijas</span></li>
+  <li><span class="ui">Show in Explorer</span> <span class="what">solo para una carpeta</span></li>
+  <li><span class="ui">Rescan Library</span> <span class="what">solo en la carpeta superior de la propia biblioteca</span></li>
+  <li><span class="ui">Remove Library...</span> <span class="what">solo en la carpeta superior de la propia biblioteca; los archivos del disco se quedan</span></li>
+  <li><span class="head">En recursos de biblioteca</span></li>
+  <li><span class="ui">Play</span> / <span class="ui">Stop</span> <span class="what">solo para un sonido</span></li>
+  <li><span class="ui">Add to Project...</span> <span class="what">copia en las rutas originales de la biblioteca</span></li>
+  <li><span class="ui">Add to Folder...</span> <span class="what">copia en la carpeta del proyecto que elijas</span></li>
+  <li><span class="ui">Find in Project</span> <span class="what">muestra las copias del proyecto</span></li>
+  <li><span class="ui">Rescan Library</span> <span class="what">«Rescan Libraries» si los recursos proceden de varias</span></li>
+</ul>
+<p>Con <span class="ui">Show Import Dialog</span> desactivado, <span class="ui">Add to Project</span> y <span class="ui">Add Folder to Project</span> no llevan «...» y copian al instante.</p>
+
+<section data-edition="pro">
+<h2 id="drag_drop">Menú de arrastrar y soltar</h2>
+<p>Suelta recursos o carpetas sobre una carpeta del proyecto. El menú que pregunta Move o Copy recibe una sección <span class="ui">Content Browser Pro</span>:</p>
+<ul class="menu-map">
+  <li><span class="ui">Safe Move Here</span> <span class="what">planifica antes el movimiento; nada se mueve hasta que confirmas</span> <a href="safe_move.html">Safe Move &amp; Rename</a></li>
+</ul>
+</section>
+
+<h2 id="view_options">Menú de configuración del Explorador de contenido</h2>
+<p>El menú de configuración (engranaje) del Explorador de contenido tiene una sección <span class="ui">Content Browser Pro</span>, la última del menú:</p>
+<ul class="menu-map">
+  <li><span class="ui sub">Show Information</span> <span class="what">filas de la descripción emergente de los recursos de biblioteca</span></li>
+  <li><span class="ui">Show Thumbnail</span> <span class="what">miniatura en la descripción emergente de los recursos de biblioteca</span></li>
+  <li><span class="ui">Thumbnail Size</span> <span class="what">de 64 a 512</span></li>
+  <li><span class="ui">Show In Project Indicator</span> <span class="what">carpeta verde en los recursos de biblioteca que ya tiene el proyecto</span></li>
+  <li data-edition="pro"><span class="ui">Show Favorite Groups Section</span> <span class="what">en el panel Sources; solo en un Explorador de contenido</span> <a href="favorites.html">Asset Favorites</a></li>
+  <li data-edition="pro"><span class="ui">Show Team Favorite Groups Section</span> <span class="what">en el panel Sources; solo en un Explorador de contenido</span></li>
+  <li data-edition="pro"><span class="ui sub">Rich Hover</span> <span class="what">activar o desactivar, tamaño, iluminación, vista previa en vivo (retardo, Auto-Load 3D, Interactive Key), dónde, contenido, Settings...</span> <a href="rich_hover.html">Rich Hover</a></li>
+</ul>
+<p data-edition="pro">Mientras Rich Hover muestra su propia tarjeta en los recursos de biblioteca, se omiten las tres entradas de la descripción emergente de biblioteca; <span class="ui">Show In Project Indicator</span> se mantiene.</p>
+
+<h2 id="settings_pages">Páginas de configuración</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> abre <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>. Ahí está tu propia configuración, una página por función:</p>
+<ul>
+  <li><span class="ui">External Libraries</span> — <a href="external_libraries.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Features</span>, <span class="ui">Badges</span> — <a href="general.html">Interruptores de funciones, insignias y diagnóstico</a></li>
+  <li data-edition="pro"><span class="ui">Operation Journal</span> — <a href="journal.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Safe Move</span> — <a href="safe_move.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Tags</span> — <a href="tags.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Unused Assets</span> — <a href="unused_assets.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Project Index</span> — <a href="project_index.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Redirects</span> — <a href="redirectors.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Favorites</span> — <a href="favorites.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Validator</span> — <a href="validator.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Asset Zoo</span> — <a href="asset_zoo.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Content Browser Tabs</span>, <span class="ui">Drag Selection</span> — <a href="tabs.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Dependency Insights</span> — <a href="dependencies.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Smart Search</span> — <a href="smart_search.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Fuzzy Search</span> — <a href="fuzzy_search.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Rich Hover</span> — <a href="rich_hover.html#settings">configuración</a></li>
+  <li data-edition="pro"><span class="ui">Actor Palette</span> — <a href="actor_palette.html#settings">configuración</a></li>
+</ul>
+<div data-edition="pro">
+<p>Las reglas del equipo están en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>, guardadas en <code>Config/DefaultEditor.ini</code>:</p>
+<ul>
+  <li><span class="ui">Quarantine</span> — <a href="general.html#quarantine">Carpeta de cuarentena</a></li>
+  <li><span class="ui">Safe Move</span>, <span class="ui">Tags</span>, <span class="ui">Unused Assets</span>, <span class="ui">Project Index</span>, <span class="ui">Redirects</span>, <span class="ui">Favorites</span>, <span class="ui">Validator</span>, <span class="ui">Dependency Insights</span>, <span class="ui">Fuzzy Search</span> — en la página de cada función, en la sección Configuración</li>
+</ul>
+</div>
+
+<h2 id="other">Otros lugares</h2>
+
+<section data-edition="pro">
+<h3 id="tools_menu">Menú Tools</h3>
+<ul class="menu-map">
+  <li><span class="ui sub">Content Browser Pro</span> <span class="what">los paneles del plugin (no las pestañas de Actor Palette)</span>
+    <ul>
+      <li><span class="ui">Content Browser Pro Diagnostics</span></li>
+      <li><span class="ui">Tag Manager</span></li>
+      <li><span class="ui">Unused Assets</span></li>
+      <li><span class="ui">Project Index</span></li>
+      <li><span class="ui">Redirectors</span> <span class="what">el Redirector Dashboard</span></li>
+      <li><span class="ui">Favorite Groups</span></li>
+      <li><span class="ui">Naming Report</span></li>
+      <li><span class="ui">Operation Journal</span></li>
+      <li><span class="ui">Content Browser Tabs</span></li>
+      <li><span class="ui">Dependencies</span></li>
+      <li><span class="ui">Smart Search</span> <span class="what">el constructor de Smart Search</span></li>
+    </ul>
+  </li>
+  <li><span class="ui">Submit Content Browser Pro Data...</span> <span class="what">en la sección de control de revisiones; también en el menú de control de revisiones de la barra de estado</span> <a href="general.html#team_data">Datos del equipo</a></li>
+</ul>
+
+<h3 id="main_menus">Menús Edit y Window</h3>
+<ul class="menu-map">
+  <li><span class="ui">Undo <em>Operation</em> (Operation Journal)</span> <span class="what">en Edit › History, mientras Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo esté activado; solo para la última operación de Content Browser Pro o el último cambio de nombre registrado de esta sesión, hasta 30 minutos después</span> <a href="journal.html">Operation Journal</a></li>
+  <li><span class="ui">New Palette Tab</span> <span class="what">menú Window, sección Content Browser Pro</span> <a href="actor_palette.html">Actor Palette</a></li>
+</ul>
+
+<h3 id="level_editor">Editor de niveles</h3>
+<ul class="menu-map">
+  <li><span class="what">El botón «+» junto a la pestaña del nivel: elige un nivel para una nueva pestaña de paleta. «N ▾», a su lado, enumera todas las pestañas de paleta. Ambos se omiten si otra herramienta ya usa ese lugar.</span> <a href="actor_palette.html">Actor Palette</a></li>
+  <li><span class="ui sub">Zoo Cameras</span> <span class="what">menú Camera de la ventana gráfica, sección Asset Zoo; solo en un nivel de Asset Zoo</span> <a href="asset_zoo.html">Asset Zoo</a></li>
+</ul>
+
+<h3 id="add_new_menu">Menú Add New</h3>
+<ul class="menu-map">
+  <li><span class="ui sub">Favorites</span> <span class="what">el primero del menú: los tipos de recurso que marcaste con estrella; Edit Favorites... al final</span> <a href="favorites.html">Asset Favorites</a></li>
+  <li><span class="ui sub">Recent</span> <span class="what">los últimos tipos que creaste desde este menú</span></li>
+  <li><span class="ui">Save Search as Smart Folder...</span> <span class="what">solo al hacer clic derecho en un espacio vacío de la vista de recursos</span> <a href="smart_search.html">Smart Search</a></li>
+</ul>
+
+<h3 id="sources_panel">Panel Sources</h3>
+<ul class="menu-map">
+  <li><span class="head">Secciones</span></li>
+  <li><span class="ui">Favorite Groups</span>, <span class="ui">Team Favorite Groups</span> <span class="what">tus grupos y los del equipo</span> <a href="favorites.html">Asset Favorites</a></li>
+  <li><span class="ui">Smart Folders</span> <span class="what">tus búsquedas guardadas</span> <a href="smart_search.html">Smart Search</a></li>
+  <li><span class="head">Clic derecho en una colección o un grupo</span></li>
+  <li><span class="ui">Open in New Tab</span> <span class="what">sección Content Browser Pro</span> <a href="tabs.html">Content Browser Tabs</a></li>
+  <li><span class="ui sub">Favorite Group Folders</span> <span class="what">solo mientras un grupo contenga carpetas</span></li>
+  <li><span class="ui">Edit in Smart Search Builder</span>, <span class="ui">Copy Query</span> <span class="what">solo en una Smart Folder</span></li>
+  <li><span class="head">Menú Save Search del Explorador de contenido</span></li>
+  <li><span class="ui">Save as Smart Folder...</span> <span class="what">sección Smart Folders</span> <a href="smart_search.html">Smart Search</a></li>
+  <li><span class="head">Menú «+» de una sección de colecciones</span></li>
+  <li><span class="ui">New Smart Folder from the Current Search...</span> <span class="what">sección Smart Folders</span></li>
+</ul>
+</section>
+
+<h3 id="filters">Filtros</h3>
+<p>En el menú de filtros del Explorador de contenido:</p>
+<ul class="menu-map">
+  <li><span class="ui sub">External Libraries</span> <span class="what">In Project, Not in Project</span></li>
+  <li data-edition="pro"><span class="ui sub">Pro Tags</span> <span class="what">Pro Tags, No Pro Tags; haz clic derecho en la píldora para elegir etiquetas</span> <a href="tags.html">Tag Manager</a></li>
+  <li data-edition="pro"><span class="ui sub">Pro Favorites</span> <span class="what">Pro Favorites; haz clic derecho en la píldora para incluir grupos del equipo</span> <a href="favorites.html">Asset Favorites</a></li>
+</ul>
+
+<section data-edition="pro">
+<h3 id="shortcuts">Atajos de teclado</h3>
+<p>Cámbialos en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span></span>, en los contextos llamados «Content Browser Pro: ...».</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Atajo</th><th>Comando</th><th>Dónde</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td><span class="ui">Toggle Favorite</span></td><td>Explorador de contenido</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td><span class="ui">Quick Look</span></td><td>Explorador de contenido</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td><td>Panel Content Browser Tabs</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span></td><td>Panel Content Browser Tabs</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td><td>Panel Content Browser Tabs</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd></td><td><span class="ui">Next Tab</span></td><td>Panel Content Browser Tabs</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Previous Tab</span></td><td>Panel Content Browser Tabs</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td><span class="ui">New Palette Tab</span></td><td>Editor de niveles; sin asignar si otro comando ya lo usa</td></tr>
+  </tbody>
+</table></div>
+</section>
+      <nav class="pager"><a class="prev" href="index.html"><span>Anterior</span>Descripción general</a><a class="next" href="external_libraries.html"><span>Siguiente</span>External Libraries</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#toolbar">Menú de la barra de herramientas Content Browser Pro</a></li><li><a href="#asset_menu">Menú contextual de recursos</a></li><li><a href="#folder_menu">Menú contextual de carpetas</a></li><li><a href="#library_menus">Menús de External Libraries</a></li><li><a href="#drag_drop">Menú de arrastrar y soltar</a></li><li><a href="#view_options">Menú de configuración del Explorador de contenido</a></li><li><a href="#settings_pages">Páginas de configuración</a></li><li><a href="#other">Otros lugares</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

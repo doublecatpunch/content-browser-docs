@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="Un plugin pour l’Unreal Editor qui étend le Navigateur de contenu : parcourez des bibliothèques d’assets externes et gérez le contenu du projet en toute sécurité.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html" aria-current="page">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Onglets et Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="general.html">Interrupteurs et badges</a></li><li><a href="scripting.html">Scripts et CI</a></li><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">Un plugin pour l’Unreal Editor qui étend le Navigateur de contenu : parcourez des bibliothèques d’assets externes et gérez le contenu du projet en toute sécurité.</p>
+      </header>
+      <p>Content Browser Pro ajoute des outils au Navigateur de contenu (Content Browser) de l’Unreal Editor. Sa première fonctionnalité, External Libraries, affiche dans le Navigateur de contenu des dossiers d’assets situés hors du projet et copie leurs assets dans le projet à votre demande ; l’édition Pro ajoute des outils pour déplacer, étiqueter, vérifier et nettoyer le contenu du projet.</p>
+
+<h2 id="requirements">Configuration requise</h2>
+<ul>
+  <li>Unreal Engine 5.7, 5.8 ou 5.9.</li>
+  <li>Windows (Win64).</li>
+  <li>Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur. Il n’est pas conçu pour le multijoueur ni pour une utilisation à l’exécution.</li>
+  <li>Aucun accès réseau : le plugin n’effectue aucun appel réseau et ne collecte aucune donnée. Cette documentation fait partie du plugin : <span class="ui">Documentation</span> l’ouvre depuis le dossier du plugin lui-même, dans un onglet de l’éditeur ou dans votre navigateur web.</li>
+</ul>
+
+<h2 id="install">Installation</h2>
+<ol class="steps">
+  <li>Installez le plugin depuis Fab pour votre moteur. Le launcher l’installe comme plugin du moteur.</li>
+  <li>Ouvrez votre projet et choisissez <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>. Recherchez « Content Browser Pro » et activez-le.</li>
+  <li>Redémarrez l’éditeur.</li>
+  <li>La barre d’outils du Navigateur de contenu comporte désormais un bouton <span class="ui">Content Browser Pro</span>. Son menu ouvre les fonctionnalités du plugin, ses paramètres et cette documentation ; tous les autres emplacements sont listés dans <a href="menus.html">Où trouver quoi</a>.</li>
+</ol>
+
+<h2 id="quick_start">Démarrage rapide</h2>
+<ol class="steps">
+  <li>Dans la barre d’outils du Navigateur de contenu, ouvrez <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> et choisissez un dossier contenant des assets Unreal (un autre projet, un pack téléchargé, un dossier de fichiers <code>.uasset</code>).</li>
+  <li>Le dossier apparaît sous <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span> dans le Navigateur de contenu. Parcourez-le comme le contenu du projet : miniatures, info-bulles et sons lus sans import.</li>
+  <li>Faites un clic droit sur un asset de bibliothèque et choisissez <span class="ui">Add to Project...</span>, ou faites-le glisser dans un dossier du projet ou sur une fenêtre d’affichage de niveau. La boîte de dialogue d’import liste les packages, leurs dépendances et les éventuels conflits avant toute copie.</li>
+  <li data-edition="pro">Faites un clic droit sur des assets du projet. La section <span class="ui">Content Browser Pro</span> du menu propose par exemple <span class="ui">Safe Move / Rename...</span>, <span class="ui">Assign Tags...</span> et <span class="ui">Add to Favorites</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>).</li>
+  <li data-edition="pro">Laissez le curseur sur un asset pour voir sa carte Rich Hover, ou sélectionnez-le et appuyez sur <kbd>Shift</kbd>+<kbd>Space</kbd> pour Quick Look.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> ouvre toutes les pages de paramètres du plugin.</li>
+</ol>
+
+
+<h2 id="features">Fonctionnalités</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>Parcourez dans le Navigateur de contenu des dossiers d’assets situés hors du projet, et ajoutez des assets avec leurs dépendances à la demande.</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>Déplacez et renommez des assets et des dossiers avec un plan préalable, une vérification, un retour arrière automatique et l’annulation.</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>Posez des tags clé/valeur sur les assets, retrouvez-les avec tag= et les filtres, et gérez-les pour toute l’équipe.</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>Trouvez les assets que rien n’utilise dans votre build, voyez pourquoi, mettez-les en quarantaine avec annulation, et supprimez-les après sauvegarde.</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>Consultez, pour chaque asset et chaque dossier, la taille sur le disque, la taille avec les références fortes, le nombre de références et les mentions dans la configuration ou le code.</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>Listez chaque redirecteur avec sa chaîne, sa cible et ses référenceurs, et corrigez-les par lots avec un plan préalable et l’annulation.</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>Marquez des assets d’une étoile, filtrez sur eux, et rangez assets et dossiers dans des groupes colorés, personnels ou partagés avec l’équipe.</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>Vérifiez les noms des assets et des dossiers par rapport aux règles de nommage de votre équipe, recevez des avertissements, et corrigez les noms avec un plan et l’annulation.</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>Créez en une étape un niveau vitrine étiqueté et éclairé à partir d’un dossier, d’une collection, d’un tag ou d’une sélection, et annulez-le aussi simplement.</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>Consultez chaque opération de Content Browser Pro et chaque renommage ou déplacement fait dans l’éditeur, et annulez-les ou rétablissez-les, même après un redémarrage.</span></a></li><li><a href="tabs.html"><strong>Onglets et Drag Selection</strong><span>Gardez de nombreux Navigateurs de contenu dans des onglets comme ceux d’un navigateur web, dotez le Content Drawer d’onglets d’emplacement, et sélectionnez des éléments avec un rectangle.</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>Voyez sur les lignes d’assets ce qui utilise un asset et ce qu’il entraîne avec lui, repérez les Blueprints lourds, et examinez les références dans un panneau.</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>Recherchez par taille et par références dans le champ de recherche du Navigateur de contenu, construisez des recherches à partir de lignes, et enregistrez-les sous forme de Smart Folders.</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>Trouvez des assets par initiales, fautes de frappe, mots CamelCase et synonymes d’équipe, dans le champ de recherche du Navigateur de contenu lui-même.</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>Survolez un asset pour afficher une carte avec un aperçu 3D en direct, des statistiques propres à son type et des détails ; appuyez sur Shift+Space pour Quick Look.</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>Affichez d’autres niveaux dans des onglets de palette à côté de votre niveau, et faites-en glisser les acteurs sous forme de copies complètes.</span></a></li></ul>
+<p>Toutes les entrées de menu, tous les panneaux, toutes les pages de paramètres et tous les raccourcis du plugin sont listés dans <a href="menus.html">Où trouver quoi</a>.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="Un Navigateur de contenu avec trois onglets, des pastilles de tags colorées, des étoiles de favoris, des badges de dépendances et des marques de taille de dossier dans l’arborescence des dossiers" loading="lazy" decoding="async">
+<figcaption>Un Navigateur de contenu avec plusieurs fonctionnalités Pro à l’œuvre.</figcaption>
+</figure>
+
+<h2 id="editions">Éditions</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>Édition</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus (gratuite)</td><td>Le bouton de barre d’outils <span class="ui">Content Browser Plus</span> avec ses entrées de paramètres et de documentation, et External Libraries.</td></tr>
+    <tr><td>Content Browser Pro (payante)</td><td>Tout ce que contient Plus, plus toutes les autres fonctionnalités décrites sur ce site.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Si les deux sont activées dans un même projet, Plus reste inactive et affiche une notification : Content Browser Pro inclut déjà tout ce qu’elle fait.</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Passer de Content Browser Plus à Pro</h3>
+<ol class="steps">
+  <li>Installez Content Browser Pro et activez-le dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</li>
+  <li>Dans la même fenêtre, désactivez Content Browser Plus.</li>
+  <li>Redémarrez l’éditeur.</li>
+</ol>
+<p>À son premier démarrage dans le projet, Pro importe les bibliothèques locales, l’historique d’import et les caches d’analyse de Plus, ainsi que ses paramètres External Libraries si Pro n’a pas encore les siens. Cela se fait une seule fois par projet et par utilisateur. Les données de Plus sont seulement lues, jamais modifiées. Les bibliothèques globales sont déjà partagées par les deux éditions.</p>
+<p>Pour importer de nouveau plus tard, ouvrez <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> et utilisez <span class="ui">Import from Content Browser Plus...</span>. Cela ajoute les bibliothèques et les entrées d’historique d’import que Pro n’a pas encore, et conserve vos paramètres Pro.</p>
+</section>
+
+<h2 id="data">Où sont stockées vos données</h2>
+<p>Le plugin n’écrit jamais dans son propre dossier. Ses données se trouvent dans votre projet et dans votre dossier utilisateur :</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Quoi</th><th>Où</th></tr></thead>
+  <tbody>
+    <tr><td>Vos paramètres</td><td>Les paramètres d’éditeur par utilisateur du projet (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>).</td></tr>
+    <tr><td>Bibliothèques locales</td><td>Les paramètres d’éditeur par utilisateur du projet.</td></tr>
+    <tr><td>Bibliothèques globales (avec leur cache d’analyse)</td><td><code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code> dans votre dossier de paramètres utilisateur (<code>%LOCALAPPDATA%</code>), partagé par tous les projets de cet ordinateur.</td></tr>
+    <tr><td>Cache d’analyse des bibliothèques locales, historique d’import, sauvegardes d’import</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> et <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>.</td></tr>
+    <tr data-edition="pro"><td>Vos données des fonctionnalités Pro (journal, sauvegardes, caches)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>. Non destinées au contrôle de source.</td></tr>
+    <tr data-edition="pro"><td>Données d’équipe des fonctionnalités Pro</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>. Destinées au contrôle de source ; elles ne sont pas incluses dans le cook des jeux.</td></tr>
+    <tr data-edition="pro"><td>Règles d’équipe</td><td><code>Config/DefaultEditor.ini</code> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>). Destinées au contrôle de source.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Comment les fichiers d’équipe sont extraits (check out) et soumis : <a href="general.html#team_data">Données d’équipe et contrôle de source</a>.</p>
+
+<h2 id="reference">Référence</h2>
+<ul class="cards"><li><a href="general.html"><strong>Interrupteurs et badges</strong><span>Activez ou désactivez les fonctionnalités Pro, configurez les badges et les marques de dossier, les sauvegardes, la quarantaine et les données d’équipe, et collectez des diagnostics.</span></a></li><li><a href="scripting.html"><strong>Scripts et CI</strong><span>Pilotez chaque fonctionnalité Pro depuis des Blueprints d’éditeur et Python, et exécutez rapports et corrections sur les machines de build avec des commandlets.</span></a></li><li><a href="troubleshooting.html"><strong>Dépannage</strong><span>Réponses aux questions et problèmes courants, et ce qu’il faut joindre à une demande d’assistance.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>Suivant</span>Où trouver quoi</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#requirements">Configuration requise</a></li><li><a href="#install">Installation</a></li><li><a href="#quick_start">Démarrage rapide</a></li><li><a href="#features">Fonctionnalités</a></li><li><a href="#editions">Éditions</a></li><li><a href="#data">Où sont stockées vos données</a></li><li><a href="#reference">Référence</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

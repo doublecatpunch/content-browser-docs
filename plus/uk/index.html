@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Plus</title>
+<meta name="description" content="Плагін для Unreal Editor, що розширює Content Browser: переглядайте зовнішні бібліотеки асетів і додавайте їхні асети до свого проєкту.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html" aria-current="page">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Plus</h1>
+        <p class="lead">Плагін для Unreal Editor, що розширює Content Browser: переглядайте зовнішні бібліотеки асетів і додавайте їхні асети до свого проєкту.</p>
+      </header>
+      <p>Content Browser Plus додає інструменти до вбудованого Content Browser редактора Unreal. Його перша функція, External Libraries, показує в Content Browser папки з асетами поза проєктом і копіює їхні асети в проєкт, коли ви цього попросите; редакція Pro додає інструменти для переміщення, позначення тегами, перевірки та впорядкування вмісту проєкту.</p>
+
+<h2 id="requirements">Вимоги</h2>
+<ul>
+  <li>Unreal Engine 5.7, 5.8 або 5.9.</li>
+  <li>Windows (Win64).</li>
+  <li>Лише для редактора: жодна частина плагіна не працює в упакованій грі чи на сервері. Він не призначений для мультиплеєра чи використання під час виконання гри.</li>
+  <li>Без доступу до мережі: плагін не робить мережевих запитів і не збирає жодних даних. Ця документація входить до складу плагіна: пункт <span class="ui">Documentation</span> відкриває її з власної папки плагіна, у вкладці редактора або у вашому вебоглядачі.</li>
+</ul>
+
+<h2 id="install">Встановлення</h2>
+<ol class="steps">
+  <li>Встановіть плагін із Fab для своєї версії рушія. Лаунчер встановлює його як плагін рушія.</li>
+  <li>Відкрийте проєкт і виберіть <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>. Знайдіть «Content Browser Plus» та увімкніть його.</li>
+  <li>Перезапустіть редактор.</li>
+  <li>На панелі інструментів Content Browser тепер є кнопка <span class="ui">Content Browser Plus</span>. Її меню відкриває функції плагіна, його налаштування й цю документацію; усі інші місця перелічено на сторінці <a href="menus.html">Де що розташовано</a>.</li>
+</ol>
+
+<h2 id="quick_start">Швидкий старт</h2>
+<ol class="steps">
+  <li>На панелі інструментів Content Browser відкрийте <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> і виберіть папку з асетами Unreal (інший проєкт, завантажений пак, папку з файлами <code>.uasset</code>).</li>
+  <li>Папка з’явиться в Content Browser у розділі <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span>. Переглядайте її так само, як вміст проєкту: мініатюри, підказки і звуки, що відтворюються без імпорту.</li>
+  <li>Клацніть асет бібліотеки правою кнопкою і виберіть <span class="ui">Add to Project...</span> або перетягніть його в папку проєкту чи у вікно перегляду рівня. Діалог імпорту показує пакети, їхні залежності й можливі конфлікти ще до копіювання.</li>
+  
+  
+  <li><span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> відкриває всі сторінки налаштувань плагіна.</li>
+</ol>
+<figure class="shot" data-edition="plus">
+<img src="../images/libraries_tree.png" width="820" height="345" alt="Дерево папок показує External Libraries з локальною та глобальною бібліотекою; в області асетів — екземпляри матеріалів і меші однієї бібліотеки" loading="lazy" decoding="async">
+<figcaption>Асети бібліотеки в Content Browser, у папці <span class="ui">External Libraries</span>.</figcaption>
+</figure>
+
+<h2 id="features">Функції</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>Переглядайте в Content Browser папки з асетами поза проєктом і додавайте асети з їхніми залежностями, коли вони потрібні.</span></a></li></ul>
+<p>Усі пункти меню, панелі, сторінки налаштувань і комбінації клавіш плагіна перелічено на сторінці <a href="menus.html">Де що розташовано</a>.</p>
+
+
+<h2 id="editions">Редакції</h2>
+
+
+<p data-edition="plus">Це безкоштовна редакція з External Libraries. Платна редакція, <span class="edition-pro">Content Browser Pro</span>, додає інструменти для переміщення, позначення тегами, перевірки та впорядкування вмісту проєкту. Якщо в одному проєкті увімкнено обидві, ця редакція залишається неактивною й показує сповіщення.</p>
+
+
+
+<h2 id="data">Де зберігаються ваші дані</h2>
+<p>Плагін ніколи не записує нічого у власну папку. Його дані зберігаються у вашому проєкті й у вашій папці користувача:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Що</th><th>Де</th></tr></thead>
+  <tbody>
+    <tr><td>Ваші налаштування</td><td>Особисті налаштування редактора в проєкті (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span></span>).</td></tr>
+    <tr><td>Локальні бібліотеки</td><td>Особисті налаштування редактора в проєкті.</td></tr>
+    <tr><td>Глобальні бібліотеки (з їхнім кешем сканування)</td><td><code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code> у папці ваших налаштувань користувача (<code>%LOCALAPPDATA%</code>); вони спільні для всіх проєктів на цьому комп’ютері.</td></tr>
+    <tr><td>Кеш сканування локальних бібліотек, історія імпорту, резервні копії імпорту</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPlus/ExternalLibraries/</code> і <code>&lt;Project&gt;/Saved/ContentBrowserPlus/ImportBackups/</code>.</td></tr>
+    
+    
+    
+  </tbody>
+</table></div>
+
+
+<h2 id="reference">Довідка</h2>
+<ul class="cards"><li><a href="troubleshooting.html"><strong>Усунення проблем</strong><span>Відповіді на поширені запитання й рішення типових проблем, а також що надіслати разом із запитом до підтримки.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>Далі</span>Де що розташовано</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#requirements">Вимоги</a></li><li><a href="#install">Встановлення</a></li><li><a href="#quick_start">Швидкий старт</a></li><li><a href="#features">Функції</a></li><li><a href="#editions">Редакції</a></li><li><a href="#data">Де зберігаються ваші дані</a></li><li><a href="#reference">Довідка</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="fuzzy_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Search · Content Browser Pro</title>
+<meta name="description" content="Znajduj zasoby po inicjałach, z literówkami, po słowach CamelCase i synonimach zespołu we własnym polu wyszukiwania Content Browser.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../fuzzy_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/fuzzy_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/fuzzy_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/fuzzy_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/fuzzy_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/fuzzy_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/fuzzy_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/fuzzy_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/fuzzy_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/fuzzy_search.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/fuzzy_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html" aria-current="page">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Fuzzy Search</h1>
+        <p class="lead">Znajduj zasoby po inicjałach, z literówkami, po słowach CamelCase i synonimach zespołu we własnym polu wyszukiwania Content Browser.</p>
+      </header>
+      <p>Fuzzy Search (wyszukiwanie przybliżone) tylko dodaje dopasowania: wszystko, co Content Browser znajduje sam, nadal jest znajdowane. Nie ma nowego pola wyszukiwania.</p>
+
+<h2 id="where">Gdzie to znaleźć</h2>
+<ul>
+<li>Wpisuj tekst w dowolnym polu wyszukiwania Content Browser: na kartach Content Browser, w Content Drawer i w selektorach zasobów (na przykład w listach rozwijanych zasobów w panelu Details). Zwykłe słowa, czyli słowa bez klucza takiego jak <code>Type=</code>, są dopasowywane w przybliżeniu.</li>
+<li>Lista podpowiedzi pola wyszukiwania pokazuje <span class="ui">Best Matches</span>, a gdy nic nie pasuje, <span class="ui">Did You Mean</span>.</li>
+<li>Funkcja jest domyślnie włączona. Włączysz lub wyłączysz ją w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (<span class="ui">Fuzzy Search</span>).</li>
+</ul>
+
+<h2 id="matching">Jak dopasowywane są zwykłe słowa</h2>
+<p>Każde zwykłe słowo jest porównywane z nazwą każdego zasobu. Nazwa pasuje, gdy spełniony jest jeden z poniższych warunków (od najlepszego):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rodzaj</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>Nazwa jest tym słowem</td><td><code>sm_prop_chest</code> znajduje <code>SM_Prop_Chest</code></td></tr>
+<tr><td>Nazwa zaczyna się od tego słowa, także po prefiksie typu</td><td><code>prop</code> znajduje <code>SM_Prop_Chest</code></td></tr>
+<tr><td>Od tego słowa zaczyna się któreś słowo nazwy</td><td><code>che</code> znajduje <code>SM_Prop_Chest</code></td></tr>
+<tr><td>Nazwa zawiera to słowo</td><td><code>hes</code> znajduje <code>SM_Prop_Chest</code></td></tr>
+<tr><td>Od synonimu zaczyna się któreś słowo nazwy</td><td><code>stone</code> znajduje <code>SM_Env_Rock</code> (grupa <code>rock, stone</code>)</td></tr>
+<tr><td>Inicjały</td><td><code>smpc</code> znajduje <code>SM_Prop_Chest</code>; <code>rcklrg</code> znajduje <code>SM_RockLarge</code></td></tr>
+<tr><td>Literówka</td><td><code>chset</code> znajduje <code>SM_Prop_Chest</code>; <code>rokc</code> znajduje zasoby Rock</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Słowa nazwy</strong>: podkreślenia, CamelCase i cyfry dzielą nazwę na słowa: <code>SM_RockLarge</code> to SM, Rock, Large.</li>
+<li><strong>Inicjały</strong>: pierwsze litery kolejnych słów nazwy, zaczynając od dowolnego słowa; po każdej z nich mogą następować kolejne litery tego słowa (<code>smpc</code>: <strong>S</strong>M <strong>P</strong>rop <strong>C</strong>hest; <code>rcklrg</code> zaczyna się od Rock). Nie można pominąć słowa: <code>smc</code> nie znajduje SM_Prop_Chest. Wewnątrz słowa można pomijać samogłoski i podwojone litery (<code>chst</code> znajduje Chest).</li>
+<li><strong>Literówki</strong> wymagają poprawnej pierwszej litery i słowa o długości co najmniej 4 liter: przy 4 literach dopuszczalna jest zamiana dwóch sąsiednich liter; od 5 liter także jedna brakująca lub nadmiarowa litera; od 6 liter także jedna błędna litera; od 9 liter dwa takie błędy.</li>
+<li>Słowa 1- i 2-literowe, słowa złożone tylko z cyfr oraz słowa z innymi znakami (<code>/</code>, <code>*</code>) zachowują znaczenie, jakie nadaje im Content Browser.</li>
+<li>Kilka słów musi pasować jednocześnie, w dowolnej kolejności: <code>chest sm</code> znajduje <code>SM_Prop_Chest</code>.</li>
+<li>W przybliżeniu dopasowywana jest tylko nazwa. Ścieżki, klasy i kolekcje są dopasowywane jak dotąd w Content Browser, czyli na zasadzie zawierania.</li>
+</ul>
+
+<h2 id="syntax">Składnia wyszukiwania pozostaje bez zmian</h2>
+<ul>
+<li><code>+word</code> oznacza dokładne dopasowanie: <code>+chset</code> nic nie znajduje.</li>
+<li><code>-word</code> ukrywa także dopasowania przybliżone: <code>-chst</code> ukrywa zasoby Chest.</li>
+<li><code>word...</code>, <code>...word</code> i fraza w cudzysłowie zawierająca spację (<code>"big rock"</code>) zachowują swoje znaczenie.</li>
+<li>Pojedyncze słowo w cudzysłowie (<code>"chest"</code>) jest dopasowywane w przybliżeniu jak słowo bez cudzysłowu, ponieważ pole wyszukiwania najpierw usuwa cudzysłowy. Dla dokładnego słowa użyj <code>+chest</code>.</li>
+<li>Klucze (<code>Type=</code>, <code>tag=</code>, <code>disksize&gt;</code>) nie są zmieniane.</li>
+<li>Gdy <span class="ui">Search Box Mode</span> ma wartość <span class="ui">Only Words Starting With ~</span>, w przybliżeniu dopasowywane są tylko słowa zapisane jako <code>~smpc</code>.</li>
+</ul>
+
+<h2 id="best_matches">Best Matches i Did You Mean</h2>
+<ol class="steps">
+<li>Wpisz zwykłe słowo o długości co najmniej 3 liter na karcie Content Browser lub w Content Drawer.</li>
+<li>Lista podpowiedzi pokazuje <span class="ui">Best Matches</span>: najlepiej pasujące nazwy zasobów projektu, od najlepszej. Nazwa wspólna dla kilku zasobów pokazuje ich liczbę, na przykład <span class="ui">SM_Rock (3 assets)</span>.</li>
+<li>Wybierz wiersz: ta nazwa zastępuje Twoje słowo, a przeglądarka wyświetla zasoby o tej nazwie (oraz te, których nazwa lub ścieżka ją zawiera).</li>
+</ol>
+<figure class="shot">
+<img src="../images/fuzzy_best_matches.png" width="726" height="357" alt="Lista podpowiedzi pola wyszukiwania z Best Matches dla słowa z literówką" loading="lazy" decoding="async">
+<figcaption><span class="ui">Best Matches</span> dla literówki.</figcaption>
+</figure>
+<ul>
+<li>Best Matches przeszukuje cały projekt, nie tylko otwarty folder: zasoby projektu i wtyczek projektu, bez zawartości silnika i redirectorów.</li>
+<li>Gdy żadna nazwa zasobu nie pasuje do słowa, lista proponuje najbliższą nazwę, jeśli jest wystarczająco podobna (różnica do 2 liter, a dla słów o długości 9 lub więcej liter do 3), na przykład <span class="ui">Did you mean SM_Prop_Chest?</span>. Jedno kliknięcie wstawia ją do pola wyszukiwania. Słowa krótsze niż 4 litery lub dłuższe niż 16 liter nie dostają takiego wiersza.</li>
+<li>Selektory zasobów nie mają listy podpowiedzi, więc nie pokazują ani jednego, ani drugiego.</li>
+<li>Lista jest pusta, dopóki edytor nie zakończy wykrywania zasobów.</li>
+</ul>
+
+<h2 id="elsewhere">Gdzie jeszcze działa</h2>
+<ul>
+<li><strong>Selektory zasobów</strong> używają tego samego filtra tekstowego, więc ich wyszukiwanie także jest przybliżone.</li>
+<li><a href="smart_search.html">Smart Search</a>: licznik kreatora, Smart Folders i źródła zasobów Smart Search, podobnie jak pole wyszukiwania, stosują Fuzzy Search i jego ustawienie <span class="ui">Search Box Mode</span>. Kreator wyświetla dopasowania od najlepszego, a jego lista pól i podpowiedzi wartości są uszeregowane według trafności (<code>trgl</code> znajduje Triangles).</li>
+<li><a href="actor_palette.html">Actor Palette</a>: wyszukiwanie w menu poziomów stawia dopasowania przybliżone na początku (<code>lstrt</code> znajduje <code>L_Start</code>), a wyszukiwanie aktorów także dopasowuje w przybliżeniu.</li>
+</ul>
+
+<h2 id="synonyms">Synonimy zespołu</h2>
+<ol class="steps">
+<li>Otwórz <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>.</li>
+<li>W <span class="ui">Synonym Groups</span> dodaj jeden wpis na grupę, z elementami oddzielonymi przecinkami: <code>rock, stone, boulder</code>.</li>
+<li>Wyszukiwanie jednego elementu pokazuje teraz także nazwy, w których któreś słowo zaczyna się od innego elementu grupy.</li>
+</ol>
+<p>Elementy to pojedyncze słowa z liter i cyfr; pozostałe są pomijane z ostrzeżeniem w Output Log. Wpisane słowo musi być całym elementem o długości co najmniej 3 liter (<code>ston</code> nie korzysta z grupy), a grupa potrzebuje dwóch poprawnych elementów. Grupy synonimów i prefiksy typów są regułami zespołu zapisywanymi w <code>Config/DefaultEditor.ini</code>, więc zatwierdź ten plik w kontroli wersji, aby je udostępnić.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (dla każdego użytkownika osobno):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Search Box Mode</span></td><td><span class="ui">Every Plain Word</span></td><td><span class="ui">Every Plain Word</span>; <span class="ui">Only Words Starting With ~</span> (<code>~smpc</code>); <span class="ui">Off</span> (pole wyszukiwania zachowuje swoje własne znaczenie, a Best Matches jest ukryte; licznik kreatora Smart Search, Smart Folders i źródła zasobów Smart Search także tracą dopasowania przybliżone, natomiast kolejność list Smart Search i wyszukiwania w Actor Palette nadal korzystają z Fuzzy Search).</td></tr>
+<tr><td><span class="ui">Forgive Typos</span></td><td>Wł.</td><td>Reguła literówek.</td></tr>
+<tr><td><span class="ui">Match Initials</span></td><td>Wł.</td><td>Reguła inicjałów.</td></tr>
+<tr><td><span class="ui">Num Best Matches</span></td><td>8</td><td>Liczba wierszy w Best Matches (od 0 do 20; 0 je ukrywa).</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (reguły zespołu zapisywane w <code>Config/DefaultEditor.ini</code>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Type Prefixes</span></td><td>SM, SK, SKEL, T, M, MI, MF, BP, WBP, ABP, A, S, SC, C, L, DA, DT, NS, NE, PHYS, BS, AM, RT, TC, CR, BT, BB, IMC, IA, SB, LS, FX</td><td>Jeśli pierwsze słowo nazwy jest jednym z tych prefiksów, reguła „nazwa zaczyna się od tego słowa” je pomija: dla <code>prop</code> nazwa <code>SM_Prop_Chair</code> ma tę samą pozycję co <code>Prop_Chair</code>. Wielkość liter nie ma znaczenia.</td></tr>
+<tr><td><span class="ui">Synonym Groups</span></td><td>Puste</td><td>Grupy słów o tym samym znaczeniu (zobacz <a href="#synonyms">Synonimy zespołu</a>).</td></tr>
+</tbody>
+</table></div>
+<p>Zmiany działają od razu: otwarte wyszukiwania są ponownie filtrowane. Gdy funkcja jest wyłączona na stronie Features, pole wyszukiwania, kreator i paleta wracają do zwykłego dopasowania na zasadzie zawierania. Skrypty: <a href="scripting.html#fuzzy_search">Fuzzy Search w skryptach</a>.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li>Lista Content Browser zachowuje sortowanie według kolumny: nie ma kolejności według trafności. Ranking widać w Best Matches, w kreatorze Smart Search i w Actor Palette.</li>
+<li>W przybliżeniu dopasowywane są tylko nazwy zasobów; foldery, ścieżki, klasy i kolekcje nie.</li>
+<li>Pojedyncze słowo w cudzysłowie jest dopasowywane w przybliżeniu; dla dokładnego dopasowania użyj <code>+word</code>.</li>
+<li>Best Matches nie pokazuje zawartości silnika, wtyczek silnika ani redirectorów.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="smart_search.html"><span>Poprzednia</span>Smart Search</a><a class="next" href="rich_hover.html"><span>Następna</span>Rich Hover</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#matching">Jak dopasowywane są zwykłe słowa</a></li><li><a href="#syntax">Składnia wyszukiwania pozostaje bez zmian</a></li><li><a href="#best_matches">Best Matches i Did You Mean</a></li><li><a href="#elsewhere">Gdzie jeszcze działa</a></li><li><a href="#synonyms">Synonimy zespołu</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

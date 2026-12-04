@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="fuzzy_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Search · Content Browser Pro</title>
+<meta name="description" content="Content Browser&#x27;ın kendi arama kutusunda varlıkları baş harflere, yazım hatalarına, CamelCase sözcüklere ve ekip eş anlamlılarına göre bulun.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../fuzzy_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/fuzzy_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/fuzzy_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/fuzzy_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/fuzzy_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/fuzzy_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/fuzzy_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/fuzzy_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/fuzzy_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/fuzzy_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/fuzzy_search.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html" aria-current="page">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Fuzzy Search</h1>
+        <p class="lead">Content Browser&#x27;ın kendi arama kutusunda varlıkları baş harflere, yazım hatalarına, CamelCase sözcüklere ve ekip eş anlamlılarına göre bulun.</p>
+      </header>
+      <p>Fuzzy Search yalnızca eşleşme ekler: Content Browser'ın kendi başına bulduğu her şey yine bulunur. Yeni bir arama
+alanı yoktur.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<ul>
+<li>Herhangi bir Content Browser arama kutusuna yazın: Content Browser sekmeleri, Content Drawer ve varlık seçiciler (örneğin Details
+panelinin varlık açılır listeleri). Düz sözcükler, yani <code>Type=</code> gibi bir anahtar içermeyen sözcükler, bulanık eşleşir.</li>
+<li>Arama kutusunun öneri listesi <span class="ui">Best Matches</span> bölümünü ve hiçbir şey eşleşmediğinde
+<span class="ui">Did You Mean</span> bölümünü gösterir.</li>
+<li>Varsayılan olarak açıktır. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+içinde (<span class="ui">Fuzzy Search</span>) açıp kapatın.</li>
+</ul>
+
+<h2 id="matching">Düz sözcükler nasıl eşleşir</h2>
+<p>Her düz sözcük, her varlığın adıyla karşılaştırılır. Aşağıdakilerden biri geçerliyse ad eşleşir;
+en iyisi en üsttedir:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tür</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td>Ad, sözcüğün kendisidir</td><td><code>sm_prop_chest</code>, <code>SM_Prop_Chest</code> varlığını bulur</td></tr>
+<tr><td>Ad sözcükle başlar, bir tür önekinden sonra da olabilir</td><td><code>prop</code>, <code>SM_Prop_Chest</code> varlığını bulur</td></tr>
+<tr><td>Adın bir sözcüğü onunla başlar</td><td><code>che</code>, <code>SM_Prop_Chest</code> varlığını bulur</td></tr>
+<tr><td>Ad onu içerir</td><td><code>hes</code>, <code>SM_Prop_Chest</code> varlığını bulur</td></tr>
+<tr><td>Bir eş anlamlı, adın bir sözcüğünün başında yer alır</td><td><code>stone</code>, <code>SM_Env_Rock</code> varlığını bulur (<code>rock, stone</code> grubu)</td></tr>
+<tr><td>Baş harfler</td><td><code>smpc</code>, <code>SM_Prop_Chest</code> varlığını bulur; <code>rcklrg</code>, <code>SM_RockLarge</code> varlığını bulur</td></tr>
+<tr><td>Yazım hatası</td><td><code>chset</code>, <code>SM_Prop_Chest</code> varlığını bulur; <code>rokc</code>, Rock varlıklarını bulur</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Adın sözcükleri</strong>: alt çizgiler, CamelCase ve rakamlar bir adı sözcüklere ayırır:
+<code>SM_RockLarge</code>, SM, Rock ve Large sözcüklerinden oluşur.</li>
+<li><strong>Baş harfler</strong>: adda art arda gelen sözcüklerin ilk harfleri; herhangi bir sözcükten başlayabilir ve her biri
+isteğe bağlı olarak o sözcüğün başka harfleriyle devam edebilir (<code>smpc</code>: <strong>S</strong>M <strong>P</strong>rop
+<strong>C</strong>hest; <code>rcklrg</code> Rock'tan başlar). Bir sözcük atlanamaz: <code>smc</code>,
+SM_Prop_Chest'i bulmaz. Bir sözcüğün içinde ünlüler ve
+çift harfler atlanabilir (<code>chst</code>, Chest'i bulur).</li>
+<li><strong>Yazım hataları</strong> için ilk harfin doğru olması ve sözcüğün en az 4 harfli olması gerekir: 4 harfte yan yana iki harfin
+yer değiştirmesi; 5 harften itibaren ayrıca bir eksik veya fazla harf; 6 harften itibaren ayrıca bir yanlış harf; 9 harften itibaren bunlardan
+ikisi.</li>
+<li>1 veya 2 harfli sözcükler, yalnızca rakamlardan oluşan sözcükler ve başka karakterler (<code>/</code>, <code>*</code>) içeren sözcükler
+Content Browser'daki kendi anlamlarını korur.</li>
+<li>Birden fazla sözcüğün hepsi, herhangi bir sırada eşleşmelidir: <code>chest sm</code>, <code>SM_Prop_Chest</code> varlığını bulur.</li>
+<li>Yalnızca ad bulanık eşleşir. Yollar, sınıflar ve koleksiyonlar Content Browser'ın "içerir" eşleşmesini korur.</li>
+</ul>
+
+<h2 id="syntax">Arama sözdizimi aynı kalır</h2>
+<ul>
+<li><code>+word</code> tam eşleşmedir: <code>+chset</code> hiçbir şey bulmaz.</li>
+<li><code>-word</code> bulanık eşleşmeleri de gizler: <code>-chst</code>, Chest varlıklarını gizler.</li>
+<li><code>word...</code>, <code>...word</code> ve boşluk içeren tırnaklı bir ifade (<code>"big rock"</code>)
+anlamlarını korur.</li>
+<li>Tırnak içindeki tek bir sözcük (<code>"chest"</code>) tırnaksız bir sözcük gibi bulanık eşleşir, çünkü arama kutusu tırnakları
+önce kaldırır. Tam sözcük için <code>+chest</code> kullanın.</li>
+<li>Anahtarlar (<code>Type=</code>, <code>tag=</code>, <code>disksize&gt;</code>) değişmez.</li>
+<li><span class="ui">Search Box Mode</span>, <span class="ui">Only Words Starting With ~</span> olarak ayarlandığında yalnızca
+<code>~smpc</code> biçiminde yazılan sözcükler bulanık eşleşir.</li>
+</ul>
+
+<h2 id="best_matches">Best Matches ve Did You Mean</h2>
+<ol class="steps">
+<li>Bir Content Browser sekmesine veya Content Drawer'a 3 ya da daha fazla harfli düz bir sözcük yazın.</li>
+<li>Öneri listesi <span class="ui">Best Matches</span> bölümünü gösterir: projedeki en iyi eşleşen varlık adları, en iyisi en üstte.
+Birden fazla varlığın paylaştığı bir ad, örneğin <span class="ui">SM_Rock (3 assets)</span> gibi varlık sayısını gösterir.</li>
+<li>Bir satır seçin: o ad sözcüğünüzün yerini alır ve tarayıcı o ada sahip varlıkları (ve adı veya
+yolu onu içeren varlıkları) listeler.</li>
+</ol>
+<figure class="shot">
+<img src="../images/fuzzy_best_matches.png" width="726" height="357" alt="Yanlış yazılmış bir sözcük için Best Matches gösteren arama kutusu öneri listesi" loading="lazy" decoding="async">
+<figcaption>Bir yazım hatası için <span class="ui">Best Matches</span>.</figcaption>
+</figure>
+<ul>
+<li>Best Matches yalnızca açık klasöre değil tüm projeye bakar: proje ve proje eklentisi varlıkları; motor
+içeriği veya redirector'lar dahil değildir.</li>
+<li>Hiçbir varlık adı sözcükle eşleşmediğinde liste, yeterince yakın bir ad varsa en yakın adı önerir (en fazla 2 harf
+farklı, 9 ya da daha fazla harfli sözcüklerde 3), örneğin
+<span class="ui">Did you mean SM_Prop_Chest?</span>. Tek tıklamayla bu ad arama kutusuna yazılır. 4 harften kısa veya 16 harften uzun
+sözcükler için böyle bir satır gösterilmez.</li>
+<li>Varlık seçicilerin öneri listesi yoktur, bu yüzden ikisini de göstermezler.</li>
+<li>Editör varlıkları keşfetmeyi bitirene kadar liste boştur.</li>
+</ul>
+
+<h2 id="elsewhere">Başka nerelerde geçerlidir</h2>
+<ul>
+<li><strong>Varlık seçiciler</strong> aynı metin filtresini kullanır, bu yüzden aramaları da bulanıktır.</li>
+<li><a href="smart_search.html">Smart Search</a>: oluşturucunun sayımı, Smart Folders ve Smart Search varlık kaynakları,
+arama kutusu gibi Fuzzy Search'ü ve onun <span class="ui">Search Box Mode</span> ayarını izler. Oluşturucu eşleşmelerini en iyisi en üstte listeler; alan listesi ve değer önerileri de sıralanır
+(<code>trgl</code>, Triangles'ı bulur).</li>
+<li><a href="actor_palette.html">Actor Palette</a>: seviye menüsünün araması bulanık eşleşmeleri en üste koyar
+(<code>lstrt</code>, <code>L_Start</code> varlığını bulur) ve aktör araması da bulanık eşleşir.</li>
+</ul>
+
+<h2 id="synonyms">Ekip eş anlamlıları</h2>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> sayfasını açın.</li>
+<li><span class="ui">Synonym Groups</span> altında her grup için bir girdi ekleyin; üyeleri virgülle ayırın:
+<code>rock, stone, boulder</code>.</li>
+<li>Artık bir üyeyi aramak, başka bir üyeyle başlayan bir sözcük içeren adları da listeler.</li>
+</ol>
+<p>Üyeler harf ve rakamlardan oluşan tek sözcüklerdir; diğerleri Output Log'da bir uyarıyla yok sayılır. Yazdığınız sözcük,
+3 ya da daha fazla harfli bir üyenin tamamı olmalıdır (<code>ston</code> grubu kullanmaz) ve bir grubun iki geçerli
+üyesi olmalıdır. Eş anlamlı grupları
+ve tür önekleri <code>Config/DefaultEditor.ini</code> dosyasına kaydedilen ekip kurallarıdır; paylaşmak için bu dosyayı commit edin.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (kullanıcıya özel):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Search Box Mode</span></td><td><span class="ui">Every Plain Word</span></td><td><span class="ui">Every Plain Word</span>;
+<span class="ui">Only Words Starting With ~</span> (<code>~smpc</code>); <span class="ui">Off</span> (arama kutusu kendi
+anlamını korur ve Best Matches gizlenir; Smart Search oluşturucusunun sayımı, Smart Folders ve Smart Search varlık kaynakları
+da bulanık eşleşmelerini kaybeder; Smart Search listelerinin sıralaması ve Actor Palette aramaları ise Fuzzy
+Search'ü kullanmaya devam eder).</td></tr>
+<tr><td><span class="ui">Forgive Typos</span></td><td>Açık</td><td>Yazım hatası kuralı.</td></tr>
+<tr><td><span class="ui">Match Initials</span></td><td>Açık</td><td>Baş harfler kuralı.</td></tr>
+<tr><td><span class="ui">Num Best Matches</span></td><td>8</td><td>Best Matches altındaki satır sayısı (0 ile 20 arası; 0 onları gizler).</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (ekip kuralları,
+<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Type Prefixes</span></td><td>SM, SK, SKEL, T, M, MI, MF, BP, WBP, ABP, A, S, SC, C, L, DA, DT, NS,
+NE, PHYS, BS, AM, RT, TC, CR, BT, BB, IMC, IA, SB, LS, FX</td><td>Bir adın ilk sözcüğü bunlardan biriyse "ad sözcükle başlar"
+kuralı için atlanır: <code>prop</code>, <code>SM_Prop_Chair</code> varlığını <code>Prop_Chair</code> gibi sıralar. Büyük/küçük harf
+fark etmez.</td></tr>
+<tr><td><span class="ui">Synonym Groups</span></td><td>Boş</td><td>Aynı anlama gelen sözcük grupları (bkz.
+<a href="#synonyms">Ekip eş anlamlıları</a>).</td></tr>
+</tbody>
+</table></div>
+<p>Değişiklikler hemen uygulanır: açık aramalar yeniden filtrelenir. Features sayfasında kapatıldığında arama kutusu, oluşturucu ve
+palet düz "içerir" eşleşmesine geri döner. Betik yazımı: <a href="scripting.html#fuzzy_search">Fuzzy Search ile
+betik yazımı</a>.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Content Browser'ın listesi sütun sıralamasını korur: alaka düzeyine göre sıralama yoktur. Alaka sıralaması Best Matches'te, Smart
+Search oluşturucusunda ve Actor Palette'te görünür.</li>
+<li>Yalnızca varlık adları bulanık eşleşir; klasörler, yollar, sınıflar ve koleksiyonlar eşleşmez.</li>
+<li>Tırnak içindeki tek bir sözcük bulanık eşleşir; tam eşleşme için <code>+word</code> kullanın.</li>
+<li>Best Matches motor içeriğini, motor eklentilerini veya redirector'ları listelemez.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="smart_search.html"><span>Önceki</span>Smart Search</a><a class="next" href="rich_hover.html"><span>Sonraki</span>Rich Hover</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#matching">Düz sözcükler nasıl eşleşir</a></li><li><a href="#syntax">Arama sözdizimi aynı kalır</a></li><li><a href="#best_matches">Best Matches ve Did You Mean</a></li><li><a href="#elsewhere">Başka nerelerde geçerlidir</a></li><li><a href="#synonyms">Ekip eş anlamlıları</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="external_libraries">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Libraries · Content Browser Pro</title>
+<meta name="description" content="プロジェクト外のアセット フォルダをコンテンツ ブラウザで閲覧し、必要なときにアセットを依存関係ごとプロジェクトに追加します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../external_libraries.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/external_libraries.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/external_libraries.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/external_libraries.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/external_libraries.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/external_libraries.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/external_libraries.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/external_libraries.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/external_libraries.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/external_libraries.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/external_libraries.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html" aria-current="page">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge">UE 5.7–5.9</span></div>
+        <h1>External Libraries</h1>
+        <p class="lead">プロジェクト外のアセット フォルダをコンテンツ ブラウザで閲覧し、必要なときにアセットを依存関係ごとプロジェクトに追加します。</p>
+      </header>
+      <p>ライブラリとは、プロジェクト外にあるディスク上のフォルダです。別のプロジェクト、Vault のパック、プラグイン、<code>.uasset</code> ファイルを置いただけのフォルダなどが該当します。そのアセットは、コンテンツ ブラウザのルート フォルダ <span class="ui">External Libraries</span> の下に表示されます。追加するまで、プロジェクトには何もコピーされません。</p>
+
+<h2 id="where">場所</h2>
+<ul>
+  <li>コンテンツ ブラウザのツールバー: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> (<span class="ui">Add Local Library...</span>、<span class="ui">Add Global Library...</span>、<span class="ui">Rescan All Libraries</span>、およびライブラリのインデックス作成中は <span class="ui">Cancel Indexing</span>)。</li>
+  <li>フォルダ ツリー: <span class="ui">External Libraries</span> と、そのサブフォルダ <span class="ui">Local</span> と <span class="ui">Global</span>、さらにライブラリごとに 1 つのフォルダ。</li>
+  <li>ライブラリのアセットまたはフォルダを右クリック: メニュー上部の <span class="ui">External Libraries</span> セクション。</li>
+  <li>設定: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>。</li>
+</ul>
+
+<h2 id="libraries">ローカル ライブラリとグローバル ライブラリ</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>種類</th><th>使用できる場所</th><th>保存場所</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local</span></td><td>このプロジェクトのみ</td><td>プロジェクトのユーザーごとのエディタ設定 (チームとは共有されません)</td></tr>
+    <tr><td><span class="ui">Global</span></td><td>このコンピュータ上で、プラグインが有効になっているすべてのプロジェクト</td><td><code>%LOCALAPPDATA%/UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/GlobalLibraries.json</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="add-library">ライブラリを追加する</h3>
+<ol class="steps">
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> (または <span class="ui">Add Global Library...</span>) をクリックします。同じ項目が、<span class="ui">External Libraries</span>、<span class="ui">Local</span>、<span class="ui">Global</span> の右クリック メニューにもあります。</li>
+  <li>フォルダを選択します。ライブラリがバックグラウンドで読み込まれている間、通知に <span class="ui">Indexing External Libraries... (120/480 files)</span> と表示されます。その <span class="ui">Cancel</span> ボタンで中止できます。</li>
+  <li><span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span><span class="sep" aria-hidden="true">›</span><span class="ui"><i>library name</i></span></span> を開いて閲覧します。</li>
+</ol>
+<p>Windows エクスプローラーからフォルダを <span class="ui">External Libraries</span>、<span class="ui">Local</span>、<span class="ui">Global</span> にドラッグすることもできます (<span class="ui">External Libraries</span> にドロップするとローカル ライブラリになります)。このプロジェクトの Content、Saved、Intermediate フォルダ内のフォルダや、すでにライブラリになっているフォルダは拒否されます。</p>
+<p>ライブラリの名前変更、無効化、再有効化を行うには、設定ページのリスト <span class="ui">Local Libraries (this project)</span> と <span class="ui">Global Libraries (all projects on this computer)</span> で、その <span class="ui">Name</span> または <span class="ui">Enabled</span> を編集します。</p>
+<div class="note"><strong>UE 5.7:</strong> ライブラリを無効にした場合やそのフォルダにアクセスできない場合、そのフォルダは Content Browser の <span class="ui">Favorites</span> セクションから削除されます。ライブラリが戻ったら、もう一度追加してください。</div>
+
+<h3 id="remove-library">削除、再スキャン、ディスク上で表示</h3>
+<p>ライブラリのフォルダを右クリックします。</p>
+<ul>
+  <li><span class="ui">Remove Library...</span> は、確認後にライブラリの登録を解除します。ディスク上のファイルは削除されません。グローバル ライブラリは、このコンピュータ上のすべてのプロジェクトから削除されます。</li>
+  <li><span class="ui">Rescan Library</span> は、ライブラリを再度読み込みます。変更されていないファイルはキャッシュから読み込まれるため、再スキャンは高速です。</li>
+  <li><span class="ui">Show in Explorer</span> は、ディスク上のフォルダを開きます (ライブラリ内の任意のフォルダでも使用できます)。</li>
+</ul>
+<p><span class="ui">Rescan All Libraries</span> は、有効なすべてのライブラリを再度読み込みます。<span class="ui">Cancel Indexing</span> は、実行中のすべてのスキャンを停止します。ライブラリは次の再スキャンまで、表示中の内容を保持します。</p>
+
+<h2 id="browse">ライブラリのアセットを閲覧する</h2>
+<ul>
+  <li><strong>サムネイル</strong>: アセットのファイルに保存されているサムネイル。サムネイルなしで保存されたアセット (スクリプトで保存されたものなど) は、そのクラスのエンジン アイコンを表示します。</li>
+  <li><strong>ツールチップ</strong>: アセットにカーソルを合わせると、タイプ、ライブラリ、パッケージ パス、プロジェクトにあるかどうか、ステータスと問題、保存したエンジンのバージョン、ファイル サイズが表示されます。ステータスは <span class="ui">Valid</span>、<span class="ui">Warning</span>、<span class="ui">Invalid</span> のいずれかで、理由 (依存関係の欠落など) が付きます。</li>
+  <li data-edition="pro"><strong>Rich Hover</strong>: Pro では、ライブラリのアセットでこのツールチップがより大きな Rich Hover カードに置き換わり、一時コピーから読み込んだメッシュ、2D テクスチャ、マテリアルのライブ プレビューが表示されます (何もインポートされません)。<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> の <span class="ui">In External Libraries</span> でオフにできます。<a href="rich_hover.html">Rich Hover と Quick Look</a> を参照してください。</li>
+  <li><strong>In Project インジケータ</strong>: プロジェクトにすでにあるアセット (元のパスにあるもの、または別のフォルダにインポートしたもの) には、小さな緑色のフォルダが表示されます (タイルの右上、リスト ビューとカラム ビューでは名前のあと)。そのツールチップに場所が一覧表示されます。</li>
+  <li><strong>サウンド</strong>: Sound Wave と Sound Cue のアセットは、ライブラリから直接再生できます。サムネイル上のボタンをクリックするか、<kbd>Space</kbd> を押すか、右クリックして <span class="ui">Play</span> / <span class="ui">Stop</span> を選択します。</li>
+  <li><strong>Find in Project</strong>: 右クリックして <span class="ui">Find in Project</span> を選択すると、選択したアセットのプロジェクト内のコピーが選択されます。</li>
+  <li><strong>フィルタ</strong>: コンテンツ ブラウザのフィルタ メニューの <span class="ui">External Libraries</span> カテゴリには、<span class="ui">In Project</span> と <span class="ui">Not in Project</span> があります。プロジェクトのアセットはこれらでフィルタされません。</li>
+</ul>
+<figure class="shot">
+<img src="../images/libraries_tree.png" width="820" height="345" alt="フォルダ ツリーに External Libraries とローカル ライブラリ、グローバル ライブラリが 1 つずつ表示され、アセット ビューに 1 つのライブラリのマテリアル インスタンスとメッシュが表示されている画面" loading="lazy" decoding="async">
+<figcaption>コンテンツ ブラウザの <span class="ui">External Libraries</span> の下にあるライブラリ アセット。</figcaption>
+</figure>
+<p>コンテンツ ブラウザの設定 (歯車) メニューには <span class="ui">Content Browser Pro</span> セクションがあり、<span class="ui">Show In Project Indicator</span> と、ツールチップ用の <span class="ui">Show Information</span> (表示する行を選択)、<span class="ui">Show Thumbnail</span>、<span class="ui">Thumbnail Size</span> があります。<span data-edition="pro">Rich Hover がツールチップを置き換えている間は、そこには <span class="ui">Show In Project Indicator</span> だけが表示されます。</span></p>
+
+<h2 id="add-to-project">アセットをプロジェクトに追加する</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>方法</th><th>アセットの追加先</th></tr></thead>
+  <tbody>
+    <tr><td>右クリックして <span class="ui">Add to Project...</span>、ダブルクリック、または <kbd>Enter</kbd></td><td>元のパス (<code>/Game/Pack/Meshes/SM_Chair</code> は <code>/Game/Pack/Meshes/SM_Chair</code> のまま)</td></tr>
+    <tr><td>レベル ビューポートにドラッグ</td><td>元のパス。その後、ドロップした位置でレベルに配置されます</td></tr>
+    <tr><td>右クリックして <span class="ui">Add to Folder...</span>、またはプロジェクトのフォルダにドラッグ</td><td>そのフォルダ。コピーしたアセット間の参照は、新しいパスに合わせて書き換えられます。</td></tr>
+    <tr><td>ライブラリのフォルダを右クリックして <span class="ui">Add Folder to Project...</span> または <span class="ui">Add to Folder...</span></td><td>フォルダとそのサブフォルダ内のすべてのもの (上記と同様)</td></tr>
+  </tbody>
+</table></div>
+<p>依存関係 (マテリアル、テクスチャ、スケルトンなど) はアセットと一緒にコピーされます。プロジェクトがすでに元のパスに同一の依存関係を持っている場合は、それが使用されます。</p>
+
+<h3 id="import-dialog">インポート ダイアログ</h3>
+<p><span class="ui">Show Import Dialog</span> がオン (既定) の場合、先に <span class="ui">Add to Project — External Libraries</span> が開きます。</p>
+<figure class="shot">
+<img src="../images/libraries_import.png" width="986" height="600" alt="メッシュと、それに必要なマテリアル関数、マテリアル、テクスチャを一覧表示し、保存先とオプションを示す Add to Project ダイアログ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Add to Project...</span> のインポート ダイアログ</figcaption>
+</figure>
+<ul>
+  <li><span class="ui">Destination:</span> <span class="ui">Original location</span> または <span class="ui">Project folder</span> (<span class="ui">Choose Folder...</span> 付き)。</li>
+  <li><span class="ui">Include dependencies</span> (オン): オフにすると選択したアセットだけがコピーされ、その参照は元のパスを指したままになります。</li>
+  <li><span class="ui">Include soft references</span>: 必要時にのみ読み込まれるアセットもコピーします。</li>
+  <li><span class="ui">Files that differ:</span> <span class="ui">Skip existing files</span> (既定) はプロジェクトのファイルを保持し、<span class="ui">Overwrite (back up old files)</span> は置き換えます。</li>
+  <li>パッケージ リスト (<span class="ui">State</span>、<span class="ui">Package</span>、<span class="ui">Target</span>、<span class="ui">Size</span>、<span class="ui">Note</span>)。状態: <span class="ui">New</span>、<span class="ui">Identical</span> (スキップ)、<span class="ui">Reload</span>、<span class="ui">Conflict</span> (プロジェクトに異なるファイルがある)、<span class="ui">Update</span>、<span class="ui">Blocked</span> (理由は <span class="ui">Note</span> に表示)。</li>
+  <li><span class="ui">External dependencies</span>: 参照されているがコピーされないパッケージ (<span class="ui">Engine content</span>、<span class="ui">Plugin content</span>、<span class="ui">Project content</span>、<span class="ui">Native type</span>、<span class="ui">Not found</span>、<span class="ui">Left out</span>)。それぞれ <span class="ui">Hard</span> または <span class="ui">Soft</span>、<span class="ui">Available</span> または <span class="ui">Missing</span>。</li>
+  <li>依存関係を提供するインストール済みのプラグインが有効になっていない場合は、<span class="ui">Enable Plugins...</span> で有効にします。エディタの再起動が必要で、再起動後にインポートをやり直します。</li>
+</ul>
+<p><span class="ui">Add to Project</span> をクリックしてコピーするか、<span class="ui">Cancel</span> (<kbd>Esc</kbd>) をクリックします。</p>
+<p><span class="ui">Show Import Dialog</span> がオフの場合、インポートはすべての依存関係とともにすぐに開始され、内容が異なるプロジェクトのファイルは保持されます。このときメニュー項目は <code>...</code> なしの <span class="ui">Add to Project</span> と <span class="ui">Add Folder to Project</span> になります。</p>
+
+<h3 id="missing-dependencies">欠落している依存関係</h3>
+<p>ライブラリにもプロジェクトにもないハードな依存関係 (存在しないファイル、このエンジン バージョンにないエンジン コンテンツ、有効になっていないプラグインのコンテンツ) は、<span class="ui">The import cannot start:</span> の下でインポートをブロックし、「Turn off Include dependencies to add these assets without ...」というヒントが表示されます。</p>
+<p><span class="ui">Include dependencies</span> をオフにすると、アセットはそのまま追加され、パッケージは <span class="ui">Imported with missing references:</span> の下に一覧表示されます。それが追加されるまで、アセットはそれなしの状態 (既定のマテリアル、空のスロット) で表示されます。</p>
+<div class="warn">欠落しているパッケージがプロジェクトに追加されるまで、これらのアセットを保存しないでください。保存すると参照が失われます。</div>
+<p>次のものは、<span class="ui">Include dependencies</span> をオフにしてもブロックされたままです: マップとそのアクタ、クラスまたは親クラスが欠落しているパッケージにあるブループリント、クラスがそこで定義されているアセット、欠落しているコード モジュール、UE 5.1 より前に保存されたパッケージをフォルダに追加する場合。ダイアログなしのインポートには常に依存関係が含まれます。欠落しているパッケージを除外するには、<span class="ui">Show Import Dialog</span> をオンにしてください。</p>
+
+<h3 id="after-import">インポート後</h3>
+<ul>
+  <li>インポートされたパッケージの数が通知に表示されます。<span class="ui">Overwrite</span> で置き換えられたプロジェクト ファイルは、先に <code>Saved/ContentBrowserPro/ImportBackups/<i>date_time</i>/</code> に移動されます。通知の <span class="ui">Open backup folder</span> でそのフォルダを開きます。</li>
+  <li>コピー中にキャンセルすると、プロジェクトは元に戻されます。</li>
+  <li>ソース コントロールに接続されていて、新しいファイルを自動的に追加するエディタ自体の設定がオンの場合、新しいファイルは追加用にマークされます。</li>
+  <li>インポートは記録される (<code>Saved/ContentBrowserPro/ExternalLibraries/ImportHistory.json</code>、プロジェクトとユーザーごと) ため、別のフォルダにインポートしたアセットも、プロジェクトにあるものとして表示されます。</li>
+  <li><span class="ui">Browse to Imported Assets</span> がオンの場合、コンテンツ ブラウザはインポートしたアセットを選択します。</li>
+</ul>
+
+<h2 id="from-plus" data-edition="pro">Content Browser Plus からの移行</h2>
+<p data-edition="pro">Content Browser Plus のデータがあるプロジェクトで Pro が初めて起動すると、Plus のローカル ライブラリ、インポート履歴、および (Pro にまだ設定がない場合は) External Libraries の設定を取り込みます。Plus のデータは変更されません。取り込んだ内容は通知に一覧表示されます。再度取り込むには、設定ページの <span class="ui">Import from Content Browser Plus</span> カテゴリにある <span class="ui">Import from Content Browser Plus...</span> を使用します。<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> で Content Browser Plus を無効にしてください。Pro が有効な間は、Plus は非アクティブのままです。</p>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>。<span class="ui">External Libraries</span> を右クリックして <span class="ui">Open Content Browser Pro Settings...</span> を選択しても、このページが開きます。</p>
+<figure class="shot">
+<img src="../images/libraries_settings.png" width="846" height="622" alt="ローカル ライブラリとグローバル ライブラリのリスト、およびインポート オプションがある External Libraries の設定" loading="lazy" decoding="async">
+<figcaption>エディタの環境設定にある External Libraries の設定。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local Libraries (this project)</span></td><td>空</td><td>このプロジェクトのライブラリ: <span class="ui">Name</span>、<span class="ui">Path</span>、<span class="ui">Enabled</span>。</td></tr>
+    <tr><td><span class="ui">Global Libraries (all projects on this computer)</span></td><td>空</td><td>このコンピュータ上のすべてのプロジェクトのライブラリ。</td></tr>
+    <tr><td><span class="ui">Ignored Folder Names</span></td><td><code>Binaries</code>、<code>Intermediate</code>、<code>Saved</code>、<code>DerivedDataCache</code>、<code>Config</code>、<code>Source</code>、<code>Build</code></td><td>ライブラリ内でコンテンツを探すときにスキップするフォルダ (大文字と小文字を区別しません)。Content フォルダ内では、<code>.</code> で始まるフォルダだけがスキップされます。</td></tr>
+    <tr><td><span class="ui">Show Import Dialog</span></td><td>オン</td><td>アセットを追加する前にインポート ダイアログを表示します。</td></tr>
+    <tr><td><span class="ui">Browse to Imported Assets</span></td><td>オフ</td><td>インポート後、コンテンツ ブラウザでインポートしたアセットを選択します。</td></tr>
+    <tr><td><span class="ui">Include Soft References by Default</span></td><td>オン</td><td><span class="ui">Include soft references</span> の初期状態。</td></tr>
+    <tr><td><span class="ui">Show In Project Indicator</span></td><td>オン</td><td>プロジェクトにすでにあるアセットに緑色のフォルダを表示します。</td></tr>
+    <tr><td><span class="ui">Show Thumbnail in Tooltip</span></td><td>オン</td><td>ライブラリのアセットのツールチップにサムネイルを表示します。</td></tr>
+    <tr><td><span class="ui">Tooltip Thumbnail Size</span></td><td>128</td><td>そのサムネイルの辺の長さ (64 ～ 512)。</td></tr>
+    <tr><td><span class="ui">Tooltip Information</span></td><td><span class="ui">Disk Path</span> (歯車メニューでは <span class="ui">File Path</span>) 以外のすべての行</td><td>ツールチップの行。</td></tr>
+    <tr><td><span class="ui">Max Cached Thumbnails</span></td><td>1024</td><td>メモリに保持するライブラリのサムネイルの数 (64 ～ 16384)。</td></tr>
+  </tbody>
+</table></div>
+<p>ライブラリのキャッシュ: ローカル ライブラリはプロジェクト内の <code>Saved/ContentBrowserPro/ExternalLibraries/Cache</code>、グローバル ライブラリは <code>GlobalLibraries.json</code> の隣にある <code>Cache</code> フォルダ。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>ライブラリのアセットは読み取り専用です。名前変更、複製、保存、削除は使用できません。</li>
+  <li>新しいエンジン バージョンで保存されたアセット、クック済みのパッケージ、このエディタにないプラグインやプロジェクトのコードを必要とするアセットは追加できません。理由はツールチップに表示されます。</li>
+  <li>UE 5.1 より前に保存されたマップと、アクタを別ファイルに保持するマップ (One File Per Actor) は、元の場所にのみ追加できます。</li>
+  <li>UE 5.1 より前に保存されたパッケージをフォルダに追加すると、このエディタで読み込んで保存し直すため、時間がかかります。</li>
+  <li>MetaSound ソースは表示されますが、再生できるのはプロジェクトに追加したあとです。</li>
+  <li>エディタで開いているアセットや未保存の変更があるアセット、開いているレベルは、置き換えがブロックされることがあります。対処方法は <span class="ui">Note</span> に表示されます。インポートの前に Play In Editor を停止してください。</li>
+  <li>保存後に Content フォルダ内でファイルが移動されたパックでは、名前が欠落して表示されます。その場合、アセットのツールチップの Status 行に、ライブラリのフォルダとして使用すべきフォルダが示されます。設定ページでライブラリの <span class="ui">Path</span> を変更するか、ライブラリを削除してそのフォルダを追加してください。</li>
+  <li>エディタ専用です。パッケージ化されたゲームでは何も動作せず、この機能はネットワーク通信を一切行いません。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="menus.html"><span>前へ</span>各機能の場所</a><a class="next" href="safe_move.html"><span>次へ</span>Safe Move &amp; Rename</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#libraries">ローカル ライブラリとグローバル ライブラリ</a></li><li><a href="#browse">ライブラリのアセットを閲覧する</a></li><li><a href="#add-to-project">アセットをプロジェクトに追加する</a></li><li><a href="#from-plus">Content Browser Plus からの移行</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

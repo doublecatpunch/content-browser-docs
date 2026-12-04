@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="Плагін для Unreal Editor, що розширює Content Browser: переглядайте зовнішні бібліотеки асетів і безпечно керуйте вмістом проєкту.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html" aria-current="page">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">Плагін для Unreal Editor, що розширює Content Browser: переглядайте зовнішні бібліотеки асетів і безпечно керуйте вмістом проєкту.</p>
+      </header>
+      <p>Content Browser Pro додає інструменти до вбудованого Content Browser редактора Unreal. Його перша функція, External Libraries, показує в Content Browser папки з асетами поза проєктом і копіює їхні асети в проєкт, коли ви цього попросите; редакція Pro додає інструменти для переміщення, позначення тегами, перевірки та впорядкування вмісту проєкту.</p>
+
+<h2 id="requirements">Вимоги</h2>
+<ul>
+  <li>Unreal Engine 5.7, 5.8 або 5.9.</li>
+  <li>Windows (Win64).</li>
+  <li>Лише для редактора: жодна частина плагіна не працює в упакованій грі чи на сервері. Він не призначений для мультиплеєра чи використання під час виконання гри.</li>
+  <li>Без доступу до мережі: плагін не робить мережевих запитів і не збирає жодних даних. Ця документація входить до складу плагіна: пункт <span class="ui">Documentation</span> відкриває її з власної папки плагіна, у вкладці редактора або у вашому вебоглядачі.</li>
+</ul>
+
+<h2 id="install">Встановлення</h2>
+<ol class="steps">
+  <li>Встановіть плагін із Fab для своєї версії рушія. Лаунчер встановлює його як плагін рушія.</li>
+  <li>Відкрийте проєкт і виберіть <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>. Знайдіть «Content Browser Pro» та увімкніть його.</li>
+  <li>Перезапустіть редактор.</li>
+  <li>На панелі інструментів Content Browser тепер є кнопка <span class="ui">Content Browser Pro</span>. Її меню відкриває функції плагіна, його налаштування й цю документацію; усі інші місця перелічено на сторінці <a href="menus.html">Де що розташовано</a>.</li>
+</ol>
+
+<h2 id="quick_start">Швидкий старт</h2>
+<ol class="steps">
+  <li>На панелі інструментів Content Browser відкрийте <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> і виберіть папку з асетами Unreal (інший проєкт, завантажений пак, папку з файлами <code>.uasset</code>).</li>
+  <li>Папка з’явиться в Content Browser у розділі <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span>. Переглядайте її так само, як вміст проєкту: мініатюри, підказки і звуки, що відтворюються без імпорту.</li>
+  <li>Клацніть асет бібліотеки правою кнопкою і виберіть <span class="ui">Add to Project...</span> або перетягніть його в папку проєкту чи у вікно перегляду рівня. Діалог імпорту показує пакети, їхні залежності й можливі конфлікти ще до копіювання.</li>
+  <li data-edition="pro">Клацніть асети проєкту правою кнопкою. Розділ меню <span class="ui">Content Browser Pro</span> містить, наприклад, <span class="ui">Safe Move / Rename...</span>, <span class="ui">Assign Tags...</span> і <span class="ui">Add to Favorites</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>).</li>
+  <li data-edition="pro">Затримайте курсор на асеті, щоб побачити його картку Rich Hover, або виберіть його й натисніть <kbd>Shift</kbd>+<kbd>Space</kbd> для Quick Look.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> відкриває всі сторінки налаштувань плагіна.</li>
+</ol>
+
+
+<h2 id="features">Функції</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>Переглядайте в Content Browser папки з асетами поза проєктом і додавайте асети з їхніми залежностями, коли вони потрібні.</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>Переміщуйте й перейменовуйте асети та папки з попереднім планом, перевіркою, автоматичним відкатом і скасуванням.</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>Додавайте асетам теги «ключ/значення», знаходьте їх через tag= і фільтри та керуйте ними для всієї команди.</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>Знаходьте асети, які ніщо у вашій збірці не використовує, дізнавайтеся чому, переміщуйте їх у карантин зі скасуванням і видаляйте після резервного копіювання.</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>Дивіться розміри на диску, розміри з жорсткими посиланнями, кількість посилань і згадки в конфігурації чи коді для кожного асета й папки.</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>Переглядайте всі редиректори з їхнім ланцюжком, ціллю й пакетами, що на них посилаються, і виправляйте їх партіями з попереднім планом і скасуванням.</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>Позначайте асети зірочкою, фільтруйте за ними й розкладайте асети та папки в кольорові групи — власні або спільні з командою.</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>Перевіряйте назви асетів і папок за правилами іменування вашої команди, отримуйте попередження й виправляйте назви за планом зі скасуванням.</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>Одним кроком створюйте освітлений рівень-вітрину з підписами для папки, колекції, тегу чи виділення — і так само скасовуйте його.</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>Переглядайте кожну операцію Content Browser Pro і кожне перейменування чи переміщення в редакторі, скасовуйте й повторюйте їх навіть після перезапуску.</span></a></li><li><a href="tabs.html"><strong>Вкладки й Drag Selection</strong><span>Тримайте багато Content Browser на вкладках, як у вебоглядачі, додавайте до Content Drawer вкладки розташувань і виділяйте елементи прямокутником.</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>Дивіться просто в рядках асетів, де використовується асет і скільки він тягне за собою, помічайте важкі Blueprint і досліджуйте посилання на панелі.</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>Шукайте за розміром і посиланнями в полі пошуку Content Browser, складайте пошук із рядків і зберігайте їх як Smart Folders.</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>Знаходьте асети за ініціалами, з одруківками, за словами CamelCase і командними синонімами у звичному полі пошуку Content Browser.</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>Наведіть курсор на асет, щоб побачити картку з живим 3D-переглядом, характеристиками за типом і подробицями; Shift+Space відкриває Quick Look.</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>Показуйте інші рівні на вкладках палітри поруч зі своїм рівнем і перетягуйте їхніх акторів як повні копії.</span></a></li></ul>
+<p>Усі пункти меню, панелі, сторінки налаштувань і комбінації клавіш плагіна перелічено на сторінці <a href="menus.html">Де що розташовано</a>.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="Content Browser із трьома вкладками, кольоровими чипами тегів, зірочками обраного, значками залежностей і позначками розміру папок у дереві папок" loading="lazy" decoding="async">
+<figcaption>Один Content Browser, у якому працюють кілька функцій Pro.</figcaption>
+</figure>
+
+<h2 id="editions">Редакції</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>Редакція</th><th>Що містить</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus (безкоштовна)</td><td>Кнопку <span class="ui">Content Browser Plus</span> на панелі інструментів із пунктами налаштувань і документації, а також External Libraries.</td></tr>
+    <tr><td>Content Browser Pro (платна)</td><td>Усе, що є в Plus, і всі інші функції, описані на цьому сайті.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Якщо в одному проєкті увімкнено обидві, Plus залишається неактивним і показує сповіщення: Content Browser Pro уже містить усе, що вміє Plus.</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Перехід із Content Browser Plus</h3>
+<ol class="steps">
+  <li>Встановіть Content Browser Pro й увімкніть його в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</li>
+  <li>У тому самому вікні вимкніть Content Browser Plus.</li>
+  <li>Перезапустіть редактор.</li>
+</ol>
+<p>Під час першого запуску в проєкті Pro імпортує локальні бібліотеки, історію імпорту й кеші сканування Plus, а також налаштування External Libraries, якщо в Pro ще немає власних. Це відбувається один раз для кожного проєкту й користувача. Дані Plus лише зчитуються і ніколи не змінюються. Глобальні бібліотеки й так спільні для обох редакцій.</p>
+<p>Щоб пізніше імпортувати знову, відкрийте <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> і скористайтеся кнопкою <span class="ui">Import from Content Browser Plus...</span>. Вона додає бібліотеки й записи історії імпорту, яких у Pro ще немає, і зберігає ваші налаштування Pro.</p>
+</section>
+
+<h2 id="data">Де зберігаються ваші дані</h2>
+<p>Плагін ніколи не записує нічого у власну папку. Його дані зберігаються у вашому проєкті й у вашій папці користувача:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Що</th><th>Де</th></tr></thead>
+  <tbody>
+    <tr><td>Ваші налаштування</td><td>Особисті налаштування редактора в проєкті (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>).</td></tr>
+    <tr><td>Локальні бібліотеки</td><td>Особисті налаштування редактора в проєкті.</td></tr>
+    <tr><td>Глобальні бібліотеки (з їхнім кешем сканування)</td><td><code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code> у папці ваших налаштувань користувача (<code>%LOCALAPPDATA%</code>); вони спільні для всіх проєктів на цьому комп’ютері.</td></tr>
+    <tr><td>Кеш сканування локальних бібліотек, історія імпорту, резервні копії імпорту</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> і <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>.</td></tr>
+    <tr data-edition="pro"><td>Ваші дані функцій Pro (журнал, резервні копії, кеші)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>. Не призначені для системи контролю версій.</td></tr>
+    <tr data-edition="pro"><td>Командні дані функцій Pro</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>. Призначені для системи контролю версій; під час кукінгу (cook) у гру не потрапляють.</td></tr>
+    <tr data-edition="pro"><td>Правила команди</td><td><code>Config/DefaultEditor.ini</code> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>). Призначені для системи контролю версій.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Як командні файли беруться на редагування й надсилаються: <a href="general.html#team_data">Командні дані й контроль версій</a>.</p>
+
+<h2 id="reference">Довідка</h2>
+<ul class="cards"><li><a href="general.html"><strong>Перемикачі й значки</strong><span>Вмикайте й вимикайте функції Pro, налаштовуйте значки й позначки папок, резервні копії, карантин і командні дані, збирайте діагностику.</span></a></li><li><a href="scripting.html"><strong>Скриптинг і CI</strong><span>Керуйте кожною функцією Pro з Blueprint і Python у редакторі, а звіти й виправлення запускайте на збіркових машинах за допомогою командлетів.</span></a></li><li><a href="troubleshooting.html"><strong>Усунення проблем</strong><span>Відповіді на поширені запитання й рішення типових проблем, а також що надіслати разом із запитом до підтримки.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>Далі</span>Де що розташовано</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#requirements">Вимоги</a></li><li><a href="#install">Встановлення</a></li><li><a href="#quick_start">Швидкий старт</a></li><li><a href="#features">Функції</a></li><li><a href="#editions">Редакції</a></li><li><a href="#data">Де зберігаються ваші дані</a></li><li><a href="#reference">Довідка</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

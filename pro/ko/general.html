@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="general">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 스위치, 배지 및 진단 · Content Browser Pro</title>
+<meta name="description" content="Pro 기능을 켜고 끄며, 배지와 폴더 마크, 백업, 격리, 팀 데이터를 설정하고 진단 정보를 수집합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../general.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/general.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/general.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/general.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/general.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/general.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/general.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/general.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/general.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/general.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/general.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html" aria-current="page">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>기능 스위치, 배지 및 진단</h1>
+        <p class="lead">Pro 기능을 켜고 끄며, 배지와 폴더 마크, 백업, 격리, 팀 데이터를 설정하고 진단 정보를 수집합니다.</p>
+      </header>
+      <p>이 설정은 모든 Pro 기능이 공유합니다. 기능별 설정은 각 기능의 페이지에 있습니다.</p>
+
+<h2 id="features">기능 스위치</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>(사용자별)에는 Pro 기능마다 행이 하나씩 있으며, 각 행에는 <span class="ui">Enabled</span> 스위치, 설명, 상태가 있습니다.</p>
+<figure class="shot">
+<img src="../images/general_features.png" width="846" height="718" alt="에디터 환경설정의 Features 페이지: Pro 기능 목록과 Enabled 스위치가 보이도록 펼친 기능 하나" loading="lazy" decoding="async">
+<figcaption>에디터 환경설정의 기능 스위치.</figcaption>
+</figure>
+<ul>
+  <li>모든 기능은 기본적으로 켜져 있습니다.</li>
+  <li>꺼진 기능은 에디터에 아무것도 추가하지 않습니다. 메뉴 항목, 배지, 패널, 백그라운드 작업이 없습니다.</li>
+  <li>스위치는 즉시 적용됩니다. 다음 에디터 시작 시에만 전환할 수 있는 기능은 설명에 그렇게 표시되며, 그때까지 행에 "(restart the editor to apply)"가 표시됩니다.</li>
+  <li>다른 기능이 필요한 기능은 그 기능이 꺼져 있는 동안 비활성 상태로 유지됩니다. 상태에 이유가 표시됩니다(예: "Not active: ..."). <span class="ui">Unused Assets</span>에는 <span class="ui">Safe Move &amp; Rename</span>이 필요합니다.</li>
+  <li>플러그인 부분이 로드되지 않은 기능의 선택도 유지되며, 해당 기능이 다시 로드되면 복원됩니다.</li>
+</ul>
+<p>스위치 목록: <span class="ui">Safe Move &amp; Rename</span>, <span class="ui">Tag Manager</span>, <span class="ui">Unused Assets</span>, <span class="ui">Project Index</span>, <span class="ui">Redirector Dashboard</span>, <span class="ui">Asset Favorites</span>, <span class="ui">Naming &amp; Structure Validator</span>, <span class="ui">Asset Zoo</span>, <span class="ui">Operation Journal</span>, <span class="ui">Drag Selection</span>, <span class="ui">Content Browser Tabs</span>, <span class="ui">Dependency Insights</span>, <span class="ui">Smart Search</span>, <span class="ui">Rich Hover</span>, <span class="ui">Actor Palette</span>, <span class="ui">Fuzzy Search</span>.</p>
+<p>스크립트로도 기능을 전환할 수 있습니다: <a href="scripting.html#core">스크립팅</a>.</p>
+
+<h2 id="badges">배지와 폴더 마크</h2>
+<p>Pro 기능은 프로젝트 에셋에 작은 배지(예: 태그 칩이나 "Used by" 개수)를 표시하고, 폴더 트리와 폴더 타일에서 폴더 이름 뒤에 마크를 표시합니다. 일부 기능은 폴더에 색도 지정합니다.</p>
+<ul>
+  <li>배지는 타일 뷰와 리스트 뷰에 표시되며, 컬럼 뷰와 External Libraries 에셋에는 표시되지 않습니다.</li>
+  <li>공간이 부족한 배지는 "+n" 마커로 개수가 표시되며, 스트립의 툴팁에 모두 나열됩니다.</li>
+  <li>변경 사항은 즉시 적용되며 행과 폴더가 다시 그려집니다.</li>
+  <li>플러그인은 직접 설정한 폴더 색을 절대 변경하지 않습니다.</li>
+</ul>
+<p>설정: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>(사용자별).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Max Visible Badges</span></td><td>3</td><td>에셋 행 하나에 표시되는 최대 배지 수(1~8).</td></tr>
+    <tr><td><span class="ui">Badge Providers</span></td><td>모두 켜짐</td><td>배지를 표시하는 기능마다 행이 하나씩 있습니다. 끄거나 위치를 바꿀 수 있습니다(낮은 값이 앞).</td></tr>
+    <tr><td><span class="ui">Max Visible Folder Marks</span></td><td>3</td><td>폴더 하나에 표시되는 최대 마크 수(1~8).</td></tr>
+    <tr><td><span class="ui">Folder Mark Providers</span></td><td>모두 켜짐</td><td>폴더 마크에 대한 같은 설정입니다.</td></tr>
+    <tr><td><span class="ui">Folder Colors (UE 5.7+)</span></td><td>On</td><td>기능이 폴더 트리와 폴더 타일에서 프로젝트 폴더에 색을 지정할 수 있게 합니다.</td></tr>
+    <tr><td><span class="ui">Override My Folder Colors</span></td><td>Off</td><td>On: 기능의 색이 Set Color로 직접 설정한 색을 대체합니다. Off: 직접 설정한 색이 우선합니다.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="backups">백업</h2>
+<p>일괄 작업이 패키지 파일을 변경하기 전에 플러그인이 파일을 <code>&lt;Project&gt;/Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>에 복사할 수 있습니다. 설정: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span>(사용자별).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Off</td><td>작업이 변경하는 패키지의 파일을 변경 전에 디스크에 있는 상태 그대로 복사합니다. 일부 작업은 자체적으로 백업을 만듭니다.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7</td><td>이보다 오래된 패키지 백업은 에디터 시작 시 삭제됩니다.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90</td><td>삭제된 에셋의 유일한 사본인 백업은 저널 기록과 함께 보관되므로 Undo로 에셋을 되살릴 수 있습니다. 이 일수가 지나면 삭제하기 전에 확인을 요청합니다. 클릭하지 않으면 아무것도 삭제되지 않습니다.</td></tr>
+  </tbody>
+</table></div>
+<p>이 페이지의 다른 설정: <a href="journal.html#settings">Operation Journal</a>.</p>
+
+<h2 id="quarantine">격리 폴더</h2>
+<p>삭제하지 않고 사용을 중단한 에셋은 격리 폴더로 이동됩니다(<a href="unused_assets.html">Unused Assets</a>). 설정: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>(팀 규칙, <code>Config/DefaultEditor.ini</code>에 저장).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>격리된 에셋이 이동되는 <code>/Game</code> 아래의 폴더입니다. 날짜마다 하위 폴더가 하나씩 생기며, 각 에셋은 경로를 유지합니다. 플러그인의 에셋은 같은 폴더 이름으로 해당 플러그인 안에 남습니다. <code>/Game</code> 밖의 값이나 <code>L10N</code>, <code>Developers</code>, <code>__ExternalActors__</code>, <code>__ExternalObjects__</code> 폴더 안의 값은 <code>/Game/_Quarantine</code>으로 간주됩니다. 값을 바꿔도 이미 격리된 에셋은 이동하지 않습니다.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>에셋이 격리 상태로 머무는 기간으로, 이 기간이 지나면 영구 삭제가 제안됩니다(0: 즉시). 영구 삭제는 항상 삭제할 항목을 나열하고 먼저 확인을 요청합니다.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="team_data">팀 데이터와 소스 컨트롤</h2>
+<p>Pro 기능의 팀 데이터는 <code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>에, 팀 규칙은 <code>Config/DefaultEditor.ini</code>에 저장됩니다. 둘 다 소스 컨트롤용입니다.</p>
+<ul>
+  <li>소스 컨트롤이 켜져 있으면 팀 파일은 쓰기 전에 체크아웃되고, 새 파일은 추가 표시됩니다.</li>
+  <li>다른 사용자가 잠근 파일에는 쓰지 않습니다. 메시지에 "... is locked by ... in revision control; it was not changed."가 표시됩니다.</li>
+  <li>체크아웃할 수 없는(예: 오프라인) 읽기 전용 파일에는 쓰지 않으며, 읽기 전용 플래그는 절대 해제하지 않습니다.</li>
+  <li>더 새로운 버전의 플러그인이 쓴 파일은 변경하지 않습니다.</li>
+</ul>
+<p>Git과 Subversion은 에디터의 Submit Content 창에 이 파일들을 나열하지 않습니다. 상태 표시줄의 리비전 컨트롤 메뉴나 <span class="ui">Tools</span> 메뉴에서 <span class="ui">Submit Content Browser Pro Data...</span>를 사용하세요. Git에서 체크인은 로컬 커밋이므로 평소처럼 푸시합니다. 팀 데이터에 제출되지 않은 변경 사항이 있는 동안 "Uncommitted Content Browser Pro data" 알림이 <span class="ui">Submit...</span>을 제안합니다.</p>
+
+<h2 id="diagnostics">진단</h2>
+<p>콘텐츠 브라우저 툴바에서 <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>를 열거나 <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro Diagnostics</span></span>를 엽니다. 이 탭에는 엔진 및 플러그인 버전, 기능과 그 상태, 각 배지·폴더·행 데코레이션 소스의 비용이 표시됩니다.</p>
+<ol class="steps">
+  <li><span class="ui">Copy Diagnostics</span>를 클릭합니다. 버전, 기능, 변경된 설정, 비용 카운터, 최근 플러그인 로그 줄이 담긴 보고서가 클립보드에 복사됩니다.</li>
+  <li>지원 요청에 붙여 넣습니다. 런처 로그인 토큰과 사용자 폴더 이름은 보고서에서 제거됩니다. 어디로도 전송되지 않습니다.</li>
+</ol>
+<p>비용 표(<span class="ui">Area</span>, <span class="ui">Provider</span>, <span class="ui">Calls</span>, <span class="ui">Calls/s</span>, <span class="ui">Total (ms)</span>, <span class="ui">Max (ms)</span>, <span class="ui">Average (us)</span>)는 에디터 시작 이후 또는 <span class="ui">Reset Counters</span> 이후의 값을 집계합니다. 탭이 표시되는 동안 매초 새로 고치므로, 측정하는 동안에는 탭을 닫으세요.</p>
+
+<h2 id="import_export">설정 가져오기, 내보내기, 초기화</h2>
+<ul>
+  <li>모든 설정 페이지에는 에디터의 <span class="ui">Export...</span> 및 <span class="ui">Import...</span>가 있습니다.</li>
+  <li>에디터 환경설정의 페이지에는 <span class="ui">Reset to Defaults</span>도 있습니다.</li>
+  <li>프로젝트 세팅의 페이지에는 초기화 기능이 없습니다. 값이 <code>Config/DefaultEditor.ini</code>에 저장되므로, 되돌리려면 소스 컨트롤에서 이 파일을 되돌리세요.</li>
+</ul>
+
+<h2 id="console">콘솔 변수</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>변수</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><code>ContentBrowserPro.Core.FolderColors</code></td><td>1</td><td>0: 플러그인이 폴더 색을 지정하지 않습니다.</td></tr>
+    <tr><td><code>ContentBrowserPro.Search.Suggestions</code></td><td>1</td><td>0: 모든 콘텐츠 브라우저 검색창에 엔진 고유의 추천 목록이 돌아옵니다(<code>tag=</code> 같은 Pro 행은 사라집니다).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+  <li>컬럼 뷰와 External Libraries 에셋에는 배지가 없습니다.</li>
+  <li>진단은 플러그인 자체의 작업만 집계하며, 엔진의 썸네일이나 행 그리기는 집계하지 않습니다.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="actor_palette.html"><span>이전</span>Actor Palette</a><a class="next" href="scripting.html"><span>다음</span>스크립팅 및 CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#features">기능 스위치</a></li><li><a href="#badges">배지와 폴더 마크</a></li><li><a href="#backups">백업</a></li><li><a href="#quarantine">격리 폴더</a></li><li><a href="#team_data">팀 데이터와 소스 컨트롤</a></li><li><a href="#diagnostics">진단</a></li><li><a href="#import_export">설정 가져오기, 내보내기, 초기화</a></li><li><a href="#console">콘솔 변수</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Przenoś zasoby i foldery oraz zmieniaj ich nazwy z planem, weryfikacją, automatycznym wycofaniem zmian i możliwością cofnięcia.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Przenoś zasoby i foldery oraz zmieniaj ich nazwy z planem, weryfikacją, automatycznym wycofaniem zmian i możliwością cofnięcia.</p>
+      </header>
+      <h2 id="where">Gdzie to znaleźć</h2>
+<ul>
+  <li>Kliknij prawym przyciskiem myszy zasoby lub foldery w Content Browser (w widoku zasobów lub w drzewie folderów): <span class="ui">Safe Move / Rename...</span> w sekcji <span class="ui">Content Browser Pro</span>. Zasoby i foldery można zaznaczyć razem. Pozycja jest ukryta, gdy nic z zaznaczenia nie może zostać przeniesione.</li>
+  <li>Przeciągnij zasoby lub foldery na folder: <span class="ui">Safe Move Here</span>, obok poleceń silnika Move Here i Copy Here. Otwiera plan z tym folderem jako miejscem docelowym i pomija elementy, które już w nim są.</li>
+  <li>Pasek narzędzi Content Browser: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> z pozycjami <span class="ui">Undo Last Safe Move...</span> i <span class="ui">Recent Safe Moves</span>.</li>
+</ul>
+<p>Przenosić można tylko zawartość projektu i wtyczek projektu. Gdy edytor wciąż wykrywa zasoby, pozycje zamiast okna dialogowego pokazują powiadomienie: spróbuj ponownie po zakończeniu wykrywania.</p>
+
+<h2 id="plan">Planowanie przeniesienia lub zmiany nazwy</h2>
+<ol class="steps">
+  <li>Otwórz <span class="ui">Safe Move / Rename...</span>. Okno nic nie zmienia aż do kliknięcia <span class="ui">Execute</span>.</li>
+  <li>Wybierz miejsce docelowe po lewej (zobacz <a href="#destination">Miejsce docelowe</a>). Dla pojedynczego zasobu lub folderu możesz też wpisać nową nazwę w polu <span class="ui">Name:</span> (<span class="ui">Folder name:</span> dla folderu); zmiana nazwy to przeniesienie w obrębie tego samego folderu.</li>
+  <li>Przejrzyj karty oraz listy <span class="ui">Blockers</span> i <span class="ui">Warnings</span>. Plan jest tworzony od nowa po każdej zmianie; wiersz stanu pokazuje <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (przykładowe liczby) albo przyczynę, dla której nie można go wykonać.</li>
+  <li>Dla każdego pakietu z niezapisanymi zmianami wybierz <span class="ui">Save</span> lub <span class="ui">Skip</span> (zobacz <a href="#save-or-skip">Save lub Skip</a>).</li>
+  <li>Naciśnij <span class="ui">Execute</span>. Przycisk pozostaje nieaktywny, dopóki istnieje jakakolwiek blokada. <span class="ui">Cancel</span> lub <kbd>Esc</kbd> zamyka okno bez żadnych zmian.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="Okno planu Safe Move: drzewo folderu docelowego, opcje i karta Moves z listą ośmiu rekwizytów przenoszonych do /Game/Archive oraz karty folderów, odwołujących się pakietów, map, pominiętych i powiązanych zasobów" loading="lazy" decoding="async">
+<figcaption>Plan Safe Move przed uruchomieniem.</figcaption>
+</figure>
+
+<h3 id="destination">Miejsce docelowe</h3>
+<ul>
+  <li><strong>Pole ścieżki</strong>: wpisz lub wklej folder (<code>/Game/Env/Props</code>), ścieżkę Content Browser (<code>/All/Game/Env/Props</code>) albo ścieżkę zasobu lub skopiowaną referencję, która oznacza folder tego zasobu. Naciśnij <kbd>Enter</kbd>, aby ją zastosować (Execute także ją stosuje). Folder, który jeszcze nie istnieje, zostanie utworzony przez przeniesienie. Podczas pisania pod polem pojawia się wyjaśnienie, czego pole nie może użyć.</li>
+  <li><span class="ui">Recent</span>: ostatnie 10 folderów, do których przenoszono Twoje zasoby i które nadal istnieją. <span class="ui">Clear Recent Destinations</span> czyści listę. Lista jest osobna dla każdego użytkownika i projektu.</li>
+  <li><span class="ui">New Folder</span>: tworzy folder w folderze docelowym; nazwę nadajesz w drzewie, tak jak przy poleceniu New Folder samego drzewa. Nowy folder staje się miejscem docelowym.</li>
+  <li><strong>Drzewo folderów</strong>: kliknij folder, aby ustawić go jako miejsce docelowe.</li>
+</ul>
+
+<h3 id="tabs">Co zawiera plan</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Karta lub lista</th><th>Zawartość</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Każdy przenoszony zasób z kolumnami From, To, Class i Notes. Uwzględniona jest zawartość folderów, podfoldery, <code>_BuiltData</code> mapy i warianty zlokalizowane.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Każdy przenoszony folder: wskazane foldery i ich podfoldery.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Każdy pakiet spoza przeniesienia, który odwołuje się do przenoszonego zasobu, z jego rodzajem, stanem i informacją, co go zapisuje: <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> lub <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Każda mapa, której dotyczy przeniesienie: World Partition, otwarta, niezapisane zmiany oraz jej aktorzy odwołujący się do przenoszonych zasobów.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>Zasoby używane przez przenoszone zasoby, które możesz przenieść razem z nimi (zobacz <a href="#related">Powiązane zasoby</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Tylko gdy plan je zawiera: ustawienia projektu, które wskazują przenoszony zasób (zobacz <a href="#config">Pliki konfiguracyjne</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>Wszystko z żądania, co pozostaje na miejscu, z informacją, dokąd by trafiło i dlaczego zostaje.</td></tr>
+  </tbody>
+</table></div>
+<p>Kliknij nagłówek kolumny, aby sortować. Pole wyszukiwania i <span class="ui">Needs attention only</span> (niezapisane zmiany, redirectory, pliki tylko do odczytu, problemy z kontrolą wersji, elementy pozostające na miejscu) filtrują wiersze; filtry nigdy nie zmieniają planu. Zaznaczenie przeniesień filtruje kartę Referencers do pakietów, które się do nich odwołują. <span class="ui">Copy Plan</span> kopiuje plan w formacie Markdown. <span class="ui">Refresh</span> tworzy plan ponownie, na przykład po zapisaniu lub otwarciu plików do edycji (check out) albo po zamknięciu mapy.</p>
+
+<h3 id="choose">Wybór tego, co zostanie przeniesione</h3>
+<ul>
+  <li>Każdy wiersz w <span class="ui">Moves</span> i <span class="ui">Folders</span> ma pole wyboru, początkowo zaznaczone. Odznacz zasób, aby pozostawić go na miejscu; odznacz folder, aby pozostawić go z całą zawartością. Odznaczone elementy pozostają na liście, wyszarzone, z podaną przyczyną.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> i <span class="ui">Invert</span> działają na widocznych wierszach. <kbd>Space</kbd> przełącza zaznaczone wiersze.</li>
+  <li>Mapa i jej dane builda stanowią jedną całość. Warianty zlokalizowane nie mają pola wyboru: podążają za swoim zasobem źródłowym.</li>
+</ul>
+
+<h3 id="related">Powiązane zasoby</h3>
+<p>Karta <span class="ui">Related</span> pokazuje to, czego używają przenoszone zasoby (tekstury, materiały, siatki, dane), do trzech kroków dalej i maksymalnie 300 zasobów. Nic z tej karty nie jest przenoszone, dopóki tego nie zaznaczysz.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: nic innego ich nie używa, więc ich przeniesienie nie pozostawia żadnej referencji. <span class="ui">Select All Exclusive</span> zaznacza tę grupę.</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> podaje liczbę innych zasobów, które się do nich odwołują, a <span class="ui">Also used by</span> wymienia pierwszy z nich.</li>
+  <li><span class="ui">Stays where it is</span>: wszystko inne, czego używają, z kolumną <span class="ui">Why</span>, na przykład <span class="ui">Engine content</span> lub <span class="ui">Already in the destination</span>. Zawartość silnika jest widoczna po włączeniu <span class="ui">Show engine content</span>.</li>
+</ul>
+<p>Zaznaczony zasób trafia do miejsca z kolumny <span class="ui">Suggested destination</span>, wyznaczanego względem zasobu z kolumny <span class="ui">Used by</span>: tekstura leżąca obok swojego materiału znów trafi obok niego. Mapy, redirectory, zawartość silnika i zasoby z innego katalogu głównego zawartości nigdy nie są proponowane. Znajdowane są tylko referencje zapisane w plikach: zapisz nowe zasoby, a potem otwórz Safe Move ponownie. Wiersz, którego nie można przenieść razem z resztą, jest wyszarzony i podaje przyczynę.</p>
+
+<h3 id="config">Pliki konfiguracyjne</h3>
+<p>Zasoby wskazywane w ustawieniach projektu (Game Default Map, Editor Startup Map, Default GameMode, Game Instance Class, Maps To Cook, ustawienia Twoich własnych klas C++) można przenieść, gdy wartość znajduje się w jednym z plików <code>Config/Default*.ini</code> projektu. Gdy opcja <span class="ui">Rewrite Config References</span> jest włączona, przeniesienie otwiera plik do edycji (check out), tworzy jego kopię zapasową, przepisuje wartość i odczytuje ją ponownie; kolumna stanu pokazuje <span class="ui">Will
+rewrite</span> lub przyczynę, dla której to niemożliwe. Wartość, której Safe Move nie może przepisać (ustawiona w kodzie C++, w plikach <code>.ini</code> silnika, wtyczki lub platformy, wewnątrz struktury, w pliku tylko do odczytu), blokuje przeniesienie. Ustawienie tekstowe, takie jak Maps To Cook, którego nie można przepisać, daje tylko ostrzeżenie: popraw je ręcznie. Undo przywraca poprzednie wartości.</p>
+
+<h3 id="options">Opcje</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> i <span class="ui">Delete Empty Source Folders</span> początkowo przyjmują wartości z Twoich <a href="#settings">ustawień</a>. <span class="ui">Move Localized Variants</span> przyjmuje wartość z <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span>; gdy jest wyłączona, warianty pozostają na miejscu, a ostrzeżenie wymienia każdy z nich. Fix Up Redirectors włącza też Resave Referencers.</p>
+
+<h3 id="save-or-skip">Save lub Skip</h3>
+<p>Lista <span class="ui">Unsaved changes</span> pokazuje każdy pakiet z niezapisanymi zmianami, który przeniesienie by zapisało. Nic nie jest zapisywane bez Twojej decyzji, a pakiet bez wybranej opcji blokuje przeniesienie. <span class="ui">Save All</span> i <span class="ui">Skip All</span> ustawiają wszystkie wiersze.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Pakiet to</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>Przenoszony zasób</td><td>Zapisywany w nowej ścieżce ze wszystkimi niezapisanymi zmianami.</td><td>Nie jest przenoszony.</td></tr>
+    <tr><td>Pakiet odwołujący się, który zapisuje zmiana nazwy silnika</td><td>Zapisywany ze wszystkimi niezapisanymi zmianami.</td><td>Zasoby, do których się odwołuje, nie są przenoszone.</td></tr>
+    <tr><td>Pakiet odwołujący się, który ponownie zapisuje tylko Safe Move</td><td>Zapisywany ponownie po zmianie nazwy.</td><td>Nie jest zapisywany ponownie; nadal wskazuje redirector, który pozostaje.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Akcje wierszy</h3>
+<p>Kliknij wiersze prawym przyciskiem myszy (Shift i Ctrl pozwalają zaznaczyć kilka), aby użyć poleceń <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, rozdzielane tabulatorami, z wierszem nagłówka), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>, <span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span> (<span class="ui">Browse to Folder</span> dla folderów), <span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>, <span class="ui">Exclude</span> i <span class="ui">Include</span>, a na karcie Related także <span class="ui">Move Along</span> i <span class="ui">Leave Where It Is</span>. Okno jest modalne, więc Browse to Asset najpierw pyta: <span class="ui">Close and Browse</span> zamyka okno (plan nie jest zachowywany) i zaznacza elementy. Polecenie nie jest dostępne w planie cofnięcia ani ponowienia.</p>
+
+<h2 id="execute">Wykonanie i wynik</h2>
+<ol class="steps">
+  <li>Execute tworzy plan ponownie. Jeśli projekt zmienił się od czasu przejrzenia planu, operacja zostaje odrzucona: przejrzyj nowy plan i uruchom go ponownie.</li>
+  <li>Okno postępu z przyciskiem <span class="ui">Cancel</span> obejmuje sprawdzanie i wczytywanie; Cancel w tym momencie niczego nie zmienia. Gdy przeniesienie zacznie zmieniać projekt, okno nie ma już przycisku Cancel.</li>
+  <li>Wszystko jest przenoszone w ramach jednej zmiany nazwy. Każdy zasób jest sprawdzany w nowej ścieżce. Gdy sprawdzenie się nie powiedzie, wszystko zostaje przeniesione z powrotem, a powiadomienie podaje, czego nie udało się przywrócić i gdzie to się znajduje.</li>
+  <li>W zależności od opcji pakiety odwołujące się, których silnik nie zapisuje (mapy, aktorzy World Partition), są zapisywane ponownie, redirectory, których nic już nie używa, są usuwane, a foldery źródłowe, które stały się puste, są kasowane. Kolory folderów podążają za przenoszonymi folderami.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="Powiadomienie po Safe Move: 8 zasobów przeniesionych do /Game/Archive i 1 zapisany odwołujący się pakiet, z przyciskami Undo, Show Moved i Copy Result" loading="lazy" decoding="async">
+<figcaption>Wynik Safe Move z <span class="ui">Undo</span>.</figcaption>
+</figure>
+<p>Powiadomienie po przeniesieniu zawiera <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (zaznacza w Content Browser to, co zostało przeniesione) i <span class="ui">Copy Result</span> (wynik w formacie Markdown, zapisywany też w Output Log). Gdy przeniesienie pozostawiło redirectory, a <a href="redirectors.html">Redirector Dashboard</a> jest włączony, <span class="ui">Fix Redirectors (2)...</span> (przykładowa liczba) otwiera ich plan. Zaraz po przeniesieniu Content Browser zaznacza przeniesione elementy (przy ponad 200 zasobach otwiera folder, do którego trafiła większość z nich).</p>
+<div class="note">Gdy kopie zapasowe pakietów są włączone w <a href="journal.html#settings">ustawieniach Operation Journal</a>, przed przeniesieniem tworzone są kopie zapasowe plików przenoszonych zasobów i ponownie zapisywanych pakietów odwołujących się.</div>
+
+<h2 id="undo">Cofanie i ponawianie</h2>
+<ul>
+  <li><span class="ui">Undo</span> w powiadomieniu (domyślnie pozostaje widoczne przez 30 s).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: Twoje najnowsze niecofnięte przeniesienie, także po ponownym uruchomieniu edytora.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: Twoje ostatnie 5 niecofniętych przeniesień z nazwą i czasem lokalnym. Gdy Operation Journal jest włączony, listę kończy <span class="ui">Show All in Operation Journal</span>.</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo oraz Redo cofniętego przeniesienia.</li>
+</ul>
+<p>Okno <span class="ui">Undo Safe Move</span> pokazuje, co wraca na miejsce (<span class="ui">Asset</span>, <span class="ui">Now at</span>, <span class="ui">Moves back to</span>), i podaje przyczynę, gdy cofnięcie nie jest teraz możliwe. Gdy cofnięcie blokują tylko niezapisane zmiany, przycisk ma nazwę <span class="ui">Save and Undo</span> i zapisuje te pakiety ze wszystkimi niezapisanymi zmianami.</p>
+<p>Undo to odwrotne Safe Move, planowane i sprawdzane jak każde przeniesienie. Odtwarza foldery źródłowe, usuwa puste foldery utworzone przez przeniesienie i przywraca wartości konfiguracji. Undo jest odrzucane, gdy:</p>
+<ul>
+  <li>przeniesiony zasób zmienił się od czasu przeniesienia (zmiana zapisana poza Safe Move, usunięcie);</li>
+  <li>przeniesiony zasób ponownie zmienił nazwę lub położenie za pomocą polecenia Rename edytora (<kbd>F2</kbd>) albo przeciągania i upuszczania: komunikat podpowiada, jak go przywrócić, na przykład za pomocą <span class="ui">Safe Move / Rename...</span>, a następnie cofnąć z <span class="ui">Recent Safe Moves</span>;</li>
+  <li>w starej ścieżce znajduje się coś nowego albo odwrotny plan ma blokadę (otwarta mapa, Play In Editor...).</li>
+</ul>
+<p>Jeśli nowsze przeniesienia dotyczyły tych samych zasobów, cofnij je najpierw. Ponowienie (redo) planuje żądanie przeniesienia od nowa ze wszystkimi sprawdzeniami i wykonuje je jako nowe przeniesienie, <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (przykładowa nazwa).</p>
+
+<h2 id="blocked">Co jest blokowane i dlaczego</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Blokowane</th><th>Co zrobić</th></tr></thead>
+  <tbody>
+    <tr><td>Zawartość silnika, wtyczki zainstalowane z silnikiem, elementy External Libraries, foldery, które zasady zapisu projektu oznaczają jako tylko do odczytu</td><td>Przenosić można tylko zawartość projektu i wtyczek projektu.</td></tr>
+    <tr><td>Mapa otwarta w edytorze</td><td>Najpierw otwórz inną mapę. Zasoby, do których odwołuje się otwarta mapa, można przenosić.</td></tr>
+    <tr><td>Mapa World Partition wczytana bez wszystkich aktorów</td><td>Uruchom ponownie edytor, a potem ją przenieś.</td></tr>
+    <tr><td>Mapa z aktorami w innym folderze zawartości (External Data Layers, Content Bundles) albo której pliki aktorów są zablokowane, nieaktualne lub tylko do odczytu</td><td>Nieobsługiwane; ewentualnie najpierw napraw stan kontroli wersji.</td></tr>
+    <tr><td>Zasób, do którego odwołują się wartości domyślne klasy C++, z wyjątkiem wartości przepisywanych przez Safe Move</td><td>Zmień referencję ręcznie, a potem przenieś zasób.</td></tr>
+    <tr><td>Działające Play In Editor lub Simulate</td><td>Najpierw je zatrzymaj.</td></tr>
+    <tr><td>Trwające wykrywanie zasobów</td><td>Poczekaj na jego zakończenie.</td></tr>
+    <tr><td>Niepołączona kontrola wersji; źródło otwarte do edycji przez kogoś innego, nie w najnowszej rewizji, w konflikcie, oznaczone do usunięcia lub tylko do odczytu</td><td>Najpierw połącz się, pobierz najnowszą rewizję, rozwiąż konflikt lub wycofaj zmiany (revert).</td></tr>
+    <tr><td>Zmiana nazwy polegająca tylko na zmianie wielkości liter pod kontrolą wersji albo dotycząca mapy, która przechowuje aktorów w osobnych plikach</td><td>Zmień nazwę na inną, a potem jeszcze raz.</td></tr>
+    <tr><td>W miejscu docelowym już coś jest; dwa elementy mają to samo miejsce docelowe</td><td>Wybierz inną nazwę lub folder albo przenieś w dwóch krokach.</td></tr>
+    <tr><td>Katalog główny zawartości, foldery <code>Collections</code> lub <code>Developers</code>, folder z plikami aktorów map, redirector, klasa C++, cookowany pakiet</td><td>Nie można ich przenieść. Zamiast tego napraw redirector; folder aktorów mapy przenosi się razem z mapą.</td></tr>
+    <tr><td>Nowa ścieżka dłuższa niż 1023 znaki albo nowa ścieżka pliku na dysku dłuższa, niż pozwala system (260 znaków w systemie Windows bez obsługi długich ścieżek)</td><td>Użyj krótszej nazwy lub folderu.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Ustawienia</h2>
+<p>Dla każdego użytkownika osobno: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. Pierwsze cztery to wartości domyślne opcji okna.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>Wł.</td><td>Usuwa redirectory pozostawione przez przeniesienie, gdy nic już się do nich nie odwołuje (pakiety odwołujące się są najpierw zapisywane ponownie).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>Wł.</td><td>Ponownie zapisuje pakiety odwołujące się, których nie zapisuje zmiana nazwy silnika (mapy, aktorzy World Partition), aby wskazywały nowe ścieżki.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>Wł.</td><td>Usuwa przeniesione foldery, które potem są puste. Folder, który zawiera jakikolwiek plik, zostaje zachowany.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Wył.</td><td>Zaznacza powiązane zasoby używane tylko przez przenoszone zasoby, gdy okno pokazuje je po raz pierwszy. Współdzielone zasoby nigdy nie są zaznaczane automatycznie.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>Wł.</td><td>Po przeniesieniu i po jego cofnięciu zaznacza w Content Browser przeniesione elementy. Wył.: Content Browser pozostaje tam, gdzie był; Show Moved nadal działa.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 s</td><td>Jak długo widoczne jest powiadomienie z Undo (0: do zamknięcia; najwyżej 600 s).</td></tr>
+  </tbody>
+</table></div>
+<p>Reguła zespołu: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>, zapisywana w <code>Config/DefaultEditor.ini</code> i udostępniana przez kontrolę wersji.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>Wł.</td><td>Wył.: przeniesienia zachowują wszystkie redirectory, a każdy plan to sygnalizuje. Dla zespołów pracujących w kilku gałęziach lub strumieniach, które mogą wciąż odwoływać się do starych ścieżek.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move można wyłączyć w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (zobacz <a href="general.html">Przełączniki funkcji</a>). Blueprint i Python: zobacz <a href="scripting.html#safe_move">Skrypty</a>.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+  <li>Brak zmiany nazw według wzorca lub wyrażenia regularnego: jedna nazwa na jedną zmianę nazwy.</li>
+  <li>Otwartych map nie można przenosić. Niewczytani aktorzy otwartej mapy World Partition nie są zapisywani ponownie i zachowują redirector.</li>
+  <li>Przeniesienie zasobu edytowanego w tej sesji może wyczyścić historię cofania edytora (<kbd>Ctrl</kbd>+<kbd>Z</kbd>); plan o tym ostrzega.</li>
+  <li>Powiązane zasoby: najwyżej 300, do trzech kroków w głąb; zależności za redirectorem nie są śledzone.</li>
+  <li>Pliki konfiguracyjne: przepisywane są tylko pliki <code>Config/Default*.ini</code> projektu, nigdy pliki silnika, wtyczek, platform ani <code>Saved/Config</code>.</li>
+  <li>Cofnięcie z powiadomienia lub z okna cofania nie może zaproponować Skip: zapisz wskazane pakiety albo użyj <span class="ui">Undo with Plan...</span> w Operation Journal.</li>
+  <li>Przeniesienia, którego dziennik już nie przechowuje (zobacz jego ustawienia retencji), nie można cofnąć.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Poprzednia</span>External Libraries</a><a class="next" href="tags.html"><span>Następna</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#plan">Planowanie przeniesienia lub zmiany nazwy</a></li><li><a href="#execute">Wykonanie i wynik</a></li><li><a href="#undo">Cofanie i ponawianie</a></li><li><a href="#blocked">Co jest blokowane i dlaczego</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

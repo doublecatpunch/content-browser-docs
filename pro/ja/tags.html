@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="tags">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag Manager · Content Browser Pro</title>
+<meta name="description" content="アセットにキー/値のタグを付け、tag= とフィルタで見つけ、チーム全体で管理します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../tags.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tags.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tags.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tags.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/tags.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tags.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tags.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tags.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tags.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tags.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tags.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html" aria-current="page">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Tag Manager</h1>
+        <p class="lead">アセットにキー/値のタグを付け、tag= とフィルタで見つけ、チーム全体で管理します。</p>
+      </header>
+      <p>タグはアセット内ではなく、プロジェクトの横にあるテキスト ファイルに保持されます。タグを付けても、アセットがチェックアウト、ダーティ化、再保存されることはありません。</p>
+
+<h2 id="where">場所</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>場所</th><th>項目</th></tr></thead>
+<tbody>
+<tr><td>コンテンツ ブラウザのツールバー ボタン <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>。<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Import Tags from CSV...</span></span> と <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export All Tags to CSV...</span></span></td></tr>
+<tr><td>アセットの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="ui">Assign Tags...</span>、<span class="ui">Quick Tags</span>、<span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Tags to CSV...</span></span></td></tr>
+<tr><td>フォルダの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="ui">Assign Tags to Folder Contents...</span>、<span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Folder Tags to CSV...</span></span></td></tr>
+<tr><td>メイン メニュー</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span></td></tr>
+<tr><td>コンテンツ ブラウザの <span class="ui">Add Filter</span></td><td><span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Tags</span></span>、<span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">No Pro Tags</span></span></td></tr>
+<tr><td>コンテンツ ブラウザの検索ボックス</td><td><code>tag=...</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tags">タグの仕組み</h2>
+<ul>
+<li>タグは、階層を <code>.</code> でつないだパスです: <code>Hero</code> (キー)、<code>Biome.Desert</code> (キー <code>Biome</code>、値 <code>Desert</code>)、<code>Biome.Desert.Dunes</code> (さらに深い階層)。</li>
+<li>各階層は 1 ～ 64 文字で、英字と数字 (任意の文字体系)、<code>_</code>、<code>-</code> を使用でき、<code>-</code> で始めることはできません。タグは最大 8 階層、255 文字です。</li>
+<li>タグの比較で大文字と小文字が区別されないのは、A ～ Z の文字だけです。その他の文字 (アクセント付き文字、キリル文字) は完全一致で比較されます。</li>
+<li>タグには定義は不要で、アセットに入力すると作成されます。定義 (Tag Manager の <span class="ui">New Tag...</span>) では、色、説明、排他フラグを追加します。</li>
+<li><strong>排他キー</strong>は、アセットごとにそのキーのタグを 1 つだけ許可します。<code>Status</code> が排他の場合、<code>Status.Review</code> を割り当てると <code>Status.WIP</code> が置き換えられます。適用前に、置き換えられる値の数が計画に表示されます。</li>
+<li><strong>状態</strong>: <em>Assigned</em> (検索、フィルタ、チップ、CSV で使用されます)、<em>Suggested</em> (CSV インポートなどのソースが提案したもの。任意で信頼度付き。Tag Manager でレビューします)、<em>Rejected</em> (却下した提案。そのアセットに再び提案されることはありません)。</li>
+<li><strong>レイヤー</strong>: <span class="ui">Team</span> のタグは、<code>Config/ContentBrowserPro/AssetTags/</code> でソース コントロールを通じて共有されます。<span class="ui">Personal</span> のタグは自分専用で、<code>Saved/ContentBrowserPro/AssetTags/</code> にあります。アセットのタグは、両方のレイヤーのタグを合わせたものです。</li>
+<li><strong>色</strong>: タグ自体の色、なければその上位で最も近いタグの色、それもなければ自動の色 (12 色のいずれかで、どのコンピュータでも同じ) です。</li>
+</ul>
+
+<h2 id="assign">タグを割り当てる</h2>
+<ol class="steps">
+<li>コンテンツ ブラウザでアセット (またはフォルダ) を選択し、右クリックして <span class="ui">Assign Tags...</span> を選択します (フォルダとそのサブフォルダ内のすべてのアセットには <span class="ui">Assign Tags to Folder Contents...</span>)。</li>
+<li><span class="ui">Add tags</span> で、1 つ以上のタグをカンマ、セミコロン、スペースで区切って入力し (<code>Biome.Desert, Status.WIP</code>)、<kbd>Enter</kbd> を押すか <span class="ui">Add</span> をクリックします。オートコンプリートは、定義済みのタグと使用中のタグを、最近使ったものから順に提示します。</li>
+<li><span class="ui">Current tags</span> でタグをクリックすると、選択したすべてのアセットからそのタグが削除されます。各タグには、それを持つアセットの数が表示されます (例: <span class="ui">120/240</span>)。</li>
+<li>追加したタグを個人用レイヤーに保持するには、<span class="ui">Only for me (personal)</span> にチェックを入れます。</li>
+<li>計画のサマリー (追加と削除されるタグ、排他による置き換え、新しいキー、拒否) を確認してから、<span class="ui">Apply</span> をクリックします。</li>
+</ol>
+<figure class="shot">
+<img src="../images/tags_assign.png" width="572" height="380" alt="3 つのアセットの Assign Tags ダイアログ。Hero、Outdoor、Prototype の各タグがその一部に設定されています" loading="lazy" decoding="async">
+<figcaption><span class="ui">Assign Tags</span> ダイアログ。</figcaption>
+</figure>
+<p>Apply は、数千のアセットが対象でも 1 つの操作です。通知に <span class="ui">Undo</span> が表示されます。</p>
+<p><strong>Quick Tags</strong> には、最近使った 8 個のタグが一覧表示されます。選択したすべてのアセットが持つタグにはチェックが付きます。クリックすると選択したすべてのアセットに追加され、チェック済みの場合はすべてのアセットから削除されます。</p>
+
+<h2 id="search">tag= で検索する</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>検索</th><th>見つかるアセット</th></tr></thead>
+<tbody>
+<tr><td><code>tag=Biome</code></td><td><code>Biome</code> またはその下位のタグを持つもの</td></tr>
+<tr><td><code>tag=+Biome</code></td><td><code>Biome</code> そのものを持つもの</td></tr>
+<tr><td><code>tag=Biome.</code></td><td><code>Biome</code> の下位のタグを持つもの (<code>Biome</code> 自体は除く)</td></tr>
+<tr><td><code>tag=*.Desert</code></td><td>ワイルドカード: <code>*</code> は任意の文字列、<code>?</code> は任意の 1 文字</td></tr>
+<tr><td><code>tag=Bio...</code> / <code>tag=...Desert</code></td><td>そのテキストで始まる / 終わるタグを持つもの</td></tr>
+<tr><td><code>tag!=Status.WIP</code></td><td><code>Status.WIP</code> (およびその下位のタグ) を持たないもの</td></tr>
+<tr><td><code>tag=*</code> / <code>tag!=*</code></td><td>何らかのタグを持つもの / タグを持たないもの</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>エンジンの <code>AND</code>、<code>OR</code>、括弧、ほかのキーと組み合わせられます: <code>tag=Biome.Desert AND Type=StaticMesh</code>。</li>
+<li><code>NOT</code> は括弧付きで <code>NOT (tag=X)</code> と書くか、<code>tag!=X</code> を使用します。括弧がないと、エンジンは <code>NOT tag=X</code> を別の意味に解釈し、何も一致しません。</li>
+<li>数えられるのは割り当て済みのタグだけです。フォルダ、External Libraries のアイテム、C++ クラスが <code>tag=</code> の条件に一致することはありません。</li>
+<li>Tag Manager がオンの間、<code>tag=</code> は Pro タグを意味します。コレクションを検索するには、エンジンの <code>Collection=</code> を使用してください。</li>
+<li>検索ボックスは、<span class="ui">Pro Tags</span> 見出しの下でタグをアセット数付きで提案します (例: <span class="ui">Biome.Desert (120)</span>)。</li>
+</ul>
+
+<h2 id="filters">タグでフィルタする</h2>
+<ul>
+<li><span class="ui">Pro Tags</span>: 選んだタグ (またはその下位のタグ) のいずれかを持つアセット。何も選んでいない場合は、タグが付いたすべてのアセット。フィルタを右クリックすると、タグにチェックを入れたり、<span class="ui">Match Any</span> または <span class="ui">Match All</span>、<span class="ui">Clear Selection</span>、<span class="ui">Open Tag Manager</span> を選択したりできます。ラベルには選択内容が表示されます (例: <span class="ui">Pro Tags: Biome.Desert +1</span>)。</li>
+<li><span class="ui">No Pro Tags</span>: タグのないアセット。</li>
+<li>どちらかのフィルタがオンの間は、フォルダ、External Libraries のアイテム、C++ クラスは非表示になります。</li>
+</ul>
+
+<h2 id="chips">色のチップとツールチップ</h2>
+<ul>
+<li>タイル ビューとリスト ビューのアセット行には、割り当て済みのタグごとに 1 つの色付きチップが、最大 <span class="ui">Max Chips Per Asset</span> 個まで表示されます。チップにカーソルを合わせるとそのタグが表示されます。個人用のタグの末尾には <span class="ui">(personal)</span> が付きます。最後のチップには、チップが割り当てられなかったタグが一覧表示されます。</li>
+<li>チップは、<a href="general.html#badges">スイッチとバッジ</a> のバッジの上限に含まれます。</li>
+<li><a href="rich_hover.html">Rich Hover</a> のツールチップには、<span class="ui">Tags: Biome.Desert</span>、<span class="ui">Personal: ...</span>、<span class="ui">Suggested: ...</span> のような行が表示されます。</li>
+</ul>
+<figure class="shot">
+<img src="../images/tags_chips.png" width="604" height="377" alt="サムネイルの左上隅に色付きのタグ チップがある、コンテンツ ブラウザのアセット タイル" loading="lazy" decoding="async">
+<figcaption>アセット タイル上のタグ チップ。</figcaption>
+</figure>
+
+<h2 id="manager">Tag Manager タブ</h2>
+<p>ツールバーには、<span class="ui">New Tag...</span>、<span class="ui">Rename...</span>、<span class="ui">Merge Into...</span>、<span class="ui">Delete</span>、<span class="ui">Color</span> (<span class="ui">Choose Color...</span>、<span class="ui">Clear Color</span>)、<span class="ui">Exclusive</span>、<span class="ui">Show Assets</span>、<span class="ui">Import CSV...</span>、<span class="ui">Export CSV...</span>、<span class="ui">Undo</span>、検索ボックスがあります。タグを右クリックすると、<span class="ui">Rename...</span>、<span class="ui">Merge Into...</span>、<span class="ui">Delete</span>、<span class="ui">Choose Color...</span>、<span class="ui">Clear Color</span>、<span class="ui">Exclusive</span>、<span class="ui">Show Assets</span> を使用できます。<kbd>F2</kbd> (またはダブルクリック) で選択したタグの名前を変更し、<kbd>Delete</kbd> で削除します。</p>
+<figure class="shot">
+<img src="../images/tags_manager.png" width="946" height="426" alt="タグとその色、アセット数を一覧表示する Tag Manager タブ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Tag Manager</span> タブ。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>列</th><th>表示内容</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Tag</span></td><td>タグとその色見本 (クリックすると色を変更できます)</td></tr>
+<tr><td><span class="ui">Assets</span></td><td>そのタグまたはその下位のタグを持つアセット</td></tr>
+<tr><td><span class="ui">Deleted</span></td><td>まだそのタグを持つ削除済みのアセット</td></tr>
+<tr><td><span class="ui">Suggested</span></td><td>そのタグが提案されているアセット</td></tr>
+<tr><td><span class="ui">Layer</span></td><td><span class="ui">Team</span> または <span class="ui">Personal</span>: 新しい割り当ての保存先</td></tr>
+<tr><td><span class="ui">Exclusive</span></td><td>キーのみ: 排他フラグ</td></tr>
+<tr><td><span class="ui">Description</span></td><td>説明 (編集可能)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">Rename...</span> は、すべてのアセットでタグとその下位のすべてのタグの名前を変更します。<span class="ui">Merge Into...</span> はそれらを既存のタグに統合します。<span class="ui">Delete</span> はそれらをすべての場所から削除します。いずれも先に計画が表示されるので、<span class="ui">Execute</span> をクリックして適用します。</li>
+<li>キーを排他にできるのは、そのキーのタグを 2 つ持つアセットがない場合だけです。</li>
+<li><span class="ui">Show Assets</span> は、コンテンツ ブラウザでそのタグの <code>tag=</code> 検索を実行します。プラグインまたはエンジンのコンテンツにあるアセットの場合は、コンテンツ ブラウザの <span class="ui">Show Plugin Content</span> または <span class="ui">Show Engine Content</span> をオンにします。</li>
+<li><span class="ui">Suggestions</span>: 選択した行を <span class="ui">Accept</span> または <span class="ui">Reject</span> するか、<span class="ui">Accept All...</span> / <span class="ui">Reject All...</span> を使用します。</li>
+<li><span class="ui">Issues</span>: <span class="ui">Deleted assets</span> (<span class="ui">Remove Their Tags...</span>)、リダイレクタにある <span class="ui">Moved assets</span> (<span class="ui">Follow...</span> でタグをアセットに移します)、<span class="ui">Unsaved tag files</span> (<span class="ui">Retry</span>)、<span class="ui">File problems</span>、オフになっているプラグインのアセット (情報として保持されます)。</li>
+</ul>
+
+<h2 id="undo">元に戻す/やり直し</h2>
+<ul>
+<li>変更はすべて 1 つの操作です: ダイアログ、Quick Tags のクリック、Tag Manager のアクション、CSV インポート、クリーンアップ。</li>
+<li>元に戻すには、通知の <span class="ui">Undo</span> ボタン、Tag Manager の <span class="ui">Undo</span> (このエディタ セッションのタグ操作)、または <a href="journal.html">Operation Journal</a> タブ (再起動後も可) を使用します。やり直しは Operation Journal にあります。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> ではタグの変更を元に戻せません。タグはアセットの一部ではないためです。</li>
+<li>Undo は、自分やチームメイトによるその後の変更を保持します。変更したアセットがなくなっている場合や、排他キーに違反する場合は、理由とともに拒否されます。</li>
+</ul>
+
+<h2 id="renames">名前変更、移動、削除</h2>
+<ul>
+<li>タグは、エディタ (コンテンツ ブラウザ、フォルダの名前変更、<a href="safe_move.html">Safe Move</a>) で名前変更または移動されたアセットに追従します。</li>
+<li>Tag Manager がオフの間、またはエディタの外で行われた移動は、<span class="ui">Issues</span> に移動済みまたは削除済みのアセットとして表示されます。</li>
+<li>削除されたアセットのタグは、<span class="ui">Issues</span> で削除するまで残ります。同じパスに復元されたアセットは、タグを取り戻します。</li>
+</ul>
+
+<h2 id="csv">CSV のエクスポートとインポート</h2>
+<ul>
+<li>選択、フォルダ、またはプロジェクト全体をエクスポートします。ファイルにはヘッダー <code>Asset,Tag,Tag,...</code> があり、アセットごとに 1 行で、オブジェクト パスに続いて、割り当て済みのタグがセルごとに 1 つずつ並びます。選択とフォルダのエクスポートには、記入用にタグのないアセットも含まれます。</li>
+<li>インポート: ファイルを選び、モードを選択し、計画を確認して、<span class="ui">Import</span> をクリックします。最初の行は <code>Asset</code> で始まる必要があります。1 つのセルに複数のタグを入れることができ、<code>;</code> 区切りのファイルも使用できます。タグやパスに ASCII 以外の文字が含まれる場合は、Excel から「CSV UTF-8」で保存してください。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>モード</th><th>効果</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Replace</span> (既定)</td><td>行のタグがアセットのタグになり、それ以外は削除されます。無効なセルを含む行はスキップされます。</td></tr>
+<tr><td><span class="ui">Add</span></td><td>行のタグが追加され、ほかのタグは残ります。</td></tr>
+<tr><td><span class="ui">Suggest</span></td><td>行のタグが、Tag Manager でレビューする提案になります。</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="source_control">ソース コントロール</h2>
+<ul>
+<li>チームのタグ ファイルは書き込み前にチェックアウトされ、新しいファイルは追加用にマークされます。他のユーザーがロックしているファイルには書き込みません。その場合、操作全体で何も変更されず、理由が表示されます。</li>
+<li>操作は、すべてのファイルを書き込むか、何も書き込まないかのどちらかです。</li>
+<li>Git または Subversion では、<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span>、またはステータス バーのリビジョン コントロール メニューの同じ項目で、チームのファイルをサブミットしてください。</li>
+<li>同期による変更は自動的に読み直されます。個人用フォルダがソース コントロールで管理されることはありません。</li>
+</ul>
+<p>スクリプト: <a href="scripting.html#tags">スクリプトと CI</a> を参照してください。</p>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Chips</span></td><td>オン</td><td>アセット行にタグごとの色付きチップを表示します。</td></tr>
+<tr><td><span class="ui">Max Chips Per Asset</span></td><td>3 (1 ～ 8)</td><td>1 行に表示するチップの最大数。</td></tr>
+<tr><td><span class="ui">Show Suggested in Tooltip</span></td><td>オン</td><td>ツールチップに提案をそのソースとともに一覧表示します。</td></tr>
+<tr><td><span class="ui">Match Plain Search Terms</span></td><td>オフ</td><td>検索ボックスのプレーンな単語で、タグにそれを含むアセットも見つけます。</td></tr>
+<tr><td><span class="ui">Undo Notification Seconds</span></td><td>8 (2 ～ 60)</td><td><span class="ui">Undo</span> 付きの通知を表示しておく時間。</td></tr>
+</tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span> (<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Only Defined Keys</span></td><td>オフ</td><td>キーに定義のないタグは、新たに割り当て、インポート、承認することができません。アセットにすでにあるタグは残ります。</td></tr>
+<tr><td><span class="ui">Allow Personal Tags</span></td><td>オン</td><td>オフ: 新しいタグと提案はチーム レイヤーに入り、個人用の変更は拒否されます。</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span> で機能をオフにします。タグ ファイルはそのまま残ります。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>対象はプロジェクトのアセットのみです。フォルダや External Libraries のアイテムにはタグを付けられません。</li>
+<li>タグはアセットにもアセット レジストリにも書き込まれないため、ほかのツールからは見えません。</li>
+<li>カラム ビュー、フォルダ、External Libraries の行にはチップが表示されません。</li>
+<li>A ～ Z 以外の文字の大文字と小文字だけが異なるタグは、別のタグです (<span class="ui">Merge Into...</span> で統合してください)。</li>
+<li>バックグラウンドのタブにあるコンテンツ ブラウザは、次に移動するか検索を編集するまで、古い <code>tag=</code> の結果を保持します。</li>
+<li>Tag Manager の <span class="ui">Undo</span> が把握しているのは、このセッションの最後の 50 個のタグ操作だけです。それより古いものは Operation Journal にあります。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="safe_move.html"><span>前へ</span>Safe Move &amp; Rename</a><a class="next" href="unused_assets.html"><span>次へ</span>Unused Assets</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#tags">タグの仕組み</a></li><li><a href="#assign">タグを割り当てる</a></li><li><a href="#search">tag= で検索する</a></li><li><a href="#filters">タグでフィルタする</a></li><li><a href="#chips">色のチップとツールチップ</a></li><li><a href="#manager">Tag Manager タブ</a></li><li><a href="#undo">元に戻す/やり直し</a></li><li><a href="#renames">名前変更、移動、削除</a></li><li><a href="#csv">CSV のエクスポートとインポート</a></li><li><a href="#source_control">ソース コントロール</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

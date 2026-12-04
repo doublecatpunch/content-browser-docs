@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="unused_assets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Assets &amp; Quarantine · Content Browser Pro</title>
+<meta name="description" content="Знаходьте асети, які ніщо у вашій збірці не використовує, дізнавайтеся чому, переміщуйте їх у карантин зі скасуванням і видаляйте після резервного копіювання.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../unused_assets.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/unused_assets.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/unused_assets.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/unused_assets.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/unused_assets.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/unused_assets.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/unused_assets.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/unused_assets.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/unused_assets.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/unused_assets.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/unused_assets.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html" aria-current="page">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Unused Assets &amp; Quarantine</h1>
+        <p class="lead">Знаходьте асети, які ніщо у вашій збірці не використовує, дізнавайтеся чому, переміщуйте їх у карантин зі скасуванням і видаляйте після резервного копіювання.</p>
+      </header>
+      <p>Unused Assets показує асети проєкту, які не потрапили б у кукінг (cook), з оцінкою <span class="ui">High</span>, <span class="ui">Medium</span> або <span class="ui">Low</span>. Нічого не видаляється одразу: спершу ви переміщуєте асети в карантин, а очищуєте пізніше.</p>
+
+<h2 id="where">Де це знайти</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets...</span></span> відкриває вкладку <span class="ui">Unused Assets</span>; <span class="ui">Quarantine...</span> у тому самому підменю відкриває її сторінку карантину.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> відкриває вкладку.</li>
+  <li>Клацніть правою кнопкою одну папку проєкту: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets in Folder</span></span> відкриває вкладку для цієї папки та її підпапок.</li>
+  <li>Клацніть асети правою кнопкою: підменю <span class="ui">Unused Assets</span> містить <span class="ui">Why Is This Used?</span>, <span class="ui">Quarantine...</span>, <span class="ui">Treat as Used</span> і <span class="ui">Restore from Quarantine...</span>.</li>
+</ul>
+<p>Функція потребує Safe Move &amp; Rename: якщо вимкнути її, вимкнеться й Unused Assets (<a href="general.html">Перемикачі функцій</a>). Відкриття вкладки не запускає сканування.</p>
+
+<h2 id="how-it-decides">Як ухвалюється рішення</h2>
+<p>Сканування починається з <em>коренів кукінгу</em> — того, що кукінг бере сам: списки мап, папки, які завжди потрапляють у кукінг (проєкту й увімкнених плагінів), типові налаштування гри, правила Asset Manager, м’які шляхи в конфігурації, типові значення класів C++, дані Game Feature, а також ваші <span class="ui">Always Used Folders</span> і <span class="ui">Always Used Assets</span>. Сканування йде за тими самими зв’язками, що й кукінг (жорсткі й м’які посилання, актори мапи, локалізовані варіанти, бандли); Directories to never cook його зупиняють. Текст, що називає асет, — слабший доказ: рядки конфігурації й коду, знайдені <a href="project_index.html">Project Index</a>, DataTable і StringTable з їхніми вихідними файлами CSV/JSON, а також Primary Asset Label, які не потрапляють у кукінг.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Правило</th><th>Упевненість</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Unreferenced</span></td><td>High</td><td>Ніщо з того, що бере кукінг, його не використовує, ніщо його не називає, і всі докази були доступні. Можна безпечно переміщувати в карантин.</td></tr>
+    <tr><td><span class="ui">Unreferenced</span></td><td>Medium</td><td>Те саме, але частини доказів бракувало (див. нижче). Мапи завжди мають Medium: їх можна відкрити за назвою.</td></tr>
+    <tr><td><span class="ui">Weakly used</span></td><td>Medium</td><td>Його називає конфігурація, код, таблиця чи мітка, або його використовує лише мапа, якої не бере кукінг. Перевірте файл і рядок, указані в причині.</td></tr>
+    <tr><td><span class="ui">Orphan localized variant</span></td><td>Medium</td><td>Локалізований варіант, вихідного асета якого більше не існує.</td></tr>
+    <tr><td><span class="ui">Editor only</span></td><td>Low</td><td>Його використовує лише редактор (інструмент редактора, налаштування редактора або посилання кукованого асета, яке діє лише в редакторі). Він ніколи не потрапляє в кукінг.</td></tr>
+  </tbody>
+</table></div>
+<p>Інструменти редактора позначаються як <span class="ui">Editor tool</span> і залишаються в проєкті. Кукований асет, що посилається на вміст, який ніколи не потрапляє в кукінг, позначається як <span class="ui">References never-cooked content</span> (для жорсткого посилання це помилка: у збірці його бракуватиме).</p>
+<p><strong>Чому немає жодного High.</strong> Для High потрібні повні докази. Інакше банер <span class="ui">Why nothing is High</span> називає кожну проблему і що з нею робити: Project Index вимкнено або він неактуальний; файли скриптів (<code>.py</code>, <code>.json</code>, <code>.csv</code>, <code>.lua</code>, <code>.js</code>, <code>.ts</code>) лежать там, де він не шукає (натисніть <span class="ui">Search .py files too</span>); <span class="ui">Read DataTables</span> вимкнено; виявлення ще триває; файли, які можуть називати асети, більші за <span class="ui">Max File Size KB</span> або їх не вдається прочитати; деякі правила кукінгу не вдалося прочитати (сторінка <span class="ui">Roots</span> показує, які саме); увімкнений плагін Game Feature не змонтовано; кукінг проєкту бере все (увімкнено Cook everything або не вказано жодної мапи) або це неможливо визначити; або код прив’язує делегат ModifyCook.</p>
+<p><strong>Розмір</strong> — це розмір пакета на диску разом із даними побудови й акторами мапи; віртуалізовані дані не враховуються. <strong>Ніколи не показуються:</strong> редиректори, пакети акторів і дані побудови мап, Primary Asset Label, вміст у карантині й вміст, що ніколи не потрапляє в кукінг, <span class="ui">Ignored Folders</span> і все поза проєктом.</p>
+
+<h2 id="scan">Сканування і результати</h2>
+<ol class="steps">
+  <li>Відкрийте вкладку й натисніть <span class="ui">Scan</span>. Сканування йде у фоні зі смугою поступу; <span class="ui">Cancel</span> зберігає попередній результат. Під час Play In Editor сканування не запускається.</li>
+  <li>Рядок стану показує стан Project Index і час останнього сканування; після змін з’являється <span class="ui">Content changed since the scan: scan again to rate it anew.</span></li>
+  <li>Користуйтеся сторінками <span class="ui">Candidates</span>, <span class="ui">Quarantine</span> і <span class="ui">Roots</span> (кожна з лічильником, наприклад <span class="ui">Candidates (34)</span>).</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_results.png" width="966" height="626" alt="Вкладка Unused Assets після сканування зі списком невикористаних асетів, їхніми розмірами й причинами" loading="lazy" decoding="async">
+<figcaption>Результати сканування на вкладці <span class="ui">Unused Assets</span>.</figcaption>
+</figure>
+<p>Кожна сторінка має пошук, фільтри серйозності, стовпці з сортуванням, <kbd>Ctrl</kbd>+<kbd>C</kbd>, <span class="ui">Export...</span> (JSON, JUnit XML, CSV) і <kbd>F5</kbd> (Candidates і Roots — сканувати знову; Quarantine — перезавантажити список). Кандидати, що посилаються один на одного, згруповано: переміщуйте їх у карантин разом. Подвійне клацання рядка виділяє асет. Сторінка <span class="ui">Roots</span> показує кожен корінь кукінгу з <span class="ui">Source</span>, <span class="ui">Setting</span>, <span class="ui">File</span> і <span class="ui">Keeps</span> (пакети, досяжні через нього).</p>
+
+<h2 id="why-used">Why Is This Used?</h2>
+<p>Клацніть один асет правою кнопкою › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Why Is This Used?</span></span> або скористайтеся меню рядка в Candidates. Вікно показує стан (наприклад, <span class="ui">Used: the cook takes it</span>), <span class="ui">Root</span> (корінь кукінгу, правило проєкту або текст, що називає асет) і кожен крок від нього до асета; клацніть пакет, щоб виділити його. Якщо сканування ще не виконувалося, воно спершу запуститься у фоні.</p>
+<figure class="shot">
+<img src="../images/unused_why_used.png" width="756" height="340" alt="Вікно Why Is This Used? з ланцюжком посилань, через який асет і далі використовується" loading="lazy" decoding="async">
+<figcaption><span class="ui">Why Is This Used?</span> для асета, який використовується.</figcaption>
+</figure>
+
+<h2 id="treat-as-used">Treat as Used</h2>
+<p>Для вмісту, який код завантажує за назвою, невидимою для жодної перевірки: виділіть кандидатів і натисніть <span class="ui">Treat Selected as Used</span> (або <span class="ui">Treat as Used</span> у меню). Асети додаються до правила команди <span class="ui">Always Used Assets</span> (<code>Config/DefaultEditor.ini</code>; файл береться на редагування або позначається для додавання) і разом із тим, що вони використовують, зникають зі списку кандидатів. Сповіщення пропонує <span class="ui">Undo</span> і <span class="ui">Open Rules</span>.</p>
+
+<h2 id="quarantine">Карантин</h2>
+<ol class="steps">
+  <li>Виділіть кандидатів і натисніть <span class="ui">Quarantine Selected...</span> або <span class="ui">Quarantine All High...</span> (усі кандидати High, хоч би що показували фільтри), або клацніть асети правою кнопкою › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine...</span></span>.</li>
+  <li>Асети, які не можна перемістити в карантин, буде названо із зазначенням причини (редиректори, вміст рушія, задовгі шляхи). Вас спершу запитають про асети, які останнє сканування визнало використовуваними, а також якщо вміст змінився після сканування.</li>
+  <li>Огляд Safe Move, наприклад <span class="ui">Quarantine 12 Assets</span>, показує, що куди переміщується. Натисніть <span class="ui">Quarantine</span> або <span class="ui">Cancel</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_quarantine.png" width="1016" height="386" alt="Сторінка карантину зі списком асетів у карантині й діями Restore і Purge" loading="lazy" decoding="async">
+<figcaption>Сторінка карантину.</figcaption>
+</figure>
+<p>Асети переміщуються в папку карантину свого кореня вмісту зі збереженням структури папок: <code>/Game/Props/SM_Chair</code> потрапляє в <code>/Game/_Quarantine/2026-11-23/Props/SM_Chair</code> (сьогоднішня дата; якщо місце призначення там уже зайняте, уся група переміщень потрапляє в <code>2026-11-23_2</code>, <code>_3</code>...). Асети плагіна залишаються в плагіні. Налаштування ніколи не переписуються так, щоб указувати в карантин. Кожне переміщення в карантин записує, звідки прийшов кожен асет, у <code>Config/ContentBrowserPro/Unused/Quarantine/</code>: це командні дані для системи контролю версій, надсилайте їх разом із переміщенням. Редиректори, залишені контролем версій, вилучаються, коли на них ніщо не посилається (інші — див. <a href="redirectors.html">Redirector Dashboard</a>).</p>
+
+<h2 id="restore">Відновлення</h2>
+<p>На сторінці <span class="ui">Quarantine</span> виділіть асети й натисніть <span class="ui">Restore Selected...</span> (або <span class="ui">Restore...</span> у меню рядка, або клацніть правою кнопкою › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Restore from Quarantine...</span></span>). Після огляду асети повертаються туди, куди вказує їхній запис. Асет, переміщений у карантин вручну, запису не має: його можна очистити, але не відновити. Кнопка <span class="ui">Forget</span> вилучає запис асета, якого більше не існує.</p>
+
+<h2 id="purge">Очищення</h2>
+<ul>
+  <li><span class="ui">Purge Due Assets (5)...</span> пропонує всі записані асети, старші за <span class="ui">Purge After (Days)</span>.</li>
+  <li><span class="ui">Purge Selected Now...</span> і <span class="ui">Purge Now...</span> беруть виділені асети незалежно від їхнього віку.</li>
+</ul>
+<ol class="steps">
+  <li>Діалог <span class="ui">Purge Quarantined Assets</span> показує кожен асет із розміром, віком і причиною, а також чому його не можна видалити (такі рядки не можна позначити).</li>
+  <li>Натисніть <span class="ui">Delete 5 Assets</span>. Для кожного файлу створюється резервна копія, після чого він видаляється стандартним видаленням редактора (під контролем версій — позначається для видалення); якщо хоч один файл не вдасться видалити, усе повертається на місце.</li>
+</ol>
+<p>Не очищуються: асети, на які посилається щось поза очищенням, відкриті чи незбережені асети, файли, заблоковані чи взяті на редагування іншими, файли не останньої ревізії, взяті на редагування вами (Git: змінені) або додані, але не надіслані, а також мапи World Partition.</p>
+<p>Резервні копії залишаються в <code>Saved/ContentBrowserPro/_Core/Backups/</code>, доки ви їх не видалите: <span class="ui">Backups of Purged Assets...</span> відкриває <span class="ui">Backups of Deleted Assets</span> (<span class="ui">Delete Selected Backups...</span>, <span class="ui">Keep for 90 More Days</span>). Під час запуску редактора для старіших резервних копій з’являється пропозиція <span class="ui">Review...</span>.</p>
+
+<h2 id="exclude-from-builds">Як не пустити карантин у збірки</h2>
+<p>Кукінг однаково бере асети з карантину, якщо їх використовує щось куковане. <span class="ui">Exclude Quarantine from Builds...</span> (сторінка Quarantine) показує точні рядки, які буде додано до Directories to never cook у <code>Config/DefaultGame.ini</code>, і попереджає про куковані асети, що досі використовують асети з карантину. <span class="ui">Add to Directories To Never Cook</span> записує ці рядки.</p>
+
+<h2 id="undo">Скасування</h2>
+<p>Quarantine, Restore, Purge, Treat as Used і Exclude from Builds — кожна з них є однією операцією <a href="journal.html">Operation Journal</a> із кнопкою <span class="ui">Undo</span>, яка працює й після перезапуску. Скасування очищення відновлює файли й записи з резервної копії. Очищення чи вилучення зі збірок ніколи не повторюється з журналу.</p>
+<p>Скриптинг: <a href="scripting.html#unused_assets">Unused Assets з Python і Blueprint</a>. Звіт для CI: <a href="scripting.html#cmd-unused">командлети</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Read DataTables</span></td><td>Увімкнено</td><td>Читає DataTable, StringTable та їхні вихідні файли. Якщо вимкнено, сканування швидше, але жодного High не буде.</td></tr>
+    <tr><td><span class="ui">Include Plugin Content</span></td><td>Увімкнено</td><td>Показує також невикористані асети власних плагінів проєкту.</td></tr>
+  </tbody>
+</table></div>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> (зберігаються в <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Always Used Folders</span></td><td>Немає</td><td>Асети в цих папках і те, що вони використовують, вважаються використовуваними.</td></tr>
+    <tr><td><span class="ui">Always Used Assets</span></td><td>Немає</td><td>Те саме для окремих асетів. <span class="ui">Treat as Used</span> додає до цього списку.</td></tr>
+    <tr><td><span class="ui">Ignored Folders</span></td><td>Немає</td><td>Ніколи не показуються (пісочниці, незавершена робота); не є коренем.</td></tr>
+  </tbody>
+</table></div>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>Куди потрапляють асети з карантину, по одній підпапці на день. Зміна не переміщує асети, які вже там.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>Скільки асет перебуває в карантині, перш ніж <span class="ui">Purge Due Assets</span> запропонує його (0 — одразу).</td></tr>
+  </tbody>
+</table></div>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span>: <span class="ui">Keep Backups of Deleted Assets (Days)</span>, типово 90.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+  <li>Корені кукінгу визначаються без запуску кукінгу: мапи з командного рядка, пакети, які код завантажує під час запуску, і доповнення ModifyCook залишаються невідомими. Додайте їх до Always Used.</li>
+  <li>Назви, що формуються під час виконання, і рядки всередині Data Asset і Blueprint не враховуються.</li>
+  <li>Мапи ніколи не мають High.</li>
+  <li>Результат останнього сканування зберігається лише в пам’яті: після перезапуску скануйте знову.</li>
+  <li>Directories to never cook діє лише для cook by the book.</li>
+  <li>Командлет лише формує звіт; карантин і очищення виконуються в редакторі або зі скрипту.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tags.html"><span>Назад</span>Tag Manager</a><a class="next" href="project_index.html"><span>Далі</span>Project Index</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#how-it-decides">Як ухвалюється рішення</a></li><li><a href="#scan">Сканування і результати</a></li><li><a href="#why-used">Why Is This Used?</a></li><li><a href="#treat-as-used">Treat as Used</a></li><li><a href="#quarantine">Карантин</a></li><li><a href="#restore">Відновлення</a></li><li><a href="#purge">Очищення</a></li><li><a href="#exclude-from-builds">Як не пустити карантин у збірки</a></li><li><a href="#undo">Скасування</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

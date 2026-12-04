@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorun giderme ve SSS · Content Browser Pro</title>
+<meta name="description" content="Sık sorulan sorular ve yaygın sorunlar için yanıtlar; bir destek talebiyle neler gönderilmesi gerektiği.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html" aria-current="page">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Sorun giderme ve SSS</h1>
+        <p class="lead">Sık sorulan sorular ve yaygın sorunlar için yanıtlar; bir destek talebiyle neler gönderilmesi gerektiği.</p>
+      </header>
+      <h2 id="install_menus">Kurulum ve menüler</h2>
+
+<h3 id="no_button">Content Browser Pro düğmesini göremiyorum.</h3>
+<p>Eklentinin <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> içinde etkin olduğunu denetleyin ve editörü yeniden başlatın. Düğme, Content Browser araç çubuğundadır. Eklenti yalnızca Windows'ta ve yalnızca editörde çalışır.</p>
+
+<h3 id="missing_entry" data-edition="pro">Bir menü girdisi veya panel eksik.</h3>
+<p data-edition="pro">Özellik büyük olasılıkla kapalıdır. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> sayfasını açın ve özelliği açın. Durumu, başka bir özelliğe ihtiyaç duyduğunda bunu belirtir; örneğin <span class="ui">Unused Assets</span>, <span class="ui">Safe Move &amp; Rename</span> özelliğine ihtiyaç duyar. Birçok sağ tık girdisi de yalnızca uygun bir seçimde görünür (tek bir klasör, yalnızca haritalar, yalnızca proje varlıkları): koşullar <a href="menus.html">Her şey nerede</a> sayfasında listelenir. Daha az kullanılan girdiler <span class="ui">Inspect</span> alt menüsündedir.</p>
+
+<h3 id="restart">Editörü ne zaman yeniden başlatmam gerekir?</h3>
+<p>Eklentiyi (hangi sürüm olursa olsun) <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> içinde etkinleştirdikten veya devre dışı bıraktıktan sonra.</p>
+<p data-edition="pro">Özellik anahtarları hemen uygulanır. Yeniden başlatma gerektiren bir girdide "(restart the editor to apply)" yazar.</p>
+
+<h3 id="plus_and_pro">İki sürüm de etkin.</h3>
+<p data-edition="pro">Bu durumda Plus pasif kalır ve <span class="ui">Open Plugins</span> bağlantısı içeren bir bildirim gösterir: Pro, Plus'ın yaptığı her şeyi zaten içerir. Content Browser Plus eklentisini <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> içinde devre dışı bırakın ve editörü yeniden başlatın. Plus kütüphaneleriniz ve içe aktarma geçmişiniz Pro'ya aktarılır; bkz. <a href="index.html#editions">Sürümler</a>.</p>
+
+
+<h3 id="reset_settings">Bir özelliğin ayarlarını nasıl sıfırlarım?</h3>
+<p>Özelliğin sayfasını <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span> içinde açın ve <span class="ui">Reset to Defaults</span> düğmesine tıklayın. Değerleri saklamak isterseniz önce <span class="ui">Export...</span> ile sayfanın değerlerini kaydedin.</p>
+<p data-edition="pro">Project Settings'teki ekip kurallarının sıfırlaması yoktur: <code>Config/DefaultEditor.ini</code> dosyasını kaynak kontrolünde geri alın.</p>
+
+<h3 id="docs_tab">Belgeler editörde açılmıyor.</h3>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span>, bu sayfaları editörün yerleşik web tarayıcısıyla bir editör sekmesinde gösterir. Editör işleme (rendering) olmadan (<code>-NullRHI</code>), <code>-nocef</code> ile veya yerleşik tarayıcı kapalıyken (motor yapılandırmasında <code>[Browser] bEnabled=False</code>) çalıştığında bu girdi kullanılamaz ve araç ipucu nedenini belirtir. Bunun yerine <span class="ui">In a Web Browser</span>, aynı sayfaları eklentinin klasöründen varsayılan web tarayıcınızda açar.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">Bir kütüphane hiç varlık göstermiyor.</h3>
+<ol class="steps">
+  <li><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> içinde klasörü denetleyin.</li>
+  <li><span class="ui">External Libraries</span> altında kütüphanenin klasörüne sağ tıklayın ve <span class="ui">Rescan Library</span> komutunu seçin.</li>
+</ol>
+
+<h3 id="cannot_import">Bir varlık projeye eklenemiyor.</h3>
+<p>Nedeni varlığın araç ipucunda yazar. Sizinkinden daha yeni bir motorla kaydedilmiş veya etkin olmayan bir eklentinin koduna ihtiyaç duyan varlıklar eklenemez. <span class="ui">Include dependencies</span> açıkken eksik bir bağımlılık içe aktarmayı engeller; içe aktarma iletişim kutusunda bu seçeneği kapatabilirsiniz. Eksik paket eklenmeden önce bu tür varlıkları kaydetmeyin.</p>
+
+<h3 id="library_readonly">Bir kütüphane varlığını neden yeniden adlandıramıyor veya silemiyorum?</h3>
+<p>Kütüphane varlıkları siz onları projeye ekleyene kadar salt okunurdur, bu yüzden o menü girdileri gizlenir. Önce varlığı ekleyin, ardından proje kopyası üzerinde çalışın.</p>
+
+<h3 id="slow_scan">Büyük bir kütüphaneyi dizinlemek uzun sürüyor.</h3>
+<p>Kütüphaneler arka planda dizinlenir; sonraki açılışlarda değişmemiş dosyalar önbellekten gelir. <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> dizinlemeyi durdurur (girdi yalnızca dizinleme sürerken görünür). Daha sonra <span class="ui">Rescan Library</span> komutunu kullanın.</p>
+
+<section data-edition="pro">
+<h2 id="pro_features">Pro özellikleri</h2>
+
+<h3 id="locked_files">Bir ekip dosyası başka biri tarafından kilitlenmiş.</h3>
+<p>Eklenti, başka bir kullanıcının kilitlediği bir ekip dosyasına yazmaz; mesaj dosyayı ve kullanıcıyı belirtir ve hiçbir şey değiştirilmez. O kişiden dosyayı submit etmesini veya kilidini açmasını isteyin, ardından değişikliği yineleyin. Check out edilemeyen (çevrimdışı) salt okunur bir dosyaya da yazılmaz. Bkz. <a href="general.html#team_data">Ekip verileri ve kaynak kontrolü</a>.</p>
+
+<h3 id="git_submit">Ekip verilerim Submit Content'te görünmüyor (Git, Subversion).</h3>
+<p>Durum çubuğunun kaynak kontrolü (revision control) menüsündeki veya <span class="ui">Tools</span> menüsündeki <span class="ui">Submit Content Browser Pro Data...</span> komutunu kullanın. Git'te ardından commit'i push edin.</p>
+
+<h3 id="undo">Bir Content Browser Pro işlemini nasıl geri alırım?</h3>
+<p>Bildirimdeki Undo'yu, <a href="journal.html">Operation Journal</a>'ı ya da editörün kendisinin geri alacak bir şeyi olmadığında bir Content Browser'da veya Operation Journal sekmesinde <kbd>Ctrl</kbd>+<kbd>Z</kbd> kısayolunu kullanın: eklenti bu durumda bu oturumdaki son işlemini (en fazla 30 dakika önceki) bir bildirimde önerir. İlgili ayar, Operation Journal sayfasındaki <span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span> ayarıdır.</p>
+
+<h3 id="no_badges">Rozetleri göremiyorum.</h3>
+<p>Rozetler yalnızca Tile ve List görünümlerinde proje varlıklarında görünür; Column görünümünde veya External Libraries varlıklarında görünmez. Sağlayıcıların <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> içinde açık olduğunu denetleyin. Bazı rozetler için önce Project Index'in güncel olması gerekir.</p>
+
+<h3 id="search_typing" data-edition="pro">Content Browser arama kutusu yazdıklarımı almıyor (UE 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.9:</strong> kendi durum çubuğu olan bir sekme açıldığında editör araç çubuklarını yeniden oluşturur ve klavye odağı olan bir Content Browser arama kutusu odaklı görünmeye devam ederken yazılanları yok sayabilir. Bir <a href="actor_palette.html">Actor Palette</a> sekmesi de böyle bir sekmedir. Başka bir yere, ardından yeniden arama kutusuna tıklayın.</p>
+
+<h3 id="details_dropdown" data-edition="pro">Bir Rich Hover kartı göründüğünde Details panelindeki açılır liste kapanıyor (UE 5.8, 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.8, 5.9:</strong> seçili bir aktörün Custom Primitive Data parametreleri olan malzemelerinden birinin taban malzemesi yeni shader'ları derlemeyi bitirdiğinde, editör o aktörün Details panelini yeniden oluşturur. Bu taban malzemeyi paylaşan bir malzemenin ya da böyle bir malzeme kullanan bir mesh'in <a href="rich_hover.html">Rich Hover</a> kartındaki canlı önizleme böyle bir derlemeyi başlatabilir; bu yüzden o Details panelinde açık bir açılır liste, kart göründükten yaklaşık yarım saniye sonra kapanabilir. Açılır listeyi yeniden açın ya da önce aktörün seçimini kaldırın. UE 5.7'de bu kartlar küçük resim olarak gösterildiğinden orada bu olmaz.</p>
+</section>
+
+<h2 id="performance">Performans</h2>
+
+<h3 id="slow_scroll">Content Browser yavaş çalışıyor.</h3>
+<ol class="steps">
+  <li data-edition="pro"><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> sekmesini açın, <span class="ui">Reset Counters</span> düğmesine tıklayın, kaydırın ve <span class="ui">Total (ms)</span> ile <span class="ui">Max (ms)</span> sütunlarına bakın. Ardından sekmeyi kapatın: görünür olduğu sürece her saniye yenilenir.</li>
+  <li data-edition="pro">En çok zaman alan rozet veya klasör işareti sağlayıcısını <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> içinde kapatın ya da özelliği <span class="ui">Features</span> içinde kapatın.</li>
+  <li>Eklentinin satır süslemelerini olası nedenlerden elemek için konsola <code>ContentBrowserPro.RowDecorations.Enable 0</code> yazın. Yeni satırlar bu durumda motorun oluşturduğu gibi bırakılır; işiniz bitince değeri yeniden 1 yapın.</li>
+</ol>
+
+<h2 id="support">Destek</h2>
+
+<h3 id="copy_diagnostics" data-edition="pro">Bir destek talebiyle ne göndermeliyim?</h3>
+<p data-edition="pro"><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> sekmesini açın, <span class="ui">Copy Diagnostics</span> düğmesine tıklayın, ardından raporu yapıştırın. Rapor sürümleri, özellikleri, değiştirilmiş ayarları ve eklentinin son log satırlarını içerir; oturum açma belirteçleri ve kullanıcı klasörünüzün adı çıkarılır ve hiçbir şey hiçbir yere gönderilmez.</p>
+<p data-edition="pro">Rapor proje, klasör ve varlık adlarını da içerebilir. GitHub Issues herkese açıktır: raporu orada paylaşmadan önce okuyun ve paylaşamayacağınız adları silin.</p>
+
+<h3 id="logs">Hangi log satırları işe yarar?</h3>
+<p><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span> içinde eklentinin kategorilerine göre filtreleyin: <code>LogContentBrowserPro</code> ve <code>LogExternalLibraries</code>. Log dosyalarının tamamını paylaşmayın: launcher oturum açma kodları içerebilirler.</p>
+<p data-edition="pro">Pro özellikleri şu kategorilere log yazar: <code>LogCBProCore</code>, <code>LogCBProSafeMove</code>, <code>LogCBProTags</code>, <code>LogCBProUnused</code>, <code>LogCBProIndex</code>, <code>LogCBProRedirects</code>, <code>LogCBProFavorites</code>, <code>LogCBProValidator</code>, <code>LogCBProAssetZoo</code>, <code>LogCBProJournal</code>, <code>LogCBProWorkspaces</code>, <code>LogCBProDeps</code>, <code>LogCBProSmartSearch</code>, <code>LogCBProPreview</code>, <code>LogCBProPalette</code> ve <code>LogCBProNavigation</code>.</p>
+      <nav class="pager"><a class="prev" href="scripting.html"><span>Önceki</span>Betikler ve CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#install_menus">Kurulum ve menüler</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#pro_features">Pro özellikleri</a></li><li><a href="#performance">Performans</a></li><li><a href="#support">Destek</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

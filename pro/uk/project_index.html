@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="project_index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Index · Content Browser Pro</title>
+<meta name="description" content="Дивіться розміри на диску, розміри з жорсткими посиланнями, кількість посилань і згадки в конфігурації чи коді для кожного асета й папки.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../project_index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/project_index.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/project_index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/project_index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/project_index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/project_index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/project_index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/project_index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/project_index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/project_index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/project_index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html" aria-current="page">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Project Index</h1>
+        <p class="lead">Дивіться розміри на диску, розміри з жорсткими посиланнями, кількість посилань і згадки в конфігурації чи коді для кожного асета й папки.</p>
+      </header>
+      <p>Project Index зберігає числові дані про кожен пакет вмісту вашого проєкту і підсумовує їх для кожної папки. Він оновлюється у фоні й веде кеш, тож дані доступні одразу після запуску редактора. Його використовують Unused Assets і Dependency Insights.</p>
+
+<h2 id="where">Де це знайти</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index...</span></span> відкриває подання для поточної папки Content Browser.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> відкриває подання.</li>
+  <li>Клацніть папку правою кнопкою: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> і <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> (у розділі <span class="ui">Data</span>).</li>
+  <li>Клацніть асет правою кнопкою: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> відкриває подання для його папки з виділеним асетом.</li>
+</ul>
+<p>Ці пункти пропонуються лише для вмісту проєкту: <code>/Game</code>, власних плагінів проєкту та інших папок вмісту всередині папки проєкту. Вміст рушія і плагінів рушія не індексується.</p>
+
+<h2 id="what-it-counts">Що він рахує</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Показник</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Disk Size</span></td><td>Розмір файлу <code>.uasset</code> чи <code>.umap</code> пакета. Віртуалізовані дані не враховуються.</td></tr>
+    <tr><td><span class="ui">Virtualized</span></td><td>Необроблений розмір даних, що зберігаються в бекенді віртуалізації. Показується лише тоді, коли папка має такі пакети; не входить у Disk Size.</td></tr>
+    <tr><td><span class="ui">Total Size</span></td><td>Розмір із жорсткими посиланнями: пакет плюс усе, на що він жорстко посилається, кожен пакет враховується один раз, зокрема вміст рушія.</td></tr>
+    <tr><td><span class="ui">Hard Deps</span> / <span class="ui">Soft Deps</span></td><td>Пакети, на які він посилається безпосередньо, жорстко чи м’яко.</td></tr>
+    <tr><td><span class="ui">Missing</span></td><td>Прямі посилання на пакети вмісту, яких не існує (видалені, перейменовані без редиректора або в плагіні, який не змонтовано).</td></tr>
+    <tr><td><span class="ui">Hard Refs</span> / <span class="ui">Soft Refs</span></td><td>Проіндексовані пакети, що безпосередньо посилаються на нього.</td></tr>
+    <tr><td><span class="ui">String Refs</span></td><td>Рядки у файлах конфігурації та вихідного коду проєкту, що його називають (коментарі не враховуються).</td></tr>
+  </tbody>
+</table></div>
+<p>Підсумки папки складають кількість пакетів і Disk Size папки та її підпапок, її розмір із жорсткими посиланнями і рядкові посилання на неї. Пакети акторів мапи World Partition мають у підсумку <span class="ui">-</span>: їх ураховано в підсумку їхньої мапи.</p>
+<p>Індекс показує те, що збережено на диску: незбережена зміна враховується, щойно ви її збережете.</p>
+
+<h3 id="size-map">Порівняння із Size Map</h3>
+<p><span class="ui">Total Size</span> збігається з підсумком Disk Size у Size Map редактора (з типовим параметром залежностей) для файлів у збереженому вигляді. Індекс не показує розмірів у пам’яті й не завантажує асети.</p>
+
+<h2 id="string-references">Рядкові посилання</h2>
+<p>Файли конфігурації та код C++ часто називають асети за шляхом, наприклад <code>GameDefaultMap=/Game/Maps/L_Start.L_Start</code>. Індекс знаходить такі рядки з файлом і номером рядка в:</p>
+<ul>
+  <li>папках <code>Config</code> і <code>Source</code> проєкту, а також у таких самих папках у <code>Platforms/&lt;Platform&gt;/</code>;</li>
+  <li>папках <code>Config</code> і <code>Source</code> (також у <code>Platforms/&lt;Platform&gt;/</code>) кожного плагіна проєкту, де б він не лежав, а для плагіна поза папкою проєкту — ще й у папках <code>Content/Python</code>, <code>Content/Script</code>, <code>Content/Scripts</code> і <code>Content/JavaScript</code>;</li>
+  <li>папках і розширеннях, які ваша команда додає в налаштуваннях нижче.</li>
+</ul>
+<p>Кожне посилання має тип: <span class="ui">Package</span> (пакет існує), <span class="ui">Folder</span> (називає папку вмісту) або <span class="ui">Missing</span> (нічого з такою назвою немає, наприклад видалений асет, досі згаданий у файлі конфігурації). Рядок усередині коментаря показується, наприклад, як <span class="ui">Package (in comment)</span> і не враховується в <span class="ui">String Refs</span>.</p>
+<p>Папки з назвами <code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>.git</code>, <code>.vs</code>, <code>.svn</code>, <code>.p4</code> і <code>.idea</code> пропускаються, так само як і файли, більші за <span class="ui">Max File Size KB</span>.</p>
+
+<h2 id="view">Робота з поданням Project Index</h2>
+<ol class="steps">
+  <li>Відкрийте подання. Введіть папку (наприклад, <code>/Game/Props</code>) і натисніть <kbd>Enter</kbd> або клацніть <span class="ui">Use Content Browser Folder</span>.</li>
+  <li>Прочитайте рядок стану: <span class="ui">Up to date</span>, <span class="ui">Scanning</span> зі смугою поступу й кнопкою <span class="ui">Cancel</span>, <span class="ui">Updating</span>, <span class="ui">Waiting for the asset discovery</span> або <span class="ui">Not built yet</span> із кнопкою <span class="ui">Build Now</span>. Він також показує, скільки пакетів проіндексовано і коли змінилися дані (<span class="ui">from the cache</span>, доки їх не перевірено).</li>
+  <li>Перегляньте підсумки (<span class="ui">Packages</span>, <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span>, <span class="ui">String references</span>) і список <span class="ui">Subfolders</span> (від найбільших, з їхньою часткою <span class="ui">Share</span>). Подвійне клацання підпапки відкриває її.</li>
+  <li>У списку пакетів клацніть заголовок стовпця, щоб відсортувати; вводьте текст у <span class="ui">Filter by name, type or subfolder</span>, щоб фільтрувати. Наведіть курсор на заголовок, щоб побачити повне значення стовпця.</li>
+  <li>Виділіть пакет, щоб побачити нижче його <span class="ui">String References</span>: <span class="ui">File</span>, <span class="ui">Line</span>, <span class="ui">Text</span>, <span class="ui">Kind</span>.</li>
+  <li>Подвійне клацання пакета показує його в Content Browser. Контекстне меню містить <span class="ui">Browse to Asset</span> і <span class="ui">Copy Package Path</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/index_view.png" width="986" height="626" alt="Подання Project Index з розмірами папок, кількістю асетів і стовпцями посилань" loading="lazy" decoding="async">
+<figcaption>Подання <span class="ui">Project Index</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Кнопка</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Refresh</span></td><td>Знову перевіряє всі пакети й читає лише те, що змінилося.</td></tr>
+    <tr><td><span class="ui">Rescan</span></td><td>Будує весь індекс наново, ігноруючи кеш. Поточні дані залишаються, доки побудова не завершиться.</td></tr>
+    <tr><td><span class="ui">Rescan Folder from Disk</span></td><td>Наново читає з диска показану папку (див. нижче), а потім перевіряє всі пакети.</td></tr>
+    <tr><td><span class="ui">Cancel</span></td><td>Зупиняє поточне сканування. Попередні дані залишаються (після скасованого першого сканування їх немає), а стан показує <span class="ui">Scan cancelled</span> до наступного <span class="ui">Refresh</span>, <span class="ui">Rescan</span> або запуску редактора.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rescan-folder">Rescan Project Folder (мережеві диски)</h2>
+<p>На мережевому ресурсі редактор може не помітити файлів, які інші додають, змінюють чи видаляють. Клацніть правою кнопкою папку, що змінилася, › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> або натисніть <span class="ui">Rescan Folder from Disk</span> у поданні. Папка та її підпапки наново читаються з диска: нові файли з’являються, асети, файли яких зникли, зникають, а індекс перевіряє всі пакети. Сповіщення повідомляє, скільки це тривало і скільки асетів було до і після.</p>
+<ul>
+  <li>Поки папка читається, редактор чекає, і цього не можна скасувати: на повільному мережевому ресурсі вибирайте папку, що змінилася, а не <code>/Game</code>.</li>
+  <li>Поки редактор ще виявляє асети, дія недоступна; підказка пояснює чому.</li>
+  <li>External Libraries мають власне повторне сканування (<a href="external_libraries.html">External Libraries</a>).</li>
+</ul>
+
+<h2 id="tooltip">Підказки асетів</h2>
+<p>Коли ввімкнено <a href="rich_hover.html">Rich Hover</a>, підказки асетів у Content Browser і Content Drawer отримують розділ із <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span> (наприклад, <span class="ui">34.5 MiB (120 packages)</span>) і <span class="ui">Used by</span> (наприклад, <span class="ui">3 hard, 1 soft</span>, а також кількість рядкових посилань, якщо асет називає конфігурація чи код).</p>
+<figure class="shot">
+<img src="../images/index_tooltip.png" width="768" height="484" alt="Картка асета під курсором із рядками Project Index: розмір на диску, що його використовує, і розмір із жорсткими посиланнями" loading="lazy" decoding="async">
+<figcaption>Рядки Project Index у картці асета. <span class="ui">Max Auto Load Size MB</span> збільшено, щоб цей великий меш показував свій живий перегляд (<a href="rich_hover.html#settings">Налаштування Rich Hover</a>).</figcaption>
+</figure>
+
+<h2 id="updates">Коли він оновлюється</h2>
+<ul>
+  <li><strong>Перший запуск:</strong> після того як редактор виявив асети проєкту, увесь проєкт сканується у фоні. Сповіщення показує поступ із кнопкою <span class="ui">Cancel</span>.</li>
+  <li><strong>Наступні запуски:</strong> дані з кешу показуються одразу; знову читаються лише пакети, файли яких змінилися з минулого сеансу (наприклад, після синхронізації з системою контролю версій).</li>
+  <li><strong>Під час роботи:</strong> збереження, перейменування, переміщення, видалення й нові асети оновлюють свої пакети та залежні від них підсумки за частку секунди. Змінені файли конфігурації та вихідного коду переглядаються знову за кілька секунд після зміни.</li>
+  <li>Кількість залежностей збереженого пакета оновлюється, щойно Asset Registry знову прочитає файл, зазвичай за секунду-дві.</li>
+  <li>Завантаження чи відкриття асетів ніколи не запускає оновлення.</li>
+</ul>
+<p>Кеш окремий для кожного користувача, у <code>Saved/ContentBrowserPro/Index/ProjectIndex.bin</code>. Він ніколи не поширюється і не призначений для системи контролю версій. Після оновлення рушія він один раз будується наново у фоні.</p>
+<p>Скриптинг: <a href="scripting.html#project_index">Project Index з Python і Blueprint</a>. Побудова кешу на збірковій машині: <a href="scripting.html#cmd-index">командлети</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Update at Startup</span></td><td>Увімкнено</td><td>Перевіряє індекс під час запуску редактора. Якщо вимкнено, він перевіряється, коли ви відкриваєте подання, натискаєте <span class="ui">Refresh</span> або коли цього просить скрипт.</td></tr>
+    <tr><td><span class="ui">Show Scan Notification</span></td><td>Увімкнено</td><td>Показує сповіщення з кнопкою <span class="ui">Cancel</span> для сканувань, довших за секунду.</td></tr>
+  </tbody>
+</table></div>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> (зберігаються в <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Additional Folders</span></td><td>Немає</td><td>Додаткові папки для пошуку рядкових посилань, відносно папки проєкту (наприклад, <code>Content/Python</code>). Папки поза проєктом пропускаються.</td></tr>
+    <tr><td><span class="ui">File Extensions</span></td><td><code>ini, h, hpp, inl, c, cc, cpp</code></td><td>Типи файлів, у яких іде пошук. Додайте <code>py</code> для скриптів Python.</td></tr>
+    <tr><td><span class="ui">Max File Size KB</span></td><td>4096</td><td>Більші файли пропускаються (від 16 до 65536).</td></tr>
+  </tbody>
+</table></div>
+<p>Функцію можна вимкнути: <a href="general.html">Перемикачі функцій</a>.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+  <li>Немає розмірів у пам’яті й значень властивостей.</li>
+  <li>Disk Size не містить віртуалізованих даних; їхній необроблений (нестиснений) розмір показано окремо.</li>
+  <li>Рядкові посилання: не враховуються шляхи, що формуються під час виконання (склеєні рядки, макроси, шаблони форматування), шляхи без кореня (<code>(Path="Maps")</code>) і файли поза папками, де ведеться пошук. Шляхи рушія не показуються.</li>
+  <li>Кількість пакетів, що посилаються, враховує лише вміст проєкту.</li>
+  <li>Мапи World Partition: власні посилання акторів не входять у підсумок мапи, як і в Size Map.</li>
+  <li>Якщо в проєкті кілька асетів жорстко посилаються на більшу його частину, перше сканування триває довше; воно йде у фоні, і його можна скасувати.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="unused_assets.html"><span>Назад</span>Unused Assets</a><a class="next" href="redirectors.html"><span>Далі</span>Redirector Dashboard</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#what-it-counts">Що він рахує</a></li><li><a href="#string-references">Рядкові посилання</a></li><li><a href="#view">Робота з поданням Project Index</a></li><li><a href="#rescan-folder">Rescan Project Folder (мережеві диски)</a></li><li><a href="#tooltip">Підказки асетів</a></li><li><a href="#updates">Коли він оновлюється</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

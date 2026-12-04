@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="tabs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Tabs · Content Browser Pro</title>
+<meta name="description" content="Mantenha vários Navegadores de Conteúdo em abas como as de um navegador web, dê abas de local à Gaveta de Conteúdo e selecione itens com um retângulo.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Português (Brasil)</span></summary>
+      <ul><li><a href="../tabs.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tabs.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tabs.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tabs.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tabs.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tabs.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tabs.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/tabs.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tabs.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tabs.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tabs.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Escuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Pesquisar na documentação" aria-label="Pesquisar na documentação" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Nenhum resultado"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeiros passos</p><ul><li><a href="index.html">Visão geral</a></li><li><a href="menus.html">Onde fica cada coisa</a></li></ul><p class="nav-group">Recursos</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html" aria-current="page">Abas e Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referência</p><ul><li><a href="general.html">Ativação e selos</a></li><li><a href="scripting.html">Scripts e CI</a></li><li><a href="troubleshooting.html">Solução de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Content Browser Tabs</h1>
+        <p class="lead">Mantenha vários Navegadores de Conteúdo em abas como as de um navegador web, dê abas de local à Gaveta de Conteúdo e selecione itens com um retângulo.</p>
+      </header>
+      <p>O painel <span class="ui">Content Browser Tabs</span> comporta qualquer número de abas, cada uma um Navegador de Conteúdo completo com a sua própria pasta ou coleção, seleção, pesquisa, visualização e filtros. A Gaveta de Conteúdo (Content Drawer) ganha abas de local, e todos os Navegadores de Conteúdo ganham o Drag Selection (seleção por arrasto).</p>
+
+<h2 id="where">Onde encontrar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Onde</th><th>O quê</th></tr></thead>
+<tbody>
+<tr><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span></td><td>abre o painel ou o traz para a frente</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tabs</span></span> (barra de ferramentas do Navegador de Conteúdo)</td><td><span class="ui">Open Content Browser Tabs</span>, <span class="ui">Open This Folder in a New Tab</span></td></tr>
+<tr><td>Menu de clique com o botão direito em pastas, seção <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span> (<span class="ui">Open in 3 New Tabs</span> para três pastas, no máximo 20); na Gaveta de Conteúdo, adiciona abas de local em vez disso</td></tr>
+<tr><td>Menu de clique com o botão direito em coleções (painel Sources), seção <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span></td></tr>
+<tr><td>O menu de clique com o botão direito do cabeçalho de uma aba</td><td>os comandos de aba (abaixo)</td></tr>
+<tr><td>Barra de ferramentas da Gaveta de Conteúdo</td><td>a fileira de abas de local, em uma linha própria</td></tr>
+</tbody>
+</table></div>
+<p>Encaixe o painel em qualquer lugar: o layout do editor se lembra dele.</p>
+
+<h2 id="tabs">Trabalhar com abas</h2>
+<ul>
+<li><span class="ui">+</span> depois da última aba abre uma aba na pasta da aba em primeiro plano, com as mesmas configurações de visualização e sem seleção. Clicar duas vezes na faixa vazia faz o mesmo; as pastas soltas na faixa abrem em novas abas.</li>
+<li>O rótulo é o nome da pasta (ou da coleção, ou um nome seu); a dica de ferramenta mostra o caminho.</li>
+<li>Arraste um cabeçalho para outro lugar da faixa para reordenar as abas (as abas fixadas ficam à esquerda).</li>
+<li>Feche uma aba com o X dela ou com um clique do botão do meio (uma aba fixada não tem X: use <span class="ui">Close Tab</span> ou <kbd>Ctrl</kbd>+<kbd>W</kbd>). A última aba não pode ser fechada.</li>
+<li>Os cabeçalhos encolhem conforme as abas são adicionadas e depois a faixa rola. A contagem com <span class="ui">▾</span> na ponta direita lista todas as abas, com uma caixa <span class="ui">Search tabs</span>: digite partes do nome ou do caminho de uma pasta e pressione <kbd>Enter</kbd> ou clique em uma aba.</li>
+<li>Arraste assets ou pastas sobre um cabeçalho: depois do <span class="ui">Drag Hover Delay</span>, essa aba vem para a frente e mostra os itens dela enquanto você continua arrastando, para que você possa soltar na lista dela ou em uma subpasta. Soltar assets sobre um cabeçalho não faz nada.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tabs_row.png" width="986" height="503" alt="Um Navegador de Conteúdo com uma fileira de abas acima da árvore de pastas e o menu de uma aba aberto" loading="lazy" decoding="async">
+<figcaption>Abas do Navegador de Conteúdo e o menu de uma aba.</figcaption>
+</figure>
+
+<h3 id="tab_menu">O menu do cabeçalho</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Entrada</th><th>Faz</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">New Tab</span></td><td>uma aba na pasta desta aba, com as configurações de visualização dela</td></tr>
+<tr><td><span class="ui">Duplicate Tab</span></td><td>uma cópia com pasta, configurações de visualização, seleção e pesquisa</td></tr>
+<tr><td><span class="ui">Reopen Closed Tab</span></td><td>a última aba fechada (as últimas 10 desta sessão do editor)</td></tr>
+<tr><td><span class="ui">Close Tab</span>, <span class="ui">Close Other Tabs</span>, <span class="ui">Close Tabs to the Right</span></td><td>fecham abas; as abas fixadas continuam abertas nos dois últimos comandos e com um clique do botão do meio</td></tr>
+<tr><td><span class="ui">Pin Tab</span> / <span class="ui">Unpin Tab</span></td><td>mantém a aba à esquerda; uma aba fixada nunca adormece</td></tr>
+<tr><td><span class="ui">Rename Tab...</span> / <span class="ui">Reset Name</span></td><td>um nome seu (no máximo 64 caracteres; <kbd>Enter</kbd> mantém, <kbd>Esc</kbd> cancela); vazio mostra o nome da pasta</td></tr>
+<tr><td><span class="ui">Move to Content Browser 2</span> (o número varia)</td><td>abre a aba no primeiro livre dos Content Browser 1-4 do próprio editor (substituindo a pasta e a visualização salvas desse navegador) e fecha a aba (a última aba fica); com os quatro abertos, a entrada diz <span class="ui">Move to Content Browser</span> e fica desativada</td></tr>
+<tr><td><span class="ui">Sleep Tab</span></td><td>faz uma aba em segundo plano adormecer agora (não uma aba fixada nem a aba do navegador principal)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="shortcuts">Atalhos</h3>
+<p>Enquanto o foco do teclado está no painel. Altere as atribuições em <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Tabs</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Atalho</th><th>Faz</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span> (a última aba fica)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Next Tab</span> / <span class="ui">Previous Tab</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="collections">Coleções e grupos de favoritos em uma aba</h2>
+<p><span class="ui">Open in New Tab</span> no menu de clique com o botão direito de uma coleção abre uma aba que mostra a coleção; isso também funciona para um grupo de favoritos do <a href="favorites.html">Asset Favorites</a>. A aba mantém a coleção enquanto dorme e depois de uma reinicialização. Navegar até uma pasta nela a transforma em uma aba de pasta. Uma coleção que foi excluída ou renomeada não é encontrada: a aba mostra a última pasta dela.</p>
+<div class="note"><strong>UE 5.7:</strong> quando uma aba de coleção mostra a coleção dela (a aba abre ou acorda, volta depois de um reinício ou é movida com <span class="ui">Move to Content Browser</span>), cada Content Browser aberto reconstrói uma vez a seção que contém essa coleção, o que limpa o texto de pesquisa dessa seção e as entradas de Voltar/Avançar que apontam para ela. Selecionar você mesmo uma coleção no painel Sources não faz isso.</div>
+
+<h2 id="sleeping">Abas adormecidas</h2>
+<p>Todo navegador ativo se atualiza quando os assets mudam, mesmo oculto, por isso só algumas abas mantêm um:</p>
+<ul>
+<li>Quando há mais de <span class="ui">Live Browsers</span> abas acordadas, as abas em segundo plano mostradas há mais tempo adormecem.</li>
+<li>Uma aba em segundo plano oculta por mais de <span class="ui">Sleep After (Minutes)</span> adormece.</li>
+<li>A aba em primeiro plano, as abas fixadas e a aba do navegador principal nunca adormecem.</li>
+</ul>
+<p>Uma aba adormecida fica esmaecida e a dica de ferramenta dela informa isso. Ela mantém a pasta ou coleção, a seleção e o texto da pesquisa, e acorda quando você a mostra. Acordar uma aba substitui os assets selecionados do editor pela seleção da aba, como faz qualquer Navegador de Conteúdo recém-aberto.</p>
+
+<h2 id="primary">Find in Content Browser e o navegador principal</h2>
+<ul>
+<li>O Navegador de Conteúdo em que você clicou por último (uma aba, a Gaveta de Conteúdo ou o Content Browser 1-4) é o navegador principal.</li>
+<li><span class="ui">Find in Content Browser</span>, os assets novos criados por menus e comandos semelhantes vão para o navegador principal. Quando ele é uma aba, o painel e essa aba vêm para a frente.</li>
+<li>As abas adormecidas não recebem nada até acordarem.</li>
+</ul>
+
+<h2 id="restart">Depois de reiniciar o editor</h2>
+<p>O painel reabre onde o seu layout o guarda, com as abas, a ordem delas, as pastas e as seleções, e a mesma aba em primeiro plano. Só a aba em primeiro plano recebe um navegador imediatamente; as outras acordam quando mostradas. Fechar o painel guarda as abas para a próxima vez. As abas são salvas por usuário em <code>&lt;Project&gt;/Saved/ContentBrowserPro/Workspaces/Tabs.json</code> (não se destina ao controle de código-fonte).</p>
+
+<h2 id="drawer">Abas de local da Gaveta de Conteúdo</h2>
+<p>A Gaveta de Conteúdo é um único Navegador de Conteúdo, por isso ganha abas de local: chips que guardam cada um uma pasta e os itens selecionados nela.</p>
+<figure class="shot">
+<img src="../images/tabs_drawer.png" width="966" height="295" alt="A Gaveta de Conteúdo com a fileira de abas de local (Props, Materials, Blueprints) entre a caixa de pesquisa e os blocos de assets" loading="lazy" decoding="async">
+<figcaption>Abas de local na Gaveta de Conteúdo.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">+</span> (com o rótulo <span class="ui">Location Tab</span> enquanto a fileira está vazia) guarda a pasta e a seleção atuais como um novo chip.</li>
+<li>Clique em um chip para mostrar a pasta dele e selecionar os itens de novo. Enquanto um chip está ativo, ele acompanha a gaveta conforme você navega.</li>
+<li>O X ou um clique do botão do meio remove um chip. No máximo 20 chips por fileira.</li>
+<li><span class="ui">Open in New Tab</span> no menu de uma pasta dentro da gaveta adiciona um chip por pasta e mostra o primeiro.</li>
+<li>Arraste assets ou pastas sobre um chip: depois do <span class="ui">Drag Hover Delay</span>, ele mostra a pasta dele enquanto você continua arrastando. As pastas soltas na fileira viram chips.</li>
+<li>Com <span class="ui">Location Tabs in Content Browser 1-4</span> (ativado por padrão), os Content Browser 1-4 do próprio editor ganham a mesma fileira, cada um com os seus chips.</li>
+</ul>
+
+<h3 id="keep_open">Manter um Navegador de Conteúdo aberto</h3>
+<p>A Gaveta de Conteúdo se fecha quando o foco sai dela; esse é o comportamento da engine. Para manter um navegador à mão, use o encaixe da engine:</p>
+<ol class="steps">
+<li>Na Gaveta de Conteúdo, clique em <span class="ui">Dock in Layout</span>. Um Navegador de Conteúdo encaixado abre com a pasta da gaveta.</li>
+<li>Clique com o botão direito na aba desse navegador e escolha <span class="ui">Dock to Sidebar</span>.</li>
+<li>Passe o cursor sobre a aba dele na barra lateral e clique no alfinete (<span class="ui">Pin Tab</span>). Agora ele fica aberto quando você clica em outro lugar.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>Space</kbd> continua abrindo a Gaveta de Conteúdo.</p>
+
+<h2 id="drag_selection">Drag Selection</h2>
+<p>Arraste um retângulo sobre os itens para selecioná-los, nas visualizações Tile, List e Column de qualquer Navegador de Conteúdo: Content Browser 1-4, as abas e a Gaveta de Conteúdo. É um recurso com a sua própria opção de ativação.</p>
+<figure class="shot">
+<img src="../images/tabs_drag_selection.png" width="980" height="503" alt="Um retângulo de seleção desenhado sobre vários blocos de assets no Navegador de Conteúdo" loading="lazy" decoding="async">
+<figcaption>Drag Selection na visualização de assets.</figcaption>
+</figure>
+<ul>
+<li>Comece a arrastar no espaço vazio da lista; na visualização Tile, também no espaço entre dois blocos; nas visualizações List e Column, também em uma linha à direita do texto do nome; ou em qualquer lugar segurando <kbd>Alt</kbd> (inclusive sobre um item). Pressionar sobre um item sem <kbd>Alt</kbd> continua arrastando o asset normalmente. Com <kbd>Alt</kbd>, um clique em um item sem arrastar apenas o seleciona.</li>
+<li>Sem modificador, a seleção é substituída; <kbd>Ctrl</kbd> alterna os itens sob o retângulo; <kbd>Shift</kbd> os adiciona. <kbd>Esc</kbd> durante o arrasto restaura a seleção inicial.</li>
+<li>Mantenha o mouse perto da borda superior ou inferior, ou além dela, e a lista rola; a seleção pode abranger mais de uma tela.</li>
+<li>Depois que você solta o botão, a lista fica com o foco do teclado, então <kbd>Delete</kbd>, <kbd>F2</kbd> e <kbd>Ctrl</kbd>+<kbd>C</kbd> atuam na seleção.</li>
+</ul>
+<p>Scripts: consulte <a href="scripting.html#tabs">Scripts e máquinas de build</a>.</p>
+
+<h2 id="settings">Configurações</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> (por usuário):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Live Browsers</span></td><td>6</td><td>Quantas abas mantêm um navegador ativo (de 1 a 32).</td></tr>
+<tr><td><span class="ui">Sleep After (Minutes)</span></td><td>20</td><td>Uma aba em segundo plano oculta por mais tempo que isso adormece; 0: só o limite de Live Browsers.</td></tr>
+<tr><td><span class="ui">Drag Hover Delay</span></td><td>0,3 s</td><td>Por quanto tempo um arrasto fica sobre o cabeçalho de uma aba ou sobre uma aba de local antes de ela ser mostrada (de 0,1 a 2,0 s).</td></tr>
+<tr><td><span class="ui">Location Tabs in the Content Drawer</span></td><td>Ativado</td><td>Mostra a fileira de abas de local na Gaveta de Conteúdo.</td></tr>
+<tr><td><span class="ui">Location Tabs in Content Browser 1-4</span></td><td>Ativado</td><td>Mostra a fileira também nos Content Browser 1-4 do próprio editor.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span> (por usuário):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Alt+Drag Over Items</span></td><td>Ativado</td><td><kbd>Alt</kbd> + arrastar inicia um retângulo em qualquer lugar da lista.</td></tr>
+<tr><td><span class="ui">Start in the Gaps Between Tiles</span></td><td>Ativado</td><td>Na visualização Tile, um arrasto iniciado no espaço entre os blocos seleciona.</td></tr>
+<tr><td><span class="ui">Start in Rows Outside the Name</span></td><td>Ativado</td><td>Nas visualizações List e Column, um arrasto iniciado em uma linha à direita do nome seleciona; arraste os assets pela miniatura, pelo ícone ou pelo nome.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Desativado</td><td>Também nos seletores de assets que selecionam vários itens.</td></tr>
+<tr><td><span class="ui">Start Distance (Pixels)</span></td><td>0</td><td>Quanto o mouse se move antes de o retângulo começar (de 0 a 50; 0: a distância de arrasto do sistema).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Edge (Pixels)</span></td><td>32</td><td>A que distância da borda superior ou inferior a lista começa a rolar (de 4 a 200).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Speed (Pixels per Second)</span></td><td>1200</td><td>A velocidade de rolagem na borda (de 100 a 10000).</td></tr>
+</tbody>
+</table></div>
+<p>Ativação: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> e <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span>. Com o Content Browser Tabs desativado, o painel salva as abas e se fecha, e as entradas de menu, os atalhos e as fileiras de abas de local desaparecem; ao reativar, as mesmas abas voltam.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Uma aba não pode ser arrastada para fora do painel; use <span class="ui">Move to Content Browser 2</span> (ou 1, 3, 4) para ter um navegador ao lado de outro. Um painel por editor.</li>
+<li><span class="ui">Reopen Closed Tab</span> só se lembra das abas fechadas nesta sessão do editor.</li>
+<li>Uma aba de coleção não acompanha a renomeação da coleção.</li>
+<li>As abas de local compartilham o tipo de visualização e os filtros da gaveta.</li>
+<li>Os filtros de texto personalizados são compartilhados por todos os Navegadores de Conteúdo; quais pílulas de filtro estão ativadas é por aba.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="journal.html"><span>Anterior</span>Operation Journal</a><a class="next" href="dependencies.html"><span>Próximo</span>Dependency Insights</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, um plugin do Unreal Editor da Double Cat Punch. Somente para o editor: nada dele é executado em um jogo empacotado ou em um servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="Nesta página">
+    <p>Nesta página</p>
+    <ul><li><a href="#where">Onde encontrar</a></li><li><a href="#tabs">Trabalhar com abas</a></li><li><a href="#collections">Coleções e grupos de favoritos em uma aba</a></li><li><a href="#sleeping">Abas adormecidas</a></li><li><a href="#primary">Find in Content Browser e o navegador principal</a></li><li><a href="#restart">Depois de reiniciar o editor</a></li><li><a href="#drawer">Abas de local da Gaveta de Conteúdo</a></li><li><a href="#drag_selection">Drag Selection</a></li><li><a href="#settings">Configurações</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pt_br.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Fechar"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="scripting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts e máquinas de build · Content Browser Pro</title>
+<meta name="description" content="Controle todos os recursos Pro com Blueprints de editor e Python, e execute relatórios e correções em máquinas de build com commandlets.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Português (Brasil)</span></summary>
+      <ul><li><a href="../scripting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/scripting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/scripting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/scripting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/scripting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/scripting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/scripting.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/scripting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/scripting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/scripting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/scripting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Escuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Pesquisar na documentação" aria-label="Pesquisar na documentação" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Nenhum resultado"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeiros passos</p><ul><li><a href="index.html">Visão geral</a></li><li><a href="menus.html">Onde fica cada coisa</a></li></ul><p class="nav-group">Recursos</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Abas e Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referência</p><ul><li><a href="general.html">Ativação e selos</a></li><li><a href="scripting.html" aria-current="page">Scripts e CI</a></li><li><a href="troubleshooting.html">Solução de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>Scripts e máquinas de build</h1>
+        <p class="lead">Controle todos os recursos Pro com Blueprints de editor e Python, e execute relatórios e correções em máquinas de build com commandlets.</p>
+      </header>
+      <h2 id="basics">Noções básicas</h2>
+<p>Todo recurso Pro tem um subsistema de editor. Editor Utility Widgets, Editor Utility Blueprints e Python no editor podem chamá-lo. Nada aqui é executado em um jogo empacotado ou em um servidor.</p>
+<ul>
+  <li><strong>Blueprints:</strong> adicione o nó getter de Editor Subsystem da classe (pesquise o nome dela no menu de ações, por exemplo <code>CBProSafeMoveSubsystem</code>). Arraste a partir dele para chegar às funções. Elas aparecem em <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">&lt;Feature&gt;</span></span>, por exemplo <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>.</li>
+  <li><strong>Python:</strong> <code>unreal.get_editor_subsystem(unreal.CBProSafeMoveSubsystem)</code>. O nome da classe perde o prefixo <code>U</code> do C++.</li>
+  <li><strong>Nomes:</strong> o Python usa a conversão habitual do Unreal. <code>PlanMove</code> vira <code>plan_move</code>, uma propriedade <code>bEnabled</code> vira <code>enabled</code>, e os valores de enum ficam em maiúsculas (<code>unreal.CBProFindingsFormat.JUNIT</code>).</li>
+  <li><strong>Planejar e depois executar:</strong> movimentações, renomeações, correções, quarentenas, limpezas e outras alterações em massa vêm em pares: <code>plan_...</code> mostra o que aconteceria e o que impede, sem alterar nada. <code>execute_...</code> recebe esse plano, planeja de novo e se recusa, sem alterar nada, quando o projeto mudou desde então. Verifique <code>plan.can_execute</code> antes.</li>
+  <li><strong>Desfazer:</strong> cada chamada execute é uma operação no <a href="journal.html">Operation Journal</a>. Desfaça-a ali, com a função de desfazer do próprio recurso ou com <code>CBProJournalSubsystem.undo</code>. Essas operações não estão no histórico de desfazer do editor: <kbd>Ctrl</kbd>+<kbd>Z</kbd> só oferece o desfazer da última quando o editor não tem mais nada para desfazer (<a href="journal.html#ctrl-z">Ctrl+Z</a>).</li>
+  <li><strong>Caminhos:</strong> os assets são caminhos de objeto (<code>/Game/Props/SM_Chair.SM_Chair</code>), os pacotes são nomes de pacote (<code>/Game/Props/SM_Chair</code>) e as pastas são caminhos internos (<code>/Game/Props</code>).</li>
+  <li><strong>Resultados:</strong> uma função que retorna verdadeiro ou falso e preenche um resultado (<code>get_folder_info</code>, <code>get_favorite_info</code>) retorna o resultado em Python, ou <code>None</code>. Uma função cujo sucesso tem um motivo retorna uma tupla: <code>written, error = ...</code>.</li>
+  <li><strong>Recursos desativados:</strong> relatórios, planos e listagens em geral continuam respondendo. As funções execute se recusam. Ative um recurso em <a href="general.html">Ativação de recursos</a> ou com <code>set_feature_enabled</code>.</li>
+  <li>Cada chamada lê o projeto de novo: guarde um resultado em uma variável em vez de chamar de novo. Algumas chamadas bloqueiam o editor até terminar (isso está indicado abaixo).</li>
+</ul>
+
+<h2 id="core">Core: ativação de recursos, fontes, relatórios</h2>
+<p>Subsistema <code>unreal.CBProCoreSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Core</span></span>) e a biblioteca de funções <code>unreal.CBProFindingsLibrary</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Findings</span></span>). Consulte <a href="general.html">Ativação de recursos, selos e diagnóstico</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_features()</code></td><td>Todos os recursos Pro com <code>id</code>, <code>display_name</code>, <code>enabled</code>, <code>active</code> e <code>inactive_reason</code>.</td></tr>
+    <tr><td><code>is_feature_enabled(feature_id)</code></td><td>Se o recurso está ativado para você.</td></tr>
+    <tr><td><code>set_feature_enabled(feature_id, enabled)</code></td><td>Ativa ou desativa o recurso e salva a escolha. Alguns recursos aplicam isso na próxima inicialização do editor. <code>False</code> para um id desconhecido.</td></tr>
+    <tr><td><code>get_diagnostics_report()</code></td><td>O texto que <span class="ui">Copy Diagnostics</span> copia.</td></tr>
+    <tr><td><code>get_asset_sources()</code></td><td>As fontes de assets que você pode usar agora (coleções, tags, grupos de Favorites...) com o <code>id</code> e os parâmetros delas.</td></tr>
+    <tr><td><code>make_items_asset_source(assets, folders, recursive=True)</code></td><td>Uma fonte de assets com esses assets e pastas, para o Asset Zoo e funções semelhantes.</td></tr>
+    <tr><td><code>resolve_asset_source(spec, options)</code></td><td>Os assets da fonte no momento, sem carregá-los. <code>status</code> é <code>NOT_READY</code> enquanto o editor ainda está descobrindo assets.</td></tr>
+    <tr><td><code>get_named_asset_sources(source_id)</code></td><td>Fontes prontas por nome, como cada coleção ou cada grupo de Favorites.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.export_report(report, file_path, format, fail_on)</code></td><td>Grava um relatório de ocorrências como JSON, JUnit XML ou CSV. Retorna <code>(written, error)</code>. Um caminho relativo começa na pasta do projeto.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.count_findings(report)</code></td><td><code>errors</code>, <code>warnings</code>, <code>infos</code>.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.to_json / to_junit / to_csv</code></td><td>O relatório como texto.</td></tr>
+  </tbody>
+</table></div>
+<p>Ids dos recursos: <code>SafeMove</code>, <code>Tags</code>, <code>Unused</code>, <code>Index</code>, <code>Redirects</code>, <code>Favorites</code>, <code>Validator</code>, <code>AssetZoo</code>, <code>Journal</code>, <code>Workspaces</code>, <code>DragSelection</code>, <code>Deps</code>, <code>SmartSearch</code>, <code>FuzzySearch</code>, <code>Preview</code>, <code>Palette</code>.</p>
+<pre><code class="lang-python">import unreal
+
+core = unreal.get_editor_subsystem(unreal.CBProCoreSubsystem)
+for feature in core.get_features():
+    print(feature.id, feature.display_name, "on" if feature.enabled else "off")
+
+if not core.set_feature_enabled("Tags", False):
+    unreal.log_warning("No feature with id Tags in this build")
+</code></pre>
+
+<h2 id="safe_move">Safe Move &amp; Rename</h2>
+<p>Subsistema <code>unreal.CBProSafeMoveSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>). Consulte <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>make_move_request(assets, folders, destination_folder)</code></td><td>Uma solicitação que move assets e pastas para uma pasta, com as suas opções padrão.</td></tr>
+    <tr><td><code>make_rename_asset_request(asset, new_name)</code></td><td>Uma solicitação que renomeia um asset na pasta dele.</td></tr>
+    <tr><td><code>make_rename_folder_request(folder, new_name)</code></td><td>Uma solicitação que renomeia uma pasta.</td></tr>
+    <tr><td><code>plan_move(request)</code></td><td>O que se move, quem o referencia, pacotes não salvos (<code>dirty_packages</code>), <code>blockers</code>, <code>warnings</code>. Não altera nada.</td></tr>
+    <tr><td><code>execute_move(plan)</code></td><td>Move, verifica, corrige referências e reverte em caso de falha. O resultado tem <code>outcome</code>, <code>summary</code>, <code>operation_id</code>.</td></tr>
+    <tr><td><code>format_plan_as_markdown(plan)</code>, <code>format_result_as_markdown(result)</code></td><td>O plano ou o resultado como texto Markdown.</td></tr>
+    <tr><td><code>can_undo_move(operation_id)</code>, <code>undo_move(operation_id)</code></td><td>Se a movimentação pode ser desfeita agora (<code>success</code>, <code>reason</code>) e o próprio desfazer.</td></tr>
+    <tr><td><code>find_recent_moves(max_count=5)</code>, <code>undo_last_move()</code></td><td>As movimentações mais recentes ainda não desfeitas e o desfazer da mais recente.</td></tr>
+  </tbody>
+</table></div>
+<p>Os pacotes com alterações não salvas precisam de uma escolha: defina <code>request.dirty_package_choices</code> como <code>SAVE</code> ou <code>SKIP</code> por pacote e planeje de novo.</p>
+<pre><code class="lang-python">import unreal
+
+sm = unreal.get_editor_subsystem(unreal.CBProSafeMoveSubsystem)
+request = sm.make_move_request(
+    [unreal.SoftObjectPath("/Game/Props/SM_Chair.SM_Chair")], ["/Game/Props/Rocks"], "/Game/Env")
+plan = sm.plan_move(request)
+if plan.dirty_packages:
+    request.dirty_package_choices = {str(d.package): unreal.CBProDirtyPackageChoice.SAVE for d in plan.dirty_packages}
+    plan = sm.plan_move(request)
+if plan.can_execute:
+    result = sm.execute_move(plan)
+    unreal.log("{}: {}".format(result.outcome.name, result.summary))
+else:
+    for blocker in plan.blockers:
+        unreal.log_warning(str(blocker.message))
+</code></pre>
+
+<h2 id="tags">Tag Manager</h2>
+<p>Subsistema <code>unreal.CBProTagsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>). Consulte <a href="tags.html">Tag Manager</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_tag_database_ready()</code></td><td>Verdadeiro quando o recurso está ativado e os arquivos de tags estão carregados.</td></tr>
+    <tr><td><code>get_tags(asset)</code></td><td>As tags do asset, ordenadas.</td></tr>
+    <tr><td><code>find_assets_by_tag(query)</code></td><td>Os assets que correspondem a uma consulta na sintaxe de pesquisa, por exemplo <code>"Biome.* AND NOT Status.WIP"</code>.</td></tr>
+    <tr><td><code>add_tags(assets, tags, personal=False)</code>, <code>remove_tags(assets, tags)</code>, <code>set_tags(...)</code></td><td>Altera tags como uma única operação. <code>personal=True</code>: só para você.</td></tr>
+    <tr><td><code>add_suggestions(assets, tags, source, confidence=-1)</code></td><td>Sugere tags para revisão no Tag Manager.</td></tr>
+    <tr><td><code>plan_rename_tag</code>, <code>plan_merge_tag</code>, <code>plan_delete_tag</code> e depois <code>execute_tag_plan(plan)</code></td><td>Renomeia, mescla ou exclui uma tag e as tags abaixo dela, em todos os assets.</td></tr>
+    <tr><td><code>export_tags_to_csv(assets, file_path)</code>, <code>plan_csv_import(file_path, mode)</code>, <code>execute_csv_import(plan)</code></td><td>Ida e volta em CSV por uma planilha.</td></tr>
+    <tr><td><code>get_invalid_tag_reason(tag)</code></td><td>Por que um texto de tag não é válido; vazio quando é.</td></tr>
+    <tr><td><code>undo_tag_operation(operation_id)</code></td><td>Desfaz uma operação de tags.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+tags = unreal.get_editor_subsystem(unreal.CBProTagsSubsystem)
+selected = [d.to_soft_object_path() for d in unreal.EditorUtilityLibrary.get_selected_asset_data()]
+result = tags.add_tags(selected, ["Biome.Desert", "Status.WIP"])
+if result.success:
+    unreal.log("Tagged {} assets".format(result.num_assets_changed))
+else:
+    unreal.log_error(str(result.error))
+
+for path in tags.find_assets_by_tag("Biome.* AND NOT Status.WIP"):
+    print(path.export_text())
+</code></pre>
+
+<h2 id="unused_assets">Unused Assets e quarentena</h2>
+<p>Subsistema <code>unreal.CBProUnusedSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused</span></span>). Consulte <a href="unused_assets.html">Unused Assets e quarentena</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>analyze_unused_assets(options)</code></td><td>Executa uma análise e retorna os candidatos com confiança, motivo e tamanho, mais um <code>report</code> de ocorrências. Bloqueia o editor até terminar.</td></tr>
+    <tr><td><code>get_usage(asset, scan_if_needed)</code></td><td>Por que um asset é usado ou não: as etapas a partir da raiz de cook dele.</td></tr>
+    <tr><td><code>plan_quarantine_of_candidates(candidates)</code>, <code>plan_quarantine(assets)</code> e depois <code>execute_quarantine(plan)</code></td><td>Move assets para a pasta de quarentena com o Safe Move.</td></tr>
+    <tr><td><code>get_quarantined_assets()</code></td><td>Todos os assets em quarentena com o registro deles.</td></tr>
+    <tr><td><code>plan_restore(assets)</code>, <code>execute_restore(plan)</code></td><td>Move os assets em quarentena de volta.</td></tr>
+    <tr><td><code>plan_purge(assets, only_due)</code>, <code>execute_purge(plan)</code></td><td>Exclui assets em quarentena depois de fazer backup deles. Examine o plano antes de passá-lo.</td></tr>
+    <tr><td><code>plan_exclude_quarantine_from_cook()</code>, <code>execute_exclude_quarantine_from_cook(plan)</code></td><td>Adiciona as pastas de quarentena a Directories To Never Cook.</td></tr>
+    <tr><td><code>treat_as_used(assets)</code></td><td>Adiciona assets à lista Always Used. Retorna <code>(succeeded, message, operation_id)</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+unused = unreal.get_editor_subsystem(unreal.CBProUnusedSubsystem)
+options = unreal.CBProUnusedScanOptions()
+options.folders = ["/Game/Props"]
+result = unused.analyze_unused_assets(options)
+high = [c for c in result.candidates if c.confidence == unreal.CBProUnusedConfidence.HIGH]
+for candidate in high:
+    print(candidate.package_name, candidate.disk_size, candidate.reason)
+
+plan = unused.plan_quarantine_of_candidates(high)
+if plan.can_execute:
+    print(unused.execute_quarantine(plan).message)
+</code></pre>
+
+<h2 id="project_index">Project Index</h2>
+<p>Subsistema <code>unreal.CBProIndexSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Index</span></span>). Consulte <a href="project_index.html">Project Index</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_index_status()</code>, <code>is_index_up_to_date()</code></td><td>O estado do índice (<code>state_text</code>, progresso) e se ele está completo.</td></tr>
+    <tr><td><code>wait_for_index(timeout_seconds=0.0)</code></td><td>Atualiza o índice e retorna quando ele está atualizado. Bloqueia o editor; <code>0</code> significa sem limite.</td></tr>
+    <tr><td><code>refresh_index(full_rescan=False)</code></td><td>Verifica de novo todos os pacotes, ou recria do zero, em segundo plano.</td></tr>
+    <tr><td><code>get_asset_info(asset)</code>, <code>get_package_info(package_name)</code>, <code>get_folder_info(folder_path)</code></td><td>Tamanhos e contagens de referências; <code>None</code> quando desconhecidos.</td></tr>
+    <tr><td><code>get_packages_in_folder(folder_path, recursive, sort_by, max_results)</code></td><td>Os pacotes de uma pasta, ordenados (os maiores primeiro).</td></tr>
+    <tr><td><code>get_hard_referencers</code>, <code>get_soft_referencers</code>, <code>get_hard_dependencies</code>, <code>get_soft_dependencies</code></td><td>As referências diretas de um pacote.</td></tr>
+    <tr><td><code>get_string_references(package_name)</code>, <code>get_missing_string_references()</code></td><td>As linhas de configuração e de código-fonte que citam um pacote, ou que citam um que não existe.</td></tr>
+    <tr><td><code>get_transitive_hard_size(package_names)</code></td><td>O tamanho total com tudo o que é referenciado de forma hard, cada pacote uma vez.</td></tr>
+    <tr><td><code>write_index_report(file_path, folder_path)</code></td><td>Grava o relatório JSON de <code>-run=CBProIndex</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+index = unreal.get_editor_subsystem(unreal.CBProIndexSubsystem)
+if not index.wait_for_index(300.0):
+    unreal.log_warning(index.get_index_status().state_text)
+
+for info in index.get_packages_in_folder("/Game/Environment", True, unreal.CBProIndexSortBy.DISK_SIZE, 20):
+    print(info.package_name, info.disk_size, info.transitive_hard_size, info.num_hard_referencers)
+</code></pre>
+
+<h2 id="redirectors">Redirector Dashboard</h2>
+<p>Subsistema <code>unreal.CBProRedirectsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span>). Consulte <a href="redirectors.html">Redirector Dashboard</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>find_redirectors(query)</code></td><td>Todos os redirecionadores das pastas da consulta, com estado, destino final e referenciadores. <code>query.folders</code> vazio: todo o conteúdo do projeto.</td></tr>
+    <tr><td><code>get_report(query)</code></td><td>A mesma varredura como um relatório de ocorrências para <code>export_report</code>.</td></tr>
+    <tr><td><code>make_fix_request(redirector_packages, folders, orphans)</code></td><td>Uma solicitação de correção. <code>orphans</code>: <code>KEEP</code>, <code>CHAIN_LINKS</code> ou <code>ALL</code>.</td></tr>
+    <tr><td><code>plan_fix(request)</code>, <code>execute_fix(plan)</code></td><td>Salva de novo os referenciadores e depois exclui os redirecionadores.</td></tr>
+    <tr><td><code>format_plan_as_markdown(plan)</code>, <code>format_result_as_markdown(result)</code></td><td>O plano ou o resultado como texto Markdown.</td></tr>
+    <tr><td><code>can_undo_fix(operation_id)</code>, <code>undo_fix(operation_id)</code></td><td>Restaura os redirecionadores excluídos.</td></tr>
+    <tr><td><code>make_move_back_request(redirector_package)</code></td><td>Move Back Here como uma solicitação do Safe Move. Retorna <code>(can_move_back, request, reason)</code>.</td></tr>
+    <tr><td><code>open_dashboard(folder)</code></td><td>Abre o painel. Passe <code>""</code> para todo o conteúdo do projeto, não <code>None</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+rd = unreal.get_editor_subsystem(unreal.CBProRedirectsSubsystem)
+request = rd.make_fix_request([], ["/Game/Props"], unreal.CBProRedirectOrphans.CHAIN_LINKS)
+plan = rd.plan_fix(request)
+print(rd.format_plan_as_markdown(plan))
+if plan.can_execute:
+    result = rd.execute_fix(plan)
+    print(result.outcome, result.summary)
+else:
+    print(plan.blockers)
+</code></pre>
+
+<h2 id="favorites">Asset Favorites</h2>
+<p>Subsistema <code>unreal.CBProFavoritesSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>). Consulte <a href="favorites.html">Asset Favorites</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_favorite(asset)</code>, <code>get_favorites(include_team=False)</code></td><td>As suas estrelas, com estado e grupos.</td></tr>
+    <tr><td><code>add_favorites(assets)</code>, <code>remove_favorites(assets)</code>, <code>toggle_favorites(assets)</code></td><td>Marca ou desmarca assets com estrela.</td></tr>
+    <tr><td><code>get_groups(include_team=True)</code>, <code>get_group_assets(group)</code></td><td>Os seus grupos e os grupos de equipe; os membros de um grupo mais os assets das pastas dele.</td></tr>
+    <tr><td><code>create_group(name, has_color, color)</code></td><td>Cria um grupo seu. O <code>group</code> do resultado é o id dele.</td></tr>
+    <tr><td><code>add_to_group(group, assets)</code>, <code>add_folders_to_group(group, folders)</code></td><td>Coloca assets ou pastas em um grupo.</td></tr>
+    <tr><td><code>share_group(group)</code></td><td>Copia o seu grupo para um arquivo de grupo de equipe (com check-out ou marcado para adição).</td></tr>
+    <tr><td><code>clean_up_missing_favorites(dry_run=True)</code></td><td>Lista, ou remove, os favoritos que não existem mais.</td></tr>
+    <tr><td><code>get_creatable_asset_types()</code>, <code>set_create_menu_favorites(factories)</code></td><td>Os tipos de asset favoritos do menu <span class="ui">Add</span> do Navegador de Conteúdo.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+fav = unreal.get_editor_subsystem(unreal.CBProFavoritesSubsystem)
+selected = [d.to_soft_object_path() for d in unreal.EditorUtilityLibrary.get_selected_asset_data()]
+made = fav.create_group("Hero_Props", True, unreal.LinearColor(0.2, 0.6, 1.0, 1.0))
+if made.success:
+    fav.add_to_group(made.group, selected)
+    shared = fav.share_group(made.group)
+    unreal.log(str(shared.written_files) if shared.success else str(shared.error))
+</code></pre>
+
+<h2 id="validator">Naming &amp; Structure Validator</h2>
+<p>Subsistema <code>unreal.CBProValidatorSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>). Consulte <a href="validator.html">Naming &amp; Structure Validator</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate_folders(folders)</code>, <code>validate_assets(assets)</code></td><td>O relatório de nomenclatura. Uma lista de pastas vazia verifica as Included Folders do projeto.</td></tr>
+    <tr><td><code>get_expected_name(asset)</code></td><td>O nome esperado, as regras violadas e se uma renomeação as corrige (<code>fixable</code>).</td></tr>
+    <tr><td><code>measure_path_length(package_name, is_map=False)</code></td><td>O comprimento do caminho como a Fab conta. <code>/Game/Props/SM_Chair</code> dá 29.</td></tr>
+    <tr><td><code>plan_fix_all(assets, options)</code>, <code>plan_fix_all_with_folders(assets, folders, options)</code></td><td>Planeja a renomeação de assets (e pastas) para os nomes esperados.</td></tr>
+    <tr><td><code>execute_fix_all(plan)</code></td><td>Renomeia pelo Safe Move &amp; Rename, com as referências corrigidas.</td></tr>
+    <tr><td><code>rename_imported_assets(assets)</code>, <code>is_rename_on_import_pending()</code></td><td>Rename on Import sob demanda; se ele ainda espera por uma importação.</td></tr>
+    <tr><td><code>get_active_rule_set()</code></td><td>As regras em vigor.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+validator = unreal.get_editor_subsystem(unreal.CBProValidatorSubsystem)
+report = validator.validate_folders(["/Game/Props"])
+for finding in report.findings:
+    print(finding.severity.name, finding.rule_id, finding.item.path, finding.message)
+
+written, error = unreal.CBProFindingsLibrary.export_report(
+    report, "Saved/Reports/Naming.xml", unreal.CBProFindingsFormat.JUNIT, unreal.CBProFindingsFailOn.WARNING)
+if not written:
+    unreal.log_error(error)
+</code></pre>
+
+<h2 id="asset_zoo">Asset Zoo</h2>
+<p>Subsistema <code>unreal.CBProAssetZooSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">AssetZoo</span></span>). Consulte <a href="asset_zoo.html">Asset Zoo</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>make_asset_zoo_request(assets, folders)</code></td><td>Uma solicitação para esses assets e pastas, com as suas opções padrão.</td></tr>
+    <tr><td><code>get_default_asset_zoo_options()</code></td><td>As suas opções padrão.</td></tr>
+    <tr><td><code>plan_asset_zoo(request)</code></td><td>Como cada asset seria mostrado, o caminho do nível e os <code>blockers</code>. Não carrega nada.</td></tr>
+    <tr><td><code>execute_asset_zoo(plan, save_dirty_levels)</code></td><td>Cria e salva o nível e o abre. Recusa quando o nível aberto tem alterações não salvas, a menos que <code>save_dirty_levels</code>.</td></tr>
+    <tr><td><code>get_asset_zoo_info(level)</code></td><td>Como um nível de Zoo carregado foi criado.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+zoo = unreal.get_editor_subsystem(unreal.CBProAssetZooSubsystem)
+request = zoo.make_asset_zoo_request([], ["/Game/Environment/Rocks"])
+request.options.grouping = unreal.CBProZooGrouping.FOLDER
+request.options.level_name = "L_Zoo_Rocks"
+plan = zoo.plan_asset_zoo(request)
+if plan.can_execute:
+    result = zoo.execute_asset_zoo(plan, False)
+    unreal.log("{} ({} placed)".format(result.message, result.num_placed))
+else:
+    for blocker in plan.blockers:
+        unreal.log_warning(str(blocker))
+</code></pre>
+
+<h2 id="journal">Operation Journal</h2>
+<p>Subsistema <code>unreal.CBProJournalSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Journal</span></span>). Consulte <a href="journal.html">Operation Journal e desfazer</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_operations(max_count=200, include_parts=False)</code></td><td>As operações, das mais novas para as mais antigas.</td></tr>
+    <tr><td><code>get_operation(operation_id)</code></td><td>Uma operação com os itens dela; <code>None</code> quando o diário não a guarda mais.</td></tr>
+    <tr><td><code>can_undo(operation_id)</code>, <code>undo(operation_id)</code></td><td>Se ela pode ser desfeita agora (<code>can</code>, <code>reason</code>) e o desfazer.</td></tr>
+    <tr><td><code>can_redo(operation_id)</code>, <code>redo(operation_id)</code></td><td>Faz de novo uma operação desfeita, como uma nova operação (<code>new_operation_id</code>).</td></tr>
+    <tr><td><code>export_json(operation_ids, file_path)</code></td><td>Grava operações como JSON em um caminho absoluto. Uma lista vazia grava todas.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+journal = unreal.get_editor_subsystem(unreal.CBProJournalSubsystem)
+for entry in journal.get_operations(10):
+    check = journal.can_undo(entry.operation_id)
+    print(entry.label, entry.user, entry.status, "can undo" if check.can else check.reason)
+
+operations = journal.get_operations(1)
+if operations:
+    result = journal.undo(operations[0].operation_id)
+    print(result.outcome, result.message)
+</code></pre>
+
+<h2 id="tabs">Content Browser Tabs</h2>
+<p>Subsistema <code>unreal.CBProWorkspacesSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Workspaces</span></span>). Consulte <a href="tabs.html">Content Browser Tabs</a>. A maioria das funções precisa do painel de abas aberto.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>open_tabs_window()</code></td><td>Abre o painel de abas.</td></tr>
+    <tr><td><code>open_folder_in_new_tab(folder_path, activate=True)</code></td><td>Abre uma pasta em uma nova aba. Retorna o id dela; vazio quando a pasta não existe.</td></tr>
+    <tr><td><code>open_collection_in_new_tab(collection_name, container_name, activate=True)</code></td><td>Abre uma coleção em uma nova aba. Contêiner <code>""</code>: as coleções do projeto.</td></tr>
+    <tr><td><code>get_tabs()</code></td><td>Todas as abas, com <code>id</code>, <code>label</code>, <code>folder_path</code>, <code>active</code>, <code>awake</code>, <code>pinned</code>.</td></tr>
+    <tr><td><code>activate_tab</code>, <code>close_tab</code>, <code>move_tab</code>, <code>sleep_tab</code>, <code>set_tab_pinned</code>, <code>rename_tab</code></td><td>Atuam em uma aba pelo id.</td></tr>
+    <tr><td><code>get_drawer_tabs()</code>, <code>add_drawer_tab(folder_path)</code>, <code>remove_drawer_tab(tab_id)</code></td><td>As abas de local da Gaveta de Conteúdo (no máximo 20).</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+tabs = unreal.get_editor_subsystem(unreal.CBProWorkspacesSubsystem)
+for index, folder in enumerate(["/Game/Props", "/Game/Maps", "/Game/Characters"]):
+    tabs.open_folder_in_new_tab(folder, index == 0)
+
+tab_id = tabs.open_collection_in_new_tab("Props", "", True)
+if tab_id:
+    tabs.set_tab_pinned(tab_id, True)
+    tabs.rename_tab(tab_id, "Props (review)")
+</code></pre>
+
+<h2 id="dependencies">Inline Dependency Insights</h2>
+<p>Subsistema <code>unreal.CBProDepsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>). Consulte <a href="dependencies.html">Inline Dependency Insights</a>. Os números vêm do Project Index: espere por ele antes.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_asset_insight(asset)</code></td><td>Contagens de referenciadores e de dependências, tamanhos, se é um Blueprint pesado, as maiores cadeias dele. <code>trusted</code> é falso, com um <code>reason</code>, enquanto o índice não está pronto.</td></tr>
+    <tr><td><code>get_references(asset, referencers)</code></td><td>Os referenciadores (<code>True</code>) ou as dependências, como o painel Dependencies os lista.</td></tr>
+    <tr><td><code>find_heavy_blueprints(folder, recursive=True)</code></td><td>Os Blueprints pesados de uma pasta, os maiores primeiro.</td></tr>
+    <tr><td><code>get_soft_reference_suggestions(asset, max_count=8)</code></td><td>As referências hard que vale a pena tornar soft, com os bytes que cada uma economizaria.</td></tr>
+    <tr><td><code>open_panel(asset)</code></td><td>Abre o painel Dependencies no asset.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+index = unreal.get_editor_subsystem(unreal.CBProIndexSubsystem)
+deps = unreal.get_editor_subsystem(unreal.CBProDepsSubsystem)
+if not index.wait_for_index(300.0):
+    raise RuntimeError("The Project Index is not up to date")
+
+for bp in deps.find_heavy_blueprints("/Game", True):
+    unreal.log_warning("{} pulls {:.1f} MiB".format(bp.package_name, bp.transitive_hard_size / 1048576.0))
+    for chain in bp.chains:
+        print("    ", " -> ".join(str(p) for p in chain.packages), chain.size)
+</code></pre>
+
+<h2 id="smart_search">Smart Search e Smart Folders</h2>
+<p>Subsistema <code>unreal.CBProSmartSearchSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span>). Consulte <a href="smart_search.html">Smart Search e Smart Folders</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate_query(query)</code></td><td>Se um texto de pesquisa é válido (<code>valid</code>, <code>error</code>).</td></tr>
+    <tr><td><code>run_query(query, options)</code></td><td>Executa uma pesquisa agora; <code>assets</code> ordenados por caminho. <code>options.paths</code> vazio: todas as raízes.</td></tr>
+    <tr><td><code>get_search_keys()</code></td><td>As chaves de pesquisa Pro com a ajuda delas.</td></tr>
+    <tr><td><code>get_smart_folders()</code>, <code>run_smart_folder(name, options)</code></td><td>As suas Smart Folders e a pesquisa de uma delas executada agora.</td></tr>
+    <tr><td><code>create_smart_folder(name, query)</code>, <code>set_smart_folder_query</code>, <code>rename_smart_folder</code>, <code>delete_smart_folder</code></td><td>Gerenciam as Smart Folders.</td></tr>
+    <tr><td><code>apply_to_content_browser(query)</code></td><td>Define o texto de pesquisa do Navegador de Conteúdo.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+smart = unreal.get_editor_subsystem(unreal.CBProSmartSearchSubsystem)
+options = unreal.CBProSmartQueryOptions()
+options.paths = ["/Game"]
+result = smart.run_query("Type=StaticMesh AND refs=0 AND disksize&gt;'5MB'", options)
+for asset in result.assets:
+    print(asset)
+
+query = "Type=Texture2D AND NOT (TextureGroup=UI)"
+if smart.validate_query(query).valid:
+    print(smart.create_smart_folder("WorldTextures", query).message)
+</code></pre>
+
+<h2 id="fuzzy_search">Fuzzy Search</h2>
+<p>Subsistema <code>unreal.CBProNavigationSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>). Consulte <a href="fuzzy_search.html">Fuzzy Search</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>score_name(query, name)</code></td><td>O quanto um nome corresponde (<code>score</code>, <code>kind</code>); pontuação 0 é nenhuma correspondência.</td></tr>
+    <tr><td><code>rank_names(query, names, max_results=0)</code></td><td>A sua própria lista de nomes, da melhor correspondência para a pior.</td></tr>
+    <tr><td><code>find_best_matches(query, max_results=8)</code></td><td>Os nomes de assets do projeto que melhor correspondem, como <span class="ui">Best Matches</span> os lista.</td></tr>
+    <tr><td><code>is_name_index_ready()</code>, <code>get_num_indexed_names()</code></td><td>Se o índice de nomes está pronto e o tamanho dele.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+nav = unreal.get_editor_subsystem(unreal.CBProNavigationSubsystem)
+match = nav.score_name("smpc", "SM_Prop_Chest")
+print(match.kind, match.score)
+
+for m in nav.rank_names("lstrt", ["L_Zoo_Folder", "L_Start", "SM_Prop_Chair"], 3):
+    print(m.index, m.name, m.kind)
+
+if nav.is_name_index_ready():
+    for m in nav.find_best_matches("chset", 5):
+        print(m.name, m.num_assets)
+</code></pre>
+
+<h2 id="rich_hover">Rich Hover e Quick Look</h2>
+<p>Subsistema <code>unreal.CBProPreviewSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>). Consulte <a href="rich_hover.html">Rich Hover e Quick Look</a>. Essas funções recebem dados de asset (<code>unreal.AssetData</code>), não caminhos.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_asset_summary(asset)</code></td><td>O que o cartão de hover mostra: tipo, estatísticas, tamanho no disco. Não carrega nada.</td></tr>
+    <tr><td><code>get_asset_properties(asset)</code></td><td>Todas as tags do Asset Registry, formatadas como <span class="ui">All Properties</span> as mostra.</td></tr>
+    <tr><td><code>set_auto_load_suspended(reason, suspended)</code></td><td>Impede que as pré-visualizações carreguem ao passar o cursor enquanto a sua ferramenta é executada.</td></tr>
+    <tr><td><code>open_quick_look(asset)</code>, <code>close_quick_look()</code>, <code>is_quick_look_open()</code></td><td>A janela do Quick Look.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+preview = unreal.get_editor_subsystem(unreal.CBProPreviewSubsystem)
+registry = unreal.AssetRegistryHelpers.get_asset_registry()
+for asset in registry.get_assets_by_path("/Game/Props", recursive=True):
+    summary = preview.get_asset_summary(asset)
+    if summary.kind == unreal.CBProPreviewKind.STATIC_MESH:
+        triangles = next((s.value for s in summary.stats if s.id == "Triangles"), None)
+        print(summary.asset, triangles, summary.disk_size_bytes)
+</code></pre>
+
+<h2 id="actor_palette">Actor Palette</h2>
+<p>Subsistema <code>unreal.CBProPaletteSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Palette</span></span>). Consulte <a href="actor_palette.html">Actor Palette</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Função</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>open_palette_tab(level)</code></td><td>Abre uma aba de paleta em um nível. O <code>tab_id</code> do resultado é inválido em caso de falha.</td></tr>
+    <tr><td><code>get_palette_tabs()</code>, <code>set_tab_level(tab_id, level)</code>, <code>close_palette_tab(tab_id)</code></td><td>Gerenciam as abas de paleta.</td></tr>
+    <tr><td><code>get_palette_actors(tab_id)</code></td><td>Os atores que uma aba lista (carrega o nível dela quando necessário).</td></tr>
+    <tr><td><code>place_from_palette(tab_id, actor_names, location)</code></td><td>Posiciona cópias completas no nível em edição, como uma única etapa de desfazer.</td></tr>
+    <tr><td><code>place_from_palette_with_options(tab_id, actor_names, location, options)</code></td><td>O mesmo, com disposição, snap de grade e giros aleatórios.</td></tr>
+    <tr><td><code>get_palette_bookmarks(tab_id)</code>, <code>jump_to_palette_bookmark(tab_id, number)</code></td><td>Os marcadores do nível e um salto da câmera da aba.</td></tr>
+  </tbody>
+</table></div>
+<p>Posicionar atores é uma etapa comum de desfazer do editor (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span>).</p>
+<pre><code class="lang-python">import unreal
+
+palette = unreal.get_editor_subsystem(unreal.CBProPaletteSubsystem)
+tab = palette.open_palette_tab(unreal.SoftObjectPath("/Game/Maps/L_Props.L_Props"))
+if unreal.GuidLibrary.is_valid_guid(tab.tab_id):
+    actors = palette.get_palette_actors(tab.tab_id)
+    for actor in actors:
+        print(actor.label, actor.class_, actor.main_asset)
+    if actors:
+        result = palette.place_from_palette(tab.tab_id, [actors[0].actor_name], unreal.Vector(0, 0, 0))
+        print("placed" if result.success else result.error)
+</code></pre>
+
+<h2 id="commandlets">Commandlets para máquinas de build</h2>
+<p>Quatro commandlets são executados sem a interface do editor. Execute-os com <code>UnrealEditor-Cmd.exe</code>:</p>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProValidate -Report=Reports/Naming.xml -unattended -nosplash</code></pre>
+<p><code>CBProRedirects</code>, <code>CBProUnused</code> e <code>CBProValidate</code> mostram o modo de uso com <code>-help</code>. Opções desconhecidas são ignoradas, então confira a grafia.</p>
+
+<h3 id="report-args">Argumentos de relatório compartilhados e códigos de saída</h3>
+<p><code>CBProRedirects</code>, <code>CBProUnused</code> e <code>CBProValidate</code> compartilham estes:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Argumento</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Report=&lt;file&gt;[+&lt;file&gt;...]</code></td><td>Arquivos a gravar. A extensão define o formato: <code>.json</code>, <code>.xml</code> (JUnit) ou <code>.csv</code>. Separe vários com <code>+</code>. Um caminho relativo começa na pasta em que o processo foi iniciado.</td></tr>
+    <tr><td><code>-FailOn=Error|Warning|Info|Never</code></td><td>A gravidade mais baixa que faz a execução falhar. O padrão varia por commandlet.</td></tr>
+  </tbody>
+</table></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Código de saída</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>A execução terminou; nenhuma ocorrência no nível de <code>-FailOn</code> ou acima.</td></tr>
+    <tr><td>1</td><td>A execução falhou, foi recusada ou está incompleta: argumentos inválidos, uma varredura incompleta, um relatório que não pôde ser gravado, uma correção que falhou. Prevalece sobre o 2.</td></tr>
+    <tr><td>2</td><td>Ocorrências no nível de <code>-FailOn</code> ou acima.</td></tr>
+  </tbody>
+</table></div>
+<p>O arquivo JUnit funciona com as visualizações de testes de CI habituais (Jenkins, GitLab, Azure DevOps, GitHub Actions, TeamCity). Ele sempre contém um caso de teste da execução, então nunca fica vazio. Verifique também se o arquivo de relatório existe: um argumento inválido (código de saída 1, com o motivo no log) ou uma falha da engine antes de o commandlet começar não grava nenhum.</p>
+
+<h3 id="cmd-redirects">-run=CBProRedirects</h3>
+<p>Relata os redirecionadores e, com <code>-Fix</code>, os corrige como o Redirector Dashboard faz. Padrão <code>-FailOn=Error</code>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Argumento</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=/Game/A+/Game/B</code></td><td>Pastas a relatar e corrigir, com subpastas. Padrão: todo o conteúdo do projeto.</td></tr>
+    <tr><td><code>-ExcludePaths=/Game/X</code></td><td>Pastas a deixar de fora, além das Excluded Folders do projeto.</td></tr>
+    <tr><td><code>-Fix</code></td><td>Salva de novo os referenciadores e exclui os redirecionadores que ficam sem referências. Sem caixas de diálogo. O relatório então lista o que sobrou.</td></tr>
+    <tr><td><code>-DeleteOrphans</code></td><td>Com <code>-Fix</code>: também exclui os redirecionadores que nada referencia.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProRedirects -Report=Reports/Redirects.json+Reports/Redirects.xml -FailOn=Warning -unattended -nosplash</code></pre>
+
+<h3 id="cmd-unused">-run=CBProUnused</h3>
+<p>Relata os candidatos a assets não usados. Não altera nada e não tem <code>-Fix</code> (ele é recusado com o código de saída 1). Padrão <code>-FailOn=Warning</code>: os candidatos High são avisos, então fazem a execução falhar.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Argumento</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=</code>, <code>-ExcludePaths=</code></td><td>Pastas cujos candidatos são listados ou deixados de fora. A análise sempre considera o projeto inteiro.</td></tr>
+    <tr><td><code>-MinConfidence=High|Medium|Low</code></td><td>Lista só os candidatos com pelo menos essa confiança. Padrão <code>Low</code> (todos).</td></tr>
+    <tr><td><code>-NoDataTables</code></td><td>Ignora DataTables e StringTables. Mais rápido, mas então nada é High.</td></tr>
+    <tr><td><code>-NoPluginContent</code></td><td>Não lista o conteúdo dos plugins do projeto.</td></tr>
+    <tr><td><code>-IndexTimeout=&lt;seconds&gt;</code></td><td>Quanto tempo esperar pelo Project Index. Padrão 600; <code>0</code> significa sem limite. Sem um índice atualizado, o relatório é executado mesmo assim, e nada é High.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProUnused -Report=Reports/Unused.xml+Reports/Unused.json -IndexTimeout=1800 -unattended -nosplash</code></pre>
+
+<h3 id="cmd-validate">-run=CBProValidate</h3>
+<p>Verifica nomes de assets e pastas com as regras de nomenclatura do projeto e, com <code>-Fix</code>, os renomeia. Sem <code>-FailOn</code>, usa a configuração de projeto <span class="ui">Commandlet Fails On</span> (padrão Warning), então qualquer violação de nomenclatura faz a execução falhar.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Argumento</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=/Game/A+/Game/B</code></td><td>Pastas a verificar, com subpastas. Padrão: as Included Folders do projeto. Só as partes dentro das Included Folders são verificadas (as Excluded Folders, nunca); uma pasta em que nada é verificado é um erro de execução (código de saída 1).</td></tr>
+    <tr><td><code>-Preset=AllarStyle|FabReady|Project</code></td><td>As regras usadas na verificação. Padrão <code>Project</code> (a predefinição ou as regras personalizadas do projeto).</td></tr>
+    <tr><td><code>-Fix</code></td><td>Renomeia os assets que violam uma regra corrigível para os nomes esperados pelo Safe Move &amp; Rename, com as referências corrigidas, como uma única operação do diário. Exige o Validator e o Safe Move &amp; Rename ativados.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProValidate -Paths=/Game/Props -Report=Reports/Naming.xml -unattended -nosplash</code></pre>
+
+<h3 id="cmd-index">-run=CBProIndex</h3>
+<p>Cria ou atualiza o cache do Project Index em <code>Saved/ContentBrowserPro/Index/</code>, para que a próxima inicialização do editor não precise de uma varredura completa. Também pode gravar o relatório JSON. Não altera nenhum asset. Não tem ocorrências: código de saída 0 em caso de sucesso, 1 em caso de falha, nunca 2.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Argumento</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Full</code></td><td>Ignora o cache e varre tudo.</td></tr>
+    <tr><td><code>-Report=&lt;file.json&gt;</code></td><td>Grava o relatório JSON. Um caminho relativo começa na pasta do projeto.</td></tr>
+    <tr><td><code>-Folder=/Game/X</code></td><td>O escopo do relatório. Padrão: todo o conteúdo do projeto.</td></tr>
+    <tr><td><code>-NoPackages</code></td><td>Deixa a lista por pacote fora do relatório.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProIndex -Report=Saved/IndexReport.json -unattended -nosplash</code></pre>
+<div class="tip">Em uma máquina de build, execute <code>-run=CBProIndex</code> antes de <code>-run=CBProUnused</code>, ou mantenha <code>Saved/ContentBrowserPro/Index/</code> entre as execuções. A primeira criação do índice pode demorar.</div>
+
+<h3 id="cmd-fix">Executar uma correção</h3>
+<ul>
+  <li>Execute <code>-Fix</code> somente enquanto nenhum editor estiver com o projeto aberto. Os pacotes de um editor na memória sobrescreveriam a correção quando ele os salvasse.</li>
+  <li><code>-Fix</code> conecta o provedor de controle de revisão configurado para o usuário que o executa. Os arquivos com check-out feito por outras pessoas ou bloqueados por elas são mantidos, com o motivo no relatório.</li>
+  <li>Se o controle de revisão estiver ativado mas não puder ser alcançado, <code>-run=CBProRedirects -Fix</code> não altera nada e sai com 1; o relatório mostra os estados em cache.</li>
+  <li><code>-Fix</code> é recusado (código de saída 1) enquanto o recurso está desativado para esse usuário. O relatório ainda é gravado.</li>
+  <li>Revise e envie os arquivos alterados como em qualquer novo salvamento.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="general.html"><span>Anterior</span>Ativação e selos</a><a class="next" href="troubleshooting.html"><span>Próximo</span>Solução de problemas</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, um plugin do Unreal Editor da Double Cat Punch. Somente para o editor: nada dele é executado em um jogo empacotado ou em um servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="Nesta página">
+    <p>Nesta página</p>
+    <ul><li><a href="#basics">Noções básicas</a></li><li><a href="#core">Core: ativação de recursos, fontes, relatórios</a></li><li><a href="#safe_move">Safe Move &amp; Rename</a></li><li><a href="#tags">Tag Manager</a></li><li><a href="#unused_assets">Unused Assets e quarentena</a></li><li><a href="#project_index">Project Index</a></li><li><a href="#redirectors">Redirector Dashboard</a></li><li><a href="#favorites">Asset Favorites</a></li><li><a href="#validator">Naming &amp; Structure Validator</a></li><li><a href="#asset_zoo">Asset Zoo</a></li><li><a href="#journal">Operation Journal</a></li><li><a href="#tabs">Content Browser Tabs</a></li><li><a href="#dependencies">Inline Dependency Insights</a></li><li><a href="#smart_search">Smart Search e Smart Folders</a></li><li><a href="#fuzzy_search">Fuzzy Search</a></li><li><a href="#rich_hover">Rich Hover e Quick Look</a></li><li><a href="#actor_palette">Actor Palette</a></li><li><a href="#commandlets">Commandlets para máquinas de build</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pt_br.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Fechar"></script>
+</body>
+</html>

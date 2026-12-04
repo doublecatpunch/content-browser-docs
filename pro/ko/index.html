@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="콘텐츠 브라우저를 확장하는 언리얼 에디터 플러그인입니다. 외부 에셋 라이브러리를 탐색하고 프로젝트 콘텐츠를 안전하게 관리합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html" aria-current="page">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">콘텐츠 브라우저를 확장하는 언리얼 에디터 플러그인입니다. 외부 에셋 라이브러리를 탐색하고 프로젝트 콘텐츠를 안전하게 관리합니다.</p>
+      </header>
+      <p>Content Browser Pro는 언리얼 에디터의 콘텐츠 브라우저에 툴을 추가합니다. 첫 번째 기능인 External Libraries는 프로젝트 밖에 있는 에셋 폴더를 콘텐츠 브라우저에 표시하고, 요청할 때 해당 에셋을 프로젝트로 복사합니다. Pro 에디션에는 프로젝트 콘텐츠를 이동, 태그 지정, 검사, 정리하는 툴이 추가됩니다.</p>
+
+<h2 id="requirements">요구 사항</h2>
+<ul>
+  <li>언리얼 엔진 5.7, 5.8 또는 5.9.</li>
+  <li>Windows(Win64).</li>
+  <li>에디터 전용: 플러그인의 어떤 부분도 패키징된 게임이나 서버에서 실행되지 않습니다. 멀티플레이어나 런타임 용도로 만들어지지 않았습니다.</li>
+  <li>네트워크 액세스 없음: 플러그인은 네트워크 호출을 하지 않으며 데이터를 수집하지 않습니다. 이 문서는 플러그인에 포함되어 있습니다. <span class="ui">Documentation</span>은 플러그인 자체 폴더에서 이 문서를 에디터 탭이나 웹 브라우저로 엽니다.</li>
+</ul>
+
+<h2 id="install">설치</h2>
+<ol class="steps">
+  <li>Fab에서 사용 중인 엔진용 플러그인을 설치합니다. 런처가 엔진 플러그인으로 설치합니다.</li>
+  <li>프로젝트를 열고 <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>를 선택합니다. "Content Browser Pro"를 검색해 활성화합니다.</li>
+  <li>에디터를 재시작합니다.</li>
+  <li>이제 콘텐츠 브라우저 툴바에 <span class="ui">Content Browser Pro</span> 버튼이 생깁니다. 이 버튼의 메뉴에서 플러그인의 기능과 설정, 이 문서를 열 수 있습니다. 그 밖의 모든 위치는 <a href="menus.html">기능 위치</a>에 나와 있습니다.</li>
+</ol>
+
+<h2 id="quick_start">빠른 시작</h2>
+<ol class="steps">
+  <li>콘텐츠 브라우저 툴바에서 <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span>를 열고 언리얼 에셋이 들어 있는 폴더(다른 프로젝트, 다운로드한 팩, <code>.uasset</code> 파일 폴더)를 선택합니다.</li>
+  <li>콘텐츠 브라우저의 <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span> 아래에 폴더가 나타납니다. 프로젝트 콘텐츠처럼 탐색할 수 있습니다. 썸네일과 툴팁이 표시되고, 사운드는 임포트하지 않고 재생됩니다.</li>
+  <li>라이브러리 에셋을 우클릭하고 <span class="ui">Add to Project...</span>를 선택하거나, 프로젝트 폴더 또는 레벨 뷰포트로 드래그합니다. 임포트 대화 상자는 복사하기 전에 패키지와 그 종속성, 충돌을 나열합니다.</li>
+  <li data-edition="pro">프로젝트 에셋을 우클릭합니다. 메뉴의 <span class="ui">Content Browser Pro</span> 섹션에는 <span class="ui">Safe Move / Rename...</span>, <span class="ui">Assign Tags...</span>, <span class="ui">Add to Favorites</span>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>) 등이 있습니다.</li>
+  <li data-edition="pro">에셋 위에 커서를 올려 두면 Rich Hover 카드가 표시됩니다. 에셋을 선택하고 <kbd>Shift</kbd>+<kbd>Space</kbd>를 누르면 Quick Look이 열립니다.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span>는 플러그인의 모든 설정 페이지를 엽니다.</li>
+</ol>
+
+
+<h2 id="features">기능</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>프로젝트 밖의 에셋 폴더를 콘텐츠 브라우저에서 탐색하고, 필요할 때 에셋을 종속성과 함께 추가합니다.</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>에셋과 폴더를 먼저 계획한 뒤 이동하고 이름을 변경합니다. 검증, 자동 롤백, 실행 취소를 지원합니다.</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>에셋에 키/값 태그를 붙이고, tag=와 필터로 찾고, 팀 전체를 위해 관리합니다.</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>빌드에서 아무것도 사용하지 않는 에셋을 찾아 이유를 확인하고, 실행 취소 가능한 격리 후 백업하고 삭제합니다.</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>모든 에셋과 폴더의 디스크 크기, 하드 레퍼런스 포함 크기, 레퍼런스 수, 컨피그 파일이나 코드에서의 언급을 확인합니다.</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>모든 리디렉터를 체인, 타깃, 레퍼런서와 함께 나열하고, 계획을 먼저 확인한 다음 일괄 수정하며 실행 취소할 수 있습니다.</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>에셋에 별표를 달아 필터링하고, 에셋과 폴더를 개인용 또는 팀 공유용 색상 그룹으로 분류합니다.</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>에셋과 폴더 이름을 팀의 명명 규칙에 따라 검사하고 경고를 받으며, 계획과 실행 취소를 통해 이름을 수정합니다.</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>폴더, 컬렉션, 태그 또는 선택 항목으로 레이블과 라이팅을 갖춘 전시용 레벨을 한 번에 만들고, 다시 실행 취소합니다.</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>모든 Content Browser Pro 작업과 에디터의 이름 변경 및 이동을 확인하고, 재시작 후에도 실행 취소하거나 다시 실행합니다.</span></a></li><li><a href="tabs.html"><strong>탭 및 Drag Selection</strong><span>웹 브라우저처럼 탭으로 여러 콘텐츠 브라우저를 유지하고, 콘텐츠 드로어에 위치 탭을 추가하며, 사각형으로 항목을 선택합니다.</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>에셋 행에서 무엇이 에셋을 사용하고 에셋이 얼마나 많이 끌어오는지 확인하고, 무거운 블루프린트를 찾고, 패널에서 레퍼런스를 살펴봅니다.</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>콘텐츠 브라우저 검색창에서 크기와 레퍼런스로 검색하고, 행으로 검색을 구성하며, Smart Folder로 저장합니다.</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>콘텐츠 브라우저 자체 검색창에서 머리글자, 오타, CamelCase 단어, 팀 동의어로 에셋을 찾습니다.</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>에셋에 커서를 올리면 실시간 3D 프리뷰, 타입별 통계, 세부 정보가 있는 카드가 표시됩니다. Shift+Space를 누르면 Quick Look이 열립니다.</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>편집 중인 레벨 옆의 팔레트 탭에 다른 레벨을 표시하고, 그 액터를 완전한 사본으로 드래그해 가져옵니다.</span></a></li></ul>
+<p>플러그인의 모든 메뉴 항목, 패널, 설정 페이지, 단축키는 <a href="menus.html">기능 위치</a>에 나와 있습니다.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="탭 세 개, 색상 태그 칩, 즐겨찾기 별표, 종속성 배지, 폴더 트리의 폴더 크기 마크가 있는 콘텐츠 브라우저" loading="lazy" decoding="async">
+<figcaption>여러 Pro 기능이 작동 중인 하나의 콘텐츠 브라우저.</figcaption>
+</figure>
+
+<h2 id="editions">에디션</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>에디션</th><th>포함 내용</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus(무료)</td><td>설정 및 문서 항목이 있는 <span class="ui">Content Browser Plus</span> 툴바 버튼과 External Libraries.</td></tr>
+    <tr><td>Content Browser Pro(유료)</td><td>Plus의 모든 기능과 이 사이트의 다른 모든 기능.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">한 프로젝트에서 두 에디션을 모두 활성화하면 Plus는 비활성 상태로 유지되며 알림을 표시합니다. Content Browser Pro에 Plus의 모든 기능이 이미 포함되어 있기 때문입니다.</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Content Browser Plus에서 업그레이드</h3>
+<ol class="steps">
+  <li>Content Browser Pro를 설치하고 <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>에서 활성화합니다.</li>
+  <li>같은 창에서 Content Browser Plus를 비활성화합니다.</li>
+  <li>에디터를 재시작합니다.</li>
+</ol>
+<p>프로젝트에서 처음 시작할 때 Pro는 Plus의 로컬 라이브러리, 임포트 기록, 스캔 캐시를 가져오고, Pro에 자체 External Libraries 설정이 아직 없으면 그 설정도 가져옵니다. 이 작업은 프로젝트 및 사용자별로 한 번만 실행됩니다. Plus의 데이터는 읽기만 하며 변경하지 않습니다. 글로벌 라이브러리는 이미 두 에디션이 공유합니다.</p>
+<p>나중에 다시 가져오려면 <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>를 열고 <span class="ui">Import from Content Browser Plus...</span>를 사용합니다. Pro에 아직 없는 라이브러리와 임포트 기록 항목을 추가하며, Pro 설정은 그대로 유지합니다.</p>
+</section>
+
+<h2 id="data">데이터 저장 위치</h2>
+<p>플러그인은 자체 폴더에 아무것도 쓰지 않습니다. 데이터는 프로젝트와 사용자 폴더에 저장됩니다.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>항목</th><th>위치</th></tr></thead>
+  <tbody>
+    <tr><td>사용자 설정</td><td>프로젝트의 사용자별 에디터 설정(<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>).</td></tr>
+    <tr><td>로컬 라이브러리</td><td>프로젝트의 사용자별 에디터 설정.</td></tr>
+    <tr><td>글로벌 라이브러리(스캔 캐시 포함)</td><td>사용자 설정 폴더(<code>%LOCALAPPDATA%</code>)의 <code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code>. 이 컴퓨터의 모든 프로젝트가 공유합니다.</td></tr>
+    <tr><td>로컬 라이브러리의 스캔 캐시, 임포트 기록, 임포트 백업</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> 및 <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>.</td></tr>
+    <tr data-edition="pro"><td>Pro 기능의 사용자 데이터(저널, 백업, 캐시)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>. 소스 컨트롤용이 아닙니다.</td></tr>
+    <tr data-edition="pro"><td>Pro 기능의 팀 데이터</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>. 소스 컨트롤용이며 게임에 쿠킹되지 않습니다.</td></tr>
+    <tr data-edition="pro"><td>팀 규칙</td><td><code>Config/DefaultEditor.ini</code>(<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>). 소스 컨트롤용입니다.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">팀 파일을 체크아웃하고 제출하는 방법: <a href="general.html#team_data">팀 데이터와 소스 컨트롤</a>.</p>
+
+<h2 id="reference">참조</h2>
+<ul class="cards"><li><a href="general.html"><strong>스위치 및 배지</strong><span>Pro 기능을 켜고 끄며, 배지와 폴더 마크, 백업, 격리, 팀 데이터를 설정하고 진단 정보를 수집합니다.</span></a></li><li><a href="scripting.html"><strong>스크립팅 및 CI</strong><span>에디터 블루프린트와 Python으로 모든 Pro 기능을 제어하고, 커맨드렛으로 빌드 머신에서 보고서와 수정을 실행합니다.</span></a></li><li><a href="troubleshooting.html"><strong>문제 해결</strong><span>자주 묻는 질문과 문제에 대한 답변, 그리고 지원 요청 시 보낼 정보입니다.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>다음</span>기능 위치</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#requirements">요구 사항</a></li><li><a href="#install">설치</a></li><li><a href="#quick_start">빠른 시작</a></li><li><a href="#features">기능</a></li><li><a href="#editions">에디션</a></li><li><a href="#data">데이터 저장 위치</a></li><li><a href="#reference">참조</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

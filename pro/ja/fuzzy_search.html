@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="fuzzy_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Search · Content Browser Pro</title>
+<meta name="description" content="コンテンツ ブラウザ標準の検索ボックスで、頭文字、タイプミス、CamelCase の単語、チームの同義語からアセットを見つけます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../fuzzy_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/fuzzy_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/fuzzy_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/fuzzy_search.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/fuzzy_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/fuzzy_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/fuzzy_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/fuzzy_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/fuzzy_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/fuzzy_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/fuzzy_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html" aria-current="page">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Fuzzy Search</h1>
+        <p class="lead">コンテンツ ブラウザ標準の検索ボックスで、頭文字、タイプミス、CamelCase の単語、チームの同義語からアセットを見つけます。</p>
+      </header>
+      <p>Fuzzy Search (あいまい検索) は一致する結果を追加するだけです。コンテンツ ブラウザが本来見つけるものは、引き続きすべて見つかります。新しい検索フィールドはありません。</p>
+
+<h2 id="where">場所</h2>
+<ul>
+<li>任意のコンテンツ ブラウザの検索ボックスに入力します。コンテンツ ブラウザのタブ、コンテンツ ドロワー、アセット ピッカー (たとえば詳細パネルのアセット ドロップダウン) が対象です。プレーンな単語、つまり <code>Type=</code> のようなキーのない単語が、あいまいに一致します。</li>
+<li>検索ボックスの候補リストには <span class="ui">Best Matches</span> が表示され、何も一致しない場合は <span class="ui">Did You Mean</span> が表示されます。</li>
+<li>既定でオンです。<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (<span class="ui">Fuzzy Search</span>) で切り替えます。</li>
+</ul>
+
+<h2 id="matching">プレーンな単語の一致の仕組み</h2>
+<p>プレーンな単語はそれぞれ、各アセットの名前と比較されます。次のいずれかに当てはまる名前が一致します (上ほど優先されます)。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>種類</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>名前が単語と同じ</td><td><code>sm_prop_chest</code> で <code>SM_Prop_Chest</code> が見つかる</td></tr>
+<tr><td>名前が単語で始まる (タイプ プレフィックスのあとも含む)</td><td><code>prop</code> で <code>SM_Prop_Chest</code> が見つかる</td></tr>
+<tr><td>名前の中の単語がそれで始まる</td><td><code>che</code> で <code>SM_Prop_Chest</code> が見つかる</td></tr>
+<tr><td>名前にそれが含まれる</td><td><code>hes</code> で <code>SM_Prop_Chest</code> が見つかる</td></tr>
+<tr><td>同義語が名前の中の単語の先頭にある</td><td><code>stone</code> で <code>SM_Env_Rock</code> が見つかる (グループ <code>rock, stone</code>)</td></tr>
+<tr><td>頭文字</td><td><code>smpc</code> で <code>SM_Prop_Chest</code> が、<code>rcklrg</code> で <code>SM_RockLarge</code> が見つかる</td></tr>
+<tr><td>タイプミス</td><td><code>chset</code> で <code>SM_Prop_Chest</code> が、<code>rokc</code> で Rock のアセットが見つかる</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>名前の中の単語</strong>: アンダースコア、CamelCase、数字で名前が単語に分割されます。<code>SM_RockLarge</code> は SM、Rock、Large です。</li>
+<li><strong>頭文字</strong>: 名前の中で連続する単語の先頭文字です。どの単語から始めてもよく、各文字のあとにその単語の文字を続けることもできます (<code>smpc</code>: <strong>S</strong>M <strong>P</strong>rop <strong>C</strong>hest。<code>rcklrg</code> は Rock から始まります)。単語を飛ばすことはできません。<code>smc</code> では SM_Prop_Chest は見つかりません。単語の中では、母音と重複する文字は省略できます (<code>chst</code> で Chest が見つかります)。</li>
+<li><strong>タイプミス</strong>は、先頭の文字が正しく、4 文字以上の単語である必要があります。4 文字では隣り合う 2 文字の入れ替わり、5 文字以上では 1 文字の欠落または余分な 1 文字も、6 文字以上では 1 文字の誤りも許容されます。9 文字以上ではこれらを 2 つまで許容します。</li>
+<li>1 文字または 2 文字の単語、数字だけの単語、その他の文字 (<code>/</code>、<code>*</code>) を含む単語は、コンテンツ ブラウザ本来の意味のままです。</li>
+<li>複数の単語は、順序を問わずすべて一致する必要があります。<code>chest sm</code> で <code>SM_Prop_Chest</code> が見つかります。</li>
+<li>あいまいに一致するのは名前だけです。パス、クラス、コレクションは、コンテンツ ブラウザの「含む」一致のままです。</li>
+</ul>
+
+<h2 id="syntax">検索構文はそのまま</h2>
+<ul>
+<li><code>+word</code> は完全一致です。<code>+chset</code> では何も見つかりません。</li>
+<li><code>-word</code> はあいまいな一致も非表示にします。<code>-chst</code> は Chest のアセットを非表示にします。</li>
+<li><code>word...</code>、<code>...word</code>、スペースを含む引用符付きの語句 (<code>"big rock"</code>) は、意味が変わりません。</li>
+<li>引用符で囲んだ 1 語 (<code>"chest"</code>) は、引用符なしと同じくあいまいに一致します。検索ボックスが先に引用符を取り除くためです。完全一致の単語には <code>+chest</code> を使用してください。</li>
+<li>キー (<code>Type=</code>、<code>tag=</code>、<code>disksize&gt;</code>) は変更されません。</li>
+<li><span class="ui">Search Box Mode</span> を <span class="ui">Only Words Starting With ~</span> に設定すると、<code>~smpc</code> のように書いた単語だけがあいまいに一致します。</li>
+</ul>
+
+<h2 id="best_matches">Best Matches と Did You Mean</h2>
+<ol class="steps">
+<li>コンテンツ ブラウザのタブまたはコンテンツ ドロワーに、3 文字以上のプレーンな単語を入力します。</li>
+<li>候補リストに <span class="ui">Best Matches</span> が表示されます。プロジェクト内で最もよく一致するアセット名が、よく一致する順に並びます。複数のアセットが同じ名前を持つ場合はその数が表示されます (例: <span class="ui">SM_Rock (3 assets)</span>)。</li>
+<li>行を選択します。その名前が入力した単語に置き換わり、ブラウザにはその名前のアセット (および名前かパスにそれを含むアセット) が一覧表示されます。</li>
+</ol>
+<figure class="shot">
+<img src="../images/fuzzy_best_matches.png" width="726" height="357" alt="スペルを間違えた単語に対する Best Matches を表示している検索ボックスの候補リスト" loading="lazy" decoding="async">
+<figcaption>タイプミスに対する <span class="ui">Best Matches</span>。</figcaption>
+</figure>
+<ul>
+<li>Best Matches は、開いているフォルダだけでなくプロジェクト全体を対象とします。対象はプロジェクトとプロジェクト プラグインのアセットで、エンジン コンテンツやリダイレクタは含みません。</li>
+<li>単語に一致するアセット名がない場合、十分に近い名前 (違いが 2 文字以内、9 文字以上の単語では 3 文字以内) があれば、最も近い名前を提示します (例: <span class="ui">Did you mean SM_Prop_Chest?</span>)。クリックすると検索ボックスに入力されます。4 文字未満または 16 文字を超える単語には、この行は表示されません。</li>
+<li>アセット ピッカーには候補リストがないため、どちらも表示されません。</li>
+<li>エディタがアセットの検出を終えるまで、リストは空です。</li>
+</ul>
+
+<h2 id="elsewhere">その他の適用箇所</h2>
+<ul>
+<li><strong>アセット ピッカー</strong>は同じテキスト フィルタを使用するため、その検索もあいまいに一致します。</li>
+<li><a href="smart_search.html">Smart Search</a>: ビルダーの件数、Smart Folders、Smart Search のアセット ソースは、検索ボックスと同様に Fuzzy Search とその <span class="ui">Search Box Mode</span> に従います。ビルダーは一致結果をよく一致する順に並べ、フィールド リストと値の候補も順位付けされます (<code>trgl</code> で Triangles が見つかります)。</li>
+<li><a href="actor_palette.html">Actor Palette</a>: レベル メニューの検索はあいまいな一致を上位に並べ (<code>lstrt</code> で <code>L_Start</code> が見つかります)、アクタ検索もあいまいに一致します。</li>
+</ul>
+
+<h2 id="synonyms">チームの同義語</h2>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> を開きます。</li>
+<li><span class="ui">Synonym Groups</span> に、グループごとに 1 つのエントリを追加し、メンバーをカンマで区切ります (<code>rock, stone, boulder</code>)。</li>
+<li>以降、メンバーの 1 つで検索すると、別のメンバーで始まる単語を含む名前も一覧表示されます。</li>
+</ol>
+<p>メンバーは英数字からなる 1 語です。それ以外はアウトプット ログに警告を出して無視されます。入力する単語は、3 文字以上のメンバーそのものである必要があります (<code>ston</code> ではグループは使われません)。また、グループには有効なメンバーが 2 つ必要です。同義語グループとタイプ プレフィックスはチーム ルールで、<code>Config/DefaultEditor.ini</code> に保存されます。共有するにはこのファイルをコミットしてください。</p>
+
+<h2 id="settings">設定</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (ユーザーごと):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Search Box Mode</span></td><td><span class="ui">Every Plain Word</span></td><td><span class="ui">Every Plain Word</span>、<span class="ui">Only Words Starting With ~</span> (<code>~smpc</code>)、<span class="ui">Off</span> (検索ボックスは本来の意味のままとなり、Best Matches は非表示になります。Smart Search ビルダーの件数、Smart Folders、Smart Search のアセット ソースもあいまいな一致を失います。ただし、Smart Search のリストの並び順と Actor Palette の検索は引き続き Fuzzy Search を使用します)。</td></tr>
+<tr><td><span class="ui">Forgive Typos</span></td><td>オン</td><td>タイプミスのルール。</td></tr>
+<tr><td><span class="ui">Match Initials</span></td><td>オン</td><td>頭文字のルール。</td></tr>
+<tr><td><span class="ui">Num Best Matches</span></td><td>8</td><td>Best Matches の行数 (0 ～ 20。0 で非表示)。</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (チーム ルール、<code>Config/DefaultEditor.ini</code> に保存):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Type Prefixes</span></td><td>SM, SK, SKEL, T, M, MI, MF, BP, WBP, ABP, A, S, SC, C, L, DA, DT, NS,
+NE, PHYS, BS, AM, RT, TC, CR, BT, BB, IMC, IA, SB, LS, FX</td><td>名前の最初の単語がこれらのいずれかの場合、「名前が単語で始まる」の判定ではその単語を飛ばします。<code>prop</code> では <code>SM_Prop_Chair</code> が <code>Prop_Chair</code> と同じ順位になります。大文字と小文字は区別しません。</td></tr>
+<tr><td><span class="ui">Synonym Groups</span></td><td>空</td><td>同じ意味を持つ単語のグループ (<a href="#synonyms">チームの同義語</a> を参照)。</td></tr>
+</tbody>
+</table></div>
+<p>変更はすぐに反映され、開いている検索は再度フィルタされます。Features ページでオフにすると、検索ボックス、ビルダー、パレットは通常の「含む」一致に戻ります。スクリプト: <a href="scripting.html#fuzzy_search">Fuzzy Search のスクリプト</a>。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>コンテンツ ブラウザのリストは列の並べ替えを維持し、関連度順にはなりません。順位付けは Best Matches、Smart Search ビルダー、Actor Palette で表示されます。</li>
+<li>あいまいに一致するのはアセット名だけです。フォルダ、パス、クラス、コレクションは対象外です。</li>
+<li>引用符で囲んだ 1 語はあいまいに一致します。完全一致には <code>+word</code> を使用してください。</li>
+<li>Best Matches には、エンジン コンテンツ、エンジン プラグイン、リダイレクタは表示されません。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="smart_search.html"><span>前へ</span>Smart Search</a><a class="next" href="rich_hover.html"><span>次へ</span>Rich Hover</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#matching">プレーンな単語の一致の仕組み</a></li><li><a href="#syntax">検索構文はそのまま</a></li><li><a href="#best_matches">Best Matches と Did You Mean</a></li><li><a href="#elsewhere">その他の適用箇所</a></li><li><a href="#synonyms">チームの同義語</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

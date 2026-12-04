@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="在资产行上查看什么在使用某个资产以及它会带入多少内容，找出过重的蓝图，并在面板中检查引用。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="菜单"><span></span><span></span><span></span><b class="sr">菜单</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>简体中文</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自动" data-light="浅色" data-dark="深色" title="主题"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自动</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="没有匹配项"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">入门</p><ul><li><a href="index.html">概述</a></li><li><a href="menus.html">功能位置</a></li></ul><p class="nav-group">功能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">选项卡与框选</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">参考</p><ul><li><a href="general.html">开关与徽标</a></li><li><a href="scripting.html">脚本与 CI</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">在资产行上查看什么在使用某个资产以及它会带入多少内容，找出过重的蓝图，并在面板中检查引用。</p>
+      </header>
+      <p>所有数值都来自 <a href="project_index.html">Project Index</a>。</p>
+
+<h2 id="where">位置</h2>
+<ul>
+  <li>徽标：位于每个内容浏览器和内容侧滑菜单的平铺视图和列表视图中的资产行上。</li>
+  <li>文件夹大小标记：位于文件夹树中的文件夹名称之后、文件夹图块上和文件夹行上。</li>
+  <li><span class="ui">Dependencies</span>面板：<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>、<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span>，或右键点击资产 › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>。</li>
+</ul>
+<p>该面板是一个选项卡，可停靠在除内容浏览器自身选项卡堆栈之外的任何位置（停靠在那里会被浏览器遮住）；如果放在那里，它会在一个单独的窗口中打开。</p>
+
+<h2 id="badges">徽标</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>徽标</th><th>显示条件（默认值）</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span>（灰色）</td><td>没有包引用该资产，也没有配置行或源代码行提及它。除非开启<span class="ui">Zero Refs On Maps</span>，否则不会显示在地图上。</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>该资产至少有<span class="ui">Min Referencers</span>（5）个引用者。从 1000 起显示为类似<span class="ui">Used by 1.2k</span>的形式。</td></tr>
+    <tr><td>带 Size Map 图标的<span class="ui">1.2 GB</span></td><td>该资产含硬引用的大小（随其一起加载的所有内容）达到<span class="ui">Pulls Threshold MB</span>（100）。</td></tr>
+    <tr><td>橙色并带警告图标的<span class="ui">1.2 GB</span></td><td>过重的蓝图：其含硬引用的大小达到团队的<span class="ui">Heavy Blueprint Threshold MB</span>（256）。</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="内容浏览器中带依赖项徽标的图块（BP_Door 上表示过重蓝图的橙色大小、Used by 计数、大小徽标），以及文件夹树中的文件夹大小标记" loading="lazy" decoding="async">
+<figcaption>依赖项徽标和文件夹大小标记。</figcaption>
+</figure>
+<p>“Used by”统计的是使用该资产的内容。当行内没有足够空间显示文字时（例如在列表视图中），引用者徽标只显示数字（例如<span class="ui">37</span>）。徽标使用简短的二进制单位（1 GB = 1024 MB）；工具提示和面板将同样的单位写作 MiB 和 GiB，最多保留三位小数（例如<span class="ui">1.172 GiB</span>）。</p>
+<p>将鼠标悬停在徽标上可查看详细信息，例如<span class="ui">Used by 3 hard, 1 soft</span>、<span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span>和<span class="ui">Uses 12 hard, 4 soft (1 missing)</span>。</p>
+<div class="note"><strong>“Used by 0”不等于“未使用”。</strong>没有任何内容引用的资产仍可能被烘焙：通过地图列表、要烘焙的文件夹、资产管理器规则或某条配置行。这由 <a href="unused_assets.html">Unused Assets</a> 判断；面板中的<span class="ui">Why is this used?</span>会向它查询。</div>
+<p>你可以在徽标设置中重新排序或关闭这两个徽标提供程序：<span class="ui">Referencers</span>和<span class="ui">Hard Reference Size</span>（<a href="general.html">开关与徽标</a>）。</p>
+
+<h3 id="when-silent">徽标何时不显示</h3>
+<p>只有当 Project Index 处于<span class="ui">Up to date</span>或<span class="ui">Updating</span>状态且数据已检查、完整时，才会显示徽标、文件夹标记和工具提示行。在资产发现或扫描期间、扫描被取消后、索引构建之前或索引关闭期间，它们宁可不显示，也不会显示错误的数据。</p>
+<p>列视图不显示徽标（引擎在那里没有为它们留出空间）。External Libraries 项不显示徽标。</p>
+
+<h2 id="folder-sizes">文件夹大小标记</h2>
+<p>Disk Size（该文件夹及其子文件夹）达到<span class="ui">Folder Size Threshold MB</span>（100）的文件夹会在其名称后显示大小，例如<span class="ui">1.2 GB</span>。工具提示会给出大小和包数量，以及直接位于该文件夹中的部分。这里只统计文件夹自身的内容：其中的资产从其他文件夹带入的内容不计入（<a href="project_index.html">Project Index</a> 视图会显示这部分）。不计入虚拟化的负载。</p>
+
+<h2 id="heavy-blueprints">过重的蓝图及其引用链</h2>
+<p>当蓝图（包括控件蓝图、动画蓝图和编辑器工具蓝图）含硬引用的大小达到团队阈值时，它就被视为过重。其徽标会变为橙色，其工具提示会在类似<span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span>的标题下列出最多三条最大的硬引用链，例如 <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>。</p>
+<ul>
+  <li>引用链逐步追踪占总体量至少一半的那个引用，最多 8 步。</li>
+  <li>引用链的大小是其第一个引用所带入的内容。不同引用链可能共享包，因此它们的大小之和不等于蓝图的大小。</li>
+</ul>
+
+<h2 id="panel">Dependencies 面板</h2>
+<ol class="steps">
+  <li>打开面板，并在任意内容浏览器或内容侧滑菜单中选择资产。开启<span class="ui">Follow Selection</span>时（默认），面板会显示它们；<span class="ui">Lock</span>会保持当前显示的内容，无论你选择什么。</li>
+  <li>阅读标题区：名称、包、类、<span class="ui">Disk Size</span>和<span class="ui">With Hard References</span>、各项数量（例如<span class="ui">Used by 3 · Uses 12</span>），对于过重的蓝图还有其引用链。</li>
+  <li>使用<span class="ui">Used by</span>和<span class="ui">Uses</span>两个列表。每个列表都有搜索框和可排序的列：<span class="ui">Name</span>、<span class="ui">Reference</span>（<span class="ui">Hard</span>、<span class="ui">Soft</span>、<span class="ui">Hard + Soft</span>，适用时标有<span class="ui">(editor only)</span>）、<span class="ui">Type</span>、<span class="ui">Disk Size</span>和<span class="ui">With Hard References</span>。对不存在的包的依赖会标记为<span class="ui">Missing</span>。C++ 类包会被排除，并计入列表标题中的数量。</li>
+  <li>双击某行可在内容浏览器中选中该包的资产。右键点击某行可使用<span class="ui">Browse to Asset</span>、<span class="ui">Show Dependencies of This</span>、<span class="ui">Copy Package Path</span>、<span class="ui">Open Size Map</span>和<span class="ui">Open Reference Viewer</span>。</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="某个蓝图的 Dependencies 面板，显示其过重的依赖链以及可以改为软引用的硬引用" loading="lazy" decoding="async">
+<figcaption><span class="ui">Dependencies</span>面板。</figcaption>
+</figure>
+<ul>
+  <li>选中多个资产时（最多 100 个），列表为它们的并集，且所选资产本身不会被列出。</li>
+  <li>列表来自资产注册表，即使在索引构建期间也是准确的；只有大小列需要等待索引（期间显示<span class="ui">-</span>）。</li>
+  <li>对于没有任何内容引用的资产，<span class="ui">Why is this used?</span>会显示 Unused Assets 上次扫描给出的答案。如果尚无涵盖该资产的扫描，<span class="ui">Open Unused Assets</span>会针对该资产所在的文件夹打开它。</li>
+</ul>
+
+<h3 id="make-soft">可改为软引用的硬引用</h3>
+<p>对于单个所选蓝图，面板会列出其直接硬引用，并按“只将这一个改为软引用能节省多少内存”排序，例如：</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> 是精确值，每个包只计一次。<strong>Loaded through other references too</strong> 表示这一更改不会节省任何内存，因为该蓝图硬引用的其他内容无论如何都会加载它。</li>
+  <li>面板给出的建议：使用软引用（<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>）并在需要时加载；蓝图变量的类型可以改为其 Soft Object Reference。</li>
+  <li>只评估最大的 8 个直接硬引用；如果还有更多，面板会注明。这只是建议：不会更改任何内容。</li>
+</ul>
+
+<h2 id="tooltip">工具提示分段</h2>
+<p>开启 <a href="rich_hover.html">Rich Hover</a> 后，资产工具提示会多出一个分段，其中包含<span class="ui">Used by</span>（按名称列出的前几个引用者，例如<span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span>，或<span class="ui">Used by: no package</span>）、<span class="ui">Uses</span>、过重的引用链以及“Used by 0”说明。关闭 Rich Hover 时，在显示徽标的资产上，徽标自身的工具提示会给出数量、大小和引用链（不含引用者的名称）。</p>
+<p>脚本：<a href="scripting.html#dependencies">通过 Python 和蓝图使用 Dependency Insights</a>。</p>
+
+<h2 id="settings">设置</h2>
+<p>个人设置：<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>开</td><td>显示<span class="ui">Used by 0</span>徽标。</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>关</td><td>在地图上也显示<span class="ui">Used by 0</span>。</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>开</td><td>显示“Used by N”徽标。</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>引用者达到此数量起显示“Used by N”（1：在每个被引用的资产上显示）。</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>开</td><td>两种引用者徽标都计入软引用者。关：只计硬引用者。</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>开</td><td>显示大小徽标。</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>含硬引用的大小达到此值起显示大小徽标。</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>开</td><td>在过重的蓝图上显示橙色警告和引用链。</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>开</td><td>显示文件夹大小标记。</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Disk Size 达到此值起显示文件夹大小标记（0：每个包含包的文件夹）。</td></tr>
+  </tbody>
+</table></div>
+<p>团队规则：<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>（保存在 <code>Config/DefaultEditor.ini</code> 中）。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>含硬引用带入的内容达到或超过此值的蓝图，对所有人都视为过重。</td></tr>
+  </tbody>
+</table></div>
+<p>阈值可以是小数（0.5 = 512 KB）。此功能无需重启即可关闭：<a href="general.html">功能开关</a>。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+  <li>列视图中不显示徽标，Project Index 不可信时也不显示。</li>
+  <li>“Used by”统计包引用以及配置行或源代码行，而不是烘焙规则：要判断某个资产是否需要，请使用 Unused Assets。</li>
+  <li>如果某种蓝图类型所属的插件或模块未加载，徽标不会把它识别为蓝图。</li>
+  <li>引用链只是指示大部分体量来自何处的参考，而不是所有路径；它们的大小会相互重叠。</li>
+  <li>文件夹大小标记显示的是文件夹自身的 Disk Size，而不是其含硬引用的大小。</li>
+  <li>软引用建议每次只评估一个引用；同时将两个引用改为软引用可能比列表所示节省更多。</li>
+  <li>大小统计的是磁盘上保存的内容，包括仅编辑器的硬引用，与 Size Map 的默认方式相同。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>上一页</span>选项卡与框选</a><a class="next" href="smart_search.html"><span>下一页</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro，Double Cat Punch 出品的 Unreal Editor 插件。仅限编辑器：它的任何部分都不会在打包后的游戏或服务器上运行。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p>本页内容</p>
+    <ul><li><a href="#where">位置</a></li><li><a href="#badges">徽标</a></li><li><a href="#folder-sizes">文件夹大小标记</a></li><li><a href="#heavy-blueprints">过重的蓝图及其引用链</a></li><li><a href="#panel">Dependencies 面板</a></li><li><a href="#tooltip">工具提示分段</a></li><li><a href="#settings">设置</a></li><li><a href="#limits">限制</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_zh_cn.js"></script>
+<script src="../site/site.js" data-copy="复制" data-copied="已复制" data-close="关闭"></script>
+</body>
+</html>

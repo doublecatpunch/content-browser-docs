@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="tags">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag Manager · Content Browser Pro</title>
+<meta name="description" content="Varlıklara anahtar/değer etiketleri koyun, onları tag= ve filtrelerle bulun ve tüm ekip için yönetin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../tags.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tags.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tags.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tags.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tags.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tags.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tags.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tags.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tags.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tags.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tags.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html" aria-current="page">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Tag Manager</h1>
+        <p class="lead">Varlıklara anahtar/değer etiketleri koyun, onları tag= ve filtrelerle bulun ve tüm ekip için yönetin.</p>
+      </header>
+      <p>Etiketler varlıkların içinde değil, projenin yanındaki metin dosyalarında tutulur: etiketleme bir varlığı asla check out etmez,
+kirli (dirty) olarak işaretlemez veya yeniden kaydetmez.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Girdiler</th></tr></thead>
+<tbody>
+<tr><td>Content Browser araç çubuğu düğmesi <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Import Tags from CSV...</span></span> ve <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export All Tags to CSV...</span></span></td></tr>
+<tr><td>Varlık sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Assign Tags...</span>, <span class="ui">Quick Tags</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Tags to CSV...</span></span></td></tr>
+<tr><td>Klasör sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Assign Tags to Folder Contents...</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Folder Tags to CSV...</span></span></td></tr>
+<tr><td>Ana menü</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span></td></tr>
+<tr><td>Content Browser <span class="ui">Add Filter</span></td><td><span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Tags</span></span>, <span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">No Pro Tags</span></span></td></tr>
+<tr><td>Content Browser arama kutusu</td><td><code>tag=...</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tags">Etiketler nasıl çalışır</h2>
+<ul>
+<li>Bir etiket, <code>.</code> ile birleştirilmiş düzeylerden oluşan bir yoldur: <code>Hero</code> (bir anahtar), <code>Biome.Desert</code> (anahtar
+<code>Biome</code>, değer <code>Desert</code>), <code>Biome.Desert.Dunes</code> (daha derin düzeyler).</li>
+<li>Bir düzey 1 ile 64 karakter arasıdır: harfler ve rakamlar (herhangi bir alfabe), <code>_</code> ve <code>-</code>; <code>-</code> ile
+başlayamaz. Bir etiket en fazla 8 düzey ve 255 karakterdir.</li>
+<li>Etiketler yalnızca A–Z harflerinde büyük/küçük harf ayrımı yapmadan karşılaştırılır. Diğer harfler (aksanlı, Kiril) birebir karşılaştırılır.</li>
+<li>Bir etiketin tanımlanması gerekmez: onu bir varlığa yazmak etiketi oluşturur. Bir tanım (Tag Manager'daki <span class="ui">New Tag...</span>)
+bir renk, bir açıklama veya dışlayıcı (exclusive) bayrağı ekler.</li>
+<li><strong>Dışlayıcı anahtarlar</strong>, varlık başına o anahtardan yalnızca bir etikete izin verir. <code>Status</code> dışlayıcıysa
+<code>Status.Review</code> atamak <code>Status.WIP</code> etiketinin yerini alır; plan, uygulamadan önce kaç değerin değiştirileceğini söyler.</li>
+<li><strong>Durumlar</strong>: <em>Assigned</em> (atanmış; arama, filtreler, çipler ve CSV tarafından kullanılır), <em>Suggested</em> (önerilen; CSV
+içe aktarma gibi bir kaynak tarafından, isteğe bağlı bir güven değeriyle önerilir; Tag Manager'da incelenir) ve <em>Rejected</em> (reddedilen;
+geri çevirdiğiniz bir öneri; o varlık için yeniden önerilmez).</li>
+<li><strong>Katmanlar</strong>: <span class="ui">Team</span> etiketleri kaynak kontrolü üzerinden
+<code>Config/ContentBrowserPro/AssetTags/</code> içinde paylaşılır. <span class="ui">Personal</span> etiketleri yalnızca sizindir ve
+<code>Saved/ContentBrowserPro/AssetTags/</code> içinde tutulur. Bir varlığın etiketleri, her iki katmanın etiketleridir.</li>
+<li><strong>Renkler</strong>: etiketin kendi rengi; yoksa üstündeki en yakın etiketin rengi; o da yoksa otomatik bir renk (12 renkten
+biri, her bilgisayarda aynı).</li>
+</ul>
+
+<h2 id="assign">Etiket atama</h2>
+<ol class="steps">
+<li>Content Browser'da varlıkları (veya klasörleri) seçin, sağ tıklayın ve <span class="ui">Assign Tags...</span> komutunu seçin (ya da
+klasörlerdeki ve alt klasörlerindeki her varlık için <span class="ui">Assign Tags to Folder Contents...</span>).</li>
+<li><span class="ui">Add tags</span> altında virgül, noktalı virgül veya boşlukla ayrılmış bir ya da daha fazla etiket yazın
+(<code>Biome.Desert, Status.WIP</code>) ve <kbd>Enter</kbd> tuşuna basın ya da <span class="ui">Add</span> düğmesine tıklayın. Otomatik tamamlama
+tanımlı ve kullanılan etiketleri önerir; son kullandıklarınız en üsttedir.</li>
+<li><span class="ui">Current tags</span> altında bir etikete tıklayarak onu seçili tüm varlıklardan kaldırın. Her etiket, varlıkların
+kaçında bulunduğunu gösterir, örneğin <span class="ui">120/240</span>.</li>
+<li>Eklenen etiketleri kişisel katmanınızda tutmak için <span class="ui">Only for me (personal)</span> kutusunu işaretleyin.</li>
+<li>Plan özetini okuyun (eklenen ve kaldırılan etiketler, dışlayıcı değiştirmeler, yeni anahtarlar, reddedilenler), ardından
+<span class="ui">Apply</span> düğmesine tıklayın.</li>
+</ol>
+<figure class="shot">
+<img src="../images/tags_assign.png" width="572" height="380" alt="Üç varlık için Assign Tags iletişim kutusu; Hero, Outdoor ve Prototype etiketlerinin her biri bazılarına atanmış" loading="lazy" decoding="async">
+<figcaption><span class="ui">Assign Tags</span> iletişim kutusu.</figcaption>
+</figure>
+<p>Apply, binlerce varlık için bile tek bir işlemdir. Bir bildirim <span class="ui">Undo</span> seçeneği sunar.</p>
+<p><strong>Quick Tags</strong>, en son kullandığınız 8 etiketi listeler. Seçili her varlıkta bulunan bir etiket işaretli görünür.
+Etikete tıklayarak onu seçili tüm varlıklara ekleyin ya da işaretliyse hepsinden kaldırın.</p>
+
+<h2 id="search">tag= ile arama</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Arama</th><th>Şu etiketlere sahip varlıkları bulur</th></tr></thead>
+<tbody>
+<tr><td><code>tag=Biome</code></td><td><code>Biome</code> veya altındaki herhangi bir etiket</td></tr>
+<tr><td><code>tag=+Biome</code></td><td>tam olarak <code>Biome</code></td></tr>
+<tr><td><code>tag=Biome.</code></td><td><code>Biome</code> altındaki herhangi bir etiket; <code>Biome</code>'un kendisi değil</td></tr>
+<tr><td><code>tag=*.Desert</code></td><td>joker karakterler: <code>*</code> herhangi sayıda karakter, <code>?</code> tek bir karakter</td></tr>
+<tr><td><code>tag=Bio...</code> / <code>tag=...Desert</code></td><td>metinle başlayan / biten bir etiket</td></tr>
+<tr><td><code>tag!=Status.WIP</code></td><td><code>Status.WIP</code> olmayan (altındaki bir etiket de olmayan)</td></tr>
+<tr><td><code>tag=*</code> / <code>tag!=*</code></td><td>herhangi bir etiket / hiç etiket yok</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Terimleri motorun <code>AND</code>, <code>OR</code> işleçleri, parantezler ve diğer anahtarlarla birleştirin:
+<code>tag=Biome.Desert AND Type=StaticMesh</code>.</li>
+<li><code>NOT</code> işlecini parantezle yazın, <code>NOT (tag=X)</code>, ya da <code>tag!=X</code> kullanın. Parantez olmadan
+motor <code>NOT tag=X</code> ifadesini farklı okur ve hiçbir şey eşleşmez.</li>
+<li>Yalnızca atanmış etiketler sayılır. Klasörler, External Libraries öğeleri ve C++ sınıfları hiçbir zaman bir <code>tag=</code> terimiyle eşleşmez.</li>
+<li>Tag Manager açıkken <code>tag=</code>, Pro etiketleri anlamına gelir. Koleksiyonlarda aramak için motorun
+<code>Collection=</code> anahtarını kullanın.</li>
+<li>Arama kutusu, etiketleri <span class="ui">Pro Tags</span> başlığı altında varlık sayılarıyla önerir, örneğin
+<span class="ui">Biome.Desert (120)</span>.</li>
+</ul>
+
+<h2 id="filters">Etiketlere göre filtreleme</h2>
+<ul>
+<li><span class="ui">Pro Tags</span>: seçilen etiketlerden herhangi birine (veya altlarındaki bir etikete) sahip varlıklar; hiçbiri seçilmemişse
+etiketli her varlık. Etiketleri işaretlemek, <span class="ui">Match Any</span> veya
+<span class="ui">Match All</span>, <span class="ui">Clear Selection</span> ya da <span class="ui">Open Tag Manager</span> seçeneklerini seçmek için filtreye sağ tıklayın.
+Filtrenin adı seçimi gösterir, örneğin <span class="ui">Pro Tags: Biome.Desert +1</span>.</li>
+<li><span class="ui">No Pro Tags</span>: etiketi olmayan varlıklar.</li>
+<li>Bu filtrelerden biri açıkken klasörler, External Libraries öğeleri ve C++ sınıfları gizlenir.</li>
+</ul>
+
+<h2 id="chips">Renkli çipler ve araç ipuçları</h2>
+<ul>
+<li>Tile ve List görünümlerindeki varlık satırları, atanmış her etiket için bir renkli çip gösterir; en fazla
+<span class="ui">Max Chips Per Asset</span> kadar. Etiketlerini görmek için imleci bir çipin üzerine getirin; kişisel olanlar
+<span class="ui">(personal)</span> ile biter. Son çip, çip almayan etiketleri listeler.</li>
+<li>Çipler, <a href="general.html#badges">Anahtarlar ve rozetler</a> sayfasındaki rozet sınırına dahil edilir.</li>
+<li><a href="rich_hover.html">Rich Hover</a> araç ipucu <span class="ui">Tags: Biome.Desert</span>,
+<span class="ui">Personal: ...</span> ve <span class="ui">Suggested: ...</span> gibi satırlar gösterir.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tags_chips.png" width="604" height="377" alt="Content Browser'da küçük resimlerinin sol üst köşesinde renkli etiket çipleri olan varlık kutucukları" loading="lazy" decoding="async">
+<figcaption>Varlık kutucuklarındaki etiket çipleri.</figcaption>
+</figure>
+
+<h2 id="manager">Tag Manager sekmesi</h2>
+<p>Araç çubuğunda <span class="ui">New Tag...</span>, <span class="ui">Rename...</span>,
+<span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Color</span>
+(<span class="ui">Choose Color...</span>, <span class="ui">Clear Color</span>), <span class="ui">Exclusive</span>,
+<span class="ui">Show Assets</span>, <span class="ui">Import CSV...</span>, <span class="ui">Export CSV...</span>,
+<span class="ui">Undo</span> ve bir arama kutusu bulunur. <span class="ui">Rename...</span>,
+<span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Choose Color...</span>,
+<span class="ui">Clear Color</span>, <span class="ui">Exclusive</span> ve <span class="ui">Show Assets</span> için bir etikete sağ tıklayın.
+<kbd>F2</kbd> (veya çift tıklama) seçili etiketi yeniden adlandırır, <kbd>Delete</kbd> onu siler.</p>
+<figure class="shot">
+<img src="../images/tags_manager.png" width="946" height="426" alt="Etiketleri renkleri ve varlık sayılarıyla listeleyen Tag Manager sekmesi" loading="lazy" decoding="async">
+<figcaption><span class="ui">Tag Manager</span> sekmesi.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Sütun</th><th>Gösterdiği</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Tag</span></td><td>etiket ve renk örneği (rengi değiştirmek için tıklayın)</td></tr>
+<tr><td><span class="ui">Assets</span></td><td>etikete veya altındaki bir etikete sahip varlıklar</td></tr>
+<tr><td><span class="ui">Deleted</span></td><td>etiketi hâlâ taşıyan silinmiş varlıklar</td></tr>
+<tr><td><span class="ui">Suggested</span></td><td>etiketin önerildiği varlıklar</td></tr>
+<tr><td><span class="ui">Layer</span></td><td><span class="ui">Team</span> veya <span class="ui">Personal</span>: yeni atamaların gittiği yer</td></tr>
+<tr><td><span class="ui">Exclusive</span></td><td>yalnızca anahtarlar: dışlayıcı bayrağı</td></tr>
+<tr><td><span class="ui">Description</span></td><td>açıklama (düzenlenebilir)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">Rename...</span>, bir etiketi ve altındaki her etiketi her varlıkta yeniden adlandırır. <span class="ui">Merge Into...</span>
+onları var olan bir etiketin içine taşır. <span class="ui">Delete</span> onları her yerden kaldırır. Her biri önce bir plan gösterir;
+uygulamak için <span class="ui">Execute</span> düğmesine tıklayın.</li>
+<li>Bir anahtar yalnızca hiçbir varlıkta o anahtarın iki etiketi yokken dışlayıcı yapılabilir.</li>
+<li><span class="ui">Show Assets</span>, Content Browser'da etiket için bir <code>tag=</code> araması çalıştırır. Eklenti veya motor içeriğindeki varlıklar için
+Content Browser'ın <span class="ui">Show Plugin Content</span> veya <span class="ui">Show Engine Content</span> seçeneğini açar.</li>
+<li><span class="ui">Suggestions</span>: seçili satırları <span class="ui">Accept</span> veya <span class="ui">Reject</span> ile kabul edin ya da reddedin;
+veya <span class="ui">Accept All...</span> / <span class="ui">Reject All...</span> kullanın.</li>
+<li><span class="ui">Issues</span>: <span class="ui">Deleted assets</span> (<span class="ui">Remove Their Tags...</span>),
+redirector'larda kalan <span class="ui">Moved assets</span> (<span class="ui">Follow...</span> etiketlerini varlığa taşır),
+<span class="ui">Unsaved tag files</span> (<span class="ui">Retry</span>), <span class="ui">File problems</span> ve
+kapalı bir eklentinin varlıkları (bilgi amacıyla tutulur).</li>
+</ul>
+
+<h2 id="undo">Geri alma ve yineleme</h2>
+<ul>
+<li>Her değişiklik tek bir işlemdir: bir iletişim kutusu, bir Quick Tags tıklaması, bir Tag Manager eylemi, bir CSV içe aktarma, bir temizleme işlemi.</li>
+<li>Değişikliği bildirimdeki <span class="ui">Undo</span> düğmesinden, Tag Manager'ın <span class="ui">Undo</span> komutundan
+(bu editör oturumunun etiket işlemleri) veya <a href="journal.html">Operation Journal</a> sekmesinden (yeniden başlatmadan sonra da) geri alın.
+Yineleme Operation Journal'dadır.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> etiket değişikliklerini geri almaz: etiketler varlıkların parçası değildir.</li>
+<li>Geri alma, sizin veya bir ekip arkadaşınızın sonraki değişikliklerini korur. Değiştirdiği bir varlık artık yoksa veya
+dışlayıcı bir anahtarı bozacaksa, nedeni belirtilerek reddedilir.</li>
+</ul>
+
+<h2 id="renames">Yeniden adlandırmalar, taşımalar ve silmeler</h2>
+<ul>
+<li>Etiketler, editörde yeniden adlandırılan veya taşınan varlıkları izler (Content Browser, klasör yeniden adlandırmaları, <a href="safe_move.html">Safe
+Move</a>).</li>
+<li>Tag Manager kapalıyken veya editör dışında yapılan taşımalar, <span class="ui">Issues</span> altında taşınmış veya
+silinmiş varlıklar olarak görünür.</li>
+<li>Silinmiş bir varlık, siz <span class="ui">Issues</span> altında kaldırana kadar etiketlerini korur. Aynı yola geri yüklenen
+bir varlık etiketlerini geri alır.</li>
+</ul>
+
+<h2 id="csv">CSV dışa ve içe aktarma</h2>
+<ul>
+<li>Seçimi, klasörleri veya tüm projeyi dışa aktarın. Dosyanın başlığı <code>Asset,Tag,Tag,...</code> olur ve her varlık için bir satır
+içerir: önce nesne yolu, ardından her hücrede bir atanmış etiket. Seçim ve klasör dışa aktarmaları, doldurulmak üzere etiketsiz varlıkları da
+içerir.</li>
+<li>İçe aktarma: dosyayı seçin, modu belirleyin, planı okuyun, <span class="ui">Import</span> düğmesine tıklayın. İlk satır
+<code>Asset</code> ile başlamalıdır. Bir hücre birden fazla etiket içerebilir; <code>;</code> ile ayrılmış dosyalar da çalışır. Etiketler veya yollar
+ASCII dışı karakterler içeriyorsa Excel'den "CSV UTF-8" olarak kaydedin.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Mod</th><th>Etkisi</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Replace</span> (varsayılan)</td><td>Satırın etiketleri varlığın etiketleri olur; diğerleri kaldırılır. Geçersiz hücre içeren bir satır atlanır.</td></tr>
+<tr><td><span class="ui">Add</span></td><td>Satırın etiketleri eklenir; diğer etiketler kalır.</td></tr>
+<tr><td><span class="ui">Suggest</span></td><td>Satırın etiketleri, Tag Manager'da incelenmek üzere öneri olur.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="source_control">Kaynak kontrolü</h2>
+<ul>
+<li>Ekip etiket dosyaları yazılmadan önce check out edilir, yenileri eklemeye işaretlenir. Başka bir kullanıcının kilitlediği bir dosyaya
+yazılmaz: işlemin tamamı hiçbir şeyi değiştirmez ve nedenini söyler.</li>
+<li>Bir işlem ya tüm dosyalarını yazar ya da hiçbirini.</li>
+<li>Git veya Subversion ile ekip dosyalarını
+<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> ya da durum çubuğunun kaynak kontrolü menüsündeki aynı girdiyle
+submit edin.</li>
+<li>Bir eşitlemeden (sync) gelen değişiklikler otomatik olarak yeniden okunur. Kişisel klasör hiçbir zaman kaynak kontrolüne alınmaz.</li>
+</ul>
+<p>Betik yazımı: bkz. <a href="scripting.html#tags">Betikler ve CI</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Chips</span></td><td>Açık</td><td>Varlık satırlarında her etiket için bir renkli çip gösterir.</td></tr>
+<tr><td><span class="ui">Max Chips Per Asset</span></td><td>3 (1–8)</td><td>Bir satırın gösterdiği en fazla çip sayısı.</td></tr>
+<tr><td><span class="ui">Show Suggested in Tooltip</span></td><td>Açık</td><td>Önerileri kaynaklarıyla birlikte araç ipucunda listeler.</td></tr>
+<tr><td><span class="ui">Match Plain Search Terms</span></td><td>Kapalı</td><td>Arama kutusundaki düz sözcükler, etiketleri bu sözcükleri içeren varlıkları da bulur.</td></tr>
+<tr><td><span class="ui">Undo Notification Seconds</span></td><td>8 (2–60)</td><td><span class="ui">Undo</span> içeren bildirimin ne kadar süre kalacağı.</td></tr>
+</tbody>
+</table></div>
+<p>Ekip kuralları: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>,
+<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Only Defined Keys</span></td><td>Kapalı</td><td>Anahtarının tanımı olmayan bir etiket yeni olarak atanamaz, içe aktarılamaz veya kabul edilemez. Varlıkların zaten sahip olduğu etiketler kalır.</td></tr>
+<tr><td><span class="ui">Allow Personal Tags</span></td><td>Açık</td><td>Kapalı: yeni etiketler ve öneriler ekip katmanına gider ve kişisel değişiklikler reddedilir.</td></tr>
+</tbody>
+</table></div>
+<p>Özelliği <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span> içinde kapatın.
+Etiket dosyaları olduğu gibi kalır.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Yalnızca proje varlıkları: klasörlerde veya External Libraries öğelerinde etiket yoktur.</li>
+<li>Etiketler varlıklara veya Asset Registry'ye yazılmaz, bu yüzden diğer araçlar onları görmez.</li>
+<li>Column görünümünde, klasörlerde veya External Libraries satırlarında çip yoktur.</li>
+<li>Yalnızca A–Z dışındaki harflerin büyük/küçük harf durumunda farklılaşan etiketler ayrı etiketlerdir (onları
+<span class="ui">Merge Into...</span> ile birleştirin).</li>
+<li>Arka plandaki bir sekmede bulunan Content Browser, bir sonraki gezinmesine veya arama düzenlemesine kadar eski <code>tag=</code> sonuçlarını
+korur.</li>
+<li>Tag Manager'ın <span class="ui">Undo</span> komutu bu oturumun son 50 etiket işlemini bilir; daha eskileri
+Operation Journal'dadır.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="safe_move.html"><span>Önceki</span>Safe Move &amp; Rename</a><a class="next" href="unused_assets.html"><span>Sonraki</span>Unused Assets</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#tags">Etiketler nasıl çalışır</a></li><li><a href="#assign">Etiket atama</a></li><li><a href="#search">tag= ile arama</a></li><li><a href="#filters">Etiketlere göre filtreleme</a></li><li><a href="#chips">Renkli çipler ve araç ipuçları</a></li><li><a href="#manager">Tag Manager sekmesi</a></li><li><a href="#undo">Geri alma ve yineleme</a></li><li><a href="#renames">Yeniden adlandırmalar, taşımalar ve silmeler</a></li><li><a href="#csv">CSV dışa ve içe aktarma</a></li><li><a href="#source_control">Kaynak kontrolü</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

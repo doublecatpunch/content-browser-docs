@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" data-page="project_index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Index · Content Browser Pro</title>
+<meta name="description" content="Consulta los tamaños en disco, los tamaños con referencias fuertes, los recuentos de referencias y las menciones en configuración o código de cada recurso y carpeta.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../project_index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/project_index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/project_index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/project_index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/project_index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/project_index.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/project_index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/project_index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/project_index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/project_index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/project_index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html" aria-current="page">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Project Index</h1>
+        <p class="lead">Consulta los tamaños en disco, los tamaños con referencias fuertes, los recuentos de referencias y las menciones en configuración o código de cada recurso y carpeta.</p>
+      </header>
+      <p>Project Index guarda cifras de cada paquete del contenido de tu proyecto y las suma por carpeta. Se actualiza en segundo plano y mantiene una caché, así que las cifras están disponibles nada más iniciarse el editor. Unused Assets y Dependency Insights lo usan.</p>
+
+<h2 id="where">Dónde encontrarlo</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index...</span></span> abre la vista en la carpeta actual del Explorador de contenido.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> abre la vista.</li>
+  <li>Haz clic derecho en una carpeta: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> e <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> (en la sección <span class="ui">Data</span>).</li>
+  <li>Haz clic derecho en un recurso: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> abre la vista en su carpeta con el recurso seleccionado.</li>
+</ul>
+<p>Estas entradas solo se ofrecen para el contenido del proyecto: <code>/Game</code>, los propios plugins del proyecto y otras carpetas de contenido dentro de la carpeta del proyecto. El contenido del motor y de los plugins del motor no se indexa.</p>
+
+<h2 id="what-it-counts">Qué cuenta</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Cifra</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Disk Size</span></td><td>Tamaño del archivo <code>.uasset</code> o <code>.umap</code> del paquete. No se cuentan las cargas virtualizadas.</td></tr>
+    <tr><td><span class="ui">Virtualized</span></td><td>Tamaño bruto de las cargas almacenadas en un backend de virtualización. Solo se muestra si la carpeta tiene paquetes de ese tipo; no forma parte de Disk Size.</td></tr>
+    <tr><td><span class="ui">Total Size</span></td><td>Tamaño con referencias fuertes: el paquete más todo lo que referencia de forma fuerte, contando cada paquete una sola vez, contenido del motor incluido.</td></tr>
+    <tr><td><span class="ui">Hard Deps</span> / <span class="ui">Soft Deps</span></td><td>Paquetes que referencia directamente, de forma fuerte o blanda.</td></tr>
+    <tr><td><span class="ui">Missing</span></td><td>Referencias directas a paquetes de contenido que no existen (eliminados, renombrados sin redireccionador o en un plugin que no está montado).</td></tr>
+    <tr><td><span class="ui">Hard Refs</span> / <span class="ui">Soft Refs</span></td><td>Paquetes indexados que lo referencian directamente.</td></tr>
+    <tr><td><span class="ui">String Refs</span></td><td>Líneas de los archivos de configuración y de código fuente del proyecto que lo nombran (sin contar los comentarios).</td></tr>
+  </tbody>
+</table></div>
+<p>Los totales de una carpeta suman los paquetes y el Disk Size de la carpeta y sus subcarpetas, su tamaño con referencias fuertes y las referencias de texto que apuntan a ella. Los paquetes de actores de un mapa World Partition muestran <span class="ui">-</span> como total: se cuentan en el total de su mapa.</p>
+<p>El índice muestra lo que está guardado en el disco: un cambio sin guardar cuenta en cuanto lo guardas.</p>
+
+<h3 id="size-map">Comparación con Size Map</h3>
+<p><span class="ui">Total Size</span> coincide con el total de Disk Size del Size Map del editor (con su ajuste de dependencias predeterminado) para los archivos tal como están guardados. El índice no informa de tamaños en memoria ni carga recursos.</p>
+
+<h2 id="string-references">Referencias de texto</h2>
+<p>Los archivos de configuración y el código C++ suelen nombrar recursos por su ruta, por ejemplo <code>GameDefaultMap=/Game/Maps/L_Start.L_Start</code>. El índice encuentra esas líneas, con archivo y línea, en:</p>
+<ul>
+  <li>las carpetas <code>Config</code> y <code>Source</code> del proyecto, y las mismas carpetas bajo <code>Platforms/&lt;Platform&gt;/</code>;</li>
+  <li>las carpetas <code>Config</code> y <code>Source</code> (también bajo <code>Platforms/&lt;Platform&gt;/</code>) de cada plugin del proyecto, esté donde esté, y, para un plugin fuera de la carpeta del proyecto, también sus carpetas <code>Content/Python</code>, <code>Content/Script</code>, <code>Content/Scripts</code> y <code>Content/JavaScript</code>;</li>
+  <li>las carpetas y extensiones que añada tu equipo en la configuración de más abajo.</li>
+</ul>
+<p>Cada referencia tiene un tipo: <span class="ui">Package</span> (existe), <span class="ui">Folder</span> (nombra una carpeta de contenido) o <span class="ui">Missing</span> (no hay nada con ese nombre, por ejemplo un recurso eliminado que sigue nombrado en un archivo de configuración). Una línea dentro de un comentario aparece, por ejemplo, como <span class="ui">Package (in comment)</span> y no se cuenta en <span class="ui">String Refs</span>.</p>
+<p>Se omiten las carpetas llamadas <code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>.git</code>, <code>.vs</code>, <code>.svn</code>, <code>.p4</code> e <code>.idea</code>, y también los archivos más grandes que <span class="ui">Max File Size KB</span>.</p>
+
+<h2 id="view">Usar la vista Project Index</h2>
+<ol class="steps">
+  <li>Abre la vista. Escribe una carpeta (por ejemplo <code>/Game/Props</code>) y pulsa <kbd>Enter</kbd>, o haz clic en <span class="ui">Use Content Browser Folder</span>.</li>
+  <li>Lee la línea de estado: <span class="ui">Up to date</span>, <span class="ui">Scanning</span> con una barra de progreso y <span class="ui">Cancel</span>, <span class="ui">Updating</span>, <span class="ui">Waiting for the asset discovery</span>, o <span class="ui">Not built yet</span> con <span class="ui">Build Now</span>. También muestra cuántos paquetes están indexados y cuándo cambiaron las cifras (<span class="ui">from the cache</span> hasta que se comprueban).</li>
+  <li>Lee los totales (<span class="ui">Packages</span>, <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span>, <span class="ui">String references</span>) y la lista <span class="ui">Subfolders</span> (primero las más grandes, con su <span class="ui">Share</span>). Haz doble clic en una subcarpeta para abrirla.</li>
+  <li>En la lista de paquetes, haz clic en el encabezado de una columna para ordenar; escribe en <span class="ui">Filter by name, type or subfolder</span> para filtrar. Pasa el cursor sobre un encabezado para ver el significado completo de la columna.</li>
+  <li>Selecciona un paquete para ver debajo sus <span class="ui">String References</span>: <span class="ui">File</span>, <span class="ui">Line</span>, <span class="ui">Text</span>, <span class="ui">Kind</span>.</li>
+  <li>Haz doble clic en un paquete para mostrarlo en el Explorador de contenido. El menú contextual tiene <span class="ui">Browse to Asset</span> y <span class="ui">Copy Package Path</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/index_view.png" width="986" height="626" alt="La vista Project Index con tamaños de carpeta, recuentos de recursos y columnas de referencias" loading="lazy" decoding="async">
+<figcaption>La vista <span class="ui">Project Index</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Botón</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Refresh</span></td><td>Vuelve a comprobar todos los paquetes y solo lee lo que ha cambiado.</td></tr>
+    <tr><td><span class="ui">Rescan</span></td><td>Vuelve a crear todo el índice, sin tener en cuenta la caché. Las cifras actuales se mantienen hasta que termina.</td></tr>
+    <tr><td><span class="ui">Rescan Folder from Disk</span></td><td>Vuelve a leer desde el disco la carpeta mostrada (ver más abajo) y luego comprueba todos los paquetes.</td></tr>
+    <tr><td><span class="ui">Cancel</span></td><td>Detiene un escaneo en curso. Se mantienen las cifras anteriores (tras cancelar un primer escaneo no hay ninguna) y el estado indica <span class="ui">Scan cancelled</span> hasta el siguiente <span class="ui">Refresh</span>, <span class="ui">Rescan</span> o inicio del editor.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rescan-folder">Rescan Project Folder (unidades de red)</h2>
+<p>En una carpeta compartida en red, puede que el editor no detecte los archivos que otros añaden, cambian o eliminan. Haz clic derecho en la carpeta que cambió › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span>, o haz clic en <span class="ui">Rescan Folder from Disk</span> en la vista. La carpeta y sus subcarpetas se vuelven a leer desde el disco: aparecen los archivos nuevos, desaparecen los recursos cuyos archivos ya no están y el índice comprueba todos los paquetes. Una notificación indica cuánto tardó y cuántos recursos había antes y después.</p>
+<ul>
+  <li>El editor espera mientras se lee la carpeta, y esto no se puede cancelar: en una carpeta compartida lenta, elige la carpeta que cambió en lugar de <code>/Game</code>.</li>
+  <li>Está desactivado mientras el editor sigue descubriendo recursos; la descripción emergente indica el motivo.</li>
+  <li>External Libraries tiene su propio reescaneo (<a href="external_libraries.html">External Libraries</a>).</li>
+</ul>
+
+<h2 id="tooltip">Descripciones emergentes de los recursos</h2>
+<p>Con <a href="rich_hover.html">Rich Hover</a> activado, las descripciones emergentes de los recursos en el Explorador de contenido y el Content Drawer reciben una sección con <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span> (por ejemplo <span class="ui">34.5 MiB (120 packages)</span>) y <span class="ui">Used by</span> (por ejemplo <span class="ui">3 hard, 1 soft</span>, más el número de referencias de texto si la configuración o el código nombran el recurso).</p>
+<figure class="shot">
+<img src="../images/index_tooltip.png" width="768" height="484" alt="La tarjeta emergente de un recurso con sus filas de Project Index: el tamaño en disco, lo que lo usa y el tamaño con referencias fuertes" loading="lazy" decoding="async">
+<figcaption>Las filas de Project Index de la tarjeta de un recurso. <span class="ui">Max Auto Load Size MB</span> se aumentó para que esta malla grande muestre su vista previa en vivo (<a href="rich_hover.html#settings">Configuración de Rich Hover</a>).</figcaption>
+</figure>
+
+<h2 id="updates">Cuándo se actualiza</h2>
+<ul>
+  <li><strong>Primer inicio:</strong> cuando el editor ha descubierto los recursos del proyecto, se escanea todo el proyecto en segundo plano. Una notificación muestra el progreso con <span class="ui">Cancel</span>.</li>
+  <li><strong>Inicios posteriores:</strong> las cifras de la caché se muestran al instante; solo se vuelven a leer los paquetes cuyos archivos cambiaron desde la última sesión (por ejemplo, tras una sincronización del control de código fuente).</li>
+  <li><strong>Mientras trabajas:</strong> los guardados, cambios de nombre, movimientos, eliminaciones y recursos nuevos actualizan sus paquetes, y los totales que dependen de ellos, una fracción de segundo después. Los archivos de configuración y de código editados se vuelven a buscar unos segundos después de cambiar.</li>
+  <li>Los recuentos de dependencias de un paquete guardado se actualizan cuando el Asset Registry ha vuelto a leer el archivo, normalmente en uno o dos segundos.</li>
+  <li>Cargar o abrir recursos nunca provoca una actualización.</li>
+</ul>
+<p>La caché es por usuario, en <code>Saved/ContentBrowserPro/Index/ProjectIndex.bin</code>. Nunca se comparte ni está pensada para el control de código fuente. Tras una actualización del motor se vuelve a crear una vez, en segundo plano.</p>
+<p>Scripting: <a href="scripting.html#project_index">Project Index desde Python y Blueprint</a>. Crear la caché en una máquina de compilación: <a href="scripting.html#cmd-index">commandlets</a>.</p>
+
+<h2 id="settings">Configuración</h2>
+<p>Por usuario: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Update at Startup</span></td><td>Activado</td><td>Comprueba el índice al iniciar el editor. Desactivado: se comprueba cuando abres la vista, haces clic en <span class="ui">Refresh</span> o un script lo pide.</td></tr>
+    <tr><td><span class="ui">Show Scan Notification</span></td><td>Activado</td><td>Muestra la notificación con <span class="ui">Cancel</span> para los escaneos que duran más de un segundo.</td></tr>
+  </tbody>
+</table></div>
+<p>Reglas del equipo: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> (guardadas en <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Additional Folders</span></td><td>Ninguna</td><td>Más carpetas en las que buscar referencias de texto, relativas a la carpeta del proyecto (por ejemplo <code>Content/Python</code>). Se omiten las carpetas fuera del proyecto.</td></tr>
+    <tr><td><span class="ui">File Extensions</span></td><td><code>ini, h, hpp, inl, c, cc, cpp</code></td><td>Los tipos de archivo en los que se busca. Añade <code>py</code> para los scripts de Python.</td></tr>
+    <tr><td><span class="ui">Max File Size KB</span></td><td>4096</td><td>Se omiten los archivos más grandes (de 16 a 65536).</td></tr>
+  </tbody>
+</table></div>
+<p>La función se puede desactivar: <a href="general.html">Interruptores de funciones</a>.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+  <li>No hay tamaños en memoria ni valores de propiedades.</li>
+  <li>Disk Size excluye las cargas virtualizadas; su tamaño bruto (sin comprimir) se muestra aparte.</li>
+  <li>Referencias de texto: no se ven las rutas construidas en tiempo de ejecución (cadenas concatenadas, macros, plantillas de formato), ni las rutas escritas sin su raíz (<code>(Path="Maps")</code>), ni los archivos fuera de las carpetas en las que se busca. No se enumeran las rutas del motor.</li>
+  <li>Los recuentos de referenciadores solo cuentan el contenido del proyecto.</li>
+  <li>Mapas World Partition: las referencias propias de los actores no están en el total del mapa, igual que en Size Map.</li>
+  <li>Un proyecto con unos pocos recursos que referencian de forma fuerte casi todo el resto alarga el primer escaneo; se ejecuta en segundo plano y se puede cancelar.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="unused_assets.html"><span>Anterior</span>Unused Assets</a><a class="next" href="redirectors.html"><span>Siguiente</span>Redirector Dashboard</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#what-it-counts">Qué cuenta</a></li><li><a href="#string-references">Referencias de texto</a></li><li><a href="#view">Usar la vista Project Index</a></li><li><a href="#rescan-folder">Rescan Project Folder (unidades de red)</a></li><li><a href="#tooltip">Descripciones emergentes de los recursos</a></li><li><a href="#updates">Cuándo se actualiza</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

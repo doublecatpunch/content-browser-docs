@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dépannage et FAQ · Content Browser Plus</title>
+<meta name="description" content="Réponses aux questions et problèmes courants, et ce qu’il faut joindre à une demande d’assistance.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="troubleshooting.html" aria-current="page">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Dépannage et FAQ</h1>
+        <p class="lead">Réponses aux questions et problèmes courants, et ce qu’il faut joindre à une demande d’assistance.</p>
+      </header>
+      <h2 id="install_menus">Installation et menus</h2>
+
+<h3 id="no_button">Je ne vois pas le bouton Content Browser Plus.</h3>
+<p>Vérifiez que le plugin est activé dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> et redémarrez l’éditeur. Le bouton se trouve dans la barre d’outils du Navigateur de contenu. Le plugin fonctionne sous Windows, dans l’éditeur uniquement.</p>
+
+
+
+
+<h3 id="restart">Quand dois-je redémarrer l’éditeur ?</h3>
+<p>Après avoir activé ou désactivé le plugin (quelle que soit l’édition) dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</p>
+
+
+<h3 id="plus_and_pro">Les deux éditions sont activées.</h3>
+
+<p data-edition="plus">Cette édition reste alors inactive et affiche une notification avec un lien <span class="ui">Open Plugins</span> : <span class="edition-pro">Content Browser Pro</span> inclut déjà tout ce qu’elle fait. Désactivez cette édition dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> et redémarrez ; à son premier démarrage, l’édition Pro importe vos bibliothèques et votre historique d’import.</p>
+
+<h3 id="reset_settings">Comment réinitialiser les paramètres d’une fonctionnalité ?</h3>
+<p>Ouvrez sa page dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span></span> et cliquez sur <span class="ui">Reset to Defaults</span>. <span class="ui">Export...</span> enregistre d’abord les valeurs d’une page si vous voulez les conserver.</p>
+
+
+<h3 id="docs_tab">La documentation ne s’ouvre pas dans l’éditeur.</h3>
+<p><span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> affiche ces pages dans un onglet de l’éditeur, avec le navigateur web intégré de l’éditeur. L’entrée est indisponible, et son info-bulle en indique la raison, quand l’éditeur s’exécute sans rendu (<code>-NullRHI</code>), avec <code>-nocef</code> ou avec le navigateur intégré désactivé (<code>[Browser] bEnabled=False</code> dans la configuration du moteur). <span class="ui">In a Web Browser</span> ouvre alors les mêmes pages depuis le dossier du plugin dans votre navigateur web par défaut.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">Une bibliothèque n’affiche aucun asset.</h3>
+<ol class="steps">
+  <li>Vérifiez le dossier dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+  <li>Faites un clic droit sur le dossier de la bibliothèque sous <span class="ui">External Libraries</span> et choisissez <span class="ui">Rescan Library</span>.</li>
+</ol>
+
+<h3 id="cannot_import">Un asset ne peut pas être ajouté au projet.</h3>
+<p>Son info-bulle en donne la raison. Les assets enregistrés par un moteur plus récent que le vôtre, ou qui ont besoin du code d’un plugin non activé, ne peuvent pas être ajoutés. Une dépendance manquante bloque l’import tant que <span class="ui">Include dependencies</span> est activé ; vous pouvez le désactiver dans la boîte de dialogue d’import. N’enregistrez pas de tels assets avant d’avoir ajouté le package manquant.</p>
+
+<h3 id="library_readonly">Pourquoi ne puis-je pas renommer ou supprimer un asset de bibliothèque ?</h3>
+<p>Les assets de bibliothèque sont en lecture seule tant que vous ne les avez pas ajoutés au projet ; ces entrées de menu sont donc masquées. Ajoutez d’abord l’asset, puis travaillez sur la copie du projet.</p>
+
+<h3 id="slow_scan">L’indexation d’une grande bibliothèque est longue.</h3>
+<p>Les bibliothèques sont indexées en arrière-plan ; aux démarrages suivants, les fichiers inchangés viennent d’un cache. <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> l’arrête (l’entrée n’apparaît que pendant l’indexation). Utilisez <span class="ui">Rescan Library</span> plus tard.</p>
+
+
+
+<h2 id="performance">Performances</h2>
+
+<h3 id="slow_scroll">Le Navigateur de contenu semble lent.</h3>
+<ol class="steps">
+  
+  
+  <li>Pour écarter les décorations de lignes du plugin, tapez <code>ContentBrowserPlus.RowDecorations.Enable 0</code> dans la console. Les nouvelles lignes restent alors telles que le moteur les construit ; remettez la valeur à 1 ensuite.</li>
+</ol>
+
+<h2 id="support">Assistance</h2>
+
+
+
+
+
+<h3 id="logs">Quelles lignes de log sont utiles ?</h3>
+<p>Dans <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span>, filtrez par les catégories du plugin : <code>LogContentBrowserPlus</code> et <code>LogExternalLibrariesPlus</code>. Ne publiez pas de fichiers de log entiers : ils peuvent contenir des codes de connexion du launcher.</p>
+
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Précédent</span>External Libraries</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#install_menus">Installation et menus</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#performance">Performances</a></li><li><a href="#support">Assistance</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

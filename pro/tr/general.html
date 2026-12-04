@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="general">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özellik anahtarları, rozetler ve tanılama · Content Browser Pro</title>
+<meta name="description" content="Pro özelliklerini açıp kapatın; rozetleri ve klasör işaretlerini, yedekleri, karantinayı ve ekip verilerini ayarlayın; tanılama bilgisi toplayın.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../general.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/general.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/general.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/general.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/general.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/general.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/general.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/general.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/general.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/general.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/general.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html" aria-current="page">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>Özellik anahtarları, rozetler ve tanılama</h1>
+        <p class="lead">Pro özelliklerini açıp kapatın; rozetleri ve klasör işaretlerini, yedekleri, karantinayı ve ekip verilerini ayarlayın; tanılama bilgisi toplayın.</p>
+      </header>
+      <p>Bu ayarlar tüm Pro özellikleri için ortaktır. Özelliğe özgü ayarlar her özelliğin kendi sayfasındadır.</p>
+
+<h2 id="features">Özellik anahtarları</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (kullanıcıya özel) sayfasında her Pro özelliği için bir satır vardır; her satırda bir <span class="ui">Enabled</span> anahtarı, bir açıklama ve bir durum bulunur.</p>
+<figure class="shot">
+<img src="../images/general_features.png" width="846" height="718" alt="Editor Preferences içindeki Features sayfası: Pro özelliklerinin listesi, biri Enabled anahtarını gösterecek şekilde açılmış" loading="lazy" decoding="async">
+<figcaption>Editor Preferences içindeki özellik anahtarları.</figcaption>
+</figure>
+<ul>
+  <li>Tüm özellikler varsayılan olarak açıktır.</li>
+  <li>Kapalı bir özellik editöre hiçbir şey eklemez: menü girdisi, rozet, panel veya arka plan işi yoktur.</li>
+  <li>Anahtar hemen uygulanır. Yalnızca bir sonraki editör açılışında değişebilen bir özellik bunu açıklamasında belirtir ve satırında o zamana kadar "(restart the editor to apply)" yazar.</li>
+  <li>Başka bir özelliğe ihtiyaç duyan bir özellik, o özellik kapalıyken etkin olmaz. Durum satırı nedenini belirtir, örneğin "Not active: ...". <span class="ui">Unused Assets</span>, <span class="ui">Safe Move &amp; Rename</span> özelliğine ihtiyaç duyar.</li>
+  <li>Eklenti parçası yüklenmemiş özellikler için seçimleriniz korunur ve o parça yeniden yüklendiğinde geri gelir.</li>
+</ul>
+<p>Anahtarlar: <span class="ui">Safe Move &amp; Rename</span>, <span class="ui">Tag Manager</span>, <span class="ui">Unused Assets</span>, <span class="ui">Project Index</span>, <span class="ui">Redirector Dashboard</span>, <span class="ui">Asset Favorites</span>, <span class="ui">Naming &amp; Structure Validator</span>, <span class="ui">Asset Zoo</span>, <span class="ui">Operation Journal</span>, <span class="ui">Drag Selection</span>, <span class="ui">Content Browser Tabs</span>, <span class="ui">Dependency Insights</span>, <span class="ui">Smart Search</span>, <span class="ui">Rich Hover</span>, <span class="ui">Actor Palette</span>, <span class="ui">Fuzzy Search</span>.</p>
+<p>Betikler de özellikleri açıp kapatabilir: <a href="scripting.html#core">Betik yazımı</a>.</p>
+
+<h2 id="badges">Rozetler ve klasör işaretleri</h2>
+<p>Pro özellikleri proje varlıklarında küçük rozetler (örneğin etiket çipleri veya "Used by" sayıları), klasör ağacında ve klasör kutucuklarında da klasör adlarının ardından işaretler gösterir. Bazı özellikler klasörleri renklendirir de.</p>
+<ul>
+  <li>Rozetler Tile ve List görünümlerinde görünür; Column görünümünde ve External Libraries varlıklarında görünmez.</li>
+  <li>Sığmayan rozetler bir "+n" işaretinde sayılır; şeridin araç ipucu hepsini listeler.</li>
+  <li>Değişiklikler hemen uygulanır: satırlar ve klasörler yeniden çizilir.</li>
+  <li>Eklenti, sizin kendiniz ayarladığınız klasör renklerini asla değiştirmez.</li>
+</ul>
+<p>Ayarlar: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> (kullanıcıya özel).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Max Visible Badges</span></td><td>3</td><td>Bir varlık satırının gösterdiği en fazla rozet sayısı (1 ile 8 arası).</td></tr>
+    <tr><td><span class="ui">Badge Providers</span></td><td>Tümü açık</td><td>Rozet gösteren her özellik için bir satır: kapatın veya konumunu değiştirin (düşük olan önce gelir).</td></tr>
+    <tr><td><span class="ui">Max Visible Folder Marks</span></td><td>3</td><td>Bir klasörün gösterdiği en fazla işaret sayısı (1 ile 8 arası).</td></tr>
+    <tr><td><span class="ui">Folder Mark Providers</span></td><td>Tümü açık</td><td>Klasör işaretleri için aynısı.</td></tr>
+    <tr><td><span class="ui">Folder Colors (UE 5.7+)</span></td><td>Açık</td><td>Özelliklerin proje klasörlerini klasör ağacında ve klasör kutucuklarında renklendirmesine izin verir.</td></tr>
+    <tr><td><span class="ui">Override My Folder Colors</span></td><td>Kapalı</td><td>Açık: özellik renkleri, Set Color ile ayarladığınız renklerin yerini alır. Kapalı: sizinkiler geçerli olur.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="backups">Yedekler</h2>
+<p>Bir toplu işlem paket dosyalarını değiştirmeden önce eklenti bu dosyaları <code>&lt;Project&gt;/Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code> klasörüne kopyalayabilir. Ayarlar: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (kullanıcıya özel).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Kapalı</td><td>Bir işlemin değiştirdiği paketlerin dosyalarını, işlem onları değiştirmeden önce diskteki halleriyle kopyalar. Bazı işlemler kendi başlarına yedek alır.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7</td><td>Daha eski paket yedekleri editör açılışında silinir.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90</td><td>Silinmiş varlıkların tek kopyası olan yedekler günlük kayıtlarıyla birlikte saklanır, böylece Undo varlıkları geri getirebilir. Bu kadar gün geçtikten sonra silinmeden önce size sorulur; tıklamanız olmadan hiçbir şey silinmez.</td></tr>
+  </tbody>
+</table></div>
+<p>Bu sayfanın diğer ayarları: <a href="journal.html#settings">Operation Journal</a>.</p>
+
+<h2 id="quarantine">Karantina klasörü</h2>
+<p>Silinmeden kullanımdan kaldırılan varlıklar bir karantina klasörüne taşınır (<a href="unused_assets.html">Unused Assets</a>). Ayarlar: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span> (ekip kuralı, <code>Config/DefaultEditor.ini</code> dosyasına kaydedilir).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>Karantinaya alınan varlıkların taşındığı, <code>/Game</code> altındaki klasör; her gün için bir alt klasör vardır ve her varlık kendi yolunu korur. Bir eklentinin varlıkları aynı klasör adı altında kendi eklentisinde kalır. <code>/Game</code> dışındaki ya da bir <code>L10N</code>, <code>Developers</code>, <code>__ExternalActors__</code> veya <code>__ExternalObjects__</code> klasöründeki bir değer <code>/Game/_Quarantine</code> sayılır. Değeri değiştirmek, zaten karantinada olan varlıkları taşımaz.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>Temizleme (purge) bir varlığı silmeyi önermeden önce varlığın karantinada ne kadar kalacağı (0: hemen). Temizleme her zaman sileceklerini listeler ve önce sorar.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="team_data">Ekip verileri ve kaynak kontrolü</h2>
+<p>Pro özelliklerinin ekip verileri <code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code> içinde, ekip kuralları ise <code>Config/DefaultEditor.ini</code> içinde tutulur. İkisinin de kaynak kontrolüne eklenmesi amaçlanmıştır.</p>
+<ul>
+  <li>Kaynak kontrolü açıkken bir ekip dosyası yazılmadan önce check out edilir, yeni bir dosya ise eklemeye işaretlenir.</li>
+  <li>Başka bir kullanıcının kilitlediği bir dosyaya yazılmaz. Mesajda "... is locked by ... in revision control; it was not changed." yazar.</li>
+  <li>Check out edilemeyen (örneğin çevrimdışıyken) salt okunur bir dosyaya yazılmaz; salt okunur bayrağı asla kaldırılmaz.</li>
+  <li>Eklentinin daha yeni bir sürümünün yazdığı bir dosya değiştirilmez.</li>
+</ul>
+<p>Git ve Subversion bu dosyaları editörün Submit Content penceresinde listelemez. Durum çubuğunun kaynak kontrolü (revision control) menüsündeki veya <span class="ui">Tools</span> menüsündeki <span class="ui">Submit Content Browser Pro Data...</span> komutunu kullanın. Git'te check-in yerel bir commit'tir: her zamanki gibi push edin. Ekip verilerinde submit edilmemiş değişiklikler varken "Uncommitted Content Browser Pro data" bildirimi <span class="ui">Submit...</span> seçeneğini sunar.</p>
+
+<h2 id="diagnostics">Tanılama</h2>
+<p>Content Browser araç çubuğunda <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> yolunu ya da <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro Diagnostics</span></span> yolunu açın. Sekme motor ve eklenti sürümlerini, özellikleri ve durumlarını, ayrıca her rozet, klasör ve satır süsleme kaynağının ne kadar zaman harcadığını gösterir.</p>
+<ol class="steps">
+  <li><span class="ui">Copy Diagnostics</span> düğmesine tıklayın. Rapor panoya kopyalanır: sürümler, özellikler, değiştirilmiş ayarlar, maliyet sayaçları ve eklentinin son log satırları.</li>
+  <li>Raporu destek talebinize yapıştırın. Launcher oturum açma belirteçleri ve kullanıcı klasörünüzün adı rapordan çıkarılır. Hiçbir şey hiçbir yere gönderilmez.</li>
+</ol>
+<p>Maliyet tablosu (<span class="ui">Area</span>, <span class="ui">Provider</span>, <span class="ui">Calls</span>, <span class="ui">Calls/s</span>, <span class="ui">Total (ms)</span>, <span class="ui">Max (ms)</span>, <span class="ui">Average (us)</span>) editör açıldığından ya da <span class="ui">Reset Counters</span> kullanıldığından beri sayar. Sekme görünür olduğu sürece her saniye yenilenir; ölçüm yaparken sekmeyi kapatın.</p>
+
+<h2 id="import_export">Ayarları içe aktarma, dışa aktarma ve sıfırlama</h2>
+<ul>
+  <li>Her ayar sayfasında editörün <span class="ui">Export...</span> ve <span class="ui">Import...</span> komutları vardır.</li>
+  <li>Editor Preferences'taki sayfalarda ayrıca <span class="ui">Reset to Defaults</span> bulunur.</li>
+  <li>Project Settings'teki sayfaların sıfırlaması yoktur: değerleri <code>Config/DefaultEditor.ini</code> içinde tutulur, bu yüzden geri dönmek için bu dosyayı kaynak kontrolünde geri alın.</li>
+</ul>
+
+<h2 id="console">Konsol değişkenleri</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Değişken</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><code>ContentBrowserPro.Core.FolderColors</code></td><td>1</td><td>0: eklenti klasör rengi uygulamaz.</td></tr>
+    <tr><td><code>ContentBrowserPro.Search.Suggestions</code></td><td>1</td><td>0: her Content Browser arama kutusu motorun kendi öneri listesine geri döner (<code>tag=</code> gibi Pro satırları kaybolur).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Column görünümünde veya External Libraries varlıklarında rozet yoktur.</li>
+  <li>Tanılama yalnızca eklentinin kendi işini sayar; motorun küçük resimlerini veya satır çizimini saymaz.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="actor_palette.html"><span>Önceki</span>Actor Palette</a><a class="next" href="scripting.html"><span>Sonraki</span>Betikler ve CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#features">Özellik anahtarları</a></li><li><a href="#badges">Rozetler ve klasör işaretleri</a></li><li><a href="#backups">Yedekler</a></li><li><a href="#quarantine">Karantina klasörü</a></li><li><a href="#team_data">Ekip verileri ve kaynak kontrolü</a></li><li><a href="#diagnostics">Tanılama</a></li><li><a href="#import_export">Ayarları içe aktarma, dışa aktarma ve sıfırlama</a></li><li><a href="#console">Konsol değişkenleri</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

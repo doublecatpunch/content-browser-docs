@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="tabs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Tabs · Content Browser Pro</title>
+<meta name="description" content="Trzymaj wiele przeglądarek Content Browser na kartach jak w przeglądarce internetowej, dodaj karty lokalizacji do Content Drawer i zaznaczaj elementy prostokątem.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../tabs.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tabs.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tabs.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tabs.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tabs.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tabs.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tabs.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tabs.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tabs.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tabs.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/tabs.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html" aria-current="page">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Content Browser Tabs</h1>
+        <p class="lead">Trzymaj wiele przeglądarek Content Browser na kartach jak w przeglądarce internetowej, dodaj karty lokalizacji do Content Drawer i zaznaczaj elementy prostokątem.</p>
+      </header>
+      <p>Panel <span class="ui">Content Browser Tabs</span> mieści dowolną liczbę kart, a każda z nich to pełny Content Browser z własnym folderem lub kolekcją, zaznaczeniem, wyszukiwaniem, widokiem i filtrami. Content Drawer dostaje karty lokalizacji, a każdy Content Browser zyskuje Drag Selection (zaznaczanie przeciąganiem).</p>
+
+<h2 id="where">Gdzie to znaleźć</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Gdzie</th><th>Co</th></tr></thead>
+<tbody>
+<tr><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span></td><td>otwiera panel lub przenosi go na wierzch</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tabs</span></span> (pasek narzędzi Content Browser)</td><td><span class="ui">Open Content Browser Tabs</span>, <span class="ui">Open This Folder in a New Tab</span></td></tr>
+<tr><td>Menu kontekstowe folderu, sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span> (<span class="ui">Open in 3 New Tabs</span> dla trzech folderów, najwyżej 20); w Content Drawer zamiast tego dodaje karty lokalizacji</td></tr>
+<tr><td>Menu kontekstowe kolekcji (panel Sources), sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span></td></tr>
+<tr><td>Menu kontekstowe nagłówka karty</td><td>polecenia kart (poniżej)</td></tr>
+<tr><td>Pasek narzędzi Content Drawer</td><td>wiersz kart lokalizacji, w osobnej linii</td></tr>
+</tbody>
+</table></div>
+<p>Zadokuj panel w dowolnym miejscu: układ edytora go zapamięta.</p>
+
+<h2 id="tabs">Praca z kartami</h2>
+<ul>
+<li><span class="ui">+</span> za ostatnią kartą otwiera kartę w folderze karty na wierzchu, z tymi samymi ustawieniami widoku i bez zaznaczenia. Dwukrotne kliknięcie pustego paska działa tak samo; foldery upuszczone na pasek otwierają się w nowych kartach.</li>
+<li>Etykieta to nazwa folderu (albo kolekcji, albo Twoja własna); podpowiedź pokazuje ścieżkę.</li>
+<li>Przeciągnij nagłówek w inne miejsce paska, aby zmienić kolejność kart (przypięte karty pozostają po lewej).</li>
+<li>Zamknij kartę krzyżykiem lub kliknięciem środkowym przyciskiem myszy (przypięta karta nie ma krzyżyka: użyj <span class="ui">Close Tab</span> lub <kbd>Ctrl</kbd>+<kbd>W</kbd>). Ostatniej karty nie można zamknąć.</li>
+<li>W miarę dodawania kart nagłówki się zwężają, a potem pasek zaczyna się przewijać. Licznik z <span class="ui">▾</span> na prawym końcu wyświetla wszystkie karty z polem <span class="ui">Search tabs</span>: wpisz fragmenty nazwy folderu lub ścieżki, naciśnij <kbd>Enter</kbd> albo kliknij kartę.</li>
+<li>Przeciągnij zasoby lub foldery nad nagłówek: po upływie <span class="ui">Drag Hover Delay</span> ta karta przechodzi na wierzch i pokazuje swoje elementy, gdy nadal przeciągasz, więc możesz upuścić je na jej listę lub do podfolderu. Upuszczenie zasobów na nagłówek nic nie robi.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tabs_row.png" width="986" height="503" alt="Content Browser z rzędem kart nad drzewem folderów i otwartym menu jednej karty" loading="lazy" decoding="async">
+<figcaption>Karty Content Browser i menu karty.</figcaption>
+</figure>
+
+<h3 id="tab_menu">Menu nagłówka</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pozycja</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">New Tab</span></td><td>karta w folderze tej karty, z jej ustawieniami widoku</td></tr>
+<tr><td><span class="ui">Duplicate Tab</span></td><td>kopia z folderem, ustawieniami widoku, zaznaczeniem i wyszukiwaniem</td></tr>
+<tr><td><span class="ui">Reopen Closed Tab</span></td><td>ostatnio zamknięta karta (ostatnie 10 z tej sesji edytora)</td></tr>
+<tr><td><span class="ui">Close Tab</span>, <span class="ui">Close Other Tabs</span>, <span class="ui">Close Tabs to the Right</span></td><td>zamykają karty; przy dwóch ostatnich poleceniach i przy kliknięciu środkowym przyciskiem przypięte karty pozostają otwarte</td></tr>
+<tr><td><span class="ui">Pin Tab</span> / <span class="ui">Unpin Tab</span></td><td>trzyma kartę po lewej; przypięta karta nigdy nie usypia</td></tr>
+<tr><td><span class="ui">Rename Tab...</span> / <span class="ui">Reset Name</span></td><td>własna nazwa (najwyżej 64 znaki; <kbd>Enter</kbd> zatwierdza, <kbd>Esc</kbd> anuluje); pusta pokazuje nazwę folderu</td></tr>
+<tr><td><span class="ui">Move to Content Browser 2</span> (numer może być inny)</td><td>otwiera kartę w pierwszym wolnym z własnych Content Browser 1-4 edytora (zastępując zapisany folder i widok tej przeglądarki) i zamyka kartę (ostatnia karta zostaje); gdy wszystkie cztery są otwarte, pozycja ma nazwę <span class="ui">Move to Content Browser</span> i jest niedostępna</td></tr>
+<tr><td><span class="ui">Sleep Tab</span></td><td>od razu usypia kartę w tle (nie kartę przypiętą ani kartę przeglądarki głównej)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="shortcuts">Skróty</h3>
+<p>Działają, gdy fokus klawiatury jest w panelu. Zmienisz je w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Tabs</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Skrót</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span> (ostatnia karta zostaje)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Next Tab</span> / <span class="ui">Previous Tab</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="collections">Kolekcje i grupy ulubionych na karcie</h2>
+<p><span class="ui">Open in New Tab</span> w menu kontekstowym kolekcji otwiera kartę, która pokazuje tę kolekcję; działa to też dla grupy ulubionych z <a href="favorites.html">Asset Favorites</a>. Karta zachowuje kolekcję podczas uśpienia i po ponownym uruchomieniu. Przejście w niej do folderu zamienia ją w kartę folderu. Kolekcja, którą usunięto lub której nazwę zmieniono, nie zostanie znaleziona: karta pokazuje wtedy swój ostatni folder.</p>
+<div class="note"><strong>UE 5.7:</strong> gdy karta kolekcji pokazuje swoją kolekcję (karta się otwiera lub budzi, wraca po ponownym uruchomieniu albo zostaje przeniesiona przez <span class="ui">Move to Content Browser</span>), każdy otwarty Content Browser raz przebudowuje sekcję zawierającą tę kolekcję, co czyści tekst wyszukiwania tej sekcji i wpisy historii Wstecz/Dalej, które do niej prowadzą. Samodzielne zaznaczenie kolekcji w panelu Sources tego nie robi.</div>
+
+<h2 id="sleeping">Uśpione karty</h2>
+<p>Każda aktywna przeglądarka aktualizuje się przy zmianach zasobów, nawet gdy jest ukryta, dlatego tylko część kart utrzymuje własną przeglądarkę:</p>
+<ul>
+<li>Gdy aktywnych kart jest więcej niż <span class="ui">Live Browsers</span>, usypiane są karty w tle, które najdawniej były widoczne.</li>
+<li>Karta w tle ukryta dłużej niż <span class="ui">Sleep After (Minutes)</span> zostaje uśpiona.</li>
+<li>Karta na wierzchu, przypięte karty i karta przeglądarki głównej nigdy nie usypiają.</li>
+</ul>
+<p>Uśpiona karta jest przyciemniona, a jej podpowiedź o tym informuje. Zachowuje swój folder lub kolekcję, zaznaczenie i tekst wyszukiwania, a budzi się po wyświetleniu. Obudzenie karty zastępuje zaznaczone zasoby edytora zaznaczeniem karty, tak jak robi to każdy nowo otwarty Content Browser.</p>
+
+<h2 id="primary">Find in Content Browser i przeglądarka główna</h2>
+<ul>
+<li>Content Browser kliknięty jako ostatni (karta, Content Drawer lub Content Browser 1-4) jest przeglądarką główną.</li>
+<li><span class="ui">Find in Content Browser</span>, nowe zasoby tworzone z menu i podobne polecenia trafiają do przeglądarki głównej. Gdy jest nią karta, panel i ta karta przechodzą na wierzch.</li>
+<li>Uśpione karty niczego nie otrzymują, dopóki się nie obudzą.</li>
+</ul>
+
+<h2 id="restart">Po ponownym uruchomieniu edytora</h2>
+<p>Panel otwiera się ponownie w miejscu zapisanym w układzie, z kartami, ich kolejnością, folderami i zaznaczeniami oraz tą samą kartą na wierzchu. Od razu przeglądarkę dostaje tylko karta na wierzchu; pozostałe budzą się po wyświetleniu. Zamknięcie panelu zachowuje jego karty na następny raz. Karty są zapisywane osobno dla każdego użytkownika w <code>&lt;Project&gt;/Saved/ContentBrowserPro/Workspaces/Tabs.json</code> (nie do kontroli wersji).</p>
+
+<h2 id="drawer">Karty lokalizacji w Content Drawer</h2>
+<p>Content Drawer to pojedynczy Content Browser, więc dostaje karty lokalizacji: etykiety, z których każda zapamiętuje folder i zaznaczone w nim elementy.</p>
+<figure class="shot">
+<img src="../images/tabs_drawer.png" width="966" height="295" alt="Content Drawer z rzędem kart lokalizacji (Props, Materials, Blueprints) między polem wyszukiwania a kafelkami zasobów" loading="lazy" decoding="async">
+<figcaption>Karty lokalizacji w Content Drawer.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">+</span> (z etykietą <span class="ui">Location Tab</span>, gdy wiersz jest pusty) zapamiętuje bieżący folder i zaznaczenie jako nową etykietę.</li>
+<li>Kliknij etykietę, aby pokazać jej folder i ponownie zaznaczyć jej elementy. Aktywna etykieta podąża za nawigacją w Content Drawer.</li>
+<li>Krzyżyk lub kliknięcie środkowym przyciskiem myszy usuwa etykietę. Najwyżej 20 etykiet w wierszu.</li>
+<li><span class="ui">Open in New Tab</span> w menu folderu wewnątrz Content Drawer dodaje po jednej etykiecie na folder i pokazuje pierwszą.</li>
+<li>Przeciągnij zasoby lub foldery nad etykietę: po upływie <span class="ui">Drag Hover Delay</span> pokazuje ona swój folder, gdy nadal przeciągasz. Foldery upuszczone na wiersz stają się etykietami.</li>
+<li>Gdy opcja <span class="ui">Location Tabs in Content Browser 1-4</span> jest włączona (domyślnie), własne Content Browser 1-4 edytora dostają taki sam wiersz, każdy z własnymi etykietami.</li>
+</ul>
+
+<h3 id="keep_open">Utrzymywanie otwartego Content Browser</h3>
+<p>Content Drawer zamyka się, gdy traci fokus; tak działa silnik. Aby mieć przeglądarkę pod ręką, użyj dokowania silnika:</p>
+<ol class="steps">
+<li>W Content Drawer kliknij <span class="ui">Dock in Layout</span>. Otwiera się zadokowany Content Browser z folderem z Content Drawer.</li>
+<li>Kliknij prawym przyciskiem myszy kartę tej przeglądarki i wybierz <span class="ui">Dock to Sidebar</span>.</li>
+<li>Najedź kursorem na jej kartę na pasku bocznym i kliknij pinezkę (<span class="ui">Pin Tab</span>). Przeglądarka pozostaje teraz otwarta, gdy klikasz gdzie indziej.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>Space</kbd> nadal otwiera Content Drawer.</p>
+
+<h2 id="drag_selection">Drag Selection</h2>
+<p>Przeciągnij prostokąt nad elementami, aby je zaznaczyć, w widokach Tile, List i Column każdego Content Browser: Content Browser 1-4, kart i Content Drawer. To funkcja z własnym przełącznikiem.</p>
+<figure class="shot">
+<img src="../images/tabs_drag_selection.png" width="980" height="503" alt="Prostokąt zaznaczenia narysowany na kilku kafelkach zasobów w Content Browser" loading="lazy" decoding="async">
+<figcaption>Drag Selection w widoku zasobów.</figcaption>
+</figure>
+<ul>
+<li>Zacznij przeciąganie na pustym miejscu listy, w widoku Tile także w odstępie między dwoma kafelkami, w widokach List i Column także na wierszu na prawo od tekstu nazwy, albo w dowolnym miejscu z przytrzymanym <kbd>Alt</kbd> (także na elemencie). Naciśnięcie na elemencie bez <kbd>Alt</kbd> nadal przeciąga zasób jak zwykle. Z <kbd>Alt</kbd> kliknięcie elementu bez przeciągania po prostu go zaznacza.</li>
+<li>Bez modyfikatora zaznaczenie jest zastępowane, <kbd>Ctrl</kbd> przełącza elementy pod prostokątem, <kbd>Shift</kbd> je dodaje. <kbd>Esc</kbd> podczas przeciągania przywraca początkowe zaznaczenie.</li>
+<li>Przytrzymaj kursor przy górnej lub dolnej krawędzi albo poza nią, a lista się przewinie; zaznaczenie może obejmować więcej niż jeden ekran.</li>
+<li>Po zwolnieniu przycisku lista ma fokus klawiatury, więc <kbd>Delete</kbd>, <kbd>F2</kbd> i <kbd>Ctrl</kbd>+<kbd>C</kbd> działają na zaznaczeniu.</li>
+</ul>
+<p>Skrypty: zobacz <a href="scripting.html#tabs">Skrypty i maszyny buildów</a>.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> (dla każdego użytkownika osobno):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Live Browsers</span></td><td>6</td><td>Ile kart utrzymuje aktywną przeglądarkę (od 1 do 32).</td></tr>
+<tr><td><span class="ui">Sleep After (Minutes)</span></td><td>20</td><td>Karta w tle ukryta dłużej zostaje uśpiona; 0: obowiązuje tylko limit Live Browsers.</td></tr>
+<tr><td><span class="ui">Drag Hover Delay</span></td><td>0,3 s</td><td>Jak długo przeciągany element musi znajdować się nad nagłówkiem karty lub kartą lokalizacji, zanim zostanie ona pokazana (od 0,1 do 2,0 s).</td></tr>
+<tr><td><span class="ui">Location Tabs in the Content Drawer</span></td><td>Wł.</td><td>Pokazuje wiersz kart lokalizacji w Content Drawer.</td></tr>
+<tr><td><span class="ui">Location Tabs in Content Browser 1-4</span></td><td>Wł.</td><td>Pokazuje go także we własnych Content Browser 1-4 edytora.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span> (dla każdego użytkownika osobno):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Alt+Drag Over Items</span></td><td>Wł.</td><td><kbd>Alt</kbd> + przeciąganie rozpoczyna prostokąt w dowolnym miejscu listy.</td></tr>
+<tr><td><span class="ui">Start in the Gaps Between Tiles</span></td><td>Wł.</td><td>W widoku Tile przeciąganie z odstępu między kafelkami zaznacza.</td></tr>
+<tr><td><span class="ui">Start in Rows Outside the Name</span></td><td>Wł.</td><td>W widokach List i Column przeciąganie z wiersza na prawo od nazwy zaznacza; zasoby przeciągaj za miniaturę, ikonę lub nazwę.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Wył.</td><td>Także w selektorach zasobów, które pozwalają zaznaczyć kilka elementów.</td></tr>
+<tr><td><span class="ui">Start Distance (Pixels)</span></td><td>0</td><td>Jak daleko musi przesunąć się mysz, zanim zacznie się prostokąt (od 0 do 50; 0: systemowa odległość przeciągania).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Edge (Pixels)</span></td><td>32</td><td>Jak blisko górnej lub dolnej krawędzi lista zaczyna się przewijać (od 4 do 200).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Speed (Pixels per Second)</span></td><td>1200</td><td>Szybkość przewijania przy krawędzi (od 100 do 10000).</td></tr>
+</tbody>
+</table></div>
+<p>Przełączniki: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> i <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span>. Po wyłączeniu Content Browser Tabs panel zapisuje swoje karty i się zamyka, a pozycje menu, skróty i wiersze kart lokalizacji znikają; po ponownym włączeniu wracają te same karty.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li>Karty nie można wyciągnąć z panelu; aby mieć przeglądarkę obok innej, użyj <span class="ui">Move to Content Browser 2</span> (lub 1, 3, 4). Jeden panel na edytor.</li>
+<li><span class="ui">Reopen Closed Tab</span> pamięta tylko karty zamknięte w tej sesji edytora.</li>
+<li>Karta kolekcji nie śledzi zmiany nazwy swojej kolekcji.</li>
+<li>Karty lokalizacji współdzielą typ widoku i filtry Content Drawer.</li>
+<li>Niestandardowe filtry tekstowe są wspólne dla wszystkich Content Browser; to, które pigułki filtrów są włączone, jest zapisywane osobno dla każdej karty.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="journal.html"><span>Poprzednia</span>Operation Journal</a><a class="next" href="dependencies.html"><span>Następna</span>Dependency Insights</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#tabs">Praca z kartami</a></li><li><a href="#collections">Kolekcje i grupy ulubionych na karcie</a></li><li><a href="#sleeping">Uśpione karty</a></li><li><a href="#primary">Find in Content Browser i przeglądarka główna</a></li><li><a href="#restart">Po ponownym uruchomieniu edytora</a></li><li><a href="#drawer">Karty lokalizacji w Content Drawer</a></li><li><a href="#drag_selection">Drag Selection</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

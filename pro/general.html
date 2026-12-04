@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-page="general">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature switches, badges &amp; diagnostics · Content Browser Pro</title>
+<meta name="description" content="Switch Pro features on or off, set up badges and folder marks, backups, quarantine and team data, and collect diagnostics.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="general.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/general.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/general.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/general.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/general.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/general.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/general.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/general.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/general.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/general.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/general.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html" aria-current="page">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>Feature switches, badges &amp; diagnostics</h1>
+        <p class="lead">Switch Pro features on or off, set up badges and folder marks, backups, quarantine and team data, and collect diagnostics.</p>
+      </header>
+      <p>These settings are shared by every Pro feature. Feature-specific settings are on each feature's page.</p>
+
+<h2 id="features">Feature switches</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (per user) has one row per Pro feature, each with an <span class="ui">Enabled</span> switch, a description and a status.</p>
+<figure class="shot">
+<img src="images/general_features.png" width="846" height="718" alt="The Features page of Editor Preferences: the list of Pro features, one unfolded to show its Enabled switch" loading="lazy" decoding="async">
+<figcaption>Feature switches in Editor Preferences.</figcaption>
+</figure>
+<ul>
+  <li>Every feature is on by default.</li>
+  <li>A feature that is off adds nothing to the editor: no menu entries, badges, panels or background work.</li>
+  <li>The switch applies at once. A feature that can only switch at the next editor start says so in its description, and its row reads "(restart the editor to apply)" until then.</li>
+  <li>A feature that needs another one stays inactive while that one is off. Its status says why, for example "Not active: ...". <span class="ui">Unused Assets</span> needs <span class="ui">Safe Move &amp; Rename</span>.</li>
+  <li>Your choices are kept for features whose plugin part is not loaded, and come back with them.</li>
+</ul>
+<p>The switches: <span class="ui">Safe Move &amp; Rename</span>, <span class="ui">Tag Manager</span>, <span class="ui">Unused Assets</span>, <span class="ui">Project Index</span>, <span class="ui">Redirector Dashboard</span>, <span class="ui">Asset Favorites</span>, <span class="ui">Naming &amp; Structure Validator</span>, <span class="ui">Asset Zoo</span>, <span class="ui">Operation Journal</span>, <span class="ui">Drag Selection</span>, <span class="ui">Content Browser Tabs</span>, <span class="ui">Dependency Insights</span>, <span class="ui">Smart Search</span>, <span class="ui">Rich Hover</span>, <span class="ui">Actor Palette</span>, <span class="ui">Fuzzy Search</span>.</p>
+<p>Scripts can switch features too: <a href="scripting.html#core">Scripting</a>.</p>
+
+<h2 id="badges">Badges and folder marks</h2>
+<p>Pro features show small badges on project assets (for example tag chips or "Used by" counts) and marks after folder names in the folder tree and on folder tiles. Some features also color folders.</p>
+<ul>
+  <li>Badges appear in the Tile and List views, not in the Column view and not on External Libraries assets.</li>
+  <li>Badges that do not fit are counted in a "+n" marker; the strip's tooltip lists them all.</li>
+  <li>Changes apply at once: rows and folders redraw.</li>
+  <li>The plugin never changes the folder colors you set yourself.</li>
+</ul>
+<p>Settings: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> (per user).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Max Visible Badges</span></td><td>3</td><td>Most badges an asset row shows (1 to 8).</td></tr>
+    <tr><td><span class="ui">Badge Providers</span></td><td>All on</td><td>One row per feature that shows badges: switch it off or change its position (lower first).</td></tr>
+    <tr><td><span class="ui">Max Visible Folder Marks</span></td><td>3</td><td>Most marks a folder shows (1 to 8).</td></tr>
+    <tr><td><span class="ui">Folder Mark Providers</span></td><td>All on</td><td>The same for folder marks.</td></tr>
+    <tr><td><span class="ui">Folder Colors (UE 5.7+)</span></td><td>On</td><td>Lets features color project folders in the folder tree and on folder tiles.</td></tr>
+    <tr><td><span class="ui">Override My Folder Colors</span></td><td>Off</td><td>On: feature colors replace the colors you set with Set Color. Off: yours win.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="backups">Backups</h2>
+<p>Before a bulk operation changes package files, the plugin can copy them to <code>&lt;Project&gt;/Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>. Settings: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (per user).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Off</td><td>Copy the files of the packages an operation changes, as they are on disk, before it changes them. Some operations make backups on their own.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7</td><td>Older package backups are deleted at editor start.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90</td><td>Backups that are the only copy of deleted assets are kept with their journal record, so Undo can bring the assets back. After this many days you are asked before they are deleted; nothing is deleted without your click.</td></tr>
+  </tbody>
+</table></div>
+<p>The other settings of this page: <a href="journal.html#settings">Operation Journal</a>.</p>
+
+<h2 id="quarantine">Quarantine folder</h2>
+<p>Assets taken out of use without being deleted are moved into a quarantine folder (<a href="unused_assets.html">Unused Assets</a>). Settings: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span> (team rule, saved in <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>The folder below <code>/Game</code> that quarantined assets move into, one subfolder per day, each asset keeping its path. A plugin's assets stay in their plugin, under the same folder name. A value outside <code>/Game</code>, or in an <code>L10N</code>, <code>Developers</code>, <code>__ExternalActors__</code> or <code>__ExternalObjects__</code> folder, counts as <code>/Game/_Quarantine</code>. Changing it does not move assets already in quarantine.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>How long an asset stays in quarantine before a purge offers to delete it (0: at once). A purge always lists what it deletes and asks first.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="team_data">Team data and source control</h2>
+<p>Team data of Pro features lives in <code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>; team rules live in <code>Config/DefaultEditor.ini</code>. Both are meant for source control.</p>
+<ul>
+  <li>With source control on, a team file is checked out before it is written, and a new one is marked for add.</li>
+  <li>A file locked by another user is not written. The message says "... is locked by ... in revision control; it was not changed."</li>
+  <li>A read-only file that cannot be checked out (for example offline) is not written; its read-only flag is never cleared.</li>
+  <li>A file written by a newer version of the plugin is not changed.</li>
+</ul>
+<p>Git and Subversion do not list these files in the editor's Submit Content window. Use <span class="ui">Submit Content Browser Pro Data...</span> in the status bar's revision control menu or in the <span class="ui">Tools</span> menu. With Git, a check-in is a local commit: push it as usual. While team data has changes that are not submitted, a notification "Uncommitted Content Browser Pro data" offers <span class="ui">Submit...</span>.</p>
+
+<h2 id="diagnostics">Diagnostics</h2>
+<p>Open <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> on the Content Browser toolbar, or <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro Diagnostics</span></span>. The tab shows the engine and plugin versions, the features and their state, and what each badge, folder and row decoration source costs.</p>
+<ol class="steps">
+  <li>Click <span class="ui">Copy Diagnostics</span>. The report goes to the clipboard: versions, features, changed settings, cost counters and recent plugin log lines.</li>
+  <li>Paste it into your support request. Launcher login tokens and your user folder name are removed from it. Nothing is sent anywhere.</li>
+</ol>
+<p>The cost table (<span class="ui">Area</span>, <span class="ui">Provider</span>, <span class="ui">Calls</span>, <span class="ui">Calls/s</span>, <span class="ui">Total (ms)</span>, <span class="ui">Max (ms)</span>, <span class="ui">Average (us)</span>) counts since the editor started or since <span class="ui">Reset Counters</span>. It refreshes every second while the tab is shown; close the tab while you measure.</p>
+
+<h2 id="import_export">Import, export and reset of settings</h2>
+<ul>
+  <li>Every settings page has the editor's <span class="ui">Export...</span> and <span class="ui">Import...</span>.</li>
+  <li>Pages in Editor Preferences also have <span class="ui">Reset to Defaults</span>.</li>
+  <li>Pages in Project Settings have no reset: their values live in <code>Config/DefaultEditor.ini</code>, so revert that file in source control to go back.</li>
+</ul>
+
+<h2 id="console">Console variables</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>ContentBrowserPro.Core.FolderColors</code></td><td>1</td><td>0: no folder colors from the plugin.</td></tr>
+    <tr><td><code>ContentBrowserPro.Search.Suggestions</code></td><td>1</td><td>0: every Content Browser search box gets the engine's own suggestion list back (Pro rows such as <code>tag=</code> go away).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>No badges in the Column view or on External Libraries assets.</li>
+  <li>Diagnostics count the plugin's own work only, not the engine's thumbnails or row drawing.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="actor_palette.html"><span>Previous</span>Actor Palette</a><a class="next" href="scripting.html"><span>Next</span>Scripting &amp; CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#features">Feature switches</a></li><li><a href="#badges">Badges and folder marks</a></li><li><a href="#backups">Backups</a></li><li><a href="#quarantine">Quarantine folder</a></li><li><a href="#team_data">Team data and source control</a></li><li><a href="#diagnostics">Diagnostics</a></li><li><a href="#import_export">Import, export and reset of settings</a></li><li><a href="#console">Console variables</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

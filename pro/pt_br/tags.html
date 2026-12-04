@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="tags">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag Manager · Content Browser Pro</title>
+<meta name="description" content="Coloque tags de chave/valor em assets, encontre-os com tag= e filtros, e gerencie as tags para toda a equipe.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Português (Brasil)</span></summary>
+      <ul><li><a href="../tags.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tags.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tags.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tags.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tags.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tags.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tags.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/tags.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tags.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tags.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tags.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Escuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Pesquisar na documentação" aria-label="Pesquisar na documentação" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Nenhum resultado"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeiros passos</p><ul><li><a href="index.html">Visão geral</a></li><li><a href="menus.html">Onde fica cada coisa</a></li></ul><p class="nav-group">Recursos</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html" aria-current="page">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Abas e Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referência</p><ul><li><a href="general.html">Ativação e selos</a></li><li><a href="scripting.html">Scripts e CI</a></li><li><a href="troubleshooting.html">Solução de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Tag Manager</h1>
+        <p class="lead">Coloque tags de chave/valor em assets, encontre-os com tag= e filtros, e gerencie as tags para toda a equipe.</p>
+      </header>
+      <p>As tags ficam em arquivos de texto ao lado do projeto, não nos assets: marcar com tags nunca faz check-out, nunca marca como modificado e nunca salva de novo um asset.</p>
+
+<h2 id="where">Onde encontrar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Onde</th><th>Entradas</th></tr></thead>
+<tbody>
+<tr><td>Botão <span class="ui">Content Browser Pro</span> da barra de ferramentas do Navegador de Conteúdo</td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Import Tags from CSV...</span></span> e <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export All Tags to CSV...</span></span></td></tr>
+<tr><td>Menu de clique com o botão direito em assets, seção <span class="ui">Content Browser Pro</span></td><td><span class="ui">Assign Tags...</span>, <span class="ui">Quick Tags</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Tags to CSV...</span></span></td></tr>
+<tr><td>Menu de clique com o botão direito em pastas, seção <span class="ui">Content Browser Pro</span></td><td><span class="ui">Assign Tags to Folder Contents...</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Folder Tags to CSV...</span></span></td></tr>
+<tr><td>Menu principal</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span></td></tr>
+<tr><td><span class="ui">Add Filter</span> do Navegador de Conteúdo</td><td><span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Tags</span></span>, <span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">No Pro Tags</span></span></td></tr>
+<tr><td>Caixa de pesquisa do Navegador de Conteúdo</td><td><code>tag=...</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tags">Como as tags funcionam</h2>
+<ul>
+<li>Uma tag é um caminho de níveis unidos por <code>.</code>: <code>Hero</code> (uma chave), <code>Biome.Desert</code> (chave <code>Biome</code>, valor <code>Desert</code>), <code>Biome.Desert.Dunes</code> (níveis mais profundos).</li>
+<li>Um nível tem de 1 a 64 caracteres: letras e dígitos (de qualquer escrita), <code>_</code> e <code>-</code>, e não pode começar com <code>-</code>. Uma tag tem no máximo 8 níveis e 255 caracteres.</li>
+<li>As tags são comparadas sem diferenciar maiúsculas e minúsculas apenas para as letras A–Z. As outras letras (acentuadas, cirílicas) são comparadas exatamente.</li>
+<li>Uma tag não precisa de definição: digitá-la em um asset a cria. Uma definição (<span class="ui">New Tag...</span> no Tag Manager) adiciona uma cor, uma descrição ou o sinalizador de exclusividade.</li>
+<li><strong>Chaves exclusivas</strong> permitem uma só tag da chave por asset. Com <code>Status</code> exclusiva, atribuir <code>Status.Review</code> substitui <code>Status.WIP</code>; o plano informa quantos valores serão substituídos antes de você aplicá-lo.</li>
+<li><strong>Estados</strong>: <em>Assigned</em> (usada pela pesquisa, pelos filtros, pelos chips e pelo CSV), <em>Suggested</em> (proposta por uma fonte, como uma importação de CSV, com uma confiança opcional; revisada no Tag Manager) e <em>Rejected</em> (uma sugestão que você recusou; ela não é sugerida de novo para esse asset).</li>
+<li><strong>Camadas</strong>: as tags <span class="ui">Team</span> são compartilhadas pelo controle de código-fonte em <code>Config/ContentBrowserPro/AssetTags/</code>. As tags <span class="ui">Personal</span> são só suas, em <code>Saved/ContentBrowserPro/AssetTags/</code>. As tags de um asset são as tags das duas camadas.</li>
+<li><strong>Cores</strong>: a cor da própria tag; senão, a cor da tag mais próxima acima dela; senão, uma cor automática (uma de 12, a mesma em todos os computadores).</li>
+</ul>
+
+<h2 id="assign">Atribuir tags</h2>
+<ol class="steps">
+<li>Selecione assets (ou pastas) no Navegador de Conteúdo, clique com o botão direito e escolha <span class="ui">Assign Tags...</span> (ou <span class="ui">Assign Tags to Folder Contents...</span> para todos os assets das pastas e das subpastas).</li>
+<li>Em <span class="ui">Add tags</span>, digite uma ou mais tags separadas por vírgulas, ponto e vírgula ou espaços (<code>Biome.Desert, Status.WIP</code>) e pressione <kbd>Enter</kbd> ou clique em <span class="ui">Add</span>. O preenchimento automático oferece as tags definidas e usadas, com as suas recentes primeiro.</li>
+<li>Em <span class="ui">Current tags</span>, clique em uma tag para removê-la de todos os assets selecionados. Cada tag mostra quantos dos assets a têm, por exemplo <span class="ui">120/240</span>.</li>
+<li>Marque <span class="ui">Only for me (personal)</span> para guardar as tags adicionadas na sua camada pessoal.</li>
+<li>Leia o resumo do plano (tags adicionadas e removidas, substituições exclusivas, chaves novas, recusas) e clique em <span class="ui">Apply</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/tags_assign.png" width="572" height="380" alt="A caixa de diálogo Assign Tags para três assets, com as tags Hero, Outdoor e Prototype, cada uma definida em alguns deles" loading="lazy" decoding="async">
+<figcaption>A caixa de diálogo <span class="ui">Assign Tags</span>.</figcaption>
+</figure>
+<p>Apply é uma única operação, mesmo para milhares de assets. Uma notificação oferece <span class="ui">Undo</span>.</p>
+<p><strong>Quick Tags</strong> lista as 8 tags que você usou mais recentemente. Uma tag aparece marcada quando todos os assets selecionados a têm. Clique nela para adicioná-la a todos os assets selecionados ou, quando marcada, para removê-la de todos eles.</p>
+
+<h2 id="search">Pesquisar com tag=</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Pesquisa</th><th>Encontra assets com</th></tr></thead>
+<tbody>
+<tr><td><code>tag=Biome</code></td><td><code>Biome</code> ou qualquer tag abaixo dela</td></tr>
+<tr><td><code>tag=+Biome</code></td><td>exatamente <code>Biome</code></td></tr>
+<tr><td><code>tag=Biome.</code></td><td>qualquer tag abaixo de <code>Biome</code>, não a própria <code>Biome</code></td></tr>
+<tr><td><code>tag=*.Desert</code></td><td>curingas: <code>*</code> quaisquer caracteres, <code>?</code> um caractere</td></tr>
+<tr><td><code>tag=Bio...</code> / <code>tag=...Desert</code></td><td>uma tag que começa / termina com o texto</td></tr>
+<tr><td><code>tag!=Status.WIP</code></td><td>não <code>Status.WIP</code> (nem uma tag abaixo dela)</td></tr>
+<tr><td><code>tag=*</code> / <code>tag!=*</code></td><td>qualquer tag / nenhuma tag</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Combine termos com <code>AND</code>, <code>OR</code>, parênteses e outras chaves da engine: <code>tag=Biome.Desert AND Type=StaticMesh</code>.</li>
+<li>Escreva <code>NOT</code> com parênteses, <code>NOT (tag=X)</code>, ou use <code>tag!=X</code>. Sem parênteses, a engine interpreta <code>NOT tag=X</code> de outra forma e nada corresponde.</li>
+<li>Só as tags atribuídas contam. Pastas, itens do External Libraries e classes C++ nunca correspondem a um termo <code>tag=</code>.</li>
+<li>Enquanto o Tag Manager está ativado, <code>tag=</code> significa tags Pro. Para pesquisar coleções, use <code>Collection=</code> da engine.</li>
+<li>A caixa de pesquisa sugere tags sob o título <span class="ui">Pro Tags</span>, com contagens de assets, por exemplo <span class="ui">Biome.Desert (120)</span>.</li>
+</ul>
+
+<h2 id="filters">Filtrar por tags</h2>
+<ul>
+<li><span class="ui">Pro Tags</span>: assets com qualquer uma das tags escolhidas (ou uma tag abaixo delas); sem nenhuma escolhida, qualquer asset com tag. Clique com o botão direito no filtro para marcar tags, escolher <span class="ui">Match Any</span> ou <span class="ui">Match All</span>, <span class="ui">Clear Selection</span> ou <span class="ui">Open Tag Manager</span>. O rótulo mostra a escolha, por exemplo <span class="ui">Pro Tags: Biome.Desert +1</span>.</li>
+<li><span class="ui">No Pro Tags</span>: assets sem tags.</li>
+<li>Enquanto qualquer um dos filtros está ativado, pastas, itens do External Libraries e classes C++ ficam ocultos.</li>
+</ul>
+
+<h2 id="chips">Chips coloridos e dicas de ferramenta</h2>
+<ul>
+<li>As linhas de assets nas visualizações Tile e List mostram um chip colorido por tag atribuída, no máximo <span class="ui">Max Chips Per Asset</span>. Passe o cursor sobre um chip para ver as tags dele; as pessoais terminam com <span class="ui">(personal)</span>. O último chip lista as tags que ficaram sem chip.</li>
+<li>Os chips contam para o limite de selos de <a href="general.html#badges">Ativação e selos</a>.</li>
+<li>A dica de ferramenta do <a href="rich_hover.html">Rich Hover</a> mostra linhas como <span class="ui">Tags: Biome.Desert</span>, <span class="ui">Personal: ...</span> e <span class="ui">Suggested: ...</span>.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tags_chips.png" width="604" height="377" alt="Blocos de assets no Navegador de Conteúdo com chips de tag coloridos no canto superior esquerdo das miniaturas" loading="lazy" decoding="async">
+<figcaption>Chips de tag nos blocos de assets.</figcaption>
+</figure>
+
+<h2 id="manager">A aba Tag Manager</h2>
+<p>A barra de ferramentas tem <span class="ui">New Tag...</span>, <span class="ui">Rename...</span>, <span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Color</span> (<span class="ui">Choose Color...</span>, <span class="ui">Clear Color</span>), <span class="ui">Exclusive</span>, <span class="ui">Show Assets</span>, <span class="ui">Import CSV...</span>, <span class="ui">Export CSV...</span>, <span class="ui">Undo</span> e uma caixa de pesquisa. Clique com o botão direito em uma tag para <span class="ui">Rename...</span>, <span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Choose Color...</span>, <span class="ui">Clear Color</span>, <span class="ui">Exclusive</span> e <span class="ui">Show Assets</span>. <kbd>F2</kbd> (ou um clique duplo) renomeia a tag selecionada, e <kbd>Delete</kbd> a exclui.</p>
+<figure class="shot">
+<img src="../images/tags_manager.png" width="946" height="426" alt="A aba Tag Manager listando as tags com as cores e as contagens de assets" loading="lazy" decoding="async">
+<figcaption>A aba <span class="ui">Tag Manager</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Coluna</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Tag</span></td><td>a tag e a amostra de cor dela (clique para mudar a cor)</td></tr>
+<tr><td><span class="ui">Assets</span></td><td>assets com a tag ou com uma tag abaixo dela</td></tr>
+<tr><td><span class="ui">Deleted</span></td><td>assets excluídos que ainda têm a tag</td></tr>
+<tr><td><span class="ui">Suggested</span></td><td>assets com a tag sugerida</td></tr>
+<tr><td><span class="ui">Layer</span></td><td><span class="ui">Team</span> ou <span class="ui">Personal</span>: para onde vão as novas atribuições</td></tr>
+<tr><td><span class="ui">Exclusive</span></td><td>somente chaves: o sinalizador de exclusividade</td></tr>
+<tr><td><span class="ui">Description</span></td><td>a descrição (editável)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">Rename...</span> renomeia uma tag e todas as tags abaixo dela em todos os assets. <span class="ui">Merge Into...</span> as move para uma tag existente. <span class="ui">Delete</span> as remove de todos os lugares. Cada um mostra um plano antes; clique em <span class="ui">Execute</span> para aplicá-lo.</li>
+<li>Uma chave só pode se tornar exclusiva enquanto nenhum asset tiver duas tags dela.</li>
+<li><span class="ui">Show Assets</span> executa uma pesquisa <code>tag=</code> pela tag no Navegador de Conteúdo. Para assets em conteúdo de plugins ou da engine, ele ativa <span class="ui">Show Plugin Content</span> ou <span class="ui">Show Engine Content</span> do Navegador de Conteúdo.</li>
+<li><span class="ui">Suggestions</span>: use <span class="ui">Accept</span> ou <span class="ui">Reject</span> nas linhas selecionadas, ou <span class="ui">Accept All...</span> / <span class="ui">Reject All...</span>.</li>
+<li><span class="ui">Issues</span>: <span class="ui">Deleted assets</span> (<span class="ui">Remove Their Tags...</span>), <span class="ui">Moved assets</span> em redirecionadores (<span class="ui">Follow...</span> move as tags deles para o asset), <span class="ui">Unsaved tag files</span> (<span class="ui">Retry</span>), <span class="ui">File problems</span> e assets de um plugin que está desativado (mantidos, para informação).</li>
+</ul>
+
+<h2 id="undo">Desfazer e refazer</h2>
+<ul>
+<li>Cada alteração é uma operação: uma caixa de diálogo, um clique em Quick Tags, uma ação do Tag Manager, uma importação de CSV, uma limpeza.</li>
+<li>Desfaça-a pelo botão <span class="ui">Undo</span> da notificação, pelo <span class="ui">Undo</span> do Tag Manager (as operações de tags desta sessão do editor) ou pela aba <a href="journal.html">Operation Journal</a> (também depois de uma reinicialização). O Redo fica no Operation Journal.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> não desfaz alterações de tags: as tags não fazem parte dos assets.</li>
+<li>O Undo mantém as alterações posteriores, suas ou de um colega. Ele é recusado, com o motivo, quando um asset que ele alterou não existe mais ou quando ele quebraria uma chave exclusiva.</li>
+</ul>
+
+<h2 id="renames">Renomeações, movimentações e exclusões</h2>
+<ul>
+<li>As tags acompanham os assets renomeados ou movidos no editor (Navegador de Conteúdo, renomeação de pastas, <a href="safe_move.html">Safe Move</a>).</li>
+<li>As movimentações feitas enquanto o Tag Manager estava desativado, ou fora do editor, aparecem em <span class="ui">Issues</span> como assets movidos ou excluídos.</li>
+<li>Um asset excluído mantém as tags até você removê-las em <span class="ui">Issues</span>. Um asset restaurado no mesmo caminho recupera as tags.</li>
+</ul>
+
+<h2 id="csv">Exportar e importar CSV</h2>
+<ul>
+<li>Exporte a seleção, pastas ou o projeto inteiro. O arquivo tem o cabeçalho <code>Asset,Tag,Tag,...</code> e uma linha por asset: o caminho do objeto e, depois, uma tag atribuída por célula. As exportações da seleção e de pastas incluem os assets sem tags, para preenchimento.</li>
+<li>Importação: escolha o arquivo, escolha o modo, leia o plano e clique em <span class="ui">Import</span>. A primeira linha precisa começar com <code>Asset</code>. Uma célula pode conter várias tags; arquivos separados por <code>;</code> também funcionam. No Excel, salve como "CSV UTF-8" quando as tags ou os caminhos tiverem caracteres que não são ASCII.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Modo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Replace</span> (padrão)</td><td>As tags da linha passam a ser as tags do asset; as outras são removidas. Uma linha com uma célula inválida é ignorada.</td></tr>
+<tr><td><span class="ui">Add</span></td><td>As tags da linha são adicionadas; as outras tags permanecem.</td></tr>
+<tr><td><span class="ui">Suggest</span></td><td>As tags da linha viram sugestões para revisão no Tag Manager.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="source_control">Controle de código-fonte</h2>
+<ul>
+<li>Os arquivos de tags da equipe passam por check-out antes de serem gravados, e os novos são marcados para adição. Um arquivo bloqueado por outro usuário não é gravado: a operação inteira não altera nada e explica o motivo.</li>
+<li>Uma operação grava todos os seus arquivos ou nenhum.</li>
+<li>Com Git ou Subversion, envie os arquivos da equipe com <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> ou com a mesma entrada no menu de controle de revisão da barra de status.</li>
+<li>As alterações vindas de uma sincronização são lidas de novo automaticamente. A pasta pessoal nunca fica sob controle de código-fonte.</li>
+</ul>
+<p>Scripts: consulte <a href="scripting.html#tags">Scripts e CI</a>.</p>
+
+<h2 id="settings">Configurações</h2>
+<p>Por usuário: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Chips</span></td><td>Ativado</td><td>Mostra um chip colorido por tag nas linhas de assets.</td></tr>
+<tr><td><span class="ui">Max Chips Per Asset</span></td><td>3 (1–8)</td><td>Número máximo de chips que uma linha mostra.</td></tr>
+<tr><td><span class="ui">Show Suggested in Tooltip</span></td><td>Ativado</td><td>Lista as sugestões, com a fonte delas, na dica de ferramenta.</td></tr>
+<tr><td><span class="ui">Match Plain Search Terms</span></td><td>Desativado</td><td>As palavras simples na caixa de pesquisa também encontram assets cujas tags as contêm.</td></tr>
+<tr><td><span class="ui">Undo Notification Seconds</span></td><td>8 (2–60)</td><td>Por quanto tempo a notificação com <span class="ui">Undo</span> permanece.</td></tr>
+</tbody>
+</table></div>
+<p>Regras de equipe: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>, salvas em <code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Only Defined Keys</span></td><td>Desativado</td><td>Uma tag cuja chave não tem definição não pode mais ser atribuída, importada nem aceita. As tags que os assets já têm permanecem.</td></tr>
+<tr><td><span class="ui">Allow Personal Tags</span></td><td>Ativado</td><td>Desativado: as novas tags e sugestões vão para a camada da equipe, e as alterações pessoais são recusadas.</td></tr>
+</tbody>
+</table></div>
+<p>Desative o recurso em <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>. Os arquivos de tags ficam como estão.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Somente assets do projeto: sem tags em pastas nem em itens do External Libraries.</li>
+<li>As tags não são gravadas nos assets nem no Asset Registry, então outras ferramentas não as veem.</li>
+<li>Sem chips na visualização Column, em pastas ou em linhas do External Libraries.</li>
+<li>Tags que diferem só em maiúsculas e minúsculas de letras fora de A–Z são tags separadas (combine-as com <span class="ui">Merge Into...</span>).</li>
+<li>Um Navegador de Conteúdo em uma aba em segundo plano mantém os resultados antigos de <code>tag=</code> até a próxima navegação ou edição da pesquisa.</li>
+<li>O <span class="ui">Undo</span> do Tag Manager conhece as últimas 50 operações de tags desta sessão; as mais antigas estão no Operation Journal.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="safe_move.html"><span>Anterior</span>Safe Move &amp; Rename</a><a class="next" href="unused_assets.html"><span>Próximo</span>Unused Assets</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, um plugin do Unreal Editor da Double Cat Punch. Somente para o editor: nada dele é executado em um jogo empacotado ou em um servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="Nesta página">
+    <p>Nesta página</p>
+    <ul><li><a href="#where">Onde encontrar</a></li><li><a href="#tags">Como as tags funcionam</a></li><li><a href="#assign">Atribuir tags</a></li><li><a href="#search">Pesquisar com tag=</a></li><li><a href="#filters">Filtrar por tags</a></li><li><a href="#chips">Chips coloridos e dicas de ferramenta</a></li><li><a href="#manager">A aba Tag Manager</a></li><li><a href="#undo">Desfazer e refazer</a></li><li><a href="#renames">Renomeações, movimentações e exclusões</a></li><li><a href="#csv">Exportar e importar CSV</a></li><li><a href="#source_control">Controle de código-fonte</a></li><li><a href="#settings">Configurações</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pt_br.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Fechar"></script>
+</body>
+</html>

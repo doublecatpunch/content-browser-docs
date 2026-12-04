@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="general">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機能スイッチ、バッジ、診断 · Content Browser Pro</title>
+<meta name="description" content="Pro 機能のオン/オフ、バッジとフォルダ マーク、バックアップ、隔離、チーム データの設定、および診断情報の収集。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../general.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/general.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/general.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/general.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/general.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/general.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/general.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/general.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/general.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/general.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/general.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html" aria-current="page">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>機能スイッチ、バッジ、診断</h1>
+        <p class="lead">Pro 機能のオン/オフ、バッジとフォルダ マーク、バックアップ、隔離、チーム データの設定、および診断情報の収集。</p>
+      </header>
+      <p>これらの設定は、すべての Pro 機能で共通です。機能固有の設定は、各機能のページにあります。</p>
+
+<h2 id="features">機能スイッチ</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (ユーザーごと) には、Pro 機能ごとに 1 行あり、それぞれに <span class="ui">Enabled</span> スイッチ、説明、ステータスがあります。</p>
+<figure class="shot">
+<img src="../images/general_features.png" width="846" height="718" alt="エディタの環境設定の Features ページ。Pro 機能のリストがあり、1 つが展開されて Enabled スイッチが表示されています" loading="lazy" decoding="async">
+<figcaption>エディタの環境設定の機能スイッチ。</figcaption>
+</figure>
+<ul>
+  <li>すべての機能は既定でオンです。</li>
+  <li>オフの機能はエディタに何も追加しません。メニュー項目、バッジ、パネル、バックグラウンド処理はありません。</li>
+  <li>スイッチはすぐに反映されます。次回のエディタ起動時にしか切り替えられない機能は説明にその旨が記載され、それまで行に「(restart the editor to apply)」と表示されます。</li>
+  <li>別の機能を必要とする機能は、その機能がオフの間は非アクティブのままです。理由はステータスに表示されます (例: 「Not active: ...」)。<span class="ui">Unused Assets</span> には <span class="ui">Safe Move &amp; Rename</span> が必要です。</li>
+  <li>プラグインの該当部分が読み込まれていない機能についても選択内容は保持され、読み込まれると元に戻ります。</li>
+</ul>
+<p>スイッチ: <span class="ui">Safe Move &amp; Rename</span>、<span class="ui">Tag Manager</span>、<span class="ui">Unused Assets</span>、<span class="ui">Project Index</span>、<span class="ui">Redirector Dashboard</span>、<span class="ui">Asset Favorites</span>、<span class="ui">Naming &amp; Structure Validator</span>、<span class="ui">Asset Zoo</span>、<span class="ui">Operation Journal</span>、<span class="ui">Drag Selection</span>、<span class="ui">Content Browser Tabs</span>、<span class="ui">Dependency Insights</span>、<span class="ui">Smart Search</span>、<span class="ui">Rich Hover</span>、<span class="ui">Actor Palette</span>、<span class="ui">Fuzzy Search</span>。</p>
+<p>スクリプトから機能を切り替えることもできます: <a href="scripting.html#core">スクリプト</a>。</p>
+
+<h2 id="badges">バッジとフォルダ マーク</h2>
+<p>Pro 機能は、プロジェクトのアセットに小さなバッジ (タグ チップや「Used by」の件数など) を表示し、フォルダ ツリーとフォルダ タイルのフォルダ名のあとにマークを表示します。フォルダに色を付ける機能もあります。</p>
+<ul>
+  <li>バッジはタイル ビューとリスト ビューに表示されます。カラム ビューと External Libraries のアセットには表示されません。</li>
+  <li>収まらないバッジは「+n」マーカーで件数が示され、ストリップのツールチップにすべてが一覧表示されます。</li>
+  <li>変更はすぐに反映され、行とフォルダが再描画されます。</li>
+  <li>ユーザーが自分で設定したフォルダの色を、プラグインが変更することはありません。</li>
+</ul>
+<p>設定: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> (ユーザーごと)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Max Visible Badges</span></td><td>3</td><td>アセット行に表示するバッジの最大数 (1 ～ 8)。</td></tr>
+    <tr><td><span class="ui">Badge Providers</span></td><td>すべてオン</td><td>バッジを表示する機能ごとに 1 行。オフにするか、表示位置 (小さいほど先) を変更します。</td></tr>
+    <tr><td><span class="ui">Max Visible Folder Marks</span></td><td>3</td><td>フォルダに表示するマークの最大数 (1 ～ 8)。</td></tr>
+    <tr><td><span class="ui">Folder Mark Providers</span></td><td>すべてオン</td><td>フォルダ マークについての同様の設定。</td></tr>
+    <tr><td><span class="ui">Folder Colors (UE 5.7+)</span></td><td>オン</td><td>フォルダ ツリーとフォルダ タイルで、機能がプロジェクトのフォルダに色を付けられるようにします。</td></tr>
+    <tr><td><span class="ui">Override My Folder Colors</span></td><td>オフ</td><td>オン: Set Color で設定した色を機能の色で置き換えます。オフ: ユーザーの色が優先されます。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="backups">バックアップ</h2>
+<p>一括操作がパッケージ ファイルを変更する前に、プラグインはそれらを <code>&lt;Project&gt;/Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code> にコピーできます。設定: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (ユーザーごと)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>オフ</td><td>操作がパッケージを変更する前に、そのパッケージのファイルをディスク上の状態のままコピーします。一部の操作は独自にバックアップを作成します。</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7</td><td>これより古いパッケージのバックアップは、エディタ起動時に削除されます。</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90</td><td>削除されたアセットの唯一のコピーであるバックアップは、ジャーナルのレコードとともに保持され、Undo でアセットを復元できます。この日数を過ぎると、削除する前に確認を求められます。クリックしない限り何も削除されません。</td></tr>
+  </tbody>
+</table></div>
+<p>このページのその他の設定: <a href="journal.html#settings">Operation Journal</a>。</p>
+
+<h2 id="quarantine">隔離フォルダ</h2>
+<p>削除せずに使用を止めたアセットは、隔離 (Quarantine) フォルダに移動されます (<a href="unused_assets.html">Unused Assets</a>)。設定: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span> (チーム ルール、<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>隔離されたアセットの移動先となる <code>/Game</code> 以下のフォルダです。日ごとにサブフォルダが作られ、各アセットは元のパスを保持します。プラグインのアセットは、同じフォルダ名でそのプラグイン内に留まります。<code>/Game</code> 外の値、または <code>L10N</code>、<code>Developers</code>、<code>__ExternalActors__</code>、<code>__ExternalObjects__</code> フォルダ内の値は、<code>/Game/_Quarantine</code> として扱われます。変更しても、すでに隔離中のアセットは移動されません。</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>パージで削除が提案されるまでアセットが隔離フォルダに留まる期間 (0: すぐに)。パージは削除するものを必ず一覧表示し、事前に確認を求めます。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="team_data">チーム データとソース コントロール</h2>
+<p>Pro 機能のチーム データは <code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code> に、チーム ルールは <code>Config/DefaultEditor.ini</code> に保存されます。どちらもソース コントロールでの管理を想定しています。</p>
+<ul>
+  <li>ソース コントロールがオンの場合、チーム ファイルは書き込み前にチェックアウトされ、新しいファイルは追加用にマークされます。</li>
+  <li>他のユーザーがロックしているファイルには書き込みません。メッセージには「... is locked by ... in revision control; it was not changed.」と表示されます。</li>
+  <li>チェックアウトできない読み取り専用ファイル (オフライン時など) には書き込みません。読み取り専用フラグが解除されることはありません。</li>
+  <li>新しいバージョンのプラグインで書き込まれたファイルは変更されません。</li>
+</ul>
+<p>Git と Subversion では、エディタの Submit Content ウィンドウにこれらのファイルが表示されません。ステータス バーのリビジョン コントロール メニューまたは <span class="ui">Tools</span> メニューにある <span class="ui">Submit Content Browser Pro Data...</span> を使用してください。Git ではチェックインはローカル コミットなので、通常どおりプッシュしてください。チーム データにサブミットされていない変更がある間は、「Uncommitted Content Browser Pro data」という通知に <span class="ui">Submit...</span> が表示されます。</p>
+
+<h2 id="diagnostics">診断</h2>
+<p>コンテンツ ブラウザのツールバーで <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> を開くか、<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro Diagnostics</span></span> を開きます。タブには、エンジンとプラグインのバージョン、機能とその状態、各バッジ、フォルダ、行装飾のソースのコストが表示されます。</p>
+<ol class="steps">
+  <li><span class="ui">Copy Diagnostics</span> をクリックします。バージョン、機能、変更された設定、コスト カウンタ、最近のプラグインのログ行を含むレポートがクリップボードにコピーされます。</li>
+  <li>サポートへの問い合わせに貼り付けます。ランチャーのログイン トークンとユーザー フォルダ名は削除されます。どこにも送信されません。</li>
+</ol>
+<p>コスト テーブル (<span class="ui">Area</span>、<span class="ui">Provider</span>、<span class="ui">Calls</span>、<span class="ui">Calls/s</span>、<span class="ui">Total (ms)</span>、<span class="ui">Max (ms)</span>、<span class="ui">Average (us)</span>) は、エディタの起動時、または <span class="ui">Reset Counters</span> 以降の値を集計します。タブの表示中は毎秒更新されるため、計測中はタブを閉じてください。</p>
+
+<h2 id="import_export">設定のインポート、エクスポート、リセット</h2>
+<ul>
+  <li>すべての設定ページに、エディタの <span class="ui">Export...</span> と <span class="ui">Import...</span> があります。</li>
+  <li>エディタの環境設定のページには <span class="ui">Reset to Defaults</span> もあります。</li>
+  <li>プロジェクト設定のページにはリセットがありません。値は <code>Config/DefaultEditor.ini</code> に保存されているため、元に戻すにはソース コントロールでこのファイルを元に戻してください。</li>
+</ul>
+
+<h2 id="console">コンソール変数</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>変数</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ContentBrowserPro.Core.FolderColors</code></td><td>1</td><td>0: プラグインによるフォルダの色付けを行いません。</td></tr>
+    <tr><td><code>ContentBrowserPro.Search.Suggestions</code></td><td>1</td><td>0: すべてのコンテンツ ブラウザの検索ボックスがエンジン本来の候補リストに戻ります (<code>tag=</code> などの Pro の行は表示されなくなります)。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>カラム ビューと External Libraries のアセットにはバッジが表示されません。</li>
+  <li>診断で集計されるのはプラグイン自体の処理だけで、エンジンのサムネイルや行の描画は含まれません。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="actor_palette.html"><span>前へ</span>Actor Palette</a><a class="next" href="scripting.html"><span>次へ</span>スクリプトと CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#features">機能スイッチ</a></li><li><a href="#badges">バッジとフォルダ マーク</a></li><li><a href="#backups">バックアップ</a></li><li><a href="#quarantine">隔離フォルダ</a></li><li><a href="#team_data">チーム データとソース コントロール</a></li><li><a href="#diagnostics">診断</a></li><li><a href="#import_export">設定のインポート、エクスポート、リセット</a></li><li><a href="#console">コンソール変数</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

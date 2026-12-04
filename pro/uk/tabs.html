@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="tabs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Tabs · Content Browser Pro</title>
+<meta name="description" content="Тримайте багато Content Browser на вкладках, як у вебоглядачі, додавайте до Content Drawer вкладки розташувань і виділяйте елементи прямокутником.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../tabs.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tabs.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/tabs.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tabs.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tabs.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tabs.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tabs.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tabs.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tabs.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tabs.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tabs.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html" aria-current="page">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Content Browser Tabs</h1>
+        <p class="lead">Тримайте багато Content Browser на вкладках, як у вебоглядачі, додавайте до Content Drawer вкладки розташувань і виділяйте елементи прямокутником.</p>
+      </header>
+      <p>Панель <span class="ui">Content Browser Tabs</span> вміщує скільки завгодно вкладок, і кожна з них — повноцінний Content Browser із власною папкою чи колекцією, виділенням, пошуком, режимом перегляду й фільтрами. Content Drawer отримує вкладки розташувань, а кожен Content Browser — Drag Selection (виділення прямокутником).</p>
+
+<h2 id="where">Де це знайти</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Де</th><th>Що</th></tr></thead>
+<tbody>
+<tr><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span></td><td>відкриває панель або виводить її на передній план</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tabs</span></span> (панель інструментів Content Browser)</td><td><span class="ui">Open Content Browser Tabs</span>, <span class="ui">Open This Folder in a New Tab</span></td></tr>
+<tr><td>Контекстне меню папки, розділ <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span> (<span class="ui">Open in 3 New Tabs</span> для трьох папок, не більше 20); у Content Drawer натомість додає вкладки розташувань</td></tr>
+<tr><td>Контекстне меню колекції (панель Sources), розділ <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span></td></tr>
+<tr><td>Контекстне меню заголовка вкладки</td><td>команди вкладки (нижче)</td></tr>
+<tr><td>Панель інструментів Content Drawer</td><td>рядок вкладок розташувань, окремою лінією</td></tr>
+</tbody>
+</table></div>
+<p>Розмістіть панель будь-де в макеті: редактор запам’ятає її місце.</p>
+
+<h2 id="tabs">Робота з вкладками</h2>
+<ul>
+<li><span class="ui">+</span> після останньої вкладки відкриває вкладку з папкою активної вкладки, з тими самими параметрами перегляду і без виділення. Подвійне клацання на порожній частині смуги робить те саме; папки, перетягнуті на смугу, відкриваються в нових вкладках.</li>
+<li>Мітка вкладки — це назва папки (або колекції, або ваша власна); підказка показує шлях.</li>
+<li>Перетягніть заголовок в інше місце смуги, щоб змінити порядок вкладок (закріплені вкладки залишаються ліворуч).</li>
+<li>Закрийте вкладку хрестиком або клацанням середньої кнопки миші (закріплена вкладка не має хрестика: використовуйте <span class="ui">Close Tab</span> або <kbd>Ctrl</kbd>+<kbd>W</kbd>). Останню вкладку закрити не можна.</li>
+<li>Коли вкладок більшає, заголовки стискаються, а потім смуга починає прокручуватися. Лічильник із <span class="ui">▾</span> на правому краї відкриває список усіх вкладок із полем <span class="ui">Search tabs</span>: введіть частину назви папки чи шляху, натисніть <kbd>Enter</kbd> або клацніть вкладку.</li>
+<li>Наведіть перетягувані асети чи папки на заголовок: після затримки <span class="ui">Drag Hover Delay</span> ця вкладка виходить на передній план і показує свої елементи, поки ви продовжуєте перетягувати, тож їх можна відпустити в її список або в підпапку. Якщо відпустити асети на самому заголовку, нічого не станеться.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tabs_row.png" width="986" height="503" alt="Content Browser з рядком вкладок над деревом папок і відкритим меню однієї вкладки" loading="lazy" decoding="async">
+<figcaption>Вкладки Content Browser і меню вкладки.</figcaption>
+</figure>
+
+<h3 id="tab_menu">Меню заголовка</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Пункт</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">New Tab</span></td><td>вкладка з папкою цієї вкладки та її параметрами перегляду</td></tr>
+<tr><td><span class="ui">Duplicate Tab</span></td><td>копія з папкою, параметрами перегляду, виділенням і пошуком</td></tr>
+<tr><td><span class="ui">Reopen Closed Tab</span></td><td>остання закрита вкладка (з останніх 10 цього сеансу редактора)</td></tr>
+<tr><td><span class="ui">Close Tab</span>, <span class="ui">Close Other Tabs</span>, <span class="ui">Close Tabs to the Right</span></td><td>закривають вкладки; закріплені вкладки залишаються відкритими для двох останніх команд і під час клацання середньою кнопкою</td></tr>
+<tr><td><span class="ui">Pin Tab</span> / <span class="ui">Unpin Tab</span></td><td>тримає вкладку ліворуч; закріплена вкладка ніколи не засинає</td></tr>
+<tr><td><span class="ui">Rename Tab...</span> / <span class="ui">Reset Name</span></td><td>власна назва (до 64 символів; <kbd>Enter</kbd> зберігає, <kbd>Esc</kbd> скасовує); якщо порожньо, показується назва папки</td></tr>
+<tr><td><span class="ui">Move to Content Browser 2</span> (число змінюється)</td><td>відкриває вкладку в першому вільному з вбудованих Content Browser 1-4 редактора (замінюючи збережені папку й режим перегляду цього браузера) і закриває вкладку (остання вкладка залишається); коли відкрито всі чотири, пункт називається <span class="ui">Move to Content Browser</span> і недоступний</td></tr>
+<tr><td><span class="ui">Sleep Tab</span></td><td>одразу присипляє фонову вкладку (не закріплену й не вкладку основного браузера)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="shortcuts">Комбінації клавіш</h3>
+<p>Діють, поки фокус клавіатури на панелі. Перепризначте їх у <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Tabs</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Комбінація</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span> (остання вкладка залишається)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Next Tab</span> / <span class="ui">Previous Tab</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="collections">Колекції та групи обраного на вкладці</h2>
+<p><span class="ui">Open in New Tab</span> у контекстному меню колекції відкриває вкладку, що показує колекцію; це працює й для групи обраного <a href="favorites.html">Asset Favorites</a>. Вкладка зберігає колекцію, поки спить, і після перезапуску. Якщо перейти на ній до папки, вона стає вкладкою папки. Видалену чи перейменовану колекцію не буде знайдено: вкладка покаже свою останню папку.</p>
+<div class="note"><strong>UE 5.7:</strong> коли вкладка колекції показує свою колекцію (вкладка відкривається чи прокидається, повертається після перезапуску або переміщується через <span class="ui">Move to Content Browser</span>), кожен відкритий Content Browser один раз перебудовує розділ, що містить цю колекцію, а це очищує текст пошуку цього розділу та записи історії Назад/Вперед, які ведуть до нього. Якщо ви самі виділяєте колекцію на панелі Sources, цього не стається.</div>
+
+<h2 id="sleeping">Сплячі вкладки</h2>
+<p>Кожен живий браузер оновлюється за кожної зміни асетів, навіть коли він прихований, тому живий браузер мають лише деякі вкладки:</p>
+<ul>
+<li>Коли пробуджених вкладок більше, ніж <span class="ui">Live Browsers</span>, засинають фонові вкладки, які показувалися найдавніше.</li>
+<li>Фонова вкладка, прихована довше, ніж <span class="ui">Sleep After (Minutes)</span>, засинає.</li>
+<li>Активна вкладка, закріплені вкладки й вкладка основного браузера ніколи не засинають.</li>
+</ul>
+<p>Спляча вкладка затемнена, і її підказка про це повідомляє. Вона зберігає свою папку чи колекцію, виділення й текст пошуку і прокидається, коли ви її показуєте. Пробудження вкладки замінює виділені в редакторі асети на виділення вкладки, як і будь-який щойно відкритий Content Browser.</p>
+
+<h2 id="primary">Find in Content Browser і основний браузер</h2>
+<ul>
+<li>Content Browser, який ви клацнули останнім (вкладка, Content Drawer чи Content Browser 1-4), — основний браузер.</li>
+<li><span class="ui">Find in Content Browser</span>, нові асети, створені з меню, і подібні команди спрямовуються в основний браузер. Якщо це вкладка, панель і ця вкладка виходять на передній план.</li>
+<li>Сплячі вкладки нічого не отримують, доки не прокинуться.</li>
+</ul>
+
+<h2 id="restart">Після перезапуску редактора</h2>
+<p>Панель знову відкривається там, де її тримає ваш макет, з її вкладками, їхнім порядком, папками й виділеннями і з тією самою вкладкою на передньому плані. Браузер одразу отримує лише активна вкладка; інші прокидаються, коли їх показують. Закриття панелі зберігає її вкладки до наступного разу. Вкладки зберігаються для кожного користувача окремо в <code>&lt;Project&gt;/Saved/ContentBrowserPro/Workspaces/Tabs.json</code> (не для системи контролю версій).</p>
+
+<h2 id="drawer">Вкладки розташувань у Content Drawer</h2>
+<p>Content Drawer — це один Content Browser, тож він отримує вкладки розташувань: чипи, кожен з яких зберігає папку й виділені в ній елементи.</p>
+<figure class="shot">
+<img src="../images/tabs_drawer.png" width="966" height="295" alt="Content Drawer з рядком вкладок розташувань (Props, Materials, Blueprints) між полем пошуку й плитками асетів" loading="lazy" decoding="async">
+<figcaption>Вкладки розташувань у Content Drawer.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">+</span> (з підписом <span class="ui">Location Tab</span>, поки рядок порожній) зберігає поточну папку й виділення як новий чип.</li>
+<li>Клацніть чип, щоб показати його папку й знову виділити його елементи. Поки чип активний, він оновлюється разом із вашими переходами в Content Drawer.</li>
+<li>Хрестик або клацання середньою кнопкою миші прибирає чип. Не більше 20 чипів у рядку.</li>
+<li><span class="ui">Open in New Tab</span> у меню папки всередині Content Drawer додає по чипу для кожної папки й показує першу з них.</li>
+<li>Наведіть перетягувані асети чи папки на чип: після затримки <span class="ui">Drag Hover Delay</span> він показує свою папку, поки ви продовжуєте перетягувати. Папки, перетягнуті на рядок, стають чипами.</li>
+<li>Коли ввімкнено <span class="ui">Location Tabs in Content Browser 1-4</span> (типово), вбудовані Content Browser 1-4 редактора отримують такий самий рядок, кожен із власними чипами.</li>
+</ul>
+
+<h3 id="keep_open">Як тримати Content Browser відкритим</h3>
+<p>Content Drawer закривається, щойно фокус виходить за його межі; так поводиться сам рушій. Щоб тримати браузер під рукою, скористайтеся вбудуванням панелей у макет, яке пропонує рушій:</p>
+<ol class="steps">
+<li>У Content Drawer натисніть <span class="ui">Dock in Layout</span>. Відкриється вбудований у макет Content Browser із папкою Content Drawer.</li>
+<li>Клацніть правою кнопкою вкладку цього браузера й виберіть <span class="ui">Dock to Sidebar</span>.</li>
+<li>Наведіть курсор на його вкладку на бічній панелі й клацніть шпильку (<span class="ui">Pin Tab</span>). Тепер він залишається відкритим, коли ви клацаєте деінде.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>Space</kbd>, як і раніше, відкриває Content Drawer.</p>
+
+<h2 id="drag_selection">Drag Selection</h2>
+<p>Обведіть елементи прямокутником, щоб виділити їх, у режимах Tile, List і Column кожного Content Browser: Content Browser 1-4, вкладок і Content Drawer. Це окрема функція з власним перемикачем.</p>
+<figure class="shot">
+<img src="../images/tabs_drag_selection.png" width="980" height="503" alt="Прямокутник виділення, проведений через кілька плиток асетів у Content Browser" loading="lazy" decoding="async">
+<figcaption>Drag Selection в області асетів.</figcaption>
+</figure>
+<ul>
+<li>Починайте перетягування на порожньому місці списку, у режимі Tile також у проміжку між двома плитками, у режимах List і Column також на рядку праворуч від тексту назви, або будь-де із затиснутою <kbd>Alt</kbd> (також на елементі). Натискання на елемент без <kbd>Alt</kbd>, як і раніше, перетягує асет. З <kbd>Alt</kbd> клацання на елементі без перетягування просто виділяє його.</li>
+<li>Без модифікатора виділення замінюється, <kbd>Ctrl</kbd> перемикає елементи під прямокутником, <kbd>Shift</kbd> додає їх. <kbd>Esc</kbd> під час перетягування відновлює початкове виділення.</li>
+<li>Утримуйте курсор біля верхнього чи нижнього краю або за ним, і список прокручуватиметься; виділення може охоплювати більше ніж один екран.</li>
+<li>Після відпускання фокус клавіатури переходить на список, тож <kbd>Delete</kbd>, <kbd>F2</kbd> і <kbd>Ctrl</kbd>+<kbd>C</kbd> діють на виділення.</li>
+</ul>
+<p>Скриптинг: див. <a href="scripting.html#tabs">Скриптинг і збіркові машини</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> (для кожного користувача окремо):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Live Browsers</span></td><td>6</td><td>Скільки вкладок тримають живий браузер (від 1 до 32).</td></tr>
+<tr><td><span class="ui">Sleep After (Minutes)</span></td><td>20</td><td>Фонова вкладка, прихована довше, засинає; 0 — діє лише ліміт Live Browsers.</td></tr>
+<tr><td><span class="ui">Drag Hover Delay</span></td><td>0,3 с</td><td>Скільки часу перетягування має затриматися над заголовком вкладки чи вкладкою розташування, щоб її було показано (від 0,1 до 2,0 с).</td></tr>
+<tr><td><span class="ui">Location Tabs in the Content Drawer</span></td><td>Увімкнено</td><td>Показує рядок вкладок розташувань у Content Drawer.</td></tr>
+<tr><td><span class="ui">Location Tabs in Content Browser 1-4</span></td><td>Увімкнено</td><td>Показує його також у вбудованих Content Browser 1-4 редактора.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span> (для кожного користувача окремо):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Alt+Drag Over Items</span></td><td>Увімкнено</td><td><kbd>Alt</kbd> + перетягування починає виділення прямокутником будь-де над списком.</td></tr>
+<tr><td><span class="ui">Start in the Gaps Between Tiles</span></td><td>Увімкнено</td><td>У режимі Tile перетягування з проміжку між плитками виділяє.</td></tr>
+<tr><td><span class="ui">Start in Rows Outside the Name</span></td><td>Увімкнено</td><td>У режимах List і Column перетягування з рядка праворуч від назви виділяє; асети перетягуйте за мініатюру, значок чи назву.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Вимкнено</td><td>Також у засобах вибору асетів, що підтримують виділення кількох елементів.</td></tr>
+<tr><td><span class="ui">Start Distance (Pixels)</span></td><td>0</td><td>На скільки має зрушити миша, перш ніж з’явиться прямокутник (від 0 до 50; 0 — системна відстань перетягування).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Edge (Pixels)</span></td><td>32</td><td>На якій відстані від верхнього чи нижнього краю список починає прокручуватися (від 4 до 200).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Speed (Pixels per Second)</span></td><td>1200</td><td>Швидкість прокручування біля краю (від 100 до 10000).</td></tr>
+</tbody>
+</table></div>
+<p>Перемикачі: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> і <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span>. Якщо вимкнути Content Browser Tabs, панель зберігає свої вкладки й закривається, а пункти меню, комбінації клавіш і рядки вкладок розташувань зникають; після повторного ввімкнення ті самі вкладки повертаються.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>Вкладку не можна витягнути з панелі; щоб мати браузер поруч з іншим, використовуйте <span class="ui">Move to Content Browser 2</span> (або 1, 3, 4). Одна панель на редактор.</li>
+<li><span class="ui">Reopen Closed Tab</span> пам’ятає лише вкладки, закриті в цьому сеансі редактора.</li>
+<li>Вкладка колекції не стежить за перейменуванням своєї колекції.</li>
+<li>Вкладки розташувань мають спільні з Content Drawer режим перегляду й фільтри.</li>
+<li>Власні текстові фільтри спільні для всіх Content Browser; які плашки фільтрів увімкнено — окремо для кожної вкладки.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="journal.html"><span>Назад</span>Operation Journal</a><a class="next" href="dependencies.html"><span>Далі</span>Dependency Insights</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#tabs">Робота з вкладками</a></li><li><a href="#collections">Колекції та групи обраного на вкладці</a></li><li><a href="#sleeping">Сплячі вкладки</a></li><li><a href="#primary">Find in Content Browser і основний браузер</a></li><li><a href="#restart">Після перезапуску редактора</a></li><li><a href="#drawer">Вкладки розташувань у Content Drawer</a></li><li><a href="#drag_selection">Drag Selection</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

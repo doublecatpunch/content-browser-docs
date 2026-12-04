@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Journal と Undo · Content Browser Pro</title>
+<meta name="description" content="Content Browser Pro のすべての操作と、エディタでの名前変更や移動を確認し、再起動後でも元に戻したりやり直したりできます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../journal.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/journal.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/journal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/journal.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/journal.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/journal.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/journal.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/journal.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/journal.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/journal.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/journal.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html" aria-current="page">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Operation Journal と Undo</h1>
+        <p class="lead">Content Browser Pro のすべての操作と、エディタでの名前変更や移動を確認し、再起動後でも元に戻したりやり直したりできます。</p>
+      </header>
+      <h2 id="where">場所</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li>コンテンツ ブラウザのツールバー: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show All in Operation Journal</span></span></li>
+  <li>コンテンツ ブラウザでアセットを右クリック: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Operation Journal</span></span>。タブには、それらのアセットを変更した操作だけが、以前の名前でのものも含めて一覧表示されます。ツールバーの下にあるチップ (<span class="ui">Asset: SM_Chair  ✕</span>) をクリックすると、再びすべての操作が一覧表示されます。</li>
+</ul>
+<p>タブにジャーナルがオフになっていると表示される場合は、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> で <span class="ui">Operation Journal</span> をオンにしてください (<a href="general.html#features">機能スイッチ</a> を参照)。</p>
+
+<h2 id="list">リスト</h2>
+<p>操作ごとに 1 行で、新しいものが上に表示されます。列ヘッダーをクリックすると並べ替えられます。</p>
+<figure class="shot">
+<img src="../images/journal_list.png" width="1006" height="616" alt="操作のリストと、選択した操作の詳細がある Operation Journal タブ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Operation Journal</span> タブ。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>列</th><th>表示内容</th></tr></thead>
+  <tbody>
+    <tr><td>(アイコン)</td><td>Undo アイコン: 今すぐ元に戻せます。Redo アイコン: やり直せます。保存アイコン: <span class="ui">Undo</span> で先に保存を求めます。警告アイコン: 現在はブロックされています。リンク アイコン: あとの Redo でやり直されています。ロック: どちらもできません。理由はツールチップに表示されます。アイテムが 500 個を超える操作は、選択したときにのみ確認されます。</td></tr>
+    <tr><td><span class="ui">Time</span></td><td>開始時刻 (ローカル時刻)。</td></tr>
+    <tr><td><span class="ui">User</span></td><td>それを記録したエディタのオペレーティング システムのユーザー。</td></tr>
+    <tr><td><span class="ui">Feature</span></td><td>それを記録した機能。エディタ自体の名前変更と移動では <span class="ui">Editor</span>。</td></tr>
+    <tr><td><span class="ui">Operation</span></td><td>行った内容 (例: <span class="ui">Rename SM_Chair to SM_Seat</span>、<span class="ui">Move 3 assets to /Game/Env</span>)。</td></tr>
+    <tr><td><span class="ui">Items</span></td><td>変更したアイテムの数。ツールチップに内訳が表示されます。</td></tr>
+    <tr><td><span class="ui">Status</span></td><td><span class="ui">Done</span>、<span class="ui">Undone</span>、<span class="ui">Redone</span>、<span class="ui">Failed</span>、<span class="ui">Cancelled</span>、<span class="ui">Interrupted</span> (実行中にエディタが停止したもの。自動では元に戻されません)。</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>検索ボックス (<span class="ui">Search operations, users and item paths</span>) は、操作、ユーザー、機能、変更したアイテムのパスに一致します。</li>
+  <li>ツールバーのフィルタ: <span class="ui">Feature: All</span>、<span class="ui">Status: All</span>、<span class="ui">Show Undo Operations</span> (既定でオフ。ほかの操作を元に戻した操作 <span class="ui">Undo: ...</span> は非表示です)。</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> は、選択した行をスプレッドシート用のタブ区切りテキストとしてコピーします。<kbd>F5</kbd> または <span class="ui">Refresh</span> でジャーナルを読み直します。このエディタの操作は自動的に表示され、プロジェクトの別のエディタの操作は更新後に表示されます。</li>
+  <li>行を右クリックすると、<span class="ui">Undo</span>、<span class="ui">Redo</span>、<span class="ui">Undo with Plan...</span>、<span class="ui">Redo with Plan...</span>、<span class="ui">Copy Rows</span>、<span class="ui">Copy Id</span>、<span class="ui">Export Selected...</span>、<span class="ui">Browse to Assets</span> (変更されたアセットを現在の場所で選択します)、<span class="ui">Open Backup Folder</span> を使用できます。</li>
+  </ul>
+
+<h2 id="details">詳細</h2>
+<p>下部のペインには、選択した操作が表示されます。種類、開始時刻と終了時刻、ユーザー、ステータスと失敗の理由、それを元に戻した操作ややり直した操作へのリンク (<span class="ui">Undone by:</span>、<span class="ui">Undo of:</span>、<span class="ui">Redo of:</span>、<span class="ui">Redone by:</span>。クリックするとその操作を選択します)、パッケージのバックアップ、アイテム (<span class="ui">Action</span>、<span class="ui">Item</span>、<span class="ui">From</span>、<span class="ui">To</span>。最初の 2000 個)、その構成要素、サポート用の未加工のステップです。</p>
+<p>今すぐ元に戻せるか (またはやり直せるか)、できない場合はその理由が 1 行で表示されます。<span class="ui">Check Again</span> で再確認します。</p>
+
+<h2 id="undo">操作を元に戻す</h2>
+<ol class="steps">
+  <li>リストで操作を選択します。</li>
+  <li>ツールバー (または行のコンテキスト メニュー) の <span class="ui">Undo</span> をクリックします。</li>
+  <li>確認します。ジャーナルは先に操作を再確認し、元に戻せない場合は何も変更せずに理由を表示します。</li>
+</ol>
+<p>操作全体が、その構成要素も含めて元に戻されます。元に戻す操作は、独立した操作 (<span class="ui">Undo: ...</span>) として記録されます。操作がジャーナルに残っている間は、エディタの再起動後でも元に戻せます。</p>
+<p>次のような場合、Undo は理由とともに拒否されます。</p>
+<ul>
+  <li>操作が残したパッケージが、その後に変更、移動、または削除された (元に戻すとその変更が失われる可能性があります)。</li>
+  <li>操作がすでに元に戻されている、成功していない、またはそれを行った機能がオフになっている。</li>
+  <li>現在、何かがブロックしている (他のユーザーがロックしているファイル、エディタがまだアセットを検出中など)。行に警告アイコンが表示され、それを解消しうる変更のあと、または <span class="ui">Check Again</span> ですぐに再確認されます。</li>
+  <li>それ自体が元に戻す操作である。元に戻した変更をもう一度行うには、元に戻された操作を選択して <span class="ui">Redo</span> を使用します。</li>
+</ul>
+
+<h3 id="save-and-undo">Save and Undo</h3>
+<p>唯一の障害が、元に戻す操作で書き込むパッケージの未保存の変更である場合、<span class="ui">Undo</span> は有効なままで、代わりに <span class="ui">Save and Undo</span> と <span class="ui">Cancel</span> のどちらにするかを 1 回だけ確認します。Redo も同様に <span class="ui">Save and Redo</span> で確認します。</p>
+<div class="warn"><span class="ui">Save and Undo</span> は、元に戻す操作で変わる部分だけでなく、ユーザー自身の編集を含め、それらのパッケージの未保存の変更をすべて保存します。<span class="ui">Cancel</span> では何も変更されません。</div>
+
+<h3 id="undo-with-plan">Undo with Plan...</h3>
+<p>Safe Move、またはエディタでの名前変更や移動では、<span class="ui">Undo</span> の横の矢印 (またはコンテキスト メニュー) に <span class="ui">Undo with Plan...</span> があります。Safe Move の計画ダイアログが、元に戻す移動とともに開きます (例: <span class="ui">Move back to /Game/Props (undo of: Move 3 assets to /Game/Env)</span>)。アイテムはロックされています。<span class="ui">Fix Up Redirectors</span>、<span class="ui">Resave Referencers</span>、<span class="ui">Delete Empty Source Folders</span> は変更できますが、<span class="ui">Move Localized Variants</span> と <span class="ui">Rewrite Config References</span> は操作時のままです。未保存の変更の扱いはそこで選択します。<span class="ui">Save</span> か、操作の痕跡が何も残らない場合は <span class="ui">Skip</span> を選べます。ダイアログの <span class="ui">Undo</span> で実行し、<span class="ui">Cancel</span> では何も変更されません。空のフォルダの名前変更では使用できません。<a href="safe_move.html">Safe Move &amp; Rename</a> を参照してください。</p>
+<figure class="shot">
+<img src="../images/journal_undo_plan.png" width="1006" height="500" alt="操作を元に戻すと何が変更されるかを一覧表示する Undo with Plan ダイアログ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo with Plan...</span></figcaption>
+</figure>
+
+<h3 id="ctrl-z">エディタに元に戻す操作がないときの Ctrl+Z</h3>
+<p>これらの操作は、エディタ自体の元に戻す履歴には含まれません。コンテンツ ブラウザまたは Operation Journal タブで <kbd>Ctrl</kbd>+<kbd>Z</kbd> を押し、エディタに元に戻す操作がない場合、このエディタがこのセッションで行った最後の操作 (30 分以内のもの) を元に戻すことが、<span class="ui">Undo</span> と <span class="ui">Open Operation Journal</span> 付きの通知で提示されます。クリックしない限り何も元に戻されず、キーは引き続きエディタにも届きます。そのような操作がある間は、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> にも <span class="ui">Undo Move 3 assets to /Game/Env (Operation Journal)</span> が表示されます。</p>
+
+<h2 id="redo">元に戻した操作をやり直す</h2>
+<ol class="steps">
+  <li>ステータスが <span class="ui">Undone</span> の操作を選択します。</li>
+  <li><span class="ui">Redo</span> をクリックして確認します。</li>
+</ol>
+<p>操作は同じパラメータで、初回と同様に計画と確認を経て再実行され、元に戻すことのできる新しい操作 (<span class="ui">Redo: ...</span>) として記録されます。タブはそれを選択します。Safe Move が初回とは異なるアセットを移動することになる場合は、確認メッセージにその旨が表示されます。<span class="ui">Redo with Plan...</span> は、先に Safe Move の計画ダイアログで移動を表示します。</p>
+<p>元に戻されたあとにやり直された行には、リンク アイコンが表示されます。その <span class="ui">Undo</span> は、そのやり直しを元に戻します。</p>
+
+<h2 id="editor-moves">エディタでの名前変更と移動</h2>
+<p><span class="ui">Record Editor Renames and Moves</span> がオン (既定) の場合、ジャーナルはエディタ自体のツールで行った名前変更や移動も記録します。</p>
+<ul>
+  <li>コンテンツ ブラウザでのアセットとフォルダ (空のフォルダを含む) の <span class="ui">Rename</span> (<kbd>F2</kbd>)。</li>
+  <li>Batch Rename (<kbd>Shift</kbd>+<kbd>F2</kbd>)。</li>
+  <li>アセットとフォルダのドラッグ アンド ドロップによる <span class="ui">Move Here</span> (ドロップごとに 1 エントリ)。</li>
+  <li>エディタのアセット ツールを通じて名前を変更するスクリプト。</li>
+</ul>
+<p>そのようなエントリを元に戻すと、Safe Move とそのすべてのチェック (未保存のパッケージ、ロックされたファイル、リファレンサ、リダイレクタ) を使ってアセットが戻されるため、Safe Move &amp; Rename がオンである必要があります。Redo では Safe Move で再度移動します。空のフォルダは、エディタ自体のフォルダ名変更で元の名前に戻されます。フォルダにアセットやほかのファイルがある間は拒否されます。</p>
+<ul>
+  <li>同じ名前の既存のフォルダにドロップしたフォルダはマージされます。Undo では既存のフォルダはそのまま残ります。</li>
+  <li><span class="ui">Keep Empty Subfolders When Moving Folders</span> がオンの場合、移動したフォルダは空のサブフォルダを色とともに保持します。フォルダの色も一緒に移動し、Undo で元に戻ります。</li>
+  <li><span class="ui">Show Undo Notification After Editor Renames</span> がオンの場合、記録された名前変更や移動のたびに <span class="ui">Undo</span> 付きの通知が表示されます。エディタがリダイレクタを残し、Redirector Dashboard がそれを修正できる場合は、<span class="ui">Fix Redirectors (2)...</span> (1 つの場合は <span class="ui">Fix Redirector...</span>) も表示されます。<a href="redirectors.html">Redirector Dashboard</a> を参照してください。</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> エディタはフォルダの移動先を移動の開始前に通知しません。そのため、このエディタ セッションで移動先フォルダに設定され、まだプロジェクト設定に保存されていない色は記録されず、元に戻しても復元されません。</div>
+<p>Content Browser Pro 自体が行う名前変更は、その操作の一部として 1 回だけ記録されます。</p>
+
+<h2 id="export">JSON へのエクスポート</h2>
+<ol class="steps">
+  <li>ツールバーの <span class="ui">Export JSON...</span> をクリックします。</li>
+  <li><span class="ui">Export All Operations...</span>、<span class="ui">Export Shown Operations...</span> (検索とフィルタの適用後)、または <span class="ui">Export Selected Operations...</span> を選択します。</li>
+  <li>ファイル名を指定します。</li>
+</ol>
+<p>ファイルには、オペレーティング システムのユーザー名と、操作のバックアップ フォルダが含まれます。</p>
+
+<h2 id="backups">バックアップと保持期間</h2>
+<ul>
+  <li><span class="ui">Back Up Packages Before Operations</span> がオンの場合、操作が変更するパッケージ ファイルは、変更前に <code>Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code> にコピーされます。<span class="ui">Open Backup Folder</span> でそのフォルダを開きます。エディタでの名前変更にはバックアップはありません。</li>
+  <li>古いジャーナル ファイルとバックアップは、以下の設定に従ってエディタ起動時に削除されます。</li>
+  <li>操作が削除したアセットの唯一のコピーであるバックアップ (Unused Assets のパージ) は、Undo でアセットを復元できるよう操作とともに保持されます。<span class="ui">Keep Backups of Deleted Assets (Days)</span> より古くなると、エディタ起動時の通知で確認を求められます。<span class="ui">Review...</span> では、それらが <span class="ui">Delete Selected Backups...</span> と <span class="ui">Keep for 90 More Days</span> (数値は設定に従います) とともに一覧表示されます。<span class="ui">Later</span> を選ぶと次回に再度確認されます。クリックしない限り何も削除されません。<a href="unused_assets.html">Unused Assets と隔離</a> を参照してください。</li>
+</ul>
+<p>ジャーナル自体はユーザーごとで、プロジェクト内の <code>Saved/ContentBrowserPro/_Core/Journal/</code> にあります。ソース コントロールでの管理は想定していません。</p>
+<p>スクリプトで操作の一覧表示、元に戻す、やり直し、エクスポートができます: <a href="scripting.html#journal">スクリプト</a> を参照してください。</p>
+
+<h2 id="settings">設定</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (ユーザーごと):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>オフ</td><td>操作がパッケージ ファイルを変更する前に、それらをコピーします。</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7 日</td><td>これより古いパッケージのバックアップは、エディタ起動時に削除されます。</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90 日</td><td>この期間を過ぎると、削除されたアセットの唯一のコピーであるバックアップについて確認を求められます。確認なしに削除されることはありません。</td></tr>
+    <tr><td><span class="ui">Keep Journal (Days)</span></td><td>30 日</td><td>これより古いジャーナル ファイルは、エディタ起動時に削除されます。</td></tr>
+    <tr><td><span class="ui">Keep At Most (Operations)</span></td><td>1000</td><td>これを超えると、最も古いジャーナル ファイルから削除されます。</td></tr>
+    <tr><td><span class="ui">Record Editor Renames and Moves</span></td><td>オン</td><td>エディタ自体のツールで行った名前変更と移動を記録し、ここで元に戻したりやり直したりできるようにします。</td></tr>
+    <tr><td><span class="ui">Show Undo Notification After Editor Renames</span></td><td>オフ</td><td>記録されたエディタでの名前変更や移動のたびに、<span class="ui">Undo</span> 付きの通知を表示します (Record Editor Renames and Moves が必要)。</td></tr>
+    <tr><td><span class="ui">Keep Empty Subfolders When Moving Folders</span></td><td>オン</td><td>移動したフォルダの空のサブフォルダを、色とともに新しい場所に作り直します。エディタでの名前変更が記録されている間に適用されます。</td></tr>
+    <tr><td><span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span></td><td>オン</td><td>このセッションの最後の操作を元に戻すことを通知で提示し、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> に表示します。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>ジャーナルはユーザーごと、プロジェクトごとです。チームで共有される履歴はありません。</li>
+  <li>エディタでの名前変更と移動の Undo と Redo には、Safe Move &amp; Rename がオンである必要があります (空のフォルダの名前変更は除く)。</li>
+  <li>記録されないもの: コピー (<span class="ui">Copy Here</span>)、アセットの削除、エディタのアセット ツールを経由しないツールによる名前変更。</li>
+  <li>バックアップを復元するコマンドはありません。バックアップ フォルダからのファイルの復元は手動で行います。Safe Move とパージでは、操作の Undo で元に戻せます。</li>
+  <li>プロジェクトの別のエディタが記録した操作は、<span class="ui">Refresh</span> のあとに表示されます。</li>
+  <li>アセットごとに行われたやり直し (既存のフォルダにマージされたフォルダ、現在ほかのアセットを含む移動済みのフォルダ) では、空になった古いフォルダはそのまま残ります。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="asset_zoo.html"><span>前へ</span>Asset Zoo</a><a class="next" href="tabs.html"><span>次へ</span>Tabs と Drag Selection</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#list">リスト</a></li><li><a href="#details">詳細</a></li><li><a href="#undo">操作を元に戻す</a></li><li><a href="#redo">元に戻した操作をやり直す</a></li><li><a href="#editor-moves">エディタでの名前変更と移動</a></li><li><a href="#export">JSON へのエクスポート</a></li><li><a href="#backups">バックアップと保持期間</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

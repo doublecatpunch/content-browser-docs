@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozwiązywanie problemów i FAQ · Content Browser Pro</title>
+<meta name="description" content="Odpowiedzi na częste pytania i problemy oraz informacje, które warto dołączyć do zgłoszenia do pomocy technicznej.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html" aria-current="page">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Rozwiązywanie problemów i FAQ</h1>
+        <p class="lead">Odpowiedzi na częste pytania i problemy oraz informacje, które warto dołączyć do zgłoszenia do pomocy technicznej.</p>
+      </header>
+      <h2 id="install_menus">Instalacja i menu</h2>
+
+<h3 id="no_button">Nie widzę przycisku Content Browser Pro.</h3>
+<p>Sprawdź, czy wtyczka jest włączona w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>, i uruchom ponownie edytor. Przycisk znajduje się na pasku narzędzi Content Browser. Wtyczka działa w systemie Windows i tylko w edytorze.</p>
+
+<h3 id="missing_entry" data-edition="pro">Brakuje pozycji menu lub panelu.</h3>
+<p data-edition="pro">Funkcja jest prawdopodobnie wyłączona. Otwórz <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> i włącz ją; jej stan informuje, kiedy wymaga innej funkcji, na przykład <span class="ui">Unused Assets</span> wymaga <span class="ui">Safe Move &amp; Rename</span>. Wiele pozycji menu kontekstowego pojawia się też tylko przy pasującym zaznaczeniu (jeden folder, tylko mapy, tylko zasoby projektu): warunki opisuje strona <a href="menus.html">Gdzie co jest</a>. Rzadziej używane pozycje znajdują się w podmenu <span class="ui">Inspect</span>.</p>
+
+<h3 id="restart">Kiedy trzeba ponownie uruchomić edytor?</h3>
+<p>Po włączeniu lub wyłączeniu wtyczki (dowolnej edycji) w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</p>
+<p data-edition="pro">Przełączniki funkcji działają od razu; pozycja, która wymaga ponownego uruchomienia, ma dopisek „(restart the editor to apply)”.</p>
+
+<h3 id="plus_and_pro">Włączone są obie edycje.</h3>
+<p data-edition="pro">Plus pozostaje wtedy nieaktywna i wyświetla powiadomienie z łączem <span class="ui">Open Plugins</span>: Pro zawiera już wszystko, co oferuje Plus. Wyłącz Content Browser Plus w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> i uruchom ponownie edytor. Biblioteki i historia importu z Plus zostaną zaimportowane do Pro; zobacz <a href="index.html#editions">Edycje</a>.</p>
+
+
+<h3 id="reset_settings">Jak przywrócić domyślne ustawienia funkcji?</h3>
+<p>Otwórz jej stronę w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span> i kliknij <span class="ui">Reset to Defaults</span>. Jeśli chcesz zachować obecne wartości, najpierw zapisz je przyciskiem <span class="ui">Export...</span>.</p>
+<p data-edition="pro">Reguły zespołu w Project Settings nie mają opcji resetu: przywróć plik <code>Config/DefaultEditor.ini</code> w systemie kontroli wersji.</p>
+
+<h3 id="docs_tab">Dokumentacja nie otwiera się w edytorze.</h3>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> wyświetla te strony na karcie edytora we wbudowanej przeglądarce internetowej edytora. Pozycja jest niedostępna, a jej podpowiedź wyjaśnia dlaczego, gdy edytor działa bez renderowania (<code>-NullRHI</code>), z <code>-nocef</code> lub z wyłączoną wbudowaną przeglądarką (<code>[Browser] bEnabled=False</code> w konfiguracji silnika). <span class="ui">In a Web Browser</span> otwiera wtedy te same strony z folderu wtyczki w domyślnej przeglądarce internetowej.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">Biblioteka nie pokazuje żadnych zasobów.</h3>
+<ol class="steps">
+  <li>Sprawdź folder w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+  <li>Kliknij prawym przyciskiem myszy folder biblioteki w gałęzi <span class="ui">External Libraries</span> i wybierz <span class="ui">Rescan Library</span>.</li>
+</ol>
+
+<h3 id="cannot_import">Nie można dodać zasobu do projektu.</h3>
+<p>Przyczynę podaje jego podpowiedź. Nie można dodać zasobów zapisanych w nowszej wersji silnika niż Twoja ani takich, które wymagają kodu niewłączonej wtyczki. Brakująca zależność blokuje import, gdy opcja <span class="ui">Include dependencies</span> jest włączona; w oknie importu możesz ją wyłączyć. Nie zapisuj takich zasobów, dopóki brakujący pakiet nie zostanie dodany.</p>
+
+<h3 id="library_readonly">Dlaczego nie mogę zmienić nazwy zasobu biblioteki ani go usunąć?</h3>
+<p>Zasoby bibliotek są tylko do odczytu, dopóki nie dodasz ich do projektu, dlatego te pozycje menu są ukryte. Najpierw dodaj zasób, a potem pracuj na jego kopii w projekcie.</p>
+
+<h3 id="slow_scan">Indeksowanie dużej biblioteki trwa długo.</h3>
+<p>Biblioteki są indeksowane w tle; przy kolejnych uruchomieniach niezmienione pliki są wczytywane z pamięci podręcznej. <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> przerywa indeksowanie (pozycja jest widoczna tylko w jego trakcie). Później użyj <span class="ui">Rescan Library</span>.</p>
+
+<section data-edition="pro">
+<h2 id="pro_features">Funkcje Pro</h2>
+
+<h3 id="locked_files">Plik zespołu jest zablokowany przez kogoś innego.</h3>
+<p>Wtyczka nie zapisuje pliku zespołu, który zablokował inny użytkownik; komunikat podaje plik i użytkownika, a nic nie zostaje zmienione. Poproś tę osobę o przesłanie (submit) lub odblokowanie pliku, a potem powtórz zmianę. Plik tylko do odczytu, którego nie można otworzyć do edycji (check out), na przykład w trybie offline, także nie jest zapisywany. Zobacz <a href="general.html#team_data">Dane zespołu i kontrola wersji</a>.</p>
+
+<h3 id="git_submit">Moje dane zespołu nie pojawiają się w Submit Content (Git, Subversion).</h3>
+<p>Użyj <span class="ui">Submit Content Browser Pro Data...</span> w menu kontroli wersji na pasku stanu lub w menu <span class="ui">Tools</span>. W przypadku Gita wypchnij potem commit (push).</p>
+
+<h3 id="undo">Jak cofnąć operację Content Browser Pro?</h3>
+<p>Użyj opcji Undo w powiadomieniu, <a href="journal.html">Operation Journal</a> albo <kbd>Ctrl</kbd>+<kbd>Z</kbd> w Content Browser lub na karcie Operation Journal, gdy sam edytor nie ma nic do cofnięcia: wtyczka proponuje wtedy w powiadomieniu swoją ostatnią operację z bieżącej sesji (sprzed najwyżej 30 minut). Odpowiada za to ustawienie <span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span> na stronie Operation Journal.</p>
+
+<h3 id="no_badges">Nie widzę plakietek.</h3>
+<p>Plakietki są widoczne na zasobach projektu tylko w widokach Tile i List, nie w widoku Column ani na zasobach External Libraries. Sprawdź, czy dostawcy plakietek są włączeni w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>. Niektóre plakietki wymagają najpierw aktualnego Project Index.</p>
+
+<h3 id="search_typing" data-edition="pro">Pole wyszukiwania Content Browser ignoruje wpisywany tekst (UE 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.9:</strong> gdy otwiera się karta z własnym paskiem stanu, edytor przebudowuje swoje paski narzędzi, a pole wyszukiwania Content Browser, które miało fokus klawiatury, może nadal wyglądać na aktywne, ignorując wpisywany tekst. Karta <a href="actor_palette.html">Actor Palette</a> jest taką kartą. Kliknij gdzie indziej, a potem ponownie w pole wyszukiwania.</p>
+
+<h3 id="details_dropdown" data-edition="pro">Lista rozwijana w panelu Details zamyka się, gdy pojawia się karta Rich Hover (UE 5.8, 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.8, 5.9:</strong> edytor przebudowuje panel Details zaznaczonego aktora, gdy materiał bazowy jednego z jego materiałów z parametrami Custom Primitive Data skończy kompilować nowe shadery. Podgląd na żywo karty <a href="rich_hover.html">Rich Hover</a> materiału o tym samym materiale bazowym albo siatki, która używa takiego materiału, może rozpocząć taką kompilację, więc otwarta w tym panelu Details lista rozwijana może się zamknąć około pół sekundy po pojawieniu się karty. Otwórz listę ponownie albo najpierw odznacz aktora. W UE 5.7 takie karty są pokazywane jako miniatury, więc tam to się nie zdarza.</p>
+</section>
+
+<h2 id="performance">Wydajność</h2>
+
+<h3 id="slow_scroll">Content Browser działa wolno.</h3>
+<ol class="steps">
+  <li data-edition="pro">Otwórz <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>, kliknij <span class="ui">Reset Counters</span>, przewiń listę i sprawdź kolumny <span class="ui">Total (ms)</span> i <span class="ui">Max (ms)</span>. Potem zamknij kartę: dopóki jest widoczna, odświeża się co sekundę.</li>
+  <li data-edition="pro">Wyłącz najbardziej kosztownego dostawcę plakietek lub oznaczeń folderów w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> albo wyłącz całą funkcję w <span class="ui">Features</span>.</li>
+  <li>Aby wykluczyć wpływ dekoracji wierszy dodawanych przez wtyczkę, wpisz w konsoli <code>ContentBrowserPro.RowDecorations.Enable 0</code>. Nowe wiersze pozostają wtedy takie, jakie buduje silnik; później ustaw z powrotem wartość 1.</li>
+</ol>
+
+<h2 id="support">Pomoc techniczna</h2>
+
+<h3 id="copy_diagnostics" data-edition="pro">Co dołączyć do zgłoszenia do pomocy technicznej?</h3>
+<p data-edition="pro">Otwórz <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>, kliknij <span class="ui">Copy Diagnostics</span> i wklej raport. Zawiera wersje, funkcje, zmienione ustawienia i ostatnie wiersze logu wtyczki; tokeny logowania i nazwa folderu użytkownika są usuwane, a nic nie jest nigdzie wysyłane.</p>
+<p data-edition="pro">Raport może też zawierać nazwy projektu, folderów i zasobów. GitHub Issues są publiczne: przeczytaj raport przed opublikowaniem go tam i usuń nazwy, których nie możesz udostępnić.</p>
+
+<h3 id="logs">Które wiersze logu są pomocne?</h3>
+<p>W <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span> przefiltruj wpisy według kategorii wtyczki: <code>LogContentBrowserPro</code> i <code>LogExternalLibraries</code>. Nie publikuj całych plików logu: mogą zawierać kody logowania launchera.</p>
+<p data-edition="pro">Funkcje Pro zapisują logi w kategoriach <code>LogCBProCore</code>, <code>LogCBProSafeMove</code>, <code>LogCBProTags</code>, <code>LogCBProUnused</code>, <code>LogCBProIndex</code>, <code>LogCBProRedirects</code>, <code>LogCBProFavorites</code>, <code>LogCBProValidator</code>, <code>LogCBProAssetZoo</code>, <code>LogCBProJournal</code>, <code>LogCBProWorkspaces</code>, <code>LogCBProDeps</code>, <code>LogCBProSmartSearch</code>, <code>LogCBProPreview</code>, <code>LogCBProPalette</code> i <code>LogCBProNavigation</code>.</p>
+      <nav class="pager"><a class="prev" href="scripting.html"><span>Poprzednia</span>Skrypty i CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#install_menus">Instalacja i menu</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#pro_features">Funkcje Pro</a></li><li><a href="#performance">Wydajność</a></li><li><a href="#support">Pomoc techniczna</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Journal ve geri alma · Content Browser Pro</title>
+<meta name="description" content="Her Content Browser Pro işlemini ve editördeki her yeniden adlandırma veya taşımayı görün; yeniden başlatmadan sonra bile geri alın veya yineleyin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../journal.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/journal.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/journal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/journal.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/journal.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/journal.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/journal.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/journal.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/journal.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/journal.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/journal.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html" aria-current="page">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Operation Journal ve geri alma</h1>
+        <p class="lead">Her Content Browser Pro işlemini ve editördeki her yeniden adlandırma veya taşımayı görün; yeniden başlatmadan sonra bile geri alın veya yineleyin.</p>
+      </header>
+      <h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li>Content Browser araç çubuğu: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show All in Operation Journal</span></span></li>
+  <li>Content Browser'da varlıklara sağ tıklayın: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Operation Journal</span></span>. Sekme bu durumda yalnızca o varlıkları değiştiren işlemleri, varlıkların önceki adlarıyla yapılanlar dahil, listeler. Tüm işlemleri yeniden listelemek için araç çubuğunun altındaki çipe (<span class="ui">Asset: SM_Chair  ✕</span>) tıklayın.</li>
+</ul>
+<p>Sekme günlüğün kapalı olduğunu söylüyorsa <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> içinde <span class="ui">Operation Journal</span> seçeneğini açın (bkz. <a href="general.html#features">Özellik anahtarları</a>).</p>
+
+<h2 id="list">Liste</h2>
+<p>Her işlem için bir satır, en yenisi en üstte. Sıralamak için bir sütun başlığına tıklayın.</p>
+<figure class="shot">
+<img src="../images/journal_list.png" width="1006" height="616" alt="İşlem listesi ve seçili işlemin ayrıntılarıyla Operation Journal sekmesi" loading="lazy" decoding="async">
+<figcaption><span class="ui">Operation Journal</span> sekmesi.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Sütun</th><th>Gösterdiği</th></tr></thead>
+  <tbody>
+    <tr><td>(simge)</td><td>Undo simgesi: şimdi geri alınabilir. Redo simgesi: yeniden yapılabilir. Save simgesi: <span class="ui">Undo</span> önce kaydetmeyi sorar. Uyarı simgesi: şimdilik engellenmiş. Bağlantı simgesi: sonraki bir yinelemeyle yeniden yapılmış. Kilit: ikisi de değil. Araç ipucu nedenini söyler. 500'den fazla öğe içeren işlemler yalnızca seçildiklerinde denetlenir.</td></tr>
+    <tr><td><span class="ui">Time</span></td><td>Başladığı zaman, yerel saatle.</td></tr>
+    <tr><td><span class="ui">User</span></td><td>İşlemi kaydeden editörün işletim sistemi kullanıcısı.</td></tr>
+    <tr><td><span class="ui">Feature</span></td><td>İşlemi kaydeden özellik; editörün kendi yeniden adlandırma ve taşımaları için <span class="ui">Editor</span>.</td></tr>
+    <tr><td><span class="ui">Operation</span></td><td>Ne yaptığı, örneğin <span class="ui">Rename SM_Chair to SM_Seat</span> veya <span class="ui">Move 3 assets to /Game/Env</span>.</td></tr>
+    <tr><td><span class="ui">Items</span></td><td>Kaç öğeyi değiştirdiği; sayılar araç ipucundadır.</td></tr>
+    <tr><td><span class="ui">Status</span></td><td><span class="ui">Done</span>, <span class="ui">Undone</span>, <span class="ui">Redone</span>, <span class="ui">Failed</span>, <span class="ui">Cancelled</span> veya <span class="ui">Interrupted</span> (işlem sırasında editör durdu; otomatik olarak geri alınmaz).</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Arama kutusu (<span class="ui">Search operations, users and item paths</span>) işlemle, kullanıcıyla, özellikle ve işlemin değiştirdiği öğelerin yollarıyla eşleşir.</li>
+  <li>Araç çubuğundaki filtreler: <span class="ui">Feature: All</span>, <span class="ui">Status: All</span> ve <span class="ui">Show Undo Operations</span> (varsayılan olarak kapalı: başka bir işlemi geri alan işlemler, <span class="ui">Undo: ...</span>, gizlenir).</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd>, seçili satırları bir elektronik tablo için sekmeyle ayrılmış metin olarak kopyalar. <kbd>F5</kbd> veya <span class="ui">Refresh</span> günlüğü yeniden okur: bu editörün işlemleri kendiliğinden görünür, projenin başka bir editörünün işlemleri ise yenilemeden sonra.</li>
+  <li><span class="ui">Undo</span>, <span class="ui">Redo</span>, <span class="ui">Undo with Plan...</span>, <span class="ui">Redo with Plan...</span>, <span class="ui">Copy Rows</span>, <span class="ui">Copy Id</span>, <span class="ui">Export Selected...</span>, <span class="ui">Browse to Assets</span> (değiştirilen varlıkları şu anki yerlerinde seçer) ve <span class="ui">Open Backup Folder</span> için bir satıra sağ tıklayın.</li>
+  </ul>
+
+<h2 id="details">Ayrıntılar</h2>
+<p>Alt bölme seçili işlemi gösterir: türü, başlangıç ve bitiş zamanı, kullanıcı, durum ve başarısızlık nedeni, işlemi geri alan veya yeniden yapan işlemlere bağlantılar (<span class="ui">Undone by:</span>, <span class="ui">Undo of:</span>, <span class="ui">Redo of:</span>, <span class="ui">Redone by:</span>; seçmek için tıklayın), paket yedeği, öğeler (<span class="ui">Action</span>, <span class="ui">Item</span>, <span class="ui">From</span>, <span class="ui">To</span>; ilk 2000), parçaları ve destek için ham adımlar.</p>
+<p>Bir satır, işlemin şimdi geri alınıp alınamayacağını (veya yeniden yapılıp yapılamayacağını) ve alınamıyorsa nedenini söyler; <span class="ui">Check Again</span> yeniden denetler.</p>
+
+<h2 id="undo">Bir işlemi geri alma</h2>
+<ol class="steps">
+  <li>Listede işlemi seçin.</li>
+  <li>Araç çubuğunda (veya satırın sağ tık menüsünde) <span class="ui">Undo</span> düğmesine tıklayın.</li>
+  <li>Onaylayın. Günlük önce işlemi yeniden denetler: geri alınamıyorsa hiçbir şey değişmez ve nedeni gösterilir.</li>
+</ol>
+<p>İşlemin tamamı, parçaları dahil, geri alınır. Geri alma, kendine ait bir işlem olarak kaydedilir (<span class="ui">Undo: ...</span>). İşlem günlükte durduğu sürece geri alma editör yeniden başlatıldıktan sonra da çalışır.</p>
+<p>Geri alma, örneğin şu durumlarda nedeni belirtilerek reddedilir:</p>
+<ul>
+  <li>işlemin bıraktığı bir paket o zamandan beri değiştirilmiş, taşınmış veya silinmişse (geri almak o değişikliği kaybettirebilir);</li>
+  <li>işlem zaten geri alınmışsa, başarılı olmamışsa veya onu yapan özellik kapalıysa;</li>
+  <li>şimdilik bir şey onu engelliyorsa (başka bir kullanıcının kilitlediği bir dosya, editörün hâlâ varlıkları keşfetmesi): satır uyarı simgesini gösterir ve engeli kaldırabilecek bir değişiklikten sonra ya da <span class="ui">Check Again</span> ile hemen yeniden denetlenir;</li>
+  <li>işlemin kendisi bir geri almaysa. Geri alınmış bir değişikliği yeniden yapmak için geri alınan işlemi seçin ve <span class="ui">Redo</span> kullanın.</li>
+</ul>
+
+<h3 id="save-and-undo">Save and Undo</h3>
+<p>Tek engel, geri almanın yazacağı paketlerdeki kaydedilmemiş değişikliklerse <span class="ui">Undo</span> etkin kalır ve bunun yerine tek bir soru sorar: <span class="ui">Save and Undo</span> veya <span class="ui">Cancel</span>. Redo da aynı şekilde, <span class="ui">Save and Redo</span> ile sorar.</p>
+<div class="warn"><span class="ui">Save and Undo</span>, yalnızca geri almanın değiştirdiklerini değil, kendi düzenlemeleriniz dahil o paketlerdeki TÜM kaydedilmemiş değişiklikleri kaydeder. <span class="ui">Cancel</span> hiçbir şeyi değiştirmez.</div>
+
+<h3 id="undo-with-plan">Undo with Plan...</h3>
+<p>Bir Safe Move veya editörde yapılan bir yeniden adlandırma ya da taşıma için <span class="ui">Undo</span> yanındaki ok (veya sağ tık menüsü) <span class="ui">Undo with Plan...</span> seçeneğini sunar. Bu, Safe Move'un plan iletişim kutusunu geri taşıma ile açar, örneğin <span class="ui">Move back to /Game/Props (undo of: Move 3 assets to /Game/Env)</span>. Öğeler kilitlidir. <span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> ve <span class="ui">Delete Empty Source Folders</span> değiştirilebilir; <span class="ui">Move Localized Variants</span> ve <span class="ui">Rewrite Config References</span> işlemdeki gibi kalır. Kaydedilmemiş değişiklikler orada belirlenir: <span class="ui">Save</span> ya da işlemden geride hiçbir şey bırakmadığı yerde <span class="ui">Skip</span>. İletişim kutusunun <span class="ui">Undo</span> düğmesi işlemi çalıştırır, <span class="ui">Cancel</span> hiçbir şeyi değiştirmez. Boş klasörlerin yeniden adlandırmalarında kullanılamaz. Bkz. <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<figure class="shot">
+<img src="../images/journal_undo_plan.png" width="1006" height="500" alt="Bir işlemi geri almanın neleri değiştireceğini listeleyen Undo with Plan iletişim kutusu" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo with Plan...</span></figcaption>
+</figure>
+
+<h3 id="ctrl-z">Editörün geri alacak bir şeyi yokken Ctrl+Z</h3>
+<p>Bu işlemler editörün kendi geri alma geçmişinde yer almaz. Bir Content Browser'da veya Operation Journal sekmesinde <kbd>Ctrl</kbd>+<kbd>Z</kbd> tuşlarına bastığınızda editörün geri alacak bir şeyi yoksa, bir bildirim bu editörün bu oturumda yaptığı son işlemin (en fazla 30 dakika önceki) geri alınmasını <span class="ui">Undo</span> ve <span class="ui">Open Operation Journal</span> ile önerir. Tıklamadan hiçbir şey geri alınmaz ve tuş yine editöre ulaşır. Böyle bir işlem varken <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> de <span class="ui">Undo Move 3 assets to /Game/Env (Operation Journal)</span> satırını listeler.</p>
+
+<h2 id="redo">Geri alınmış bir işlemi yineleme</h2>
+<ol class="steps">
+  <li>Durumu <span class="ui">Undone</span> olan bir işlemi seçin.</li>
+  <li><span class="ui">Redo</span> düğmesine tıklayın ve onaylayın.</li>
+</ol>
+<p>İşlem aynı parametrelerle, ilk seferdeki gibi planlanıp denetlenerek yeniden çalışır ve geri alabileceğiniz yeni bir işlem olarak (<span class="ui">Redo: ...</span>) kaydedilir; sekme onu seçer. Bir Safe Move artık ilk çalıştırmadakinden farklı varlıkları taşıyacaksa onay bunu söyler. <span class="ui">Redo with Plan...</span>, taşımayı önce Safe Move'un plan iletişim kutusunda gösterir.</p>
+<p>Geri alınıp ardından yeniden yapılmış bir satır bağlantı simgesini gösterir: onun <span class="ui">Undo</span> komutu o yinelemeyi geri alır.</p>
+
+<h2 id="editor-moves">Editördeki yeniden adlandırmalar ve taşımalar</h2>
+<p><span class="ui">Record Editor Renames and Moves</span> açıkken (varsayılan), günlük editörün kendi araçlarıyla yeniden adlandırdığınız veya taşıdığınız şeyleri de kaydeder:</p>
+<ul>
+  <li>Content Browser'da varlıkların ve klasörlerin, boş klasörler dahil, <span class="ui">Rename</span> (<kbd>F2</kbd>) ile yeniden adlandırılması;</li>
+  <li>Batch Rename (<kbd>Shift</kbd>+<kbd>F2</kbd>);</li>
+  <li>varlıkların ve klasörlerin sürükleyip bırakmayla <span class="ui">Move Here</span> taşınması (her bırakma için bir girdi);</li>
+  <li>editörün varlık araçları üzerinden yeniden adlandıran betikler.</li>
+</ul>
+<p>Böyle bir girdinin geri alınması, varlıkları Safe Move ve onun tüm denetimleriyle (kaydedilmemiş paketler, kilitli dosyalar, referans verenler, redirector'lar) geri koyar; bu yüzden Safe Move &amp; Rename'in açık olmasını gerektirir. Yineleme onları Safe Move ile yeniden taşır. Boş bir klasör, editörün kendi klasör yeniden adlandırmasıyla eski adına döndürülür; klasör varlık veya başka dosyalar içeriyorsa bu reddedilir.</p>
+<ul>
+  <li>Aynı ada sahip var olan bir klasörün üzerine bırakılan bir klasör birleştirilir; Undo var olan klasörü yerinde bırakır.</li>
+  <li><span class="ui">Keep Empty Subfolders When Moving Folders</span> açıkken taşınan bir klasör boş alt klasörlerini renkleriyle birlikte korur. Klasör renkleri de birlikte taşınır ve Undo onları geri koyar.</li>
+  <li><span class="ui">Show Undo Notification After Editor Renames</span> açıkken kaydedilen her yeniden adlandırma veya taşımanın ardından <span class="ui">Undo</span> içeren bir bildirim gelir. Editör redirector'lar bıraktıysa ve Redirector Dashboard onları düzeltebiliyorsa bildirim ayrıca <span class="ui">Fix Redirectors (2)...</span> (tek redirector için <span class="ui">Fix Redirector...</span>) seçeneğini sunar; bkz. <a href="redirectors.html">Redirector Dashboard</a>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> editör, bir klasör taşımasının hedefini taşıma başlamadan bildirmez; bu yüzden hedef klasöre bu editör oturumunda verilen ve henüz proje ayarlarına kaydedilmemiş bir renk kaydedilmez ve geri alma onu geri getirmez.</div>
+<p>Content Browser Pro'nun kendi yaptığı yeniden adlandırmalar, kendi işlemlerinin parçası olarak bir kez kaydedilir.</p>
+
+<h2 id="export">JSON'a dışa aktarma</h2>
+<ol class="steps">
+  <li>Araç çubuğunda <span class="ui">Export JSON...</span> düğmesine tıklayın.</li>
+  <li><span class="ui">Export All Operations...</span>, <span class="ui">Export Shown Operations...</span> (arama ve filtrelerden sonra) veya <span class="ui">Export Selected Operations...</span> seçeneğini seçin.</li>
+  <li>Bir dosya adı seçin.</li>
+</ol>
+<p>Dosya, işletim sistemi kullanıcı adınızı ve işlemlerin yedek klasörlerini içerir.</p>
+
+<h2 id="backups">Yedekler ve saklama süresi</h2>
+<ul>
+  <li><span class="ui">Back Up Packages Before Operations</span> açıkken bir işlemin değiştirdiği paket dosyaları, değişiklikten önce <code>Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code> içine kopyalanır. <span class="ui">Open Backup Folder</span> bu klasörü açar. Editördeki yeniden adlandırmaların yedeği yoktur.</li>
+  <li>Eski günlük dosyaları ve yedekler, aşağıdaki ayarlara göre editör başlatılırken silinir.</li>
+  <li>Bir işlemin sildiği varlıkların tek kopyası olan bir yedek (Unused Assets temizlemesi, purge), Undo'su varlıkları geri getirebilsin diye işlemiyle birlikte tutulur. <span class="ui">Keep Backups of Deleted Assets (Days)</span> süresinden eskiyse editör başlatılırken bir bildirim sorar: <span class="ui">Review...</span> onları <span class="ui">Delete Selected Backups...</span> ve <span class="ui">Keep for 90 More Days</span> ile listeler (sayı ayarı izler); <span class="ui">Later</span> bir dahaki sefere yeniden sorar. Siz tıklamadan hiçbir şey silinmez. Bkz. <a href="unused_assets.html">Unused Assets ve karantina</a>.</li>
+</ul>
+<p>Günlüğün kendisi kullanıcıya özeldir: projedeki <code>Saved/ContentBrowserPro/_Core/Journal/</code>. Kaynak kontrolüne eklenmesi amaçlanmamıştır.</p>
+<p>Betikler işlemleri listeleyebilir, geri alabilir, yineleyebilir ve dışa aktarabilir: bkz. <a href="scripting.html#journal">Betik yazımı</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (kullanıcıya özel):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Kapalı</td><td>Bir işlemin değiştirdiği paket dosyalarını, değiştirmeden önce kopyalar.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7 gün</td><td>Bundan eski paket yedekleri editör başlatılırken silinir.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90 gün</td><td>Bu süreden sonra, silinmiş varlıkların tek kopyası olan yedekler hakkında size sorulur. Onayınız olmadan asla silinmezler.</td></tr>
+    <tr><td><span class="ui">Keep Journal (Days)</span></td><td>30 gün</td><td>Bundan eski günlük dosyaları editör başlatılırken silinir.</td></tr>
+    <tr><td><span class="ui">Keep At Most (Operations)</span></td><td>1000</td><td>Bu sayı aşıldığında en eski günlük dosyaları silinir.</td></tr>
+    <tr><td><span class="ui">Record Editor Renames and Moves</span></td><td>Açık</td><td>Editörün kendi araçlarıyla yapılan yeniden adlandırma ve taşımaları, burada geri alınıp yinelenebilsinler diye kaydeder.</td></tr>
+    <tr><td><span class="ui">Show Undo Notification After Editor Renames</span></td><td>Kapalı</td><td>Kaydedilen her editör yeniden adlandırması veya taşımasından sonra <span class="ui">Undo</span> içeren bir bildirim gösterir (Record Editor Renames and Moves gerektirir).</td></tr>
+    <tr><td><span class="ui">Keep Empty Subfolders When Moving Folders</span></td><td>Açık</td><td>Taşınan bir klasörün boş alt klasörlerini yeni yerde renkleriyle birlikte yeniden oluşturur. Editör yeniden adlandırmaları kaydedilirken geçerlidir.</td></tr>
+    <tr><td><span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span></td><td>Açık</td><td>Bu oturumun son işleminin geri alınmasını bir bildirimde önerir ve onu <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> içinde listeler.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Günlük kullanıcıya ve projeye özeldir: paylaşılan bir ekip geçmişi yoktur.</li>
+  <li>Editördeki yeniden adlandırma ve taşımaların Undo ve Redo işlemleri Safe Move &amp; Rename'in açık olmasını gerektirir (boş klasörlerin yeniden adlandırmaları gerektirmez).</li>
+  <li>Kaydedilmeyenler: kopyalar (<span class="ui">Copy Here</span>), varlık silme ve editörün varlık araçlarını atlayan araçların yaptığı yeniden adlandırmalar.</li>
+  <li>Bir yedeği geri yükleyen bir komut yoktur: bir yedek klasöründen dosyaları geri yüklemek elle yapılır. Safe Move ve temizlemeler (purge) için geri dönüş yolu işlemin Undo'sudur.</li>
+  <li>Projenin başka bir editörünün kaydettiği işlemler <span class="ui">Refresh</span> sonrasında görünür.</li>
+  <li>Varlık varlık yapılan bir yineleme (var olan bir klasöre birleştirilmiş bir klasör, artık başka varlıklar içeren taşınmış bir klasör) boşalmış eski klasörü olduğu yerde bırakır.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="asset_zoo.html"><span>Önceki</span>Asset Zoo</a><a class="next" href="tabs.html"><span>Sonraki</span>Sekmeler ve sürükleyerek seçim</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#list">Liste</a></li><li><a href="#details">Ayrıntılar</a></li><li><a href="#undo">Bir işlemi geri alma</a></li><li><a href="#redo">Geri alınmış bir işlemi yineleme</a></li><li><a href="#editor-moves">Editördeki yeniden adlandırmalar ve taşımalar</a></li><li><a href="#export">JSON&#x27;a dışa aktarma</a></li><li><a href="#backups">Yedekler ve saklama süresi</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

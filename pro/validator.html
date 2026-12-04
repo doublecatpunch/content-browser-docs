@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-page="validator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming &amp; Structure Validator · Content Browser Pro</title>
+<meta name="description" content="Check asset and folder names against your team&#x27;s naming rules, get warnings, and fix names with a plan and Undo.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="validator.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/validator.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/validator.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/validator.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/validator.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/validator.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/validator.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/validator.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/validator.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/validator.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/validator.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html" aria-current="page">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Naming &amp; Structure Validator</h1>
+        <p class="lead">Check asset and folder names against your team&#x27;s naming rules, get warnings, and fix names with a plan and Undo.</p>
+      </header>
+      <p>Every check reads Asset Registry data only: the Validator never loads an asset to check its name.</p>
+
+<h2 id="where">Where to find it</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>Entries</th></tr></thead>
+<tbody>
+<tr><td>Content Browser toolbar button <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Main menu</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Folder right-click menu, section <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> (<span class="ui">Check Naming in Folders</span> for several)</td></tr>
+<tr><td>Warning notifications</td><td>after you save, import or rename an asset whose name breaks the rules</td></tr>
+<tr><td>Settings</td><td><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (team rules), <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (yours)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rules">Rules</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Fixed by a rename</th><th>What it checks</th></tr></thead>
+<tbody>
+<tr><td>Prefix</td><td>Yes</td><td>The name starts with a prefix of its asset class (<code>T_</code> for a texture, <code>SM_</code> for a static mesh). A wrong class's prefix is replaced.</td></tr>
+<tr><td>Suffix</td><td>Yes</td><td>The name ends with the suffix its class requires (<code>_Cue</code> for a Sound Cue).</td></tr>
+<tr><td>Characters</td><td>Yes</td><td>With the Fab Safe character set: only English letters, digits and underscores.</td></tr>
+<tr><td>Casing</td><td>Yes</td><td>PascalCase. Parts of up to 4 letters may be all capitals (<code>HUD</code>); version parts such as <code>v3</code> pass.</td></tr>
+<tr><td>Underscores</td><td>Yes</td><td>No double underscore, none at the start or end.</td></tr>
+<tr><td>Path Length</td><td>No</td><td>The path is not longer than the limit (see below).</td></tr>
+<tr><td>Folder</td><td>No</td><td>Assets of a class live below a folder with a given name. Custom rules only.</td></tr>
+<tr><td>Folder Name</td><td>Only folders you tick</td><td>Folder names are PascalCase.</td></tr>
+</tbody>
+</table></div>
+<figure class="shot">
+<img src="images/validator_rules.png" width="780" height="684" alt="The Validator page of Project Settings with Preset set to Custom: three class rules, the Actor Component Blueprint rule unfolded with its prefix BP_ and suffix Component, then the general checks down to Max Path Length" loading="lazy" decoding="async">
+<figcaption>Class rules in <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</figcaption>
+</figure>
+<ul>
+<li>The expected name applies the fixable rules in order: <code>rock_diffuse</code> becomes <code>T_Rock_Diffuse</code>,
+<code>Crate</code> becomes <code>SM_Crate</code>.</li>
+<li>An asset whose class has no rule gets no prefix or suffix finding.</li>
+<li><strong>Path length</strong> is counted as Fab counts it: <code>Content/</code> + the path below the content root +
+<code>.uasset</code> or <code>.umap</code>. <code>/Game/Props/SM_Chair</code> counts 29. A map that stores its actors in
+separate files is measured by its longest external file; a map with build data by its <code>_BuiltData</code> file.</li>
+<li><strong>Folders the engine names</strong> are not flagged for the engine's part: folders starting with
+<code>__</code> (such as <code>__ExternalActors__</code>) are skipped, and in <code>&lt;Map&gt;_sharedassets</code> only the
+map's part is checked.</li>
+<li>Always skipped: redirectors, External Libraries, the quarantine folder, engine content and a map's build data
+package.</li>
+</ul>
+
+<h2 id="presets">Presets</h2>
+<p>Choose them in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span><span class="sep" aria-hidden="true">›</span><span class="ui">Preset</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Preset</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allar Style</span> (default)</td><td>Prefixes and suffixes by class (after the Allar UE5 style guide), Casing, Underscores, Folder Name and the Fab Safe characters. No path limit, no folder rules. <code>SM_</code> and <code>C_</code> are accepted; maps get no prefix rule.</td></tr>
+<tr><td><span class="ui">Fab Ready</span></td><td>The Fab Safe characters for asset and folder names and paths of at most 140 characters (Fab allows 170; 140 leaves room for a rename). Nothing else.</td></tr>
+<tr><td><span class="ui">Custom</span></td><td>Your own <span class="ui">Custom Rules</span>. Choosing Custom while they are empty fills them with the preset chosen before, as a start.</td></tr>
+</tbody>
+</table></div>
+<p>Custom Rules hold class rules (asset class, optional Blueprint type and parent class, prefixes, suffixes), folder rules,
+the character set, the casing, underscore and folder-name checks, <span class="ui">Max All-Caps Part Length</span>,
+<span class="ui">Max Path Length</span> (0: no limit) and one severity per rule.</p>
+
+<h2 id="checks">Warnings on save, import and rename</h2>
+<p>When you save, import (not reimport) or rename an asset whose name breaks the rules, a notification lists the assets,
+for example <span class="ui">3 assets break the naming rules</span>, one line per asset such as
+<code>crate -&gt; SM_Crate (Prefix, Casing)</code>. Its buttons:</p>
+<ul>
+<li><span class="ui">Open Report</span>: the naming report of these assets.</li>
+<li><span class="ui">Fix...</span>: the Fix dialog for the assets a rename can fix (only while <a href="safe_move.html">Safe Move &amp; Rename</a> is on).</li>
+<li><span class="ui">Settings...</span>: the Validator's Project Settings.</li>
+<li><span class="ui">Stop Warning</span>: turns your <span class="ui">Show Warnings</span> off.</li>
+</ul>
+<div class="note">These checks only warn. A save, import or rename is never blocked; only <span class="ui">Block
+Submit</span> blocks, through Data Validation.</div>
+<p>The first notification names the rules in force. Renames made by other Content Browser Pro operations, Undo and Redo
+do not warn. Findings of a rule set to the severity Info do not warn either; they show in the report.</p>
+
+<h2 id="rename_on_import">Rename on Import</h2>
+<p>With the team rule <span class="ui">Rename on Import</span> on, new imports are renamed to the expected names once each
+import has finished: <code>crate</code> arrives as <code>SM_Crate</code>.</p>
+<ul>
+<li>The renames go through Safe Move &amp; Rename: references are fixed, and the renames are one operation with
+<span class="ui">Undo</span>. The imported assets are saved at their new names.</li>
+<li>One notification per import lists the renames and the saved packages, with <span class="ui">Undo</span>,
+<span class="ui">Open Report</span> and <span class="ui">Settings...</span>.</li>
+<li>It waits for Play In Editor, dialogs and asset discovery to end; other waits are capped at 5 minutes.</li>
+<li>It needs Safe Move &amp; Rename switched on.</li>
+<li>Not covered: reimports, imports over an existing asset, External Libraries imports, Fab packs.</li>
+<li>While it is off, the import warning has a <span class="ui">Rename Imports Automatically...</span> button that opens
+the setting.</li>
+</ul>
+
+<h2 id="data_validation">Data Validation and Block Submit</h2>
+<p>While <span class="ui">Use in Data Validation</span> is on, the validator <span class="ui">Content Browser Pro Naming
+Validator</span> reports the rules to the engine's Data Validation: <span class="ui">Validate Assets</span>, Validate
+Changelist, the Submit Content check and cook validation. One message per broken rule names the rule and the expected
+name.</p>
+<ul>
+<li><span class="ui">Enforcement</span> = <span class="ui">Warn</span> (default): Warning and Error findings are warnings,
+Info findings stay Info; the asset stays valid.</li>
+<li><span class="ui">Enforcement</span> = <span class="ui">Block Submit</span>: Warning and Error findings are reported as
+errors, so Submit Content refuses the changelist. Info findings stay Info.</li>
+<li>Folder names are not reported to Data Validation, only in the naming report.</li>
+<li>Data Validation itself loads the assets it validates (engine behaviour).</li>
+</ul>
+
+<h2 id="report">The Naming report</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span> opens the <span class="ui">Naming</span> tab for
+the Included Folders; <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> opens it for the selected folders and
+their subfolders.</p>
+<figure class="shot">
+<img src="images/validator_report.png" width="986" height="296" alt="The Naming report listing assets whose names break the rules, with the suggested names" loading="lazy" decoding="async">
+<figcaption>The <span class="ui">Naming Report</span>.</figcaption>
+</figure>
+<ul>
+<li>The top shows the rules in force (<span class="ui">Rules: Allar-style rules</span>), the scope,
+<span class="ui">Fix All Shown...</span> and <span class="ui">Settings...</span>.</li>
+<li>The list has search, severity filters, grouping and the columns Severity, Rule, Item, Message,
+<span class="ui">Class</span>, <span class="ui">Expected Name</span> and <span class="ui">Path</span> (the path
+length); the column <span class="ui">Fixable</span> is hidden until you show it.</li>
+<li>Row actions: <span class="ui">Rename to Expected Name...</span> and <span class="ui">Naming Rules...</span>.</li>
+<li><span class="ui">Export...</span> writes the whole report as JSON, JUnit XML or CSV.</li>
+<li>While open, the tab follows asset changes. Empty folders are never checked.</li>
+</ul>
+
+<h2 id="fix_all">Fix all</h2>
+<ol class="steps">
+<li>Click <span class="ui">Fix All Shown...</span> in the tab, <span class="ui">Rename to Expected Name...</span> on rows,
+or <span class="ui">Fix...</span> in a warning. The <span class="ui">Fix Asset Names</span> dialog opens; nothing changes
+yet.</li>
+<li>Check the plan: each asset row is ticked, with its new name and status. Untick rows to leave them out
+(<span class="ui">Check All</span>, <span class="ui">Check None</span>, <span class="ui">Invert</span>).</li>
+<li>Read the sections: <span class="ui">Unsaved Changes</span> (<span class="ui">Save</span> or
+<span class="ui">Skip</span> per package, <span class="ui">Save All</span>, <span class="ui">Skip All</span>),
+<span class="ui">To Rename</span>, <span class="ui">Left Out</span>, <span class="ui">Refused by Safe Move &amp; Rename</span>,
+<span class="ui">Not Fixed Automatically</span>, <span class="ui">Referencers to Save</span>,
+<span class="ui">Referencers Not Saved</span>, <span class="ui">Blockers</span>, <span class="ui">Warnings</span> and
+<span class="ui">Notes</span>.
+<span class="ui">Copy Plan</span> copies it as Markdown.</li>
+<li>Click <span class="ui">Fix 3 Assets</span> (the number varies). If the project changed, the dialog shows the new plan
+and waits for another click.</li>
+<li>The result notification offers <span class="ui">Undo</span> and <span class="ui">Copy Result</span>.</li>
+</ol>
+<ul>
+<li>A taken name gets a number (<code>SM_Crate_1</code>) or is skipped, as <span class="ui">Name Collisions</span> says.</li>
+<li>A rename that changes only the case is refused while revision control is on.</li>
+<li>Undo it from the notification or the <a href="journal.html">Operation Journal</a>, with Save and Undo when packages
+have unsaved changes. <kbd>Ctrl</kbd>+<kbd>Z</kbd> does not undo a fix.</li>
+<li>Path Length and Folder findings are never fixed automatically.</li>
+</ul>
+
+<h3 id="folder_renames">Folder renames</h3>
+<p>The section <span class="ui">Folders (a rename moves everything inside)</span> lists folders whose names break the
+folder rules, each with the assets it would move. They are <strong>unticked by default</strong>: tick a folder to rename it;
+the button then reads, for example, <span class="ui">Fix 3 Assets and 1 Folder</span>.</p>
+<ul>
+<li>The folder is renamed in two moves through a temporary name (<code>badFolder</code> -&gt;
+<code>badFolder_CaseFix</code> -&gt; <code>BadFolder</code>), because Windows and the engine ignore a change of case alone.
+Asset renames run first, then folders, deepest first.</li>
+<li>Refused, with the reason in the row: while revision control is on, and for folders that hold redirectors, files that
+are not assets, maps with external actors, assets with localized variants or content the Validator does not check; also a <code>&lt;Map&gt;_sharedassets</code>
+folder (rename the map instead), a folder whose new name exists next to it, an empty folder, and every folder while
+Safe Move &amp; Rename's redirector fix-up is turned off.</li>
+<li>The fix is one operation with Undo; it cannot be redone. Folder colors move along.</li>
+</ul>
+<p>Scripting: see <a href="scripting.html#validator">Scripting &amp; CI</a>. The command-line check for CI is described in
+<a href="scripting.html#commandlets">Commandlets</a>.</p>
+
+<h2 id="settings">Settings</h2>
+<p>Team rules: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>, saved in
+<code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preset</span></td><td>Allar Style</td><td>The rules: Allar Style, Fab Ready or Custom.</td></tr>
+<tr><td><span class="ui">Custom Rules</span></td><td>Empty</td><td>The project's own rules, used when Preset is Custom.</td></tr>
+<tr><td><span class="ui">Included Folders</span></td><td><code>/Game</code></td><td>The folders checked, with their subfolders.</td></tr>
+<tr><td><span class="ui">Excluded Folders</span></td><td><code>/Game/Developers</code></td><td>Folders inside them that are never checked.</td></tr>
+<tr><td><span class="ui">Check on Save</span></td><td>On</td><td>Warn when an asset you save breaks the rules.</td></tr>
+<tr><td><span class="ui">Check on Import</span></td><td>On</td><td>Warn when a new import breaks the rules.</td></tr>
+<tr><td><span class="ui">Rename on Import</span></td><td>Off</td><td>Rename new imports to the expected names.</td></tr>
+<tr><td><span class="ui">Check on Rename</span></td><td>On</td><td>Warn when an asset you rename or move breaks the rules.</td></tr>
+<tr><td><span class="ui">Use in Data Validation</span></td><td>On</td><td>Report the rules to the engine's Data Validation.</td></tr>
+<tr><td><span class="ui">Enforcement</span></td><td>Warn</td><td>Warn or Block Submit.</td></tr>
+<tr><td><span class="ui">Name Collisions</span></td><td>Add Number</td><td>When an expected name is taken: add <code>_1</code>, <code>_2</code>, ..., or Skip the asset.</td></tr>
+<tr><td><span class="ui">Commandlet Fails On</span></td><td>Warning</td><td>The lowest severity that fails the command-line check.</td></tr>
+</tbody>
+</table></div>
+<p>Per user: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Warnings</span></td><td>On</td><td>Warnings for your saves, imports and renames. Off: the report and Data Validation still check.</td></tr>
+<tr><td><span class="ui">Warning Seconds</span></td><td>8 s (2–120)</td><td>How long a warning stays.</td></tr>
+</tbody>
+</table></div>
+<p>Switch the feature off in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming &amp;
+Structure Validator</span></span>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Saves, imports and renames cannot be blocked; they warn.</li>
+<li>Rename on Import renames after the import: the assets exist under their imported names for a few frames. It saves
+the renamed imports without asking.</li>
+<li>Path Length and Folder findings are not fixed automatically; folder names only when you tick them.</li>
+<li>Folder renames and case-only asset renames are refused while revision control is on.</li>
+<li>Empty folders are never checked. Assets of a class without a rule get no prefix or suffix finding.</li>
+<li>On very large projects, an open Naming tab can take a few hundred milliseconds to rebuild after a change; close it when
+you do not need it.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="favorites.html"><span>Previous</span>Asset Favorites</a><a class="next" href="asset_zoo.html"><span>Next</span>Asset Zoo</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#rules">Rules</a></li><li><a href="#presets">Presets</a></li><li><a href="#checks">Warnings on save, import and rename</a></li><li><a href="#rename_on_import">Rename on Import</a></li><li><a href="#data_validation">Data Validation and Block Submit</a></li><li><a href="#report">The Naming report</a></li><li><a href="#fix_all">Fix all</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

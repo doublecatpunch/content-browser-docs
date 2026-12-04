@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="unused_assets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Assets et quarantaine · Content Browser Pro</title>
+<meta name="description" content="Trouvez les assets que rien n’utilise dans votre build, voyez pourquoi, mettez-les en quarantaine avec annulation, et supprimez-les après sauvegarde.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../unused_assets.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/unused_assets.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/unused_assets.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/unused_assets.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/unused_assets.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/unused_assets.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/unused_assets.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/unused_assets.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/unused_assets.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/unused_assets.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/unused_assets.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html" aria-current="page">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Onglets et Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="general.html">Interrupteurs et badges</a></li><li><a href="scripting.html">Scripts et CI</a></li><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Unused Assets et quarantaine</h1>
+        <p class="lead">Trouvez les assets que rien n’utilise dans votre build, voyez pourquoi, mettez-les en quarantaine avec annulation, et supprimez-les après sauvegarde.</p>
+      </header>
+      <p>Unused Assets liste les assets du projet qu’un cook ne prendrait pas, avec une confiance <span class="ui">High</span>, <span class="ui">Medium</span> ou <span class="ui">Low</span>. Rien n’est supprimé sur-le-champ : vous mettez d’abord en quarantaine, puis vous purgez plus tard.</p>
+
+<h2 id="where">Où le trouver</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets...</span></span> ouvre l’onglet <span class="ui">Unused Assets</span> ; <span class="ui">Quarantine...</span>, dans le même sous-menu, ouvre sa page de quarantaine.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> ouvre l’onglet.</li>
+  <li>Clic droit sur un seul dossier du projet : <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets in Folder</span></span> ouvre l’onglet pour ce dossier et ses sous-dossiers.</li>
+  <li>Clic droit sur des assets : le sous-menu <span class="ui">Unused Assets</span> contient <span class="ui">Why Is This Used?</span>, <span class="ui">Quarantine...</span>, <span class="ui">Treat as Used</span> et <span class="ui">Restore from Quarantine...</span>.</li>
+</ul>
+<p>La fonctionnalité a besoin de Safe Move &amp; Rename : désactiver celle-ci désactive aussi Unused Assets (<a href="general.html">Interrupteurs de fonctionnalités</a>). Ouvrir l’onglet ne lance pas d’analyse.</p>
+
+<h2 id="how-it-decides">Comment il décide</h2>
+<p>L’analyse part des <em>racines de cook</em>, ce qu’un cook prend de lui-même : listes de maps, dossiers toujours cookés (du projet et des plugins activés), valeurs par défaut du jeu, règles de l’Asset Manager, chemins soft de configuration, valeurs par défaut des classes C++, données Game Feature, ainsi que vos <span class="ui">Always Used Folders</span> et <span class="ui">Always Used Assets</span>. Elle suit ce que suit le cook (références fortes et soft, acteurs d’une map, variantes localisées, bundles) ; les Directories to never cook l’arrêtent. Un texte qui nomme un asset est une preuve plus faible : lignes de configuration et de code trouvées par le <a href="project_index.html">Project Index</a>, DataTables et StringTables avec leurs fichiers sources CSV/JSON, et Primary Asset Labels qui ne cookent pas.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Règle</th><th>Confiance</th><th>Signification</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Unreferenced</span></td><td>High</td><td>Rien de ce que prend le cook ne l’utilise, rien ne le nomme, et toutes les preuves étaient disponibles. Peut être mis en quarantaine sans risque.</td></tr>
+    <tr><td><span class="ui">Unreferenced</span></td><td>Medium</td><td>Idem, mais certaines preuves manquaient (voir ci-dessous). Les maps sont toujours Medium : elles peuvent être ouvertes par leur nom.</td></tr>
+    <tr><td><span class="ui">Weakly used</span></td><td>Medium</td><td>La configuration, du code, une table ou un label le nomme, ou seule une map que le cook ne prend pas l’utilise. Vérifiez le fichier et la ligne indiqués dans la raison.</td></tr>
+    <tr><td><span class="ui">Orphan localized variant</span></td><td>Medium</td><td>Une variante localisée dont l’asset source n’existe plus.</td></tr>
+    <tr><td><span class="ui">Editor only</span></td><td>Low</td><td>Seul l’éditeur l’utilise (un outil d’éditeur, un paramètre d’éditeur, ou une référence réservée à l’éditeur d’un asset cooké). Il n’est jamais cooké.</td></tr>
+  </tbody>
+</table></div>
+<p>Les outils d’éditeur sont listés comme <span class="ui">Editor tool</span> et conservés. Un asset cooké qui référence du contenu jamais cooké est listé comme <span class="ui">References never-cooked content</span> (une erreur pour une référence forte : il manquera au build).</p>
+<p><strong>Pourquoi rien n’est High.</strong> High exige des preuves complètes. Sinon, la bannière <span class="ui">Why nothing is High</span> nomme chaque problème et ce qu’il faut faire : le Project Index est désactivé ou pas à jour ; des fichiers de script (<code>.py</code>, <code>.json</code>, <code>.csv</code>, <code>.lua</code>, <code>.js</code>, <code>.ts</code>) se trouvent là où il ne cherche pas (cliquez sur <span class="ui">Search .py files too</span>) ; <span class="ui">Read DataTables</span> est désactivé ; la découverte est encore en cours ; des fichiers susceptibles de nommer des assets dépassent <span class="ui">Max File Size KB</span> ou ne peuvent pas être lus ; certaines règles de cook n’ont pas pu être lues (la page <span class="ui">Roots</span> indique lesquelles) ; un plugin Game Feature activé n’est pas monté ; le projet cooke tout (Cook everything est activé, ou aucune map n’est listée), ou il est impossible de savoir s’il le fait ; ou du code lie un délégué ModifyCook.</p>
+<p><strong>La taille</strong> est celle du package sur le disque, plus les données de build et les acteurs d’une map ; les payloads virtualisés ne sont pas comptés. <strong>Jamais listés :</strong> les redirecteurs, les packages d’acteurs et les données de build d’une map, les Primary Asset Labels, le contenu en quarantaine et jamais cooké, les <span class="ui">Ignored Folders</span>, et tout ce qui est hors du projet.</p>
+
+<h2 id="scan">Analyser et lire les résultats</h2>
+<ol class="steps">
+  <li>Ouvrez l’onglet et cliquez sur <span class="ui">Scan</span>. L’analyse s’exécute en arrière-plan avec une barre de progression ; <span class="ui">Cancel</span> conserve le résultat précédent. Elle est refusée pendant le Play In Editor.</li>
+  <li>La ligne d’état affiche l’état du Project Index et la dernière analyse ; <span class="ui">Content changed since the scan: scan again to rate it anew.</span> apparaît après des modifications.</li>
+  <li>Utilisez les pages <span class="ui">Candidates</span>, <span class="ui">Quarantine</span> et <span class="ui">Roots</span> (chacune avec son nombre, par exemple <span class="ui">Candidates (34)</span>).</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_results.png" width="966" height="626" alt="L’onglet Unused Assets après une analyse, listant les assets inutilisés avec leurs tailles et leurs raisons" loading="lazy" decoding="async">
+<figcaption>Les résultats d’analyse dans l’onglet <span class="ui">Unused Assets</span>.</figcaption>
+</figure>
+<p>Chaque page dispose d’une recherche, de filtres de gravité, de colonnes triables, de <kbd>Ctrl</kbd>+<kbd>C</kbd>, de <span class="ui">Export...</span> (JSON, JUnit XML, CSV) et de <kbd>F5</kbd> (Candidates et Roots : nouvelle analyse ; Quarantine : rechargement de la liste). Les candidats qui se référencent mutuellement sont regroupés : mettez-les en quarantaine ensemble. Double-cliquez sur une ligne pour sélectionner l’asset. <span class="ui">Roots</span> liste chaque racine de cook avec sa <span class="ui">Source</span>, son <span class="ui">Setting</span>, son <span class="ui">File</span> et ses <span class="ui">Keeps</span> (les packages atteints par elle).</p>
+
+<h2 id="why-used">Why Is This Used?</h2>
+<p>Clic droit sur un seul asset › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Why Is This Used?</span></span>, ou utilisez le menu de ligne de Candidates. La fenêtre affiche un état (par exemple <span class="ui">Used: the cook takes it</span>), la <span class="ui">Root</span> (racine de cook, règle du projet ou texte qui le nomme) et chaque étape qui mène de celle-ci à l’asset ; cliquez sur un package pour le sélectionner. Sans analyse préalable, une analyse s’exécute d’abord en arrière-plan.</p>
+<figure class="shot">
+<img src="../images/unused_why_used.png" width="756" height="340" alt="La fenêtre Why Is This Used? montrant la chaîne de références qui maintient un asset utilisé" loading="lazy" decoding="async">
+<figcaption><span class="ui">Why Is This Used?</span> pour un asset utilisé.</figcaption>
+</figure>
+
+<h2 id="treat-as-used">Treat as Used</h2>
+<p>Pour du contenu que le code charge par un nom qu’aucune vérification ne voit : sélectionnez des candidats et cliquez sur <span class="ui">Treat Selected as Used</span> (ou sur <span class="ui">Treat as Used</span> dans un menu). Les assets sont ajoutés à la règle d’équipe <span class="ui">Always Used Assets</span> (<code>Config/DefaultEditor.ini</code>, extrait ou marqué pour ajout) et disparaissent des candidats, avec ce qu’ils utilisent. La notification propose <span class="ui">Undo</span> et <span class="ui">Open Rules</span>.</p>
+
+<h2 id="quarantine">Quarantaine</h2>
+<ol class="steps">
+  <li>Sélectionnez des candidats et cliquez sur <span class="ui">Quarantine Selected...</span>, ou sur <span class="ui">Quarantine All High...</span> (tous les candidats High, quoi qu’affichent les filtres), ou faites un clic droit sur des assets › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine...</span></span>.</li>
+  <li>Les assets qui ne peuvent pas être mis en quarantaine sont nommés avec la raison (redirecteurs, contenu du moteur, chemins trop longs). Votre confirmation est d’abord demandée pour les assets que la dernière analyse a trouvés utilisés, et quand le contenu a changé depuis l’analyse.</li>
+  <li>La revue de Safe Move, par exemple <span class="ui">Quarantine 12 Assets</span>, montre ce qui va où. Cliquez sur <span class="ui">Quarantine</span> ou sur <span class="ui">Cancel</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_quarantine.png" width="1016" height="386" alt="La page de quarantaine listant les assets en quarantaine avec les actions Restore et Purge" loading="lazy" decoding="async">
+<figcaption>La page de quarantaine.</figcaption>
+</figure>
+<p>Les assets sont déplacés dans le dossier de quarantaine de leur racine de contenu, en conservant leurs dossiers : <code>/Game/Props/SM_Chair</code> va dans <code>/Game/_Quarantine/2026-11-23/Props/SM_Chair</code> (la date du jour ; quand une destination y est déjà occupée, le lot va dans <code>2026-11-23_2</code>, <code>_3</code>...). Les assets d’un plugin restent dans le plugin. Les paramètres ne sont jamais réécrits pour pointer vers la quarantaine. Chaque mise en quarantaine écrit un enregistrement de la provenance de chaque asset dans <code>Config/ContentBrowserPro/Unused/Quarantine/</code> : des données d’équipe destinées au contrôle de source, à soumettre avec le déplacement. Les redirecteurs laissés par le contrôle de révision sont retirés quand rien ne les référence (pour les autres : <a href="redirectors.html">Redirector Dashboard</a>).</p>
+
+<h2 id="restore">Restaurer</h2>
+<p>Sur la page <span class="ui">Quarantine</span>, sélectionnez des assets et cliquez sur <span class="ui">Restore Selected...</span> (ou sur <span class="ui">Restore...</span> dans le menu de ligne, ou faites un clic droit › <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Restore from Quarantine...</span></span>). Après la revue, les assets reviennent là où leur enregistrement l’indique. Un asset déplacé à la main dans la quarantaine n’a pas d’enregistrement : il peut être purgé, pas restauré. <span class="ui">Forget</span> retire l’enregistrement d’un asset qui n’existe plus.</p>
+
+<h2 id="purge">Purger</h2>
+<ul>
+  <li><span class="ui">Purge Due Assets (5)...</span> propose chaque asset enregistré plus ancien que <span class="ui">Purge After (Days)</span>.</li>
+  <li><span class="ui">Purge Selected Now...</span> et <span class="ui">Purge Now...</span> prennent les assets sélectionnés quel que soit leur âge.</li>
+</ul>
+<ol class="steps">
+  <li>La boîte de dialogue <span class="ui">Purge Quarantined Assets</span> liste chaque asset avec sa taille, son âge et sa raison, ainsi que la raison pour laquelle il ne peut pas être supprimé (ces lignes ne peuvent pas être cochées).</li>
+  <li>Cliquez sur <span class="ui">Delete 5 Assets</span>. Chaque fichier est sauvegardé, puis supprimé avec la suppression de l’éditeur (marqué pour suppression sous contrôle de révision) ; si une suppression échoue, tout est remis en place.</li>
+</ol>
+<p>Ne sont pas purgés : les assets que référence quelque chose hors de la purge, les assets ouverts ou non enregistrés, les fichiers verrouillés ou extraits par d’autres, pas à la dernière révision, extraits par vous (Git : modifiés) ou ajoutés mais non soumis, et les maps World Partition.</p>
+<p>Les sauvegardes restent dans <code>Saved/ContentBrowserPro/_Core/Backups/</code> jusqu’à ce que vous les supprimiez : <span class="ui">Backups of Purged Assets...</span> ouvre <span class="ui">Backups of Deleted Assets</span> (<span class="ui">Delete Selected Backups...</span>, <span class="ui">Keep for 90 More Days</span>). Les sauvegardes plus anciennes sont proposées pour <span class="ui">Review...</span> au démarrage de l’éditeur.</p>
+
+<h2 id="exclude-from-builds">Tenir la quarantaine à l’écart des builds</h2>
+<p>Un cook prend toujours les assets en quarantaine qu’utilise un élément cooké. <span class="ui">Exclude Quarantine from Builds...</span> (page Quarantine) affiche les lignes exactes qu’il ajoute aux Directories to never cook dans <code>Config/DefaultGame.ini</code> et avertit des assets cookés qui utilisent encore des assets en quarantaine. <span class="ui">Add to Directories To Never Cook</span> les écrit.</p>
+
+<h2 id="undo">Annulation</h2>
+<p>Quarantine, Restore, Purge, Treat as Used et Exclude from Builds sont chacune une opération de l’<a href="journal.html">Operation Journal</a> avec <span class="ui">Undo</span>, y compris après un redémarrage. Annuler une purge restaure les fichiers et les enregistrements depuis la sauvegarde. Une purge ou une exclusion n’est jamais rétablie depuis le journal.</p>
+<p>Scripts : <a href="scripting.html#unused_assets">Unused Assets depuis Python et Blueprint</a>. Rapport CI : <a href="scripting.html#cmd-unused">commandlets</a>.</p>
+
+<h2 id="settings">Paramètres</h2>
+<p>Par utilisateur : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Read DataTables</span></td><td>Activé</td><td>Lit les DataTables, les StringTables et leurs fichiers sources. Désactivé : plus rapide, mais rien n’est High.</td></tr>
+    <tr><td><span class="ui">Include Plugin Content</span></td><td>Activé</td><td>Liste aussi les assets inutilisés des plugins propres au projet.</td></tr>
+  </tbody>
+</table></div>
+<p>Règles d’équipe : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> (enregistrées dans <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Always Used Folders</span></td><td>Aucun</td><td>Les assets de ces dossiers, et ce qu’ils utilisent, comptent comme utilisés.</td></tr>
+    <tr><td><span class="ui">Always Used Assets</span></td><td>Aucun</td><td>La même chose pour des assets isolés. <span class="ui">Treat as Used</span> y ajoute des entrées.</td></tr>
+    <tr><td><span class="ui">Ignored Folders</span></td><td>Aucun</td><td>Jamais listés (bacs à sable, travail en cours) ; ce ne sont pas des racines.</td></tr>
+  </tbody>
+</table></div>
+<p>Règles d’équipe : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>L’emplacement des assets mis en quarantaine, un sous-dossier par jour. Le modifier ne déplace pas les assets qui s’y trouvent déjà.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>Durée pendant laquelle un asset reste avant que <span class="ui">Purge Due Assets</span> ne le propose (0 : immédiatement).</td></tr>
+  </tbody>
+</table></div>
+<p>Par utilisateur : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> : <span class="ui">Keep Backups of Deleted Assets (Days)</span>, 90 par défaut.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Les racines de cook sont déterminées sans cook : les maps passées en ligne de commande, les packages chargés par le code au démarrage et les ajouts ModifyCook sont inconnus. Listez-les sous Always Used.</li>
+  <li>Les noms construits à l’exécution, et les chaînes contenues dans les Data Assets et les Blueprints, ne sont pas vus.</li>
+  <li>Les maps ne sont jamais High.</li>
+  <li>La dernière analyse est conservée en mémoire uniquement : relancez l’analyse après un redémarrage.</li>
+  <li>Directories to never cook ne s’applique qu’au cook by the book.</li>
+  <li>Le commandlet ne fait que produire un rapport ; la mise en quarantaine et la purge s’exécutent dans l’éditeur ou depuis un script.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tags.html"><span>Précédent</span>Tag Manager</a><a class="next" href="project_index.html"><span>Suivant</span>Project Index</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#where">Où le trouver</a></li><li><a href="#how-it-decides">Comment il décide</a></li><li><a href="#scan">Analyser et lire les résultats</a></li><li><a href="#why-used">Why Is This Used?</a></li><li><a href="#treat-as-used">Treat as Used</a></li><li><a href="#quarantine">Quarantaine</a></li><li><a href="#restore">Restaurer</a></li><li><a href="#purge">Purger</a></li><li><a href="#exclude-from-builds">Tenir la quarantaine à l’écart des builds</a></li><li><a href="#undo">Annulation</a></li><li><a href="#settings">Paramètres</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

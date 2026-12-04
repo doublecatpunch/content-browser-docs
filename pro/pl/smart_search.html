@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="smart_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Search i Smart Folders · Content Browser Pro</title>
+<meta name="description" content="Wyszukuj według rozmiaru i referencji w polu wyszukiwania Content Browser, buduj wyszukiwania z wierszy i zapisuj je jako Smart Folders.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../smart_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/smart_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/smart_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/smart_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/smart_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/smart_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/smart_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/smart_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/smart_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/smart_search.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/smart_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html" aria-current="page">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Smart Search i Smart Folders</h1>
+        <p class="lead">Wyszukuj według rozmiaru i referencji w polu wyszukiwania Content Browser, buduj wyszukiwania z wierszy i zapisuj je jako Smart Folders.</p>
+      </header>
+      <h2 id="where">Gdzie to znaleźć</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Gdzie</th><th>Pozycje</th></tr></thead>
+<tbody>
+<tr><td>Dowolne pole wyszukiwania Content Browser (także w Content Drawer)</td><td>Klucze Pro (<code>disksize</code>, <code>refs</code>, ...), podpowiadane pod nagłówkiem <span class="ui">Pro Search Keys</span></td></tr>
+<tr><td>Przycisk <span class="ui">Content Browser Pro</span> na pasku narzędzi Content Browser</td><td><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span> i <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span></td></tr>
+<tr><td>Menu główne</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span></td></tr>
+<tr><td>Przycisk <span class="ui">Save Search</span> pola wyszukiwania</td><td><span class="ui">Save as Smart Folder...</span></td></tr>
+<tr><td>Przycisk <span class="ui">+</span> w nagłówku sekcji kolekcji w panelu Sources</td><td><span class="ui">New Smart Folder from the Current Search...</span> (pierwsza pozycja menu)</td></tr>
+<tr><td>Kliknięcie prawym przyciskiem myszy pustego miejsca w widoku zasobów</td><td><span class="ui">Save Search as Smart Folder...</span></td></tr>
+<tr><td>Panel Sources, sekcja <span class="ui">Smart Folders</span></td><td>Twoje Smart Folders; kliknij jeden z nich prawym przyciskiem myszy, aby użyć <span class="ui">Edit in Smart Search Builder</span> lub <span class="ui">Copy Query</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="syntax">Składnia pola wyszukiwania</h2>
+<p>Klucze Pro łączą się ze wszystkim, co pole wyszukiwania Content Browser już rozumie:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tekst</th><th>Znajduje</th></tr></thead>
+<tbody>
+<tr><td><code>Rock</code></td><td>elementy, których nazwa, ścieżka, klasa lub nazwa kolekcji zawiera „rock” (ścieżka, klasa i kolekcje w zakresie, na jaki pozwalają ustawienia wyszukiwania Content Browser)</td></tr>
+<tr><td><code>Name=SM_</code>, <code>Path=/Game/Props</code>, <code>Type=StaticMesh</code></td><td>klucze silnika (oznaczają „zawiera”)</td></tr>
+<tr><td><code>Triangles&gt;500</code>, <code>TextureGroup=World</code></td><td>tagi Asset Registry danego typu zasobu</td></tr>
+<tr><td><code>A AND B</code>, <code>A B</code>, <code>A OR B</code></td><td>oba, oba (spacja oznacza AND), którykolwiek</td></tr>
+<tr><td><code>NOT (Type=StaticMesh)</code></td><td>wszystko inne; warunek po <code>NOT</code> umieść w nawiasach</td></tr>
+<tr><td><code>+Rock</code>, <code>Rock...</code>, <code>...Rock</code>, <code>-Rock</code></td><td>dokładnie, zaczyna się od, kończy się na, nie zawiera</td></tr>
+<tr><td><code>'Old Rock'</code></td><td>wartość ze spacjami lub znakami operatorów</td></tr>
+</tbody>
+</table></div>
+<p>AND i OR są przetwarzane od lewej do prawej: gdy je łączysz, pisz <code>A AND (B OR C)</code>.</p>
+
+<h2 id="keys">Klucze wyszukiwania Pro</h2>
+<p>Klucze rozmiaru i liczników przyjmują <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> i <code>&gt;=</code>; ich wartości pochodzą z <a href="project_index.html">Project Index</a>. <code>tag</code> przyjmuje tylko <code>=</code> i <code>!=</code> (<code>tag=*</code>: dowolny otagowany zasób, <code>tag!=*</code>: bez tagów) i jest podpowiadany pod nagłówkiem <span class="ui">Pro Tags</span>.</p>
+<figure class="shot">
+<img src="../images/smart_keys.png" width="907" height="357" alt="Pole wyszukiwania Content Browser z listą podpowiedzi pokazującą klucze wyszukiwania Pro" loading="lazy" decoding="async">
+<figcaption>Klucze wyszukiwania Pro w podpowiedziach pola wyszukiwania.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Klucz</th><th>Wartość</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><code>disksize</code></td><td>rozmiar</td><td>rozmiar pakietu na dysku</td><td><code>disksize&gt;'10MB'</code></td></tr>
+<tr><td><code>totalsize</code></td><td>rozmiar</td><td>jego rozmiar plus wszystko, do czego ma twarde referencje (czyli to, co zostanie wczytane razem z nim)</td><td><code>totalsize&gt;'100MB'</code></td></tr>
+<tr><td><code>refs</code></td><td>liczba</td><td>pakiety, które się do niego odwołują, twardo i miękko</td><td><code>refs=0</code></td></tr>
+<tr><td><code>hardrefs</code></td><td>liczba</td><td>pakiety, które mają do niego twarde referencje</td><td><code>hardrefs&gt;10</code></td></tr>
+<tr><td><code>softrefs</code></td><td>liczba</td><td>pakiety, które mają do niego miękkie referencje</td><td><code>softrefs&gt;0</code></td></tr>
+<tr><td><code>deps</code></td><td>liczba</td><td>pakiety, do których się odwołuje, twardo i miękko</td><td><code>deps=0</code></td></tr>
+<tr><td><code>missingdeps</code></td><td>liczba</td><td>referencje do pakietów, które nie istnieją</td><td><code>missingdeps&gt;0</code></td></tr>
+<tr><td><code>stringrefs</code></td><td>liczba</td><td>odwołania do niego w konfiguracji i ciągach znaków</td><td><code>stringrefs&gt;0</code></td></tr>
+<tr><td><code>tag</code></td><td>tag</td><td>tagi <a href="tags.html">Tag Manager</a> (gdy Tag Manager jest włączony)</td><td><code>tag=Biome.Desert</code></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rozmiary</strong>: sama liczba oznacza bajty (<code>disksize&gt;1048576</code>). Jednostkę podaje się w cudzysłowie: <code>disksize&gt;'10MB'</code>, <code>totalsize&gt;='1.5 GB'</code>. Jednostki: B, KB, MB, GB, TB oraz KiB, MiB, GiB, TiB, wszystkie o podstawie 1024, z dowolną wielkością liter, ze spacją lub bez. Bez cudzysłowu pole wyszukiwania dzieli <code>10MB</code> na dwa słowa.</li>
+<li><strong><code>=</code> dla rozmiaru dopasowuje z dokładnością, z jaką wpisano wartość</strong>, więc rozmiar skopiowany z edytora znajduje swój zasób: <code>disksize='16.708 KiB'</code>. <code>&lt;</code> i <code>&gt;</code> porównują z samą wpisaną liczbą.</li>
+<li><code>refs=0</code> oznacza, że nic nie odwołuje się do zasobu; samo to nie czyni go nieużywanym (zobacz <a href="unused_assets.html">Unused Assets</a>).</li>
+<li>Zasób, dla którego Project Index nie ma jeszcze danych, nie pasuje do żadnego klucza rozmiaru ani liczników, a gdy Project Index jest wyłączony, nie pasuje żaden zasób, więc <code>refs!=0</code> nigdy nie pokazuje zasobów nieznanych indeksowi. Klucze referencji i <code>totalsize</code> dotyczą tylko zawartości projektu.</li>
+<li><strong>Podpowiedzi</strong>: wpisz co najmniej dwie litery klucza, a lista podpowiedzi pokaże każdy klucz, którego nazwa je zawiera, z wierszem pomocy (<code>ref</code> pokazuje <code>refs=</code>, <code>hardrefs=</code>, <code>softrefs=</code>, <code>stringrefs=</code>). Po operatorze proponuje przykładowe wartości.</li>
+</ul>
+
+<h2 id="builder">Budowanie wyszukiwania z wierszy</h2>
+<ol class="steps">
+<li>W Content Browser zaznacz foldery do przeszukania (opcjonalnie), a następnie wybierz <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span>. Dla tej przeglądarki otwiera się karta <span class="ui">Smart Search</span>.</li>
+<li>W <span class="ui">Where to search</span> wybierz <span class="ui">Selected folders: <i>names</i></span> (te foldery i ich podfoldery) lub <span class="ui">Whole project (all roots)</span> (wszystko, co pokazuje Content Browser, także zawartość silnika i wtyczek, gdy jest ona wyświetlana).</li>
+<li>Wybierz <span class="ui">Match</span> <span class="ui">All (AND)</span> lub <span class="ui">Any (OR)</span> <span class="ui">of these conditions</span>.</li>
+<li>Kliknij <span class="ui">Add Condition</span>. W wierszu wybierz pole, operator i wartość; włącz <span class="ui">NOT</span>, aby wykluczyć to, co pasuje do wiersza. Pole wartości przyjmuje <code>+Rock</code>, <code>Rock...</code>, <code>...Rock</code> i <code>-Rock</code>; spacje nie wymagają tu cudzysłowu.</li>
+<li>Aby utworzyć jeden poziom nawiasów, kliknij <span class="ui">Add Group</span>; każda grupa ma własne all / any.</li>
+<li>Obserwuj licznik pod wierszami, a następnie kliknij <span class="ui">Apply</span>, <span class="ui">Save as Smart Folder...</span>, <span class="ui">Copy</span> lub <span class="ui">Clear</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/smart_builder.png" width="986" height="546" alt="Smart Search Builder z trzema wierszami, które budują wyszukiwanie" loading="lazy" decoding="async">
+<figcaption><span class="ui">Smart Search Builder</span>.</figcaption>
+</figure>
+<ul>
+<li><strong>Pola</strong>: <span class="ui">Any text</span>, <span class="ui">Name</span>, <span class="ui">Path</span>, <span class="ui">Type</span>, <span class="ui">Collection</span> (wymaga ustawienia Search Collections w Content Browser), klucze Pro (na przykład <span class="ui">Disk Size (disksize)</span>), <span class="ui">Tag (Tag Manager)</span> (gdy Tag Manager jest włączony), a gdy któryś wiersz ma postać <code>Type=&lt;class&gt;</code>, także tagi Asset Registry tej klasy, takie jak Texture Group. Lista pól ma pole <span class="ui">Search fields</span>: wpisz fragment nazwy, <kbd>Up</kbd> / <kbd>Down</kbd>, aby się poruszać, <kbd>Enter</kbd>, aby wybrać, <kbd>Esc</kbd>, aby zamknąć.</li>
+<li><strong>Tekst wyszukiwania</strong>: pole na górze zawiera ten sam tekst, który można wpisać w polu wyszukiwania. Jego edycja aktualizuje wiersze, a zmiany w wierszach aktualizują ten tekst. Gdy wiersze nie mogą przedstawić wyszukiwania (na przykład AND i OR połączone bez nawiasów albo grupy zagnieżdżone głębiej niż na jeden poziom), są wyłączane z podaniem przyczyny; tekst nadal można edytować.</li>
+<li><strong>Licznik na żywo</strong>: <span class="ui">120 matches in 6,377 items searched</span> (przykładowe liczby) i pierwsze dopasowania, liczone ponownie w tle chwilę po każdej zmianie. Kliknij dwukrotnie dopasowanie, aby pokazać je w Content Browser. Nic nie jest wczytywane.</li>
+<li><span class="ui">Apply</span> wstawia wyszukiwanie do Content Browser, z którego otwarto kreator, a w przeciwnym razie do przeglądarki głównej.</li>
+<li><span class="ui">Recent</span> wyświetla wyszukiwania zastosowane, zapisane lub skopiowane w kreatorze (<span class="ui">Clear Recent Searches</span> je czyści). Otwarty z menu kreator zaczyna od najnowszego z nich; nie przejmuje bieżącego wyszukiwania przeglądarki.</li>
+</ul>
+
+<h2 id="smart_folders">Smart Folders</h2>
+<p>Smart Folder to zapisane wyszukiwanie, które po każdym zaznaczeniu wyświetla pasujące elementy, łącznie z nowymi zasobami. Jest to dynamiczna kolekcja we własnej sekcji <span class="ui">Smart Folders</span> panelu Sources, która pojawia się, gdy masz co najmniej jeden taki folder.</p>
+<figure class="shot">
+<img src="../images/smart_folders.png" width="980" height="652" alt="Panel Sources z sekcją Smart Folders, liczbą dopasowań i jednym otwartym Smart Folder" loading="lazy" decoding="async">
+<figcaption>Smart Folders w panelu Sources.</figcaption>
+</figure>
+<h3 id="create">Tworzenie Smart Folder</h3>
+<ol class="steps">
+<li>Wpisz wyszukiwanie w Content Browser (lub zbuduj je w kreatorze).</li>
+<li>Wybierz dowolną z pozycji wymienionych w sekcji <a href="#where">Gdzie to znaleźć</a>, na przykład <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span>.</li>
+<li>Wpisz <span class="ui">Name</span> (bez spacji, jak w każdej nazwie kolekcji), sprawdź pole <span class="ui">Search</span>, wybierz <span class="ui">Where to search</span> i kliknij <span class="ui">OK</span>.</li>
+</ol>
+<ul>
+<li>Pozycje <span class="ui">+</span>, <span class="ui">Save Search</span> i z menu kontekstowego są niedostępne, gdy przeglądarka nie ma tekstu wyszukiwania; ich podpowiedź podaje przyczynę. <span class="ui">New Smart Folder...</span> w menu paska narzędzi zawsze otwiera okno, w którym można wpisać wyszukiwanie.</li>
+<li>Pigułki filtrów nie są częścią Smart Folder. Gdy włączone są filtry typów, okno informuje, że nie zostaną zapisane.</li>
+<li><span class="ui">Whole project (all roots)</span> pokazuje też zawartość silnika i wtyczek, gdy Content Browser ją wyświetla. Aby ograniczyć Smart Folder do folderów projektu, wybierz <span class="ui">Selected folders</span>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> gdy nowy Smart Folder zostanie po utworzeniu pokazany w Content Browser, każdy otwarty Content Browser raz przebudowuje swoją sekcję <span class="ui">Smart Folders</span>, co czyści tekst wyszukiwania tej sekcji i wpisy historii Wstecz/Dalej, które do niej prowadzą. Samodzielne zaznaczenie Smart Folder w panelu Sources tego nie robi.</div>
+<h3 id="edit">Edycja, kopiowanie, zmiana nazwy, usuwanie</h3>
+<ul>
+<li>Kliknij prawym przyciskiem myszy Smart Folder › <span class="ui">Edit in Smart Search Builder</span>: kreator otwiera się z jego wyszukiwaniem; <span class="ui">Save</span> zapisuje zmianę.</li>
+<li><span class="ui">Copy Query</span> kopiuje jego tekst wyszukiwania.</li>
+<li>Polecenia silnika Rename, Set Color, Delete i zagnieżdżanie działają jak dla każdej kolekcji.</li>
+</ul>
+<h3 id="match_counts">Liczniki dopasowań</h3>
+<p>Wiersz każdego Smart Folder pokazuje, ile elementów znajduje, w miejscu, w którym silnik pokazuje znak nieskończoności. Liczniki aktualizują się w tle kilka sekund po zmianie zasobów, tylko gdy widoczna jest sekcja Smart Folders, i nigdy podczas Play in Editor ani przy otwartym oknie dialogowym. <code>-</code> oznacza, że jeszcze nie policzono, <code>...</code> trwające liczenie, <code>!</code> błąd w wyszukiwaniu. Najedź kursorem na liczbę, aby zobaczyć, co liczy i czy jest aktualna.</p>
+<h3 id="storage">Gdzie są przechowywane</h3>
+<p>Smart Folders są osobiste: każdy to jeden plik kolekcji w <code>Saved/ContentBrowserPro/SmartSearch/Collections/</code> projektu, nieprzeznaczony do kontroli wersji.</p>
+
+<h2 id="fuzzy">Z Fuzzy Search</h2>
+<p>Gdy <a href="fuzzy_search.html">Fuzzy Search</a> jest włączone, zwykłe słowa w liczniku kreatora, w Smart Folders i w źródłach zasobów są dopasowywane tak samo jak w polu wyszukiwania (obowiązuje jego <span class="ui">Search Box Mode</span>). Kreator wyświetla dopasowania od najlepszego i szereguje swoją listę pól (<code>colection</code> znajduje Collection) niezależnie od tego trybu.</p>
+
+<h2 id="sources">Źródła zasobów</h2>
+<p><a href="asset_zoo.html">Asset Zoo</a> może pobierać zasoby z <span class="ui">Smart Search</span> (tekst wyszukiwania, opcjonalnie z <span class="ui">In Folder</span>) lub <span class="ui">Smart Folder</span> (jeden z Twoich Smart Folders, przeszukiwany w danej chwili). Oba przeszukują to, co pokazuje Content Browser z ustawieniami obowiązującymi w całym edytorze (także zawartość silnika i wtyczek, gdy włączone są Show Engine Content i Show Plugin Content); aby ograniczyć się do zasobów projektu, podaj w <span class="ui">In Folder</span> folder projektu.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span> (dla każdego użytkownika osobno). Nie ma ustawień projektu.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Key Suggestions</span></td><td>Wł.</td><td>Klucze Pro pod nagłówkiem <span class="ui">Pro Search Keys</span> w podpowiedziach pola wyszukiwania.</td></tr>
+<tr><td><span class="ui">Show Smart Folder Counts</span></td><td>Wł.</td><td>Liczniki dopasowań obok Smart Folders.</td></tr>
+<tr><td><span class="ui">Live Count Delay</span></td><td>0,3 s</td><td>Przerwa kreatora po zmianie, zanim policzy ponownie (od 0,05 do 2).</td></tr>
+<tr><td><span class="ui">Max Preview Results</span></td><td>50</td><td>Liczba dopasowań wyświetlanych przez kreator pod licznikiem (od 10 do 500).</td></tr>
+<tr><td><span class="ui">Max Per Class Samples</span></td><td>500</td><td>Liczba zasobów danego typu odczytywanych w celu znalezienia pól tego typu.</td></tr>
+<tr><td><span class="ui">Max Recent Searches</span></td><td>20</td><td>Liczba ostatnich wyszukiwań przechowywanych przez kreator (0: żadne).</td></tr>
+</tbody>
+</table></div>
+<p>Całą funkcję wyłączysz w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (<span class="ui">Smart Search</span>; zobacz <a href="general.html">Przełączniki funkcji</a>). Po wyłączeniu znikają klucze, kreator, menu i sekcja Smart Folders; wyszukiwanie z kluczem Pro nic wtedy nie znajduje. Pliki Smart Folders zostają i wracają po ponownym włączeniu. Skrypty: <a href="scripting.html#smart_search">Smart Search w skryptach</a>.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li>Klucze Pro dotyczą tylko zasobów: foldery, elementy External Libraries i klasy C++ nigdy do nich nie pasują. Klucze referencji i <code>totalsize</code> dotyczą tylko zawartości projektu.</li>
+<li>Smart Folders są osobiste; nie ma Smart Folders zespołu.</li>
+<li>Wyszukiwanie Smart Folder mieści się w jednym wierszu, a nazwa folderu nie może zawierać spacji.</li>
+<li>Kreator pokazuje jeden poziom grup.</li>
+<li>Poza Content Browser (licznik kreatora, liczniki dopasowań, źródła zasobów) obowiązują ustawienia Content Browser dla całego edytora, a nie ustawienia pojedynczej przeglądarki, więc przeglądarka z własnymi ustawieniami może pokazać inną liczbę.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="dependencies.html"><span>Poprzednia</span>Dependency Insights</a><a class="next" href="fuzzy_search.html"><span>Następna</span>Fuzzy Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#syntax">Składnia pola wyszukiwania</a></li><li><a href="#keys">Klucze wyszukiwania Pro</a></li><li><a href="#builder">Budowanie wyszukiwania z wierszy</a></li><li><a href="#smart_folders">Smart Folders</a></li><li><a href="#fuzzy">Z Fuzzy Search</a></li><li><a href="#sources">Źródła zasobów</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

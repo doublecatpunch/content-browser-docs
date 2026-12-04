@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="Sprawdzaj w wierszach zasobów, co używa danego zasobu i ile on wciąga, wyłapuj ciężkie Blueprinty i przeglądaj referencje w panelu.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">Sprawdzaj w wierszach zasobów, co używa danego zasobu i ile on wciąga, wyłapuj ciężkie Blueprinty i przeglądaj referencje w panelu.</p>
+      </header>
+      <p>Wszystkie dane liczbowe pochodzą z <a href="project_index.html">Project Index</a>.</p>
+
+<h2 id="where">Gdzie to znaleźć</h2>
+<ul>
+  <li>Plakietki: w wierszach zasobów w widokach Tile i List każdego Content Browser i Content Drawer.</li>
+  <li>Oznaczenia rozmiaru folderów: za nazwą folderu w drzewie folderów, na kafelkach folderów i w wierszach folderów.</li>
+  <li>Panel <span class="ui">Dependencies</span>: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>, <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span> lub menu kontekstowe zasobów › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>.</li>
+</ul>
+<p>Panel to karta, którą możesz zadokować w dowolnym miejscu z wyjątkiem stosu kart samego Content Browser (schowałaby się za przeglądarką); umieszczona tam, otwiera się we własnym oknie.</p>
+
+<h2 id="badges">Plakietki</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Plakietka</th><th>Kiedy jest widoczna (wartości domyślne)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span> (szara)</td><td>Żaden pakiet nie odwołuje się do zasobu i żaden wiersz konfiguracji ani kodu źródłowego go nie wymienia. Nie pojawia się na mapach, chyba że włączona jest opcja <span class="ui">Zero Refs On Maps</span>.</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>Zasób ma co najmniej <span class="ui">Min Referencers</span> (5) odwołujących się pakietów. Od 1000 wzwyż ma postać na przykład <span class="ui">Used by 1.2k</span>.</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> z ikoną Size Map</td><td>Rozmiar zasobu z twardymi referencjami (wszystko, co wczytuje się razem z nim) osiąga <span class="ui">Pulls Threshold MB</span> (100).</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> na pomarańczowo z ikoną ostrzeżenia</td><td>Ciężki Blueprint: jego rozmiar z twardymi referencjami osiąga ustalony przez zespół próg <span class="ui">Heavy Blueprint Threshold MB</span> (256).</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="Kafelki w Content Browser z plakietkami zależności (pomarańczowy rozmiar ciężkiego Blueprintu na BP_Door, liczniki Used by, plakietki rozmiaru) i oznaczeniami rozmiaru folderów w drzewie folderów" loading="lazy" decoding="async">
+<figcaption>Plakietki zależności i oznaczenia rozmiaru folderów.</figcaption>
+</figure>
+<p>„Used by” liczy to, co używa zasobu. Gdy w wierszu brakuje miejsca na słowa, jak w widoku List, plakietka odwołań pokazuje samą liczbę (na przykład <span class="ui">37</span>). Plakietki używają krótkich jednostek binarnych (1 GB = 1024 MB); podpowiedzi i panel zapisują te same jednostki jako MiB i GiB, z dokładnością do trzech miejsc po przecinku (na przykład <span class="ui">1.172 GiB</span>).</p>
+<p>Najedź kursorem na plakietki, aby zobaczyć szczegóły, na przykład <span class="ui">Used by 3 hard, 1 soft</span>, <span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span> i <span class="ui">Uses 12 hard, 4 soft (1 missing)</span>.</p>
+<div class="note"><strong>„Used by 0” nie oznacza „nieużywany”.</strong> Zasób, do którego nic się nie odwołuje, nadal może być cookowany: przez listę map, cookowany folder, regułę Asset Managera lub wiersz konfiguracji. Rozstrzyga o tym <a href="unused_assets.html">Unused Assets</a>; pyta je o to przycisk <span class="ui">Why is this used?</span> w panelu.</div>
+<p>Kolejność obu dostawców plakietek, <span class="ui">Referencers</span> i <span class="ui">Hard Reference Size</span>, możesz zmienić lub je wyłączyć w ustawieniach plakietek (<a href="general.html">Przełączniki i plakietki</a>).</p>
+
+<h3 id="when-silent">Kiedy plakietki niczego nie pokazują</h3>
+<p>Plakietki, oznaczenia folderów i wiersze podpowiedzi pojawiają się tylko wtedy, gdy Project Index ma stan <span class="ui">Up to date</span> lub <span class="ui">Updating</span> ze sprawdzonymi, kompletnymi danymi. Podczas wykrywania zasobów lub skanowania, po przerwanym skanowaniu, przed zbudowaniem indeksu lub gdy jest on wyłączony, nie są pokazywane, zamiast pokazywać błędne wartości.</p>
+<p>Widok Column nie pokazuje plakietek (silnik nie daje im tam miejsca). Elementy External Libraries nie dostają plakietek.</p>
+
+<h2 id="folder-sizes">Oznaczenia rozmiaru folderów</h2>
+<p>Folder, którego Disk Size (folder i jego podfoldery) osiąga <span class="ui">Folder Size Threshold MB</span> (100), pokazuje swój rozmiar za nazwą, na przykład <span class="ui">1.2 GB</span>. Podpowiedź podaje rozmiar i liczbę pakietów, wraz z tym, co znajduje się bezpośrednio w folderze. Liczy się tylko własna zawartość folderu: to, co jego zasoby wciągają z innych folderów, nie jest liczone (pokazuje to widok <a href="project_index.html">Project Index</a>). Zwirtualizowane dane (payloady) nie są liczone.</p>
+
+<h2 id="heavy-blueprints">Ciężkie Blueprinty i ich łańcuchy</h2>
+<p>Blueprint (w tym Widget, Anim i Editor Utility Blueprint) jest ciężki, gdy jego rozmiar z twardymi referencjami osiąga próg ustalony przez zespół. Jego plakietka zmienia kolor na pomarańczowy, a podpowiedź wymienia do trzech największych łańcuchów twardych referencji pod nagłówkiem takim jak <span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span>, na przykład <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>.</p>
+<ul>
+  <li>Łańcuch krok po kroku podąża za referencją, która niesie co najmniej połowę wagi, przez najwyżej 8 kroków.</li>
+  <li>Rozmiar łańcucha to to, co wciąga jego pierwsza referencja. Łańcuchy mogą współdzielić pakiety, więc ich rozmiary nie sumują się do rozmiaru Blueprinta.</li>
+</ul>
+
+<h2 id="panel">Panel Dependencies</h2>
+<ol class="steps">
+  <li>Otwórz panel i zaznacz zasoby w dowolnym Content Browser lub w Content Drawer. Gdy opcja <span class="ui">Follow Selection</span> jest włączona (domyślnie), panel je pokazuje; <span class="ui">Lock</span> zachowuje wyświetlaną zawartość niezależnie od tego, co zaznaczysz.</li>
+  <li>Odczytaj nagłówek: nazwę, pakiet, klasę, <span class="ui">Disk Size</span> i <span class="ui">With Hard References</span>, liczniki (na przykład <span class="ui">Used by 3 · Uses 12</span>), a dla ciężkiego Blueprinta także jego łańcuchy.</li>
+  <li>Korzystaj z dwóch list, <span class="ui">Used by</span> i <span class="ui">Uses</span>. Każda ma pole wyszukiwania i kolumny z sortowaniem: <span class="ui">Name</span>, <span class="ui">Reference</span> (<span class="ui">Hard</span>, <span class="ui">Soft</span>, <span class="ui">Hard + Soft</span>, w odpowiednich przypadkach z dopiskiem <span class="ui">(editor only)</span>), <span class="ui">Type</span>, <span class="ui">Disk Size</span> i <span class="ui">With Hard References</span>. Zależność od pakietu, który nie istnieje, jest oznaczona jako <span class="ui">Missing</span>. Pakiety klas C++ są pomijane i liczone w tytule listy.</li>
+  <li>Kliknij dwukrotnie wiersz, aby zaznaczyć zasoby tego pakietu w Content Browser. Kliknij wiersz prawym przyciskiem myszy, aby użyć poleceń <span class="ui">Browse to Asset</span>, <span class="ui">Show Dependencies of This</span>, <span class="ui">Copy Package Path</span>, <span class="ui">Open Size Map</span> i <span class="ui">Open Reference Viewer</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="Panel Dependencies Blueprintu pokazujący jego ciężki łańcuch zależności i twarde referencje, które mogłyby być miękkie" loading="lazy" decoding="async">
+<figcaption>Panel <span class="ui">Dependencies</span>.</figcaption>
+</figure>
+<ul>
+  <li>Gdy zaznaczono kilka zasobów (do 100), listy są ich sumą, a same zaznaczone zasoby nie są na nich wymieniane.</li>
+  <li>Listy pochodzą z Asset Registry i są poprawne nawet podczas budowania indeksu; tylko kolumny rozmiarów na niego czekają (w tym czasie <span class="ui">-</span>).</li>
+  <li>Dla zasobu, do którego nic się nie odwołuje, <span class="ui">Why is this used?</span> pokazuje odpowiedź Unused Assets z ostatniego skanowania. Jeśli żadne skanowanie nie zna tego zasobu, <span class="ui">Open Unused Assets</span> otwiera Unused Assets dla folderu zasobu.</li>
+</ul>
+
+<h3 id="make-soft">Twarde referencje do zamiany na miękkie</h3>
+<p>Dla jednego zaznaczonego Blueprinta panel wymienia jego bezpośrednie twarde referencje, uporządkowane według tego, ile pamięci zaoszczędzisz, jeśli tylko ta jedna stanie się miękka, na przykład:</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> to wartość dokładna, każdy pakiet liczony raz. <strong>Loaded through other references too</strong> oznacza, że zmiana niczego by nie oszczędziła, ponieważ coś innego, do czego Blueprint ma twardą referencję, i tak go wczytuje.</li>
+  <li>Wskazówka panelu: użyj miękkiej referencji (<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>) i wczytuj ją w razie potrzeby; typ zmiennej Blueprinta można zmienić na jej Soft Object Reference.</li>
+  <li>Ocenianych jest tylko 8 największych bezpośrednich twardych referencji; panel informuje, gdy jest ich więcej. To tylko porada: nic nie jest zmieniane.</li>
+</ul>
+
+<h2 id="tooltip">Sekcja podpowiedzi</h2>
+<p>Gdy <a href="rich_hover.html">Rich Hover</a> jest włączony, podpowiedzi zasobów zyskują sekcję z <span class="ui">Used by</span> (nazwy pierwszych odwołujących się pakietów, na przykład <span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span> lub <span class="ui">Used by: no package</span>), <span class="ui">Uses</span>, ciężkimi łańcuchami i uwagą o „Used by 0”. Gdy Rich Hover jest wyłączony, własne podpowiedzi plakietek podają liczniki, rozmiary i łańcuchy (bez nazw odwołujących się pakietów) na zasobach, które pokazują plakietkę.</p>
+<p>Skrypty: <a href="scripting.html#dependencies">Dependency Insights w Pythonie i Blueprintach</a>.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p>Dla każdego użytkownika osobno: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>Wł.</td><td>Pokazuje plakietkę <span class="ui">Used by 0</span>.</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>Wył.</td><td>Pokazuje <span class="ui">Used by 0</span> także na mapach.</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>Wł.</td><td>Pokazuje plakietkę „Used by N”.</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>„Used by N” od tej liczby odwołujących się pakietów (1: na każdym zasobie, do którego coś się odwołuje).</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>Wł.</td><td>Miękko odwołujące się pakiety liczą się dla obu plakietek odwołań. Wył.: tylko twardo odwołujące się.</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>Wł.</td><td>Pokazuje plakietkę rozmiaru.</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>Plakietka rozmiaru od tego rozmiaru z twardymi referencjami.</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>Wł.</td><td>Pomarańczowe ostrzeżenie i łańcuchy na ciężkich Blueprintach.</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>Wł.</td><td>Pokazuje oznaczenia rozmiaru folderów.</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Oznaczenia rozmiaru folderów od tej wartości Disk Size (0: każdy folder z pakietami).</td></tr>
+  </tbody>
+</table></div>
+<p>Reguła zespołu: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span> (zapisywana w <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>Blueprint, który z twardymi referencjami wciąga tyle lub więcej, jest ciężki dla wszystkich.</td></tr>
+  </tbody>
+</table></div>
+<p>Progi przyjmują wartości ułamkowe (0,5 = 512 KB). Funkcję można wyłączyć bez ponownego uruchamiania: <a href="general.html">Przełączniki funkcji</a>.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+  <li>Brak plakietek w widoku Column, a także wtedy, gdy danym Project Index nie można ufać.</li>
+  <li>„Used by” liczy referencje pakietów oraz wiersze konfiguracji i kodu źródłowego, nie reguły cookowania: aby ustalić, czy zasób jest potrzebny, użyj Unused Assets.</li>
+  <li>Typ Blueprinta, którego wtyczka lub moduł nie jest wczytany, nie jest rozpoznawany na plakietkach jako Blueprint.</li>
+  <li>Łańcuchy wskazują, dokąd trafia większość wagi, a nie każdą ścieżkę; ich rozmiary się nakładają.</li>
+  <li>Oznaczenia rozmiaru folderów pokazują własny Disk Size folderu, nie jego rozmiar z twardymi referencjami.</li>
+  <li>Sugestie miękkich referencji oceniają jedną referencję naraz; zamiana dwóch naraz na miękkie może zaoszczędzić więcej, niż podaje lista.</li>
+  <li>Rozmiary liczą to, co jest zapisane na dysku, łącznie z twardymi referencjami tylko dla edytora, tak jak domyślnie robi to Size Map.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>Poprzednia</span>Karty i Drag Selection</a><a class="next" href="smart_search.html"><span>Następna</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#badges">Plakietki</a></li><li><a href="#folder-sizes">Oznaczenia rozmiaru folderów</a></li><li><a href="#heavy-blueprints">Ciężkie Blueprinty i ich łańcuchy</a></li><li><a href="#panel">Panel Dependencies</a></li><li><a href="#tooltip">Sekcja podpowiedzi</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

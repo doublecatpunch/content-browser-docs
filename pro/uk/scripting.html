@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="scripting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скриптинг і збіркові машини · Content Browser Pro</title>
+<meta name="description" content="Керуйте кожною функцією Pro з Blueprint і Python у редакторі, а звіти й виправлення запускайте на збіркових машинах за допомогою командлетів.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../scripting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/scripting.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/scripting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/scripting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/scripting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/scripting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/scripting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/scripting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/scripting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/scripting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/scripting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html" aria-current="page">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>Скриптинг і збіркові машини</h1>
+        <p class="lead">Керуйте кожною функцією Pro з Blueprint і Python у редакторі, а звіти й виправлення запускайте на збіркових машинах за допомогою командлетів.</p>
+      </header>
+      <h2 id="basics">Основи</h2>
+<p>Кожна функція Pro має підсистему редактора. Її можуть викликати Editor Utility Widgets, Editor Utility Blueprints і Python у редакторі. Ніщо з описаного тут не працює в упакованій грі чи на сервері.</p>
+<ul>
+  <li><strong>Blueprint:</strong> додайте вузол-гетер Editor Subsystem для класу (знайдіть його назву в меню дій, наприклад <code>CBProSafeMoveSubsystem</code>). Потягніть від нього, щоб дістатися функцій. Вони містяться в категорії <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">&lt;Feature&gt;</span></span>, наприклад <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>.</li>
+  <li><strong>Python:</strong> <code>unreal.get_editor_subsystem(unreal.CBProSafeMoveSubsystem)</code>. Назва класу не має префікса <code>U</code> з C++.</li>
+  <li><strong>Назви:</strong> Python використовує звичайне перетворення Unreal. <code>PlanMove</code> стає <code>plan_move</code>, властивість <code>bEnabled</code> стає <code>enabled</code>, значення переліків пишуться великими літерами (<code>unreal.CBProFindingsFormat.JUNIT</code>).</li>
+  <li><strong>Спершу план, потім виконання:</strong> переміщення, перейменування, виправлення, карантин, очищення та інші масові зміни йдуть парами: <code>plan_...</code> показує, що станеться і що цьому заважає, нічого не змінюючи. <code>execute_...</code> бере цей план, складає його наново і відмовляється, нічого не змінюючи, якщо проєкт відтоді змінився. Спершу перевіряйте <code>plan.can_execute</code>.</li>
+  <li><strong>Скасування:</strong> кожен виклик execute — одна операція в <a href="journal.html">Operation Journal</a>. Скасуйте її там, власним скасуванням відповідної функції або через <code>CBProJournalSubsystem.undo</code>. Цих операцій немає в історії скасування редактора: <kbd>Ctrl</kbd>+<kbd>Z</kbd> лише пропонує скасувати останню з них, коли редакторові більше нічого скасовувати (<a href="journal.html#ctrl-z">Ctrl+Z</a>).</li>
+  <li><strong>Шляхи:</strong> асети задаються шляхами об’єктів (<code>/Game/Props/SM_Chair.SM_Chair</code>), пакети — назвами пакетів (<code>/Game/Props/SM_Chair</code>), папки — внутрішніми шляхами (<code>/Game/Props</code>).</li>
+  <li><strong>Результати:</strong> функція, що повертає true чи false і заповнює результат (<code>get_folder_info</code>, <code>get_favorite_info</code>), у Python повертає результат або <code>None</code>. Функція, яка разом з ознакою успіху повертає причину, повертає кортеж: <code>written, error = ...</code>.</li>
+  <li><strong>Вимкнені функції:</strong> звіти, плани й переліки здебільшого однаково відповідають. Функції execute відмовляються. Увімкніть функцію в розділі <a href="general.html">Перемикачі функцій</a> або через <code>set_feature_enabled</code>.</li>
+  <li>Кожен виклик читає проєкт наново: зберігайте результат у змінній, замість того щоб викликати знову. Деякі виклики блокують редактор до завершення (це зазначено нижче).</li>
+</ul>
+
+<h2 id="core">Core: перемикачі функцій, джерела, звіти</h2>
+<p>Підсистема <code>unreal.CBProCoreSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Core</span></span>) і бібліотека функцій <code>unreal.CBProFindingsLibrary</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Findings</span></span>). Див. <a href="general.html">Перемикачі функцій, значки й діагностика</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_features()</code></td><td>Усі функції Pro з <code>id</code>, <code>display_name</code>, <code>enabled</code>, <code>active</code> і <code>inactive_reason</code>.</td></tr>
+    <tr><td><code>is_feature_enabled(feature_id)</code></td><td>Чи ввімкнено функцію для вас.</td></tr>
+    <tr><td><code>set_feature_enabled(feature_id, enabled)</code></td><td>Перемикає її й зберігає вибір. Деякі функції застосовують вибір лише після перезапуску редактора. Для невідомого id повертає <code>False</code>.</td></tr>
+    <tr><td><code>get_diagnostics_report()</code></td><td>Текст, який копіює <span class="ui">Copy Diagnostics</span>.</td></tr>
+    <tr><td><code>get_asset_sources()</code></td><td>Джерела асетів, які можна використати зараз (колекції, теги, групи Favorites...), з їхнім <code>id</code> і параметрами.</td></tr>
+    <tr><td><code>make_items_asset_source(assets, folders, recursive=True)</code></td><td>Джерело асетів із цих асетів і папок для Asset Zoo та подібних функцій.</td></tr>
+    <tr><td><code>resolve_asset_source(spec, options)</code></td><td>Поточні асети джерела, не завантажуючи їх. <code>status</code> має значення <code>NOT_READY</code>, поки редактор ще виявляє асети.</td></tr>
+    <tr><td><code>get_named_asset_sources(source_id)</code></td><td>Готові джерела за назвою, наприклад кожна колекція чи кожна група Favorites.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.export_report(report, file_path, format, fail_on)</code></td><td>Записує звіт із зауваженнями у форматі JSON, JUnit XML або CSV. Повертає <code>(written, error)</code>. Відносний шлях відлічується від папки проєкту.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.count_findings(report)</code></td><td><code>errors</code>, <code>warnings</code>, <code>infos</code>.</td></tr>
+    <tr><td><code>CBProFindingsLibrary.to_json / to_junit / to_csv</code></td><td>Звіт у вигляді тексту.</td></tr>
+  </tbody>
+</table></div>
+<p>Ідентифікатори функцій: <code>SafeMove</code>, <code>Tags</code>, <code>Unused</code>, <code>Index</code>, <code>Redirects</code>, <code>Favorites</code>, <code>Validator</code>, <code>AssetZoo</code>, <code>Journal</code>, <code>Workspaces</code>, <code>DragSelection</code>, <code>Deps</code>, <code>SmartSearch</code>, <code>FuzzySearch</code>, <code>Preview</code>, <code>Palette</code>.</p>
+<pre><code class="lang-python">import unreal
+
+core = unreal.get_editor_subsystem(unreal.CBProCoreSubsystem)
+for feature in core.get_features():
+    print(feature.id, feature.display_name, "on" if feature.enabled else "off")
+
+if not core.set_feature_enabled("Tags", False):
+    unreal.log_warning("No feature with id Tags in this build")
+</code></pre>
+
+<h2 id="safe_move">Safe Move &amp; Rename</h2>
+<p>Підсистема <code>unreal.CBProSafeMoveSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>). Див. <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>make_move_request(assets, folders, destination_folder)</code></td><td>Запит на переміщення асетів і папок у папку з вашими типовими параметрами.</td></tr>
+    <tr><td><code>make_rename_asset_request(asset, new_name)</code></td><td>Запит на перейменування асета в його папці.</td></tr>
+    <tr><td><code>make_rename_folder_request(folder, new_name)</code></td><td>Запит на перейменування папки.</td></tr>
+    <tr><td><code>plan_move(request)</code></td><td>Що переміщується, хто на це посилається, незбережені пакети (<code>dirty_packages</code>), <code>blockers</code>, <code>warnings</code>. Нічого не змінює.</td></tr>
+    <tr><td><code>execute_move(plan)</code></td><td>Переміщує, перевіряє, виправляє посилання, у разі збою відкочує зміни. Результат має <code>outcome</code>, <code>summary</code>, <code>operation_id</code>.</td></tr>
+    <tr><td><code>format_plan_as_markdown(plan)</code>, <code>format_result_as_markdown(result)</code></td><td>План або результат як текст Markdown.</td></tr>
+    <tr><td><code>can_undo_move(operation_id)</code>, <code>undo_move(operation_id)</code></td><td>Чи можна зараз скасувати переміщення (<code>success</code>, <code>reason</code>) і саме скасування.</td></tr>
+    <tr><td><code>find_recent_moves(max_count=5)</code>, <code>undo_last_move()</code></td><td>Найновіші ще не скасовані переміщення і скасування найновішого з них.</td></tr>
+  </tbody>
+</table></div>
+<p>Пакети з незбереженими змінами потребують вибору: задайте <code>request.dirty_package_choices</code> як <code>SAVE</code> або <code>SKIP</code> для кожного пакета, а потім складіть план знову.</p>
+<pre><code class="lang-python">import unreal
+
+sm = unreal.get_editor_subsystem(unreal.CBProSafeMoveSubsystem)
+request = sm.make_move_request(
+    [unreal.SoftObjectPath("/Game/Props/SM_Chair.SM_Chair")], ["/Game/Props/Rocks"], "/Game/Env")
+plan = sm.plan_move(request)
+if plan.dirty_packages:
+    request.dirty_package_choices = {str(d.package): unreal.CBProDirtyPackageChoice.SAVE for d in plan.dirty_packages}
+    plan = sm.plan_move(request)
+if plan.can_execute:
+    result = sm.execute_move(plan)
+    unreal.log("{}: {}".format(result.outcome.name, result.summary))
+else:
+    for blocker in plan.blockers:
+        unreal.log_warning(str(blocker.message))
+</code></pre>
+
+<h2 id="tags">Tag Manager</h2>
+<p>Підсистема <code>unreal.CBProTagsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>). Див. <a href="tags.html">Tag Manager</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_tag_database_ready()</code></td><td>True, коли функцію ввімкнено й файли тегів завантажено.</td></tr>
+    <tr><td><code>get_tags(asset)</code></td><td>Теги асета, відсортовані.</td></tr>
+    <tr><td><code>find_assets_by_tag(query)</code></td><td>Асети, що відповідають запиту в синтаксисі пошуку, наприклад <code>"Biome.* AND NOT Status.WIP"</code>.</td></tr>
+    <tr><td><code>add_tags(assets, tags, personal=False)</code>, <code>remove_tags(assets, tags)</code>, <code>set_tags(...)</code></td><td>Змінює теги однією операцією. <code>personal=True</code> — лише для вас.</td></tr>
+    <tr><td><code>add_suggestions(assets, tags, source, confidence=-1)</code></td><td>Пропонує теги для перегляду в Tag Manager.</td></tr>
+    <tr><td><code>plan_rename_tag</code>, <code>plan_merge_tag</code>, <code>plan_delete_tag</code>, далі <code>execute_tag_plan(plan)</code></td><td>Перейменовує, об’єднує чи видаляє тег і теги під ним на всіх асетах.</td></tr>
+    <tr><td><code>export_tags_to_csv(assets, file_path)</code>, <code>plan_csv_import(file_path, mode)</code>, <code>execute_csv_import(plan)</code></td><td>Обмін даними з електронною таблицею через CSV в обидва боки.</td></tr>
+    <tr><td><code>get_invalid_tag_reason(tag)</code></td><td>Чому текст тегу некоректний; порожній рядок, якщо він коректний.</td></tr>
+    <tr><td><code>undo_tag_operation(operation_id)</code></td><td>Скасовує операцію з тегами.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+tags = unreal.get_editor_subsystem(unreal.CBProTagsSubsystem)
+selected = [d.to_soft_object_path() for d in unreal.EditorUtilityLibrary.get_selected_asset_data()]
+result = tags.add_tags(selected, ["Biome.Desert", "Status.WIP"])
+if result.success:
+    unreal.log("Tagged {} assets".format(result.num_assets_changed))
+else:
+    unreal.log_error(str(result.error))
+
+for path in tags.find_assets_by_tag("Biome.* AND NOT Status.WIP"):
+    print(path.export_text())
+</code></pre>
+
+<h2 id="unused_assets">Unused Assets &amp; Quarantine</h2>
+<p>Підсистема <code>unreal.CBProUnusedSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused</span></span>). Див. <a href="unused_assets.html">Unused Assets &amp; Quarantine</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>analyze_unused_assets(options)</code></td><td>Запускає аналіз і повертає кандидатів із рівнем упевненості, причиною й розміром, а також звіт із зауваженнями <code>report</code>. Блокує редактор до завершення.</td></tr>
+    <tr><td><code>get_usage(asset, scan_if_needed)</code></td><td>Чому асет використовується чи ні: кроки від його кореня кукінгу (cook).</td></tr>
+    <tr><td><code>plan_quarantine_of_candidates(candidates)</code>, <code>plan_quarantine(assets)</code>, далі <code>execute_quarantine(plan)</code></td><td>Переміщує асети в папку карантину через Safe Move.</td></tr>
+    <tr><td><code>get_quarantined_assets()</code></td><td>Усі асети в карантині з їхніми записами.</td></tr>
+    <tr><td><code>plan_restore(assets)</code>, <code>execute_restore(plan)</code></td><td>Повертає асети з карантину.</td></tr>
+    <tr><td><code>plan_purge(assets, only_due)</code>, <code>execute_purge(plan)</code></td><td>Видаляє асети, що перебувають у карантині, попередньо створивши їхні резервні копії. Перегляньте план, перш ніж його передати.</td></tr>
+    <tr><td><code>plan_exclude_quarantine_from_cook()</code>, <code>execute_exclude_quarantine_from_cook(plan)</code></td><td>Додає папки карантину до Directories To Never Cook.</td></tr>
+    <tr><td><code>treat_as_used(assets)</code></td><td>Додає асети до списку Always Used. Повертає <code>(succeeded, message, operation_id)</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+unused = unreal.get_editor_subsystem(unreal.CBProUnusedSubsystem)
+options = unreal.CBProUnusedScanOptions()
+options.folders = ["/Game/Props"]
+result = unused.analyze_unused_assets(options)
+high = [c for c in result.candidates if c.confidence == unreal.CBProUnusedConfidence.HIGH]
+for candidate in high:
+    print(candidate.package_name, candidate.disk_size, candidate.reason)
+
+plan = unused.plan_quarantine_of_candidates(high)
+if plan.can_execute:
+    print(unused.execute_quarantine(plan).message)
+</code></pre>
+
+<h2 id="project_index">Project Index</h2>
+<p>Підсистема <code>unreal.CBProIndexSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Index</span></span>). Див. <a href="project_index.html">Project Index</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_index_status()</code>, <code>is_index_up_to_date()</code></td><td>Стан індексу (<code>state_text</code>, поступ) і чи він повний.</td></tr>
+    <tr><td><code>wait_for_index(timeout_seconds=0.0)</code></td><td>Оновлює індекс і повертає керування, щойно він стане актуальним. Блокує редактор; <code>0</code> означає без обмеження.</td></tr>
+    <tr><td><code>refresh_index(full_rescan=False)</code></td><td>У фоновому режимі знову перевіряє всі пакети або перебудовує індекс із нуля.</td></tr>
+    <tr><td><code>get_asset_info(asset)</code>, <code>get_package_info(package_name)</code>, <code>get_folder_info(folder_path)</code></td><td>Розміри й кількість посилань; <code>None</code>, якщо невідомо.</td></tr>
+    <tr><td><code>get_packages_in_folder(folder_path, recursive, sort_by, max_results)</code></td><td>Пакети папки, відсортовані (від найбільших).</td></tr>
+    <tr><td><code>get_hard_referencers</code>, <code>get_soft_referencers</code>, <code>get_hard_dependencies</code>, <code>get_soft_dependencies</code></td><td>Прямі посилання пакета.</td></tr>
+    <tr><td><code>get_string_references(package_name)</code>, <code>get_missing_string_references()</code></td><td>Рядки конфігурації й вихідного коду, що згадують пакет, або ж пакет, якого не існує.</td></tr>
+    <tr><td><code>get_transitive_hard_size(package_names)</code></td><td>Загальний розмір разом з усім, на що є жорсткі посилання; кожен пакет враховано один раз.</td></tr>
+    <tr><td><code>write_index_report(file_path, folder_path)</code></td><td>Записує JSON-звіт <code>-run=CBProIndex</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+index = unreal.get_editor_subsystem(unreal.CBProIndexSubsystem)
+if not index.wait_for_index(300.0):
+    unreal.log_warning(index.get_index_status().state_text)
+
+for info in index.get_packages_in_folder("/Game/Environment", True, unreal.CBProIndexSortBy.DISK_SIZE, 20):
+    print(info.package_name, info.disk_size, info.transitive_hard_size, info.num_hard_referencers)
+</code></pre>
+
+<h2 id="redirectors">Redirector Dashboard</h2>
+<p>Підсистема <code>unreal.CBProRedirectsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span>). Див. <a href="redirectors.html">Redirector Dashboard</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>find_redirectors(query)</code></td><td>Усі редиректори в папках запиту зі станом, кінцевою ціллю й пакетами, що посилаються. Порожній <code>query.folders</code> — увесь вміст проєкту.</td></tr>
+    <tr><td><code>get_report(query)</code></td><td>Те саме сканування як звіт із зауваженнями для <code>export_report</code>.</td></tr>
+    <tr><td><code>make_fix_request(redirector_packages, folders, orphans)</code></td><td>Запит на виправлення. <code>orphans</code>: <code>KEEP</code>, <code>CHAIN_LINKS</code> або <code>ALL</code>.</td></tr>
+    <tr><td><code>plan_fix(request)</code>, <code>execute_fix(plan)</code></td><td>Перезберігає пакети, що посилаються, а потім видаляє редиректори.</td></tr>
+    <tr><td><code>format_plan_as_markdown(plan)</code>, <code>format_result_as_markdown(result)</code></td><td>План або результат як текст Markdown.</td></tr>
+    <tr><td><code>can_undo_fix(operation_id)</code>, <code>undo_fix(operation_id)</code></td><td>Повертає видалені редиректори.</td></tr>
+    <tr><td><code>make_move_back_request(redirector_package)</code></td><td>Move Back Here як запит Safe Move. Повертає <code>(can_move_back, request, reason)</code>.</td></tr>
+    <tr><td><code>open_dashboard(folder)</code></td><td>Відкриває панель. Для всього вмісту проєкту передайте <code>""</code>, а не <code>None</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+rd = unreal.get_editor_subsystem(unreal.CBProRedirectsSubsystem)
+request = rd.make_fix_request([], ["/Game/Props"], unreal.CBProRedirectOrphans.CHAIN_LINKS)
+plan = rd.plan_fix(request)
+print(rd.format_plan_as_markdown(plan))
+if plan.can_execute:
+    result = rd.execute_fix(plan)
+    print(result.outcome, result.summary)
+else:
+    print(plan.blockers)
+</code></pre>
+
+<h2 id="favorites">Asset Favorites</h2>
+<p>Підсистема <code>unreal.CBProFavoritesSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>). Див. <a href="favorites.html">Asset Favorites</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_favorite(asset)</code>, <code>get_favorites(include_team=False)</code></td><td>Ваші зірочки зі станом і групами.</td></tr>
+    <tr><td><code>add_favorites(assets)</code>, <code>remove_favorites(assets)</code>, <code>toggle_favorites(assets)</code></td><td>Позначає асети зірочкою або знімає її.</td></tr>
+    <tr><td><code>get_groups(include_team=True)</code>, <code>get_group_assets(group)</code></td><td>Ваші й командні групи; елементи групи разом з асетами в її папках.</td></tr>
+    <tr><td><code>create_group(name, has_color, color)</code></td><td>Створює вашу групу. <code>group</code> у результаті — її id.</td></tr>
+    <tr><td><code>add_to_group(group, assets)</code>, <code>add_folders_to_group(group, folders)</code></td><td>Додає асети чи папки до групи.</td></tr>
+    <tr><td><code>share_group(group)</code></td><td>Копіює вашу групу у файл командної групи (береться на редагування або позначається для додавання).</td></tr>
+    <tr><td><code>clean_up_missing_favorites(dry_run=True)</code></td><td>Показує або прибирає обрані елементи, яких більше не існує.</td></tr>
+    <tr><td><code>get_creatable_asset_types()</code>, <code>set_create_menu_favorites(factories)</code></td><td>Обрані типи асетів у меню <span class="ui">Add</span> браузера Content Browser.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+fav = unreal.get_editor_subsystem(unreal.CBProFavoritesSubsystem)
+selected = [d.to_soft_object_path() for d in unreal.EditorUtilityLibrary.get_selected_asset_data()]
+made = fav.create_group("Hero_Props", True, unreal.LinearColor(0.2, 0.6, 1.0, 1.0))
+if made.success:
+    fav.add_to_group(made.group, selected)
+    shared = fav.share_group(made.group)
+    unreal.log(str(shared.written_files) if shared.success else str(shared.error))
+</code></pre>
+
+<h2 id="validator">Naming &amp; Structure Validator</h2>
+<p>Підсистема <code>unreal.CBProValidatorSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>). Див. <a href="validator.html">Naming &amp; Structure Validator</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate_folders(folders)</code>, <code>validate_assets(assets)</code></td><td>Звіт про іменування. Порожній список папок перевіряє Included Folders проєкту.</td></tr>
+    <tr><td><code>get_expected_name(asset)</code></td><td>Очікувана назва, порушені правила і чи виправляє їх перейменування (<code>fixable</code>).</td></tr>
+    <tr><td><code>measure_path_length(package_name, is_map=False)</code></td><td>Довжина шляху так, як її обчислює Fab. <code>/Game/Props/SM_Chair</code> — це 29.</td></tr>
+    <tr><td><code>plan_fix_all(assets, options)</code>, <code>plan_fix_all_with_folders(assets, folders, options)</code></td><td>Планує перейменування асетів (і папок) на очікувані назви.</td></tr>
+    <tr><td><code>execute_fix_all(plan)</code></td><td>Перейменовує через Safe Move &amp; Rename з виправленням посилань.</td></tr>
+    <tr><td><code>rename_imported_assets(assets)</code>, <code>is_rename_on_import_pending()</code></td><td>Rename on Import на вимогу; чи ця функція ще чекає на імпорт.</td></tr>
+    <tr><td><code>get_active_rule_set()</code></td><td>Чинні правила.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+validator = unreal.get_editor_subsystem(unreal.CBProValidatorSubsystem)
+report = validator.validate_folders(["/Game/Props"])
+for finding in report.findings:
+    print(finding.severity.name, finding.rule_id, finding.item.path, finding.message)
+
+written, error = unreal.CBProFindingsLibrary.export_report(
+    report, "Saved/Reports/Naming.xml", unreal.CBProFindingsFormat.JUNIT, unreal.CBProFindingsFailOn.WARNING)
+if not written:
+    unreal.log_error(error)
+</code></pre>
+
+<h2 id="asset_zoo">Asset Zoo</h2>
+<p>Підсистема <code>unreal.CBProAssetZooSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">AssetZoo</span></span>). Див. <a href="asset_zoo.html">Asset Zoo</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>make_asset_zoo_request(assets, folders)</code></td><td>Запит для цих асетів і папок із вашими типовими параметрами.</td></tr>
+    <tr><td><code>get_default_asset_zoo_options()</code></td><td>Ваші типові параметри.</td></tr>
+    <tr><td><code>plan_asset_zoo(request)</code></td><td>Як буде показано кожен асет, шлях рівня і <code>blockers</code>. Нічого не завантажує.</td></tr>
+    <tr><td><code>execute_asset_zoo(plan, save_dirty_levels)</code></td><td>Будує й зберігає рівень і відкриває його. Відмовляється, якщо відкритий рівень має незбережені зміни, хіба що задано <code>save_dirty_levels</code>.</td></tr>
+    <tr><td><code>get_asset_zoo_info(level)</code></td><td>Як було створено завантажений рівень Zoo.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+zoo = unreal.get_editor_subsystem(unreal.CBProAssetZooSubsystem)
+request = zoo.make_asset_zoo_request([], ["/Game/Environment/Rocks"])
+request.options.grouping = unreal.CBProZooGrouping.FOLDER
+request.options.level_name = "L_Zoo_Rocks"
+plan = zoo.plan_asset_zoo(request)
+if plan.can_execute:
+    result = zoo.execute_asset_zoo(plan, False)
+    unreal.log("{} ({} placed)".format(result.message, result.num_placed))
+else:
+    for blocker in plan.blockers:
+        unreal.log_warning(str(blocker))
+</code></pre>
+
+<h2 id="journal">Operation Journal</h2>
+<p>Підсистема <code>unreal.CBProJournalSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Journal</span></span>). Див. <a href="journal.html">Operation Journal &amp; Undo</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_operations(max_count=200, include_parts=False)</code></td><td>Операції, від найновішої.</td></tr>
+    <tr><td><code>get_operation(operation_id)</code></td><td>Одна операція з її елементами; <code>None</code>, якщо журнал її вже не зберігає.</td></tr>
+    <tr><td><code>can_undo(operation_id)</code>, <code>undo(operation_id)</code></td><td>Чи можна скасувати її зараз (<code>can</code>, <code>reason</code>) і саме скасування.</td></tr>
+    <tr><td><code>can_redo(operation_id)</code>, <code>redo(operation_id)</code></td><td>Виконує скасовану операцію знову як нову операцію (<code>new_operation_id</code>).</td></tr>
+    <tr><td><code>export_json(operation_ids, file_path)</code></td><td>Записує операції у форматі JSON за абсолютним шляхом. Порожній список записує всі.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+journal = unreal.get_editor_subsystem(unreal.CBProJournalSubsystem)
+for entry in journal.get_operations(10):
+    check = journal.can_undo(entry.operation_id)
+    print(entry.label, entry.user, entry.status, "can undo" if check.can else check.reason)
+
+operations = journal.get_operations(1)
+if operations:
+    result = journal.undo(operations[0].operation_id)
+    print(result.outcome, result.message)
+</code></pre>
+
+<h2 id="tabs">Content Browser Tabs</h2>
+<p>Підсистема <code>unreal.CBProWorkspacesSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Workspaces</span></span>). Див. <a href="tabs.html">Content Browser Tabs</a>. Більшість функцій потребують відкритої панелі вкладок.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>open_tabs_window()</code></td><td>Відкриває панель вкладок.</td></tr>
+    <tr><td><code>open_folder_in_new_tab(folder_path, activate=True)</code></td><td>Відкриває папку в новій вкладці. Повертає її id; порожньо, якщо папки не існує.</td></tr>
+    <tr><td><code>open_collection_in_new_tab(collection_name, container_name, activate=True)</code></td><td>Відкриває колекцію в новій вкладці. Контейнер <code>""</code> — колекції проєкту.</td></tr>
+    <tr><td><code>get_tabs()</code></td><td>Усі вкладки з <code>id</code>, <code>label</code>, <code>folder_path</code>, <code>active</code>, <code>awake</code>, <code>pinned</code>.</td></tr>
+    <tr><td><code>activate_tab</code>, <code>close_tab</code>, <code>move_tab</code>, <code>sleep_tab</code>, <code>set_tab_pinned</code>, <code>rename_tab</code></td><td>Дії з однією вкладкою за id.</td></tr>
+    <tr><td><code>get_drawer_tabs()</code>, <code>add_drawer_tab(folder_path)</code>, <code>remove_drawer_tab(tab_id)</code></td><td>Вкладки розташувань у Content Drawer (не більше 20).</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+tabs = unreal.get_editor_subsystem(unreal.CBProWorkspacesSubsystem)
+for index, folder in enumerate(["/Game/Props", "/Game/Maps", "/Game/Characters"]):
+    tabs.open_folder_in_new_tab(folder, index == 0)
+
+tab_id = tabs.open_collection_in_new_tab("Props", "", True)
+if tab_id:
+    tabs.set_tab_pinned(tab_id, True)
+    tabs.rename_tab(tab_id, "Props (review)")
+</code></pre>
+
+<h2 id="dependencies">Inline Dependency Insights</h2>
+<p>Підсистема <code>unreal.CBProDepsSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>). Див. <a href="dependencies.html">Inline Dependency Insights</a>. Числа беруться з Project Index: спершу дочекайтеся його.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_asset_insight(asset)</code></td><td>Кількість пакетів, що посилаються, і залежностей, розміри, чи є асет важким Blueprint, його найбільші ланцюжки. Поки індекс не готовий, <code>trusted</code> має значення false, а <code>reason</code> пояснює чому.</td></tr>
+    <tr><td><code>get_references(asset, referencers)</code></td><td>Пакети, що посилаються (<code>True</code>), або залежності, як їх показує панель Dependencies.</td></tr>
+    <tr><td><code>find_heavy_blueprints(folder, recursive=True)</code></td><td>Важкі Blueprint у папці, від найбільших.</td></tr>
+    <tr><td><code>get_soft_reference_suggestions(asset, max_count=8)</code></td><td>Жорсткі посилання, які варто зробити м’якими, з кількістю байтів, яку заощадило б кожне.</td></tr>
+    <tr><td><code>open_panel(asset)</code></td><td>Відкриває панель Dependencies для асета.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+index = unreal.get_editor_subsystem(unreal.CBProIndexSubsystem)
+deps = unreal.get_editor_subsystem(unreal.CBProDepsSubsystem)
+if not index.wait_for_index(300.0):
+    raise RuntimeError("The Project Index is not up to date")
+
+for bp in deps.find_heavy_blueprints("/Game", True):
+    unreal.log_warning("{} pulls {:.1f} MiB".format(bp.package_name, bp.transitive_hard_size / 1048576.0))
+    for chain in bp.chains:
+        print("    ", " -> ".join(str(p) for p in chain.packages), chain.size)
+</code></pre>
+
+<h2 id="smart_search">Smart Search &amp; Smart Folders</h2>
+<p>Підсистема <code>unreal.CBProSmartSearchSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span>). Див. <a href="smart_search.html">Smart Search &amp; Smart Folders</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate_query(query)</code></td><td>Чи коректний текст пошуку (<code>valid</code>, <code>error</code>).</td></tr>
+    <tr><td><code>run_query(query, options)</code></td><td>Негайно виконує пошук; <code>assets</code> відсортовано за шляхом. Порожній <code>options.paths</code> — усі корені.</td></tr>
+    <tr><td><code>get_search_keys()</code></td><td>Ключі пошуку Pro з довідкою до них.</td></tr>
+    <tr><td><code>get_smart_folders()</code>, <code>run_smart_folder(name, options)</code></td><td>Ваші Smart Folders і негайне виконання пошуку однієї з них.</td></tr>
+    <tr><td><code>create_smart_folder(name, query)</code>, <code>set_smart_folder_query</code>, <code>rename_smart_folder</code>, <code>delete_smart_folder</code></td><td>Керування Smart Folders.</td></tr>
+    <tr><td><code>apply_to_content_browser(query)</code></td><td>Задає текст пошуку в Content Browser.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+smart = unreal.get_editor_subsystem(unreal.CBProSmartSearchSubsystem)
+options = unreal.CBProSmartQueryOptions()
+options.paths = ["/Game"]
+result = smart.run_query("Type=StaticMesh AND refs=0 AND disksize&gt;'5MB'", options)
+for asset in result.assets:
+    print(asset)
+
+query = "Type=Texture2D AND NOT (TextureGroup=UI)"
+if smart.validate_query(query).valid:
+    print(smart.create_smart_folder("WorldTextures", query).message)
+</code></pre>
+
+<h2 id="fuzzy_search">Fuzzy Search</h2>
+<p>Підсистема <code>unreal.CBProNavigationSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>). Див. <a href="fuzzy_search.html">Fuzzy Search</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>score_name(query, name)</code></td><td>Наскільки добре збігається назва (<code>score</code>, <code>kind</code>); оцінка 0 — збігу немає.</td></tr>
+    <tr><td><code>rank_names(query, names, max_results=0)</code></td><td>Ваш власний список назв, від найкращого збігу.</td></tr>
+    <tr><td><code>find_best_matches(query, max_results=8)</code></td><td>Назви асетів проєкту, що збігаються найкраще, як їх показує список <span class="ui">Best Matches</span>.</td></tr>
+    <tr><td><code>is_name_index_ready()</code>, <code>get_num_indexed_names()</code></td><td>Чи побудовано індекс назв і який його розмір.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+nav = unreal.get_editor_subsystem(unreal.CBProNavigationSubsystem)
+match = nav.score_name("smpc", "SM_Prop_Chest")
+print(match.kind, match.score)
+
+for m in nav.rank_names("lstrt", ["L_Zoo_Folder", "L_Start", "SM_Prop_Chair"], 3):
+    print(m.index, m.name, m.kind)
+
+if nav.is_name_index_ready():
+    for m in nav.find_best_matches("chset", 5):
+        print(m.name, m.num_assets)
+</code></pre>
+
+<h2 id="rich_hover">Rich Hover &amp; Quick Look</h2>
+<p>Підсистема <code>unreal.CBProPreviewSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>). Див. <a href="rich_hover.html">Rich Hover &amp; Quick Look</a>. Ці функції приймають дані асета (<code>unreal.AssetData</code>), а не шляхи.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>get_asset_summary(asset)</code></td><td>Те, що показує картка під курсором: вид, характеристики, розмір на диску. Нічого не завантажує.</td></tr>
+    <tr><td><code>get_asset_properties(asset)</code></td><td>Усі теги Asset Registry, відформатовані так, як їх показує <span class="ui">All Properties</span>.</td></tr>
+    <tr><td><code>set_auto_load_suspended(reason, suspended)</code></td><td>Не дає попереднім переглядам завантажуватися під час наведення курсора, поки працює ваш інструмент.</td></tr>
+    <tr><td><code>open_quick_look(asset)</code>, <code>close_quick_look()</code>, <code>is_quick_look_open()</code></td><td>Вікно Quick Look.</td></tr>
+  </tbody>
+</table></div>
+<pre><code class="lang-python">import unreal
+
+preview = unreal.get_editor_subsystem(unreal.CBProPreviewSubsystem)
+registry = unreal.AssetRegistryHelpers.get_asset_registry()
+for asset in registry.get_assets_by_path("/Game/Props", recursive=True):
+    summary = preview.get_asset_summary(asset)
+    if summary.kind == unreal.CBProPreviewKind.STATIC_MESH:
+        triangles = next((s.value for s in summary.stats if s.id == "Triangles"), None)
+        print(summary.asset, triangles, summary.disk_size_bytes)
+</code></pre>
+
+<h2 id="actor_palette">Actor Palette</h2>
+<p>Підсистема <code>unreal.CBProPaletteSubsystem</code> (<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Palette</span></span>). Див. <a href="actor_palette.html">Actor Palette</a>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Функція</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><code>open_palette_tab(level)</code></td><td>Відкриває вкладку палітри з рівнем. У разі невдачі <code>tab_id</code> у результаті некоректний.</td></tr>
+    <tr><td><code>get_palette_tabs()</code>, <code>set_tab_level(tab_id, level)</code>, <code>close_palette_tab(tab_id)</code></td><td>Керування вкладками палітри.</td></tr>
+    <tr><td><code>get_palette_actors(tab_id)</code></td><td>Актори, яких показує вкладка (за потреби завантажує її рівень).</td></tr>
+    <tr><td><code>place_from_palette(tab_id, actor_names, location)</code></td><td>Розміщує повні копії в рівні, що редагується, одним кроком скасування.</td></tr>
+    <tr><td><code>place_from_palette_with_options(tab_id, actor_names, location, options)</code></td><td>Те саме з розстановкою, прив’язкою до сітки й випадковими поворотами.</td></tr>
+    <tr><td><code>get_palette_bookmarks(tab_id)</code>, <code>jump_to_palette_bookmark(tab_id, number)</code></td><td>Закладки рівня і перехід камери вкладки до закладки.</td></tr>
+  </tbody>
+</table></div>
+<p>Розміщення акторів — один звичайний крок скасування редактора (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span>).</p>
+<pre><code class="lang-python">import unreal
+
+palette = unreal.get_editor_subsystem(unreal.CBProPaletteSubsystem)
+tab = palette.open_palette_tab(unreal.SoftObjectPath("/Game/Maps/L_Props.L_Props"))
+if unreal.GuidLibrary.is_valid_guid(tab.tab_id):
+    actors = palette.get_palette_actors(tab.tab_id)
+    for actor in actors:
+        print(actor.label, actor.class_, actor.main_asset)
+    if actors:
+        result = palette.place_from_palette(tab.tab_id, [actors[0].actor_name], unreal.Vector(0, 0, 0))
+        print("placed" if result.success else result.error)
+</code></pre>
+
+<h2 id="commandlets">Командлети для збіркових машин</h2>
+<p>Чотири командлети працюють без інтерфейсу редактора. Запускайте їх через <code>UnrealEditor-Cmd.exe</code>:</p>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProValidate -Report=Reports/Naming.xml -unattended -nosplash</code></pre>
+<p><code>CBProRedirects</code>, <code>CBProUnused</code> і <code>CBProValidate</code> з ключем <code>-help</code> виводять довідку щодо використання. Невідомі ключі ігноруються, тож перевіряйте написання.</p>
+
+<h3 id="report-args">Спільні аргументи звітів і коди виходу</h3>
+<p><code>CBProRedirects</code>, <code>CBProUnused</code> і <code>CBProValidate</code> мають спільні аргументи:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Аргумент</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Report=&lt;file&gt;[+&lt;file&gt;...]</code></td><td>Файли для запису. Розширення визначає формат: <code>.json</code>, <code>.xml</code> (JUnit) або <code>.csv</code>. Кілька файлів розділяйте через <code>+</code>. Відносний шлях відлічується від папки, з якої запущено процес.</td></tr>
+    <tr><td><code>-FailOn=Error|Warning|Info|Never</code></td><td>Найнижча серйозність, за якої запуск завершується невдало. Типове значення різне для кожного командлета.</td></tr>
+  </tbody>
+</table></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Код виходу</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>Запуск завершився; немає зауважень рівня <code>-FailOn</code> чи вище.</td></tr>
+    <tr><td>1</td><td>Запуск не вдався, його відхилено або він неповний: неправильні аргументи, неповне сканування, звіт, який не вдалося записати, невдале виправлення. Має пріоритет над 2.</td></tr>
+    <tr><td>2</td><td>Є зауваження рівня <code>-FailOn</code> чи вище.</td></tr>
+  </tbody>
+</table></div>
+<p>Файл JUnit підходить для звичних переглядів результатів тестів у CI (Jenkins, GitLab, Azure DevOps, GitHub Actions, TeamCity). Він завжди містить тестовий випадок самого запуску, тож ніколи не буває порожнім. Перевіряйте також, чи існує файл звіту: у разі неправильного аргументу (код виходу 1, причина в журналі) або збою рушія до старту командлета звіт не записується.</p>
+
+<h3 id="cmd-redirects">-run=CBProRedirects</h3>
+<p>Звітує про редиректори, а з <code>-Fix</code> виправляє їх так само, як Redirector Dashboard. Типово <code>-FailOn=Error</code>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Аргумент</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=/Game/A+/Game/B</code></td><td>Папки для звіту й виправлення, разом із підпапками. Типово — увесь вміст проєкту.</td></tr>
+    <tr><td><code>-ExcludePaths=/Game/X</code></td><td>Папки, які треба пропустити, на додачу до Excluded Folders проєкту.</td></tr>
+    <tr><td><code>-Fix</code></td><td>Перезберігає пакети, що посилаються, і видаляє редиректори, на які після цього ніщо не посилається. Без діалогів. Тоді звіт показує те, що залишилося.</td></tr>
+    <tr><td><code>-DeleteOrphans</code></td><td>Разом із <code>-Fix</code>: видаляє також редиректори, на які ніщо не посилається.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProRedirects -Report=Reports/Redirects.json+Reports/Redirects.xml -FailOn=Warning -unattended -nosplash</code></pre>
+
+<h3 id="cmd-unused">-run=CBProUnused</h3>
+<p>Звітує про кандидатів у невикористані асети. Нічого не змінює й не має <code>-Fix</code> (такий запуск відхиляється з кодом виходу 1). Типово <code>-FailOn=Warning</code>: кандидати High — це попередження, тож вони провалюють запуск.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Аргумент</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=</code>, <code>-ExcludePaths=</code></td><td>Папки, кандидати з яких показуються чи пропускаються. Аналіз завжди охоплює весь проєкт.</td></tr>
+    <tr><td><code>-MinConfidence=High|Medium|Low</code></td><td>Показує лише кандидатів щонайменше з такою впевненістю. Типово <code>Low</code> (усі).</td></tr>
+    <tr><td><code>-NoDataTables</code></td><td>Пропускає DataTable і StringTable. Швидше, але тоді жодного High не буде.</td></tr>
+    <tr><td><code>-NoPluginContent</code></td><td>Не показує вміст плагінів проєкту.</td></tr>
+    <tr><td><code>-IndexTimeout=&lt;seconds&gt;</code></td><td>Скільки чекати на Project Index. Типово 600; <code>0</code> означає без ліміту. Без актуального індексу звіт однаково формується, але жодного High не буде.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProUnused -Report=Reports/Unused.xml+Reports/Unused.json -IndexTimeout=1800 -unattended -nosplash</code></pre>
+
+<h3 id="cmd-validate">-run=CBProValidate</h3>
+<p>Перевіряє назви асетів і папок за правилами іменування проєкту, а з <code>-Fix</code> перейменовує їх. Без <code>-FailOn</code> використовує налаштування проєкту <span class="ui">Commandlet Fails On</span> (типово Warning), тож будь-яке порушення іменування провалює запуск.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Аргумент</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Paths=/Game/A+/Game/B</code></td><td>Папки для перевірки, разом із підпапками. Типово — Included Folders проєкту. Перевіряються лише частини всередині Included Folders (Excluded Folders — ніколи); папка, у якій нічого не перевіряється, — це помилка запуску (код виходу 1).</td></tr>
+    <tr><td><code>-Preset=AllarStyle|FabReady|Project</code></td><td>Правила для перевірки. Типово <code>Project</code> (пресет проєкту або його власні правила).</td></tr>
+    <tr><td><code>-Fix</code></td><td>Перейменовує асети, що порушують правило, яке можна виправити, на очікувані назви через Safe Move &amp; Rename з виправленням посилань, однією операцією журналу. Потребує ввімкнених Validator і Safe Move &amp; Rename.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProValidate -Paths=/Game/Props -Report=Reports/Naming.xml -unattended -nosplash</code></pre>
+
+<h3 id="cmd-index">-run=CBProIndex</h3>
+<p>Будує або оновлює кеш Project Index у <code>Saved/ContentBrowserPro/Index/</code>, щоб наступний запуск редактора не потребував повного сканування. Також може записати JSON-звіт. Не змінює жодного асета. Зауважень не має: код виходу 0 у разі успіху, 1 у разі невдачі, ніколи 2.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Аргумент</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><code>-Full</code></td><td>Ігнорує кеш і сканує все.</td></tr>
+    <tr><td><code>-Report=&lt;file.json&gt;</code></td><td>Записує JSON-звіт. Відносний шлях відлічується від папки проєкту.</td></tr>
+    <tr><td><code>-Folder=/Game/X</code></td><td>Область звіту. Типово — увесь вміст проєкту.</td></tr>
+    <tr><td><code>-NoPackages</code></td><td>Не додає до звіту список окремих пакетів.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>UnrealEditor-Cmd.exe "&lt;Project&gt;.uproject" -run=CBProIndex -Report=Saved/IndexReport.json -unattended -nosplash</code></pre>
+<div class="tip">На збірковій машині запускайте <code>-run=CBProIndex</code> перед <code>-run=CBProUnused</code> або зберігайте <code>Saved/ContentBrowserPro/Index/</code> між запусками. Перша побудова індексу може тривати довго.</div>
+
+<h3 id="cmd-fix">Запуск виправлення</h3>
+<ul>
+  <li>Запускайте <code>-Fix</code>, лише коли проєкт не відкрито в жодному редакторі. Пакети в пам’яті редактора перезапишуть виправлення, коли він їх збереже.</li>
+  <li><code>-Fix</code> під’єднується до провайдера контролю версій, налаштованого для користувача, який його запускає. Файли, взяті на редагування чи заблоковані іншими, залишаються без змін, а причина вказується у звіті.</li>
+  <li>Якщо контроль версій увімкнено, але він недоступний, <code>-run=CBProRedirects -Fix</code> нічого не змінює й завершується з кодом 1; звіт показує стани з кешу.</li>
+  <li><code>-Fix</code> відхиляється (код виходу 1), поки функцію вимкнено для цього користувача. Звіт однаково записується.</li>
+  <li>Переглядайте й надсилайте змінені файли, як після будь-якого перезбереження.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="general.html"><span>Назад</span>Перемикачі й значки</a><a class="next" href="troubleshooting.html"><span>Далі</span>Усунення проблем</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#basics">Основи</a></li><li><a href="#core">Core: перемикачі функцій, джерела, звіти</a></li><li><a href="#safe_move">Safe Move &amp; Rename</a></li><li><a href="#tags">Tag Manager</a></li><li><a href="#unused_assets">Unused Assets &amp; Quarantine</a></li><li><a href="#project_index">Project Index</a></li><li><a href="#redirectors">Redirector Dashboard</a></li><li><a href="#favorites">Asset Favorites</a></li><li><a href="#validator">Naming &amp; Structure Validator</a></li><li><a href="#asset_zoo">Asset Zoo</a></li><li><a href="#journal">Operation Journal</a></li><li><a href="#tabs">Content Browser Tabs</a></li><li><a href="#dependencies">Inline Dependency Insights</a></li><li><a href="#smart_search">Smart Search &amp; Smart Folders</a></li><li><a href="#fuzzy_search">Fuzzy Search</a></li><li><a href="#rich_hover">Rich Hover &amp; Quick Look</a></li><li><a href="#actor_palette">Actor Palette</a></li><li><a href="#commandlets">Командлети для збіркових машин</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

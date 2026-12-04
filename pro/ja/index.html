@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="コンテンツ ブラウザを拡張する Unreal Editor プラグインです。外部のアセット ライブラリを閲覧し、プロジェクトのコンテンツを安全に管理できます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html" aria-current="page">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">コンテンツ ブラウザを拡張する Unreal Editor プラグインです。外部のアセット ライブラリを閲覧し、プロジェクトのコンテンツを安全に管理できます。</p>
+      </header>
+      <p>Content Browser Pro は、Unreal Editor 標準のコンテンツ ブラウザにツールを追加します。最初の機能である External Libraries は、プロジェクト外のアセット フォルダをコンテンツ ブラウザに表示し、指示したときにそのアセットをプロジェクトにコピーします。Pro エディションには、プロジェクトのコンテンツを移動、タグ付け、チェック、整理するためのツールが加わります。</p>
+
+<h2 id="requirements">動作要件</h2>
+<ul>
+  <li>Unreal Engine 5.7、5.8、5.9。</li>
+  <li>Windows (Win64)。</li>
+  <li>エディタ専用: プラグインのどの部分も、パッケージ化されたゲームやサーバーでは動作しません。マルチプレイヤーやランタイムでの使用は想定していません。</li>
+  <li>ネットワーク アクセスなし: プラグインはネットワーク通信を一切行わず、データも収集しません。このドキュメントはプラグインに含まれています。<span class="ui">Documentation</span> は、プラグイン自身のフォルダからこのドキュメントを、エディタのタブまたは Web ブラウザで開きます。</li>
+</ul>
+
+<h2 id="install">インストール</h2>
+<ol class="steps">
+  <li>使用するエンジン用のプラグインを Fab からインストールします。ランチャーはこれをエンジン プラグインとしてインストールします。</li>
+  <li>プロジェクトを開き、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> を選択します。「Content Browser Pro」を検索して有効にします。</li>
+  <li>エディタを再起動します。</li>
+  <li>コンテンツ ブラウザのツールバーに <span class="ui">Content Browser Pro</span> ボタンが表示されます。そのメニューからプラグインの機能、設定、このドキュメントを開けます。その他の場所はすべて <a href="menus.html">各機能の場所</a> に記載されています。</li>
+</ol>
+
+<h2 id="quick_start">クイック スタート</h2>
+<ol class="steps">
+  <li>コンテンツ ブラウザのツールバーで <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> を開き、Unreal アセットを含むフォルダ (別のプロジェクト、ダウンロードしたパック、<code>.uasset</code> ファイルのフォルダなど) を選択します。</li>
+  <li>コンテンツ ブラウザの <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span> の下にフォルダが表示されます。サムネイル、ツールチップ、インポートせずに再生できるサウンドなど、プロジェクトのコンテンツと同じように閲覧できます。</li>
+  <li>ライブラリのアセットを右クリックして <span class="ui">Add to Project...</span> を選択するか、プロジェクトのフォルダやレベル ビューポートにドラッグします。インポート ダイアログには、何かがコピーされる前に、パッケージ、その依存関係、競合が一覧表示されます。</li>
+  <li data-edition="pro">プロジェクトのアセットを右クリックします。メニューの <span class="ui">Content Browser Pro</span> セクションには、たとえば <span class="ui">Safe Move / Rename...</span>、<span class="ui">Assign Tags...</span>、<span class="ui">Add to Favorites</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>) があります。</li>
+  <li data-edition="pro">アセットにカーソルを置くと Rich Hover カードが表示されます。アセットを選択して <kbd>Shift</kbd>+<kbd>Space</kbd> を押すと Quick Look が開きます。</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span> から、プラグインのすべての設定ページを開けます。</li>
+</ol>
+
+
+<h2 id="features">機能</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>プロジェクト外のアセット フォルダをコンテンツ ブラウザで閲覧し、必要なときにアセットを依存関係ごとプロジェクトに追加します。</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>事前の計画、検証、自動ロールバック、元に戻す機能付きで、アセットとフォルダを移動、名前変更します。</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>アセットにキー/値のタグを付け、tag= とフィルタで見つけ、チーム全体で管理します。</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>ビルドでどこからも使われていないアセットを見つけ、その理由を確認し、元に戻せる形で隔離し、バックアップ後に削除します。</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>すべてのアセットとフォルダについて、ディスク サイズ、ハード参照を含むサイズ、参照数、コンフィグやコードでの記述を確認できます。</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>すべてのリダイレクタをチェーン、ターゲット、リファレンサとともに一覧表示し、事前の計画と元に戻す機能付きでまとめて修正します。</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>アセットに星を付けてフィルタし、アセットとフォルダを色付きのグループに整理します。グループは自分専用にも、チームと共有することもできます。</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>アセットとフォルダの名前をチームの命名規則と照合して警告を受け取り、計画と Undo 付きで名前を修正します。</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>フォルダ、コレクション、タグ、選択から、ラベル付きでライティング済みのショーケース レベルを 1 回の操作で作成し、元に戻すこともできます。</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>Content Browser Pro のすべての操作と、エディタでの名前変更や移動を確認し、再起動後でも元に戻したりやり直したりできます。</span></a></li><li><a href="tabs.html"><strong>Tabs と Drag Selection</strong><span>多数のコンテンツ ブラウザを Web ブラウザのようなタブで保持し、コンテンツ ドロワーに場所のタブを追加し、矩形でアイテムを選択します。</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>アセットを使用しているものと読み込む量をアセット行で確認し、重いブループリントを見つけ、パネルで参照を調べます。</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>コンテンツ ブラウザの検索ボックスでサイズや参照を条件に検索し、行から検索を組み立て、Smart Folders として保存します。</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>コンテンツ ブラウザ標準の検索ボックスで、頭文字、タイプミス、CamelCase の単語、チームの同義語からアセットを見つけます。</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>アセットにカーソルを合わせると、ライブ 3D プレビュー、タイプ別の統計、詳細を含むカードが表示されます。Shift+Space で Quick Look を開きます。</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>編集中のレベルの隣にあるパレット タブにほかのレベルを表示し、そのアクタを完全なコピーとしてドラッグで取り込みます。</span></a></li></ul>
+<p>プラグインのすべてのメニュー項目、パネル、設定ページ、ショートカットは <a href="menus.html">各機能の場所</a> に記載されています。</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="3 つのタブ、色付きのタグ チップ、お気に入りの星、依存関係のバッジ、フォルダ ツリーのフォルダ サイズ マークがあるコンテンツ ブラウザ" loading="lazy" decoding="async">
+<figcaption>複数の Pro 機能が動作している 1 つのコンテンツ ブラウザ。</figcaption>
+</figure>
+
+<h2 id="editions">エディション</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>エディション</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus (無料)</td><td>設定とドキュメントの項目を備えた <span class="ui">Content Browser Plus</span> ツールバー ボタン、および External Libraries。</td></tr>
+    <tr><td>Content Browser Pro (有料)</td><td>Plus のすべての機能と、このサイトに掲載されているその他すべての機能。</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">1 つのプロジェクトで両方を有効にすると、Plus は無効のままになり、通知を表示します。Content Browser Pro には Plus の機能がすべて含まれているためです。</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Content Browser Plus からのアップグレード</h3>
+<ol class="steps">
+  <li>Content Browser Pro をインストールし、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> で有効にします。</li>
+  <li>同じウィンドウで Content Browser Plus を無効にします。</li>
+  <li>エディタを再起動します。</li>
+</ol>
+<p>プロジェクトで初めて起動したとき、Pro は Plus のローカル ライブラリ、インポート履歴、スキャン キャッシュを取り込みます。Pro 側に External Libraries の設定がまだない場合は、その設定も取り込みます。これはプロジェクトとユーザーごとに 1 回だけ実行されます。Plus のデータは読み取るだけで、変更されることはありません。グローバル ライブラリは、もともと両エディションで共有されています。</p>
+<p>あとで再度取り込むには、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> を開き、<span class="ui">Import from Content Browser Plus...</span> を使用します。Pro にまだないライブラリとインポート履歴のエントリを追加し、Pro の設定はそのまま保持します。</p>
+</section>
+
+<h2 id="data">データの保存場所</h2>
+<p>プラグインは自身のフォルダには一切書き込みません。データはプロジェクトとユーザー フォルダに保存されます。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>内容</th><th>保存場所</th></tr></thead>
+  <tbody>
+    <tr><td>ユーザーの設定</td><td>プロジェクトのユーザーごとのエディタ設定 (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>)。</td></tr>
+    <tr><td>ローカル ライブラリ</td><td>プロジェクトのユーザーごとのエディタ設定。</td></tr>
+    <tr><td>グローバル ライブラリ (スキャン キャッシュを含む)</td><td>ユーザー設定フォルダ (<code>%LOCALAPPDATA%</code>) 内の <code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code>。このコンピュータ上のすべてのプロジェクトで共有されます。</td></tr>
+    <tr><td>ローカル ライブラリのスキャン キャッシュ、インポート履歴、インポートのバックアップ</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> と <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>。</td></tr>
+    <tr data-edition="pro"><td>Pro 機能のユーザー データ (ジャーナル、バックアップ、キャッシュ)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>。ソース コントロールでの管理は想定していません。</td></tr>
+    <tr data-edition="pro"><td>Pro 機能のチーム データ</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>。ソース コントロールでの管理を想定しています。ゲームにはクックされません。</td></tr>
+    <tr data-edition="pro"><td>チーム ルール</td><td><code>Config/DefaultEditor.ini</code> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>)。ソース コントロールでの管理を想定しています。</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">チーム ファイルのチェックアウトとサブミットの方法: <a href="general.html#team_data">チーム データとソース コントロール</a>。</p>
+
+<h2 id="reference">リファレンス</h2>
+<ul class="cards"><li><a href="general.html"><strong>スイッチとバッジ</strong><span>Pro 機能のオン/オフ、バッジとフォルダ マーク、バックアップ、隔離、チーム データの設定、および診断情報の収集。</span></a></li><li><a href="scripting.html"><strong>スクリプトと CI</strong><span>エディタのブループリントと Python からすべての Pro 機能を操作し、ビルド マシンではコマンドレットでレポートと修正を実行します。</span></a></li><li><a href="troubleshooting.html"><strong>トラブルシューティング</strong><span>よくある質問と問題への回答、およびサポートへの問い合わせ時に送る情報です。</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>次へ</span>各機能の場所</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#requirements">動作要件</a></li><li><a href="#install">インストール</a></li><li><a href="#quick_start">クイック スタート</a></li><li><a href="#features">機能</a></li><li><a href="#editions">エディション</a></li><li><a href="#data">データの保存場所</a></li><li><a href="#reference">リファレンス</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

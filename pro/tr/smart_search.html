@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="smart_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Search &amp; Smart Folders · Content Browser Pro</title>
+<meta name="description" content="Content Browser arama kutusunda boyuta ve referanslara göre arayın, aramaları satırlardan oluşturun ve Smart Folders olarak kaydedin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../smart_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/smart_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/smart_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/smart_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/smart_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/smart_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/smart_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/smart_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/smart_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/smart_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/smart_search.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html" aria-current="page">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Smart Search &amp; Smart Folders</h1>
+        <p class="lead">Content Browser arama kutusunda boyuta ve referanslara göre arayın, aramaları satırlardan oluşturun ve Smart Folders olarak kaydedin.</p>
+      </header>
+      <h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Girdiler</th></tr></thead>
+<tbody>
+<tr><td>Herhangi bir Content Browser arama kutusu (Content Drawer'ınki de)</td><td><span class="ui">Pro Search Keys</span> altında önerilen
+Pro anahtarları (<code>disksize</code>, <code>refs</code>, ...)</td></tr>
+<tr><td>Content Browser araç çubuğu düğmesi <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span>
+ve <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span></td></tr>
+<tr><td>Ana menü</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span></td></tr>
+<tr><td>Arama kutusunun <span class="ui">Save Search</span> düğmesi</td><td><span class="ui">Save as Smart Folder...</span></td></tr>
+<tr><td>Sources panelindeki bir koleksiyon bölümü başlığının <span class="ui">+</span> düğmesi</td><td><span class="ui">New Smart Folder from the Current Search...</span> (menüde ilk sırada)</td></tr>
+<tr><td>Varlık görünümünün boş alanına sağ tıklama</td><td><span class="ui">Save Search as Smart Folder...</span></td></tr>
+<tr><td>Sources paneli, <span class="ui">Smart Folders</span> bölümü</td><td>Smart folder'larınız; birine sağ tıklayarak
+<span class="ui">Edit in Smart Search Builder</span> ve <span class="ui">Copy Query</span> komutlarına ulaşın</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="syntax">Arama kutusu sözdizimi</h2>
+<p>Pro anahtarları, Content Browser arama kutusunun zaten anladığı her şeyle birleştirilebilir:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Metin</th><th>Bulduğu</th></tr></thead>
+<tbody>
+<tr><td><code>Rock</code></td><td>adı, yolu, sınıfı veya koleksiyon adı "rock" içeren öğeler (yol, sınıf ve koleksiyonlar,
+Content Browser'ın arama ayarlarının izin verdiği ölçüde)</td></tr>
+<tr><td><code>Name=SM_</code>, <code>Path=/Game/Props</code>, <code>Type=StaticMesh</code></td><td>motorun anahtarları ("içerir" anlamına gelirler)</td></tr>
+<tr><td><code>Triangles&gt;500</code>, <code>TextureGroup=World</code></td><td>varlık türünün Asset Registry etiketleri</td></tr>
+<tr><td><code>A AND B</code>, <code>A B</code>, <code>A OR B</code></td><td>ikisi de, ikisi de (boşluk AND demektir), herhangi biri</td></tr>
+<tr><td><code>NOT (Type=StaticMesh)</code></td><td>geri kalan her şey; <code>NOT</code> sonrasındaki koşulu parantez içine alın</td></tr>
+<tr><td><code>+Rock</code>, <code>Rock...</code>, <code>...Rock</code>, <code>-Rock</code></td><td>tam olarak, ile başlar, ile biter, içermez</td></tr>
+<tr><td><code>'Old Rock'</code></td><td>boşluk veya işleç karakterleri içeren bir değer</td></tr>
+</tbody>
+</table></div>
+<p>AND ve OR soldan sağa işlenir: ikisini karıştırdığınızda <code>A AND (B OR C)</code> biçiminde yazın.</p>
+
+<h2 id="keys">Pro arama anahtarları</h2>
+<p>Boyut ve sayı anahtarları <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>
+ve <code>&gt;=</code> işleçlerini alır; sayıları <a href="project_index.html">Project Index</a>'ten gelir. <code>tag</code>
+yalnızca <code>=</code> ve <code>!=</code> alır (<code>tag=*</code>: etiketli herhangi bir varlık, <code>tag!=*</code>: etiketsiz) ve
+<span class="ui">Pro Tags</span> altında önerilir.</p>
+<figure class="shot">
+<img src="../images/smart_keys.png" width="907" height="357" alt="Pro arama anahtarlarını gösteren öneri listesiyle Content Browser arama kutusu" loading="lazy" decoding="async">
+<figcaption>Arama kutusu önerilerindeki Pro arama anahtarları.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Anahtar</th><th>Değer</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td><code>disksize</code></td><td>boyut</td><td>paketin diskteki boyutu</td><td><code>disksize&gt;'10MB'</code></td></tr>
+<tr><td><code>totalsize</code></td><td>boyut</td><td>kendi boyutu artı sabit (hard) referans verdiği her şey (onu yüklediğinizde yüklenen her şey)</td><td><code>totalsize&gt;'100MB'</code></td></tr>
+<tr><td><code>refs</code></td><td>sayı</td><td>ona sabit ve yumuşak (soft) referans veren paketler</td><td><code>refs=0</code></td></tr>
+<tr><td><code>hardrefs</code></td><td>sayı</td><td>ona sabit referans veren paketler</td><td><code>hardrefs&gt;10</code></td></tr>
+<tr><td><code>softrefs</code></td><td>sayı</td><td>ona yumuşak referans veren paketler</td><td><code>softrefs&gt;0</code></td></tr>
+<tr><td><code>deps</code></td><td>sayı</td><td>onun sabit ve yumuşak referans verdiği paketler</td><td><code>deps=0</code></td></tr>
+<tr><td><code>missingdeps</code></td><td>sayı</td><td>var olmayan paketlere referanslar</td><td><code>missingdeps&gt;0</code></td></tr>
+<tr><td><code>stringrefs</code></td><td>sayı</td><td>ona yapılan config ve dize (string) referansları</td><td><code>stringrefs&gt;0</code></td></tr>
+<tr><td><code>tag</code></td><td>etiket</td><td><a href="tags.html">Tag Manager</a>'ın etiketleri (Tag Manager açıkken)</td><td><code>tag=Biome.Desert</code></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Boyutlar</strong>: birimsiz bir sayı bayt demektir (<code>disksize&gt;1048576</code>). Birim tırnak içine yazılır:
+<code>disksize&gt;'10MB'</code>, <code>totalsize&gt;='1.5 GB'</code>. Birimler: B, KB, MB, GB, TB ve KiB, MiB, GiB, TiB; hepsi
+1024 tabanlıdır, büyük/küçük harf fark etmez, boşluklu veya boşluksuz yazılabilir. Tırnaksız yazıldığında arama kutusu <code>10MB</code> değerini iki sözcüğe ayırır.</li>
+<li><strong>Boyutta <code>=</code>, yazdığınız hassasiyette eşleşir</strong>; böylece editörden kopyalanan bir boyut kendi
+varlığını bulur: <code>disksize='16.708 KiB'</code>. <code>&lt;</code> ve <code>&gt;</code> yazılan sayının kendisiyle karşılaştırır.</li>
+<li><code>refs=0</code>, varlığa hiçbir şeyin referans vermediği anlamına gelir; bu tek başına varlığı kullanılmayan yapmaz (bkz.
+<a href="unused_assets.html">Unused Assets</a>).</li>
+<li>Project Index'in henüz sayısı olmadığı bir varlık hiçbir boyut veya sayı anahtarıyla eşleşmez; Project Index
+kapalıyken hiçbir varlık eşleşmez, bu yüzden <code>refs!=0</code> dizinin bilmediği varlıkları asla
+listelemez. Referans anahtarları ve <code>totalsize</code> yalnızca proje içeriği için yanıt verir.</li>
+<li><strong>Öneriler</strong>: bir anahtarın iki veya daha fazla harfini yazın; öneri listesi adında bu harfleri içeren her anahtarı
+bir satırlık yardımla gösterir (<code>ref</code> yazıldığında <code>refs=</code>, <code>hardrefs=</code>, <code>softrefs=</code>,
+<code>stringrefs=</code> listelenir). İşleçten sonra örnek değerler önerir.</li>
+</ul>
+
+<h2 id="builder">Satırlardan arama oluşturma</h2>
+<ol class="steps">
+<li>Bir Content Browser'da aranacak klasörleri seçin (isteğe bağlı), ardından
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span> komutunu seçin.
+<span class="ui">Smart Search</span> sekmesi o tarayıcı için açılır.</li>
+<li><span class="ui">Where to search</span> içinde <span class="ui">Selected folders: <i>names</i></span> (o
+klasörler ve alt klasörleri) veya <span class="ui">Whole project (all roots)</span> (Content Browser'ın gösterdiği her şey;
+gösterildiği sürece motor ve eklenti içeriği de) seçeneğini belirleyin.</li>
+<li><span class="ui">Match</span> için <span class="ui">All (AND)</span> veya <span class="ui">Any (OR)</span>
+<span class="ui">of these conditions</span> seçin.</li>
+<li><span class="ui">Add Condition</span> düğmesine tıklayın. Satırda bir alan, bir işleç ve bir değer seçin; satırın eşleştiği öğeleri hariç tutmak için
+<span class="ui">NOT</span> seçeneğini açın. Değer kutusu <code>+Rock</code>,
+<code>Rock...</code>, <code>...Rock</code> ve <code>-Rock</code> kabul eder; orada boşluklar için tırnak gerekmez.</li>
+<li>Tek düzeyli parantez için <span class="ui">Add Group</span> düğmesine tıklayın; her grubun kendi all / any seçimi vardır.</li>
+<li>Satırların altındaki sayımı izleyin, ardından <span class="ui">Apply</span>, <span class="ui">Save as Smart Folder...</span>,
+<span class="ui">Copy</span> veya <span class="ui">Clear</span> düğmesine tıklayın.</li>
+</ol>
+<figure class="shot">
+<img src="../images/smart_builder.png" width="986" height="546" alt="Bir aramayı oluşturan üç satırla Smart Search Builder" loading="lazy" decoding="async">
+<figcaption><span class="ui">Smart Search Builder</span>.</figcaption>
+</figure>
+<ul>
+<li><strong>Alanlar</strong>: <span class="ui">Any text</span>, <span class="ui">Name</span>, <span class="ui">Path</span>,
+<span class="ui">Type</span>, <span class="ui">Collection</span> (Content Browser'ın Search Collections
+ayarını gerektirir), Pro anahtarları (örneğin <span class="ui">Disk Size (disksize)</span>), <span class="ui">Tag (Tag Manager)</span>
+(Tag Manager açıkken) ve bir satır
+<code>Type=&lt;class&gt;</code> dediğinde o sınıfın Texture Group gibi Asset Registry etiketleri. Alan listesinde bir
+<span class="ui">Search fields</span> kutusu vardır: bir adın bir kısmını yazın, gezinmek için <kbd>Up</kbd> / <kbd>Down</kbd>,
+seçmek için <kbd>Enter</kbd>, kapatmak için <kbd>Esc</kbd> kullanın.</li>
+<li><strong>Arama metni</strong>: üstteki kutu, arama kutusuna yazabileceğiniz metnin aynısını içerir. Onu düzenlemek satırları
+günceller, satırlar da onu günceller. Satırlar bir aramayı gösteremediğinde (örneğin parantezsiz karışık AND ve OR ya da
+bir düzeyden daha derin iç içe gruplar) nedeni belirtilerek devre dışı bırakılır; metin düzenlenebilir kalır.</li>
+<li><strong>Canlı sayım</strong>: <span class="ui">120 matches in 6,377 items searched</span> (örnek sayılar) ve ilk
+eşleşmeler; her değişiklikten kısa süre sonra arka planda yeniden sayılır. Bir eşleşmeyi Content
+Browser'da göstermek için ona çift tıklayın. Hiçbir şey yüklenmez.</li>
+<li><span class="ui">Apply</span>, aramayı oluşturucunun açıldığı Content Browser'a, yoksa birincil Content Browser'a koyar.</li>
+<li><span class="ui">Recent</span>, oluşturucuda uyguladığınız, kaydettiğiniz veya kopyaladığınız aramaları listeler
+(<span class="ui">Clear Recent Searches</span> onları unutur). Bir menüden açılan oluşturucu en yenisiyle başlar;
+tarayıcının o anki aramasını almaz.</li>
+</ul>
+
+<h2 id="smart_folders">Smart Folders</h2>
+<p>Smart folder, her seçtiğinizde yeni varlıklar da dahil olmak üzere kendisiyle eşleşenleri listeleyen kayıtlı bir aramadır.
+Sources panelinin kendi <span class="ui">Smart Folders</span> bölümünde yer alan dinamik bir koleksiyondur; bu bölüm ilk smart folder'ınız
+olduğunda görünür.</p>
+<figure class="shot">
+<img src="../images/smart_folders.png" width="980" height="652" alt="Smart Folders bölümü, eşleşme sayıları ve açık bir smart folder ile Sources paneli" loading="lazy" decoding="async">
+<figcaption>Sources panelindeki Smart Folders.</figcaption>
+</figure>
+<h3 id="create">Smart folder oluşturma</h3>
+<ol class="steps">
+<li>Bir Content Browser'a bir arama yazın (ya da oluşturucuda bir arama oluşturun).</li>
+<li><a href="#where">Nerede bulunur</a> altında listelenen girdilerden herhangi birini seçin, örneğin
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span>.</li>
+<li>Bir <span class="ui">Name</span> yazın (her koleksiyon adında olduğu gibi boşluksuz), <span class="ui">Search</span>
+alanını denetleyin, <span class="ui">Where to search</span> seçimini yapın ve <span class="ui">OK</span> düğmesine tıklayın.</li>
+</ol>
+<ul>
+<li>Tarayıcıda arama metni yokken <span class="ui">+</span>, <span class="ui">Save Search</span> ve sağ tık girdileri
+devre dışıdır; araç ipuçları nedenini söyler. Araç çubuğu menüsündeki <span class="ui">New Smart Folder...</span> iletişim kutusunu
+her zaman açar; aramayı orada yazabilirsiniz.</li>
+<li>Filtre hapları (filter pills) bir smart folder'ın parçası değildir. Tür filtreleri açıkken iletişim kutusu bunların kaydedilmediğini belirtir.</li>
+<li><span class="ui">Whole project (all roots)</span>, Content Browser bunları gösterdiği sürece motor ve eklenti içeriğini de
+listeler. Bir smart folder'ı proje klasörleriyle sınırlamak için <span class="ui">Selected folders</span> seçeneğini belirleyin.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> yeni bir smart folder oluşturulduktan sonra bir Content Browser'da gösterildiğinde, açık her Content Browser kendi <span class="ui">Smart Folders</span> bölümünü bir kez yeniden oluşturur; bu, o bölümün arama metnini ve ona işaret eden Geri/İleri girdilerini temizler. Sources panelinde bir smart folder'ı kendiniz seçtiğinizde bu olmaz.</div>
+<h3 id="edit">Düzenleme, kopyalama, yeniden adlandırma, silme</h3>
+<ul>
+<li>Bir smart folder'a sağ tıklayın › <span class="ui">Edit in Smart Search Builder</span>: oluşturucu onun aramasıyla açılır;
+<span class="ui">Save</span> değişikliği geri yazar.</li>
+<li><span class="ui">Copy Query</span> arama metnini kopyalar.</li>
+<li>Motorun kendi Rename, Set Color, Delete ve iç içe yerleştirme işlemleri her koleksiyonda olduğu gibi çalışır.</li>
+</ul>
+<h3 id="match_counts">Eşleşme sayıları</h3>
+<p>Her smart folder satırı, motorun sonsuzluk işareti gösterdiği yerde kaç öğe bulduğunu gösterir. Sayılar varlıklar değiştikten
+birkaç saniye sonra arka planda güncellenir; yalnızca bir Smart Folders bölümü gösterilirken güncellenir, Play in
+Editor sırasında veya bir iletişim kutusu açıkken asla güncellenmez. <code>-</code> henüz sayılmadı, <code>...</code> sayılıyor, <code>!</code>
+aramada hata var anlamına gelir. Neyi saydığını ve güncel olup olmadığını görmek için imleci sayının üzerine getirin.</p>
+<h3 id="storage">Nerede tutulurlar</h3>
+<p>Smart folder'lar kişiseldir: her biri projenin
+<code>Saved/ContentBrowserPro/SmartSearch/Collections/</code> klasöründe bir koleksiyon dosyasıdır; kaynak kontrolüne eklenmesi amaçlanmamıştır.</p>
+
+<h2 id="fuzzy">Fuzzy Search ile</h2>
+<p><a href="fuzzy_search.html">Fuzzy Search</a> açıkken düz sözcükler oluşturucunun sayımında, Smart
+Folders'ta ve varlık kaynaklarında arama kutusundaki gibi eşleşir (onun <span class="ui">Search Box Mode</span> ayarı geçerlidir).
+Oluşturucu, o mod ne olursa olsun eşleşmelerini en iyisi en üstte listeler ve alan listesini sıralar (<code>colection</code>, Collection'ı
+bulur).</p>
+
+<h2 id="sources">Varlık kaynakları</h2>
+<p><a href="asset_zoo.html">Asset Zoo</a>, varlıklarını <span class="ui">Smart Search</span> (bir arama metni,
+isteğe bağlı olarak <span class="ui">In Folder</span>) veya <span class="ui">Smart Folder</span> (smart folder'larınızdan biri,
+o anda aranır) kaynağından alabilir. İkisi de Content Browser'ın editör genelindeki ayarlarıyla gösterdiği şeyde arar (Show Engine Content ve
+Show Plugin Content açıkken motor ve eklenti içeriği de); proje varlıklarıyla sınırlı kalmak için
+<span class="ui">In Folder</span> alanına bir proje klasörü verin.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span> (kullanıcıya özel). Proje
+ayarı yoktur.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Key Suggestions</span></td><td>Açık</td><td>Arama kutusunun önerilerinde <span class="ui">Pro Search Keys</span> altındaki Pro anahtarları.</td></tr>
+<tr><td><span class="ui">Show Smart Folder Counts</span></td><td>Açık</td><td>Smart folder'ların yanındaki eşleşme sayıları.</td></tr>
+<tr><td><span class="ui">Live Count Delay</span></td><td>0,3 sn</td><td>Oluşturucunun bir değişiklikten sonra yeniden saymadan önce beklediği süre (0,05 ile 2 arası).</td></tr>
+<tr><td><span class="ui">Max Preview Results</span></td><td>50</td><td>Oluşturucunun sayımın altında listelediği eşleşmeler (10 ile 500 arası).</td></tr>
+<tr><td><span class="ui">Max Per Class Samples</span></td><td>500</td><td>Bir türün alanlarını bulmak için okunan o türden varlık sayısı.</td></tr>
+<tr><td><span class="ui">Max Recent Searches</span></td><td>20</td><td>Oluşturucunun sakladığı son aramalar (0: hiç).</td></tr>
+</tbody>
+</table></div>
+<p>Özelliğin tamamını <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> içinde kapatın
+(<span class="ui">Smart Search</span>; bkz. <a href="general.html">Özellik anahtarları</a>). Kapalıyken anahtarlar, oluşturucu,
+menüler ve Smart Folders bölümü kaldırılır; bir Pro anahtarı içeren arama bu durumda hiçbir şeyle eşleşmez. Smart folder dosyaları kalır ve
+özelliği açtığınızda geri gelir. Betik yazımı: <a href="scripting.html#smart_search">Smart Search ile betik yazımı</a>.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Pro anahtarları yalnızca varlıklar için yanıt verir: klasörler, External Libraries öğeleri ve C++ sınıfları onlarla asla eşleşmez. Referans
+anahtarları ve <code>totalsize</code> yalnızca proje içeriği için yanıt verir.</li>
+<li>Smart folder'lar kişiseldir; ekip smart folder'ı yoktur.</li>
+<li>Bir smart folder'ın araması tek satırdır ve adında boşluk bulunmaz.</li>
+<li>Oluşturucu tek düzey grup gösterir.</li>
+<li>Bir Content Browser'ın dışında (oluşturucunun sayımı, eşleşme sayıları, varlık kaynakları) tek bir tarayıcının kendi ayarları değil,
+editör genelindeki Content Browser ayarları geçerlidir; bu yüzden kendi ayarları olan bir tarayıcı farklı bir sayı listeleyebilir.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="dependencies.html"><span>Önceki</span>Dependency Insights</a><a class="next" href="fuzzy_search.html"><span>Sonraki</span>Fuzzy Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#syntax">Arama kutusu sözdizimi</a></li><li><a href="#keys">Pro arama anahtarları</a></li><li><a href="#builder">Satırlardan arama oluşturma</a></li><li><a href="#smart_folders">Smart Folders</a></li><li><a href="#fuzzy">Fuzzy Search ile</a></li><li><a href="#sources">Varlık kaynakları</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

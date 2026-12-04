@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Journal i cofanie · Content Browser Pro</title>
+<meta name="description" content="Przeglądaj każdą operację Content Browser Pro oraz każdą zmianę nazwy lub przeniesienie w edytorze, a następnie cofaj je lub ponawiaj, nawet po ponownym uruchomieniu.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../journal.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/journal.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/journal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/journal.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/journal.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/journal.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/journal.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/journal.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/journal.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/journal.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/journal.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html" aria-current="page">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Operation Journal i cofanie</h1>
+        <p class="lead">Przeglądaj każdą operację Content Browser Pro oraz każdą zmianę nazwy lub przeniesienie w edytorze, a następnie cofaj je lub ponawiaj, nawet po ponownym uruchomieniu.</p>
+      </header>
+      <h2 id="where">Gdzie to znaleźć</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li>Pasek narzędzi Content Browser: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show All in Operation Journal</span></span></li>
+  <li>Kliknij prawym przyciskiem myszy zasoby w Content Browser: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Operation Journal</span></span>. Karta wyświetla wtedy tylko operacje, które zmieniły te zasoby, także pod nazwami, które miały wcześniej. Kliknij etykietę pod paskiem narzędzi (<span class="ui">Asset: SM_Chair  ✕</span>), aby ponownie wyświetlić wszystkie operacje.</li>
+</ul>
+<p>Jeśli karta informuje, że dziennik jest wyłączony, włącz <span class="ui">Operation Journal</span> w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (zobacz <a href="general.html#features">Przełączniki funkcji</a>).</p>
+
+<h2 id="list">Lista</h2>
+<p>Jeden wiersz na operację, od najnowszej. Kliknij nagłówek kolumny, aby sortować.</p>
+<figure class="shot">
+<img src="../images/journal_list.png" width="1006" height="616" alt="Karta Operation Journal z listą operacji i szczegółami wybranej" loading="lazy" decoding="async">
+<figcaption>Karta <span class="ui">Operation Journal</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Kolumna</th><th>Zawartość</th></tr></thead>
+  <tbody>
+    <tr><td>(ikona)</td><td>Ikona Undo: można teraz cofnąć. Ikona Redo: można wykonać ponownie. Ikona zapisu: <span class="ui">Undo</span> najpierw poprosi o zapisanie. Ikona ostrzeżenia: chwilowo zablokowane. Ikona łącza: wykonane ponownie przez późniejsze ponowienie. Kłódka: żadne z powyższych. Podpowiedź podaje przyczynę. Operacje z ponad 500 elementami są sprawdzane dopiero po zaznaczeniu.</td></tr>
+    <tr><td><span class="ui">Time</span></td><td>Czas rozpoczęcia, w czasie lokalnym.</td></tr>
+    <tr><td><span class="ui">User</span></td><td>Użytkownik systemu operacyjnego, w którego edytorze zarejestrowano operację.</td></tr>
+    <tr><td><span class="ui">Feature</span></td><td>Funkcja, która zarejestrowała operację; <span class="ui">Editor</span> dla zmian nazw i przeniesień wykonanych narzędziami samego edytora.</td></tr>
+    <tr><td><span class="ui">Operation</span></td><td>Co zrobiono, na przykład <span class="ui">Rename SM_Chair to SM_Seat</span> lub <span class="ui">Move 3 assets to /Game/Env</span>.</td></tr>
+    <tr><td><span class="ui">Items</span></td><td>Ile elementów zmieniono; podpowiedź zawiera szczegółowe liczby.</td></tr>
+    <tr><td><span class="ui">Status</span></td><td><span class="ui">Done</span>, <span class="ui">Undone</span>, <span class="ui">Redone</span>, <span class="ui">Failed</span>, <span class="ui">Cancelled</span> lub <span class="ui">Interrupted</span> (edytor zatrzymał się w trakcie; operacja nie jest cofana automatycznie).</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Pole wyszukiwania (<span class="ui">Search operations, users and item paths</span>) dopasowuje operację, użytkownika, funkcję i ścieżki zmienionych elementów.</li>
+  <li>Filtry na pasku narzędzi: <span class="ui">Feature: All</span>, <span class="ui">Status: All</span> i <span class="ui">Show Undo Operations</span> (domyślnie wył.: operacje, które cofnęły inną operację, <span class="ui">Undo: ...</span>, są ukryte).</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> kopiuje zaznaczone wiersze jako tekst rozdzielany tabulatorami do arkusza kalkulacyjnego. <kbd>F5</kbd> lub <span class="ui">Refresh</span> ponownie wczytuje dziennik: operacje tego edytora pojawiają się same, a operacje innego edytora tego projektu po odświeżeniu.</li>
+  <li>Kliknij wiersz prawym przyciskiem myszy, aby użyć poleceń <span class="ui">Undo</span>, <span class="ui">Redo</span>, <span class="ui">Undo with Plan...</span>, <span class="ui">Redo with Plan...</span>, <span class="ui">Copy Rows</span>, <span class="ui">Copy Id</span>, <span class="ui">Export Selected...</span>, <span class="ui">Browse to Assets</span> (zaznacza zmienione zasoby w ich obecnym miejscu) i <span class="ui">Open Backup Folder</span>.</li>
+  </ul>
+
+<h2 id="details">Szczegóły</h2>
+<p>Dolny panel pokazuje zaznaczoną operację: rodzaj, czas rozpoczęcia i zakończenia, użytkownika, stan i przyczynę niepowodzenia, łącza do operacji, które ją cofnęły lub wykonały ponownie (<span class="ui">Undone by:</span>, <span class="ui">Undo of:</span>, <span class="ui">Redo of:</span>, <span class="ui">Redone by:</span>; kliknij, aby zaznaczyć), kopię zapasową pakietów, elementy (<span class="ui">Action</span>, <span class="ui">Item</span>, <span class="ui">From</span>, <span class="ui">To</span>; pierwsze 2000), jej części oraz surowe kroki dla pomocy technicznej.</p>
+<p>Wiersz informuje, czy operację można teraz cofnąć (lub wykonać ponownie), a jeśli nie, to dlaczego; <span class="ui">Check Again</span> sprawdza ją ponownie.</p>
+
+<h2 id="undo">Cofanie operacji</h2>
+<ol class="steps">
+  <li>Zaznacz operację na liście.</li>
+  <li>Kliknij <span class="ui">Undo</span> na pasku narzędzi (lub w menu kontekstowym wiersza).</li>
+  <li>Potwierdź. Dziennik najpierw ponownie sprawdza operację: gdy nie można jej cofnąć, nic się nie zmienia i wyświetlana jest przyczyna.</li>
+</ol>
+<p>Cała operacja zostaje cofnięta, łącznie z jej częściami. Cofnięcie jest rejestrowane jako osobna operacja (<span class="ui">Undo: ...</span>). Cofanie działa także po ponownym uruchomieniu edytora, dopóki operacja jest w dzienniku.</p>
+<p>Cofnięcie jest odrzucane z podaniem przyczyny, na przykład gdy:</p>
+<ul>
+  <li>pakiet pozostawiony przez operację został od tego czasu zmieniony, przeniesiony lub usunięty (cofnięcie mogłoby spowodować utratę tej zmiany);</li>
+  <li>operacja została już cofnięta, nie powiodła się albo funkcja, która ją wykonała, jest wyłączona;</li>
+  <li>coś chwilowo ją blokuje (plik zablokowany przez innego użytkownika, edytor wciąż wykrywa zasoby): wiersz pokazuje ikonę ostrzeżenia i jest sprawdzany ponownie po zmianie, która może usunąć blokadę, albo od razu po kliknięciu <span class="ui">Check Again</span>;</li>
+  <li>sama jest cofnięciem. Aby ponownie wprowadzić cofniętą zmianę, zaznacz cofniętą operację i użyj <span class="ui">Redo</span>.</li>
+</ul>
+
+<h3 id="save-and-undo">Save and Undo</h3>
+<p>Gdy jedyną przeszkodą są niezapisane zmiany w pakietach, które cofnięcie by zapisało, <span class="ui">Undo</span> pozostaje dostępne i zamiast tego zadaje jedno pytanie: <span class="ui">Save and Undo</span> lub <span class="ui">Cancel</span>. Redo pyta w ten sam sposób, z opcją <span class="ui">Save and Redo</span>.</p>
+<div class="warn"><span class="ui">Save and Undo</span> zapisuje WSZYSTKIE niezapisane zmiany tych pakietów, łącznie z Twoimi własnymi edycjami, a nie tylko to, co zmienia cofnięcie. <span class="ui">Cancel</span> niczego nie zmienia.</div>
+
+<h3 id="undo-with-plan">Undo with Plan...</h3>
+<p>Dla Safe Move lub zmiany nazwy albo przeniesienia w edytorze strzałka obok <span class="ui">Undo</span> (lub menu kontekstowe) oferuje <span class="ui">Undo with Plan...</span>. Otwiera ono okno planu Safe Move z przeniesieniem z powrotem, na przykład <span class="ui">Move back to /Game/Props (undo of: Move 3 assets to /Game/Env)</span>. Elementy są zablokowane. <span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> i <span class="ui">Delete Empty Source Folders</span> można zmienić; <span class="ui">Move Localized Variants</span> i <span class="ui">Rewrite Config References</span> pozostają takie, jak w operacji. O niezapisanych zmianach decydujesz w tym oknie: <span class="ui">Save</span> albo <span class="ui">Skip</span> tam, gdzie nie pozostawia to żadnej części operacji. Przycisk <span class="ui">Undo</span> okna wykonuje cofnięcie, <span class="ui">Cancel</span> niczego nie zmienia. Opcja jest niedostępna dla zmian nazw pustych folderów. Zobacz <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<figure class="shot">
+<img src="../images/journal_undo_plan.png" width="1006" height="500" alt="Okno dialogowe Undo with Plan z listą tego, co zmieni cofnięcie operacji" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo with Plan...</span></figcaption>
+</figure>
+
+<h3 id="ctrl-z">Ctrl+Z, gdy edytor nie ma nic do cofnięcia</h3>
+<p>Te operacje nie należą do własnej historii cofania edytora. Gdy naciśniesz <kbd>Ctrl</kbd>+<kbd>Z</kbd> w Content Browser lub na karcie Operation Journal, a edytor nie ma nic do cofnięcia, powiadomienie proponuje cofnięcie ostatniej operacji wykonanej przez ten edytor w tej sesji (sprzed najwyżej 30 minut), z przyciskami <span class="ui">Undo</span> i <span class="ui">Open Operation Journal</span>. Nic nie jest cofane bez kliknięcia, a naciśnięcie klawisza nadal trafia do edytora. Dopóki taka operacja istnieje, <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> zawiera też <span class="ui">Undo Move 3 assets to /Game/Env (Operation Journal)</span>.</p>
+
+<h2 id="redo">Ponawianie cofniętej operacji</h2>
+<ol class="steps">
+  <li>Zaznacz operację o stanie <span class="ui">Undone</span>.</li>
+  <li>Kliknij <span class="ui">Redo</span> i potwierdź.</li>
+</ol>
+<p>Operacja jest wykonywana ponownie z tymi samymi parametrami, planowana i sprawdzana jak za pierwszym razem, i rejestrowana jako nowa operacja (<span class="ui">Redo: ...</span>), którą można cofnąć; karta ją zaznacza. Gdy Safe Move przeniosłoby teraz inne zasoby niż za pierwszym razem, potwierdzenie o tym informuje. <span class="ui">Redo with Plan...</span> najpierw pokazuje przeniesienie w oknie planu Safe Move.</p>
+<p>Wiersz, który został cofnięty, a potem wykonany ponownie, pokazuje ikonę łącza: jego <span class="ui">Undo</span> cofa to ponowienie.</p>
+
+<h2 id="editor-moves">Zmiany nazw i przeniesienia w edytorze</h2>
+<p>Gdy opcja <span class="ui">Record Editor Renames and Moves</span> jest włączona (domyślnie), dziennik rejestruje też zmiany nazw i przeniesienia wykonane narzędziami samego edytora:</p>
+<ul>
+  <li><span class="ui">Rename</span> (<kbd>F2</kbd>) zasobów i folderów w Content Browser, łącznie z pustymi folderami;</li>
+  <li>Batch Rename (<kbd>Shift</kbd>+<kbd>F2</kbd>);</li>
+  <li><span class="ui">Move Here</span> przy przeciąganiu i upuszczaniu zasobów i folderów (jeden wpis na upuszczenie);</li>
+  <li>skrypty, które zmieniają nazwy za pomocą narzędzi zasobów edytora.</li>
+</ul>
+<p>Cofnięcie takiego wpisu przywraca zasoby za pomocą Safe Move ze wszystkimi jego sprawdzeniami (niezapisane pakiety, zablokowane pliki, pakiety odwołujące się, redirectory), więc wymaga włączonego Safe Move &amp; Rename. Redo przenosi je ponownie za pomocą Safe Move. Nazwa pustego folderu jest przywracana poleceniem zmiany nazwy folderu samego edytora; jest to odrzucane, gdy folder zawiera zasoby lub inne pliki.</p>
+<ul>
+  <li>Folder upuszczony na istniejący folder o tej samej nazwie jest scalany; cofnięcie pozostawia istniejący folder na miejscu.</li>
+  <li>Gdy opcja <span class="ui">Keep Empty Subfolders When Moving Folders</span> jest włączona, przeniesiony folder zachowuje puste podfoldery wraz z ich kolorami. Kolory folderów przenoszą się razem z nimi, a cofnięcie je przywraca.</li>
+  <li>Gdy opcja <span class="ui">Show Undo Notification After Editor Renames</span> jest włączona, po każdej zarejestrowanej zmianie nazwy lub przeniesieniu pojawia się powiadomienie z <span class="ui">Undo</span>. Gdy edytor pozostawił redirectory, a Redirector Dashboard może je naprawić, powiadomienie oferuje też <span class="ui">Fix Redirectors (2)...</span> (<span class="ui">Fix Redirector...</span> dla jednego); zobacz <a href="redirectors.html">Redirector Dashboard</a>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> edytor nie podaje celu przenoszenia folderów przed jego rozpoczęciem, więc kolor nadany folderowi docelowemu w tej sesji edytora i jeszcze niezapisany w ustawieniach projektu nie jest rejestrowany, a cofnięcie go nie przywraca.</div>
+<p>Zmiany nazw wykonywane przez samą wtyczkę Content Browser Pro są rejestrowane raz, jako część ich własnej operacji.</p>
+
+<h2 id="export">Eksport do JSON</h2>
+<ol class="steps">
+  <li>Kliknij <span class="ui">Export JSON...</span> na pasku narzędzi.</li>
+  <li>Wybierz <span class="ui">Export All Operations...</span>, <span class="ui">Export Shown Operations...</span> (po uwzględnieniu wyszukiwania i filtrów) lub <span class="ui">Export Selected Operations...</span>.</li>
+  <li>Wybierz nazwę pliku.</li>
+</ol>
+<p>Plik zawiera nazwę Twojego użytkownika systemu operacyjnego i foldery kopii zapasowych operacji.</p>
+
+<h2 id="backups">Kopie zapasowe i retencja</h2>
+<ul>
+  <li>Gdy opcja <span class="ui">Back Up Packages Before Operations</span> jest włączona, pliki pakietów zmienianych przez operację są przed zmianą kopiowane do <code>Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>. <span class="ui">Open Backup Folder</span> otwiera ten folder. Zmiany nazw w edytorze nie mają kopii zapasowej.</li>
+  <li>Stare pliki dziennika i kopie zapasowe są usuwane przy uruchomieniu edytora, zgodnie z poniższymi ustawieniami.</li>
+  <li>Kopia zapasowa, która jest jedyną kopią zasobów usuniętych przez operację (czyszczenie w Unused Assets), jest przechowywana razem z operacją, aby jej Undo mogło przywrócić zasoby. Gdy jest starsza niż wartość <span class="ui">Keep Backups of Deleted Assets (Days)</span>, powiadomienie przy uruchomieniu edytora pyta: <span class="ui">Review...</span> wyświetla je z przyciskami <span class="ui">Delete Selected Backups...</span> i <span class="ui">Keep for 90 More Days</span> (liczba zależy od ustawienia); <span class="ui">Later</span> zapyta ponownie następnym razem. Nic nie jest usuwane bez Twojego kliknięcia. Zobacz <a href="unused_assets.html">Unused Assets i kwarantanna</a>.</li>
+</ul>
+<p>Sam dziennik jest osobny dla każdego użytkownika: <code>Saved/ContentBrowserPro/_Core/Journal/</code> w projekcie. Nie jest przeznaczony do kontroli wersji.</p>
+<p>Skrypty mogą wyświetlać, cofać, ponawiać i eksportować operacje: zobacz <a href="scripting.html#journal">Skrypty</a>.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (dla każdego użytkownika osobno):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Wył.</td><td>Kopiuje pliki pakietów zmienianych przez operację, zanim operacja je zmieni.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7 dni</td><td>Kopie zapasowe pakietów starsze niż ta wartość są usuwane przy uruchomieniu edytora.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90 dni</td><td>Po tym czasie pojawia się pytanie o kopie zapasowe, które są jedyną kopią usuniętych zasobów. Nigdy nie są usuwane bez Twojego potwierdzenia.</td></tr>
+    <tr><td><span class="ui">Keep Journal (Days)</span></td><td>30 dni</td><td>Pliki dziennika starsze niż ta wartość są usuwane przy uruchomieniu edytora.</td></tr>
+    <tr><td><span class="ui">Keep At Most (Operations)</span></td><td>1000</td><td>Powyżej tej liczby usuwane są najstarsze pliki dziennika.</td></tr>
+    <tr><td><span class="ui">Record Editor Renames and Moves</span></td><td>Wł.</td><td>Rejestruje zmiany nazw i przeniesienia wykonane narzędziami samego edytora, aby można je było tutaj cofać i ponawiać.</td></tr>
+    <tr><td><span class="ui">Show Undo Notification After Editor Renames</span></td><td>Wył.</td><td>Pokazuje powiadomienie z <span class="ui">Undo</span> po każdej zarejestrowanej zmianie nazwy lub przeniesieniu w edytorze (wymaga Record Editor Renames and Moves).</td></tr>
+    <tr><td><span class="ui">Keep Empty Subfolders When Moving Folders</span></td><td>Wł.</td><td>Odtwarza puste podfoldery przenoszonego folderu w nowym miejscu, wraz z ich kolorami. Działa, gdy zmiany nazw w edytorze są rejestrowane.</td></tr>
+    <tr><td><span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span></td><td>Wł.</td><td>Proponuje w powiadomieniu cofnięcie ostatniej operacji z tej sesji i wyświetla ją w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+  <li>Dziennik jest osobny dla każdego użytkownika i projektu: nie ma wspólnej historii zespołu.</li>
+  <li>Undo i Redo zmian nazw i przeniesień w edytorze wymagają włączonego Safe Move &amp; Rename (zmiany nazw pustych folderów nie wymagają).</li>
+  <li>Nie są rejestrowane: kopie (<span class="ui">Copy Here</span>), usuwanie zasobów i zmiany nazw wykonywane przez narzędzia, które omijają narzędzia zasobów edytora.</li>
+  <li>Nie ma polecenia przywracania kopii zapasowej: pliki z folderu kopii zapasowej przywraca się ręcznie. Dla Safe Move i czyszczenia drogą powrotu jest Undo operacji.</li>
+  <li>Operacje rejestrowane przez inny edytor tego projektu pojawiają się po kliknięciu <span class="ui">Refresh</span>.</li>
+  <li>Ponowienie wykonywane zasób po zasobie (folder scalony z istniejącym, przeniesiony folder, który teraz zawiera inne zasoby) pozostawia opróżniony stary folder na miejscu.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="asset_zoo.html"><span>Poprzednia</span>Asset Zoo</a><a class="next" href="tabs.html"><span>Następna</span>Karty i Drag Selection</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#list">Lista</a></li><li><a href="#details">Szczegóły</a></li><li><a href="#undo">Cofanie operacji</a></li><li><a href="#redo">Ponawianie cofniętej operacji</a></li><li><a href="#editor-moves">Zmiany nazw i przeniesienia w edytorze</a></li><li><a href="#export">Eksport do JSON</a></li><li><a href="#backups">Kopie zapasowe i retencja</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

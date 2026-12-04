@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="validator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming &amp; Structure Validator · Content Browser Pro</title>
+<meta name="description" content="アセットとフォルダの名前をチームの命名規則と照合して警告を受け取り、計画と Undo 付きで名前を修正します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../validator.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/validator.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/validator.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/validator.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/validator.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/validator.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/validator.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/validator.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/validator.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/validator.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/validator.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html" aria-current="page">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Naming &amp; Structure Validator</h1>
+        <p class="lead">アセットとフォルダの名前をチームの命名規則と照合して警告を受け取り、計画と Undo 付きで名前を修正します。</p>
+      </header>
+      <p>チェックはすべてアセット レジストリのデータだけを読み取ります。Validator が名前をチェックするためにアセットを読み込むことはありません。</p>
+
+<h2 id="where">場所</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>場所</th><th>項目</th></tr></thead>
+<tbody>
+<tr><td>コンテンツ ブラウザのツールバー ボタン <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>メイン メニュー</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>フォルダの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> (複数の場合は <span class="ui">Check Naming in Folders</span>)</td></tr>
+<tr><td>警告の通知</td><td>名前が規則に違反するアセットを保存、インポート、名前変更したあと</td></tr>
+<tr><td>設定</td><td><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (チーム ルール)、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (自分の設定)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rules">ルール</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ルール</th><th>名前変更で修正</th><th>チェック内容</th></tr></thead>
+<tbody>
+<tr><td>Prefix</td><td>はい</td><td>名前がアセット クラスのプレフィックス (テクスチャには <code>T_</code>、スタティック メッシュには <code>SM_</code>) で始まること。別のクラスのプレフィックスは置き換えられます。</td></tr>
+<tr><td>Suffix</td><td>はい</td><td>名前がクラスに必要なサフィックス (Sound Cue には <code>_Cue</code>) で終わること。</td></tr>
+<tr><td>Characters</td><td>はい</td><td>Fab Safe の文字セットでは、英字、数字、アンダースコアのみ。</td></tr>
+<tr><td>Casing</td><td>はい</td><td>PascalCase であること。4 文字までの部分はすべて大文字でもかまいません (<code>HUD</code>)。<code>v3</code> のようなバージョンの部分は許可されます。</td></tr>
+<tr><td>Underscores</td><td>はい</td><td>アンダースコアが連続せず、先頭や末尾にもないこと。</td></tr>
+<tr><td>Path Length</td><td>いいえ</td><td>パスが上限 (下記参照) より長くないこと。</td></tr>
+<tr><td>Folder</td><td>いいえ</td><td>あるクラスのアセットが、指定した名前のフォルダの下にあること。カスタム ルールのみ。</td></tr>
+<tr><td>Folder Name</td><td>チェックを入れたフォルダのみ</td><td>フォルダ名が PascalCase であること。</td></tr>
+</tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/validator_rules.png" width="780" height="684" alt="Preset が Custom に設定された、プロジェクト設定の Validator ページ。3 つのクラスのルール、プレフィックス BP_ とサフィックス Component が見えるように展開された Actor Component Blueprint のルール、その下に Max Path Length までの全般チェックがあります" loading="lazy" decoding="async">
+<figcaption><span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> のクラスのルール。</figcaption>
+</figure>
+<ul>
+<li>期待される名前は、修正可能なルールを順に適用したものです: <code>rock_diffuse</code> は <code>T_Rock_Diffuse</code> に、<code>Crate</code> は <code>SM_Crate</code> になります。</li>
+<li>クラスにルールがないアセットには、プレフィックスやサフィックスの指摘はありません。</li>
+<li><strong>パスの長さ</strong>は Fab と同じ方法で数えます: <code>Content/</code> + コンテンツ ルート以下のパス + <code>.uasset</code> または <code>.umap</code>。<code>/Game/Props/SM_Chair</code> は 29 になります。アクタを別ファイルに保存するマップは、最も長い外部ファイルで測定されます。ビルド データのあるマップは、その <code>_BuiltData</code> ファイルで測定されます。</li>
+<li><strong>エンジンが命名するフォルダ</strong>は、エンジンが付けた部分については指摘されません。<code>__</code> で始まるフォルダ (<code>__ExternalActors__</code> など) はスキップされ、<code>&lt;Map&gt;_sharedassets</code> ではマップの部分だけがチェックされます。</li>
+<li>常にスキップされるもの: リダイレクタ、External Libraries、隔離フォルダ、エンジン コンテンツ、マップのビルド データ パッケージ。</li>
+</ul>
+
+<h2 id="presets">プリセット</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span><span class="sep" aria-hidden="true">›</span><span class="ui">Preset</span></span> で選択します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>プリセット</th><th>ルール</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allar Style</span> (既定)</td><td>クラスごとのプレフィックスとサフィックス (Allar の UE5 スタイル ガイドに基づく)、Casing、Underscores、Folder Name、Fab Safe の文字。パスの上限とフォルダのルールはありません。<code>SM_</code> と <code>C_</code> が許可され、マップにはプレフィックスのルールがありません。</td></tr>
+<tr><td><span class="ui">Fab Ready</span></td><td>アセット名とフォルダ名に Fab Safe の文字、パスは 140 文字以内 (Fab の上限は 170。140 にすると名前変更の余地が残ります)。それ以外はありません。</td></tr>
+<tr><td><span class="ui">Custom</span></td><td>独自の <span class="ui">Custom Rules</span>。それが空のときに Custom を選ぶと、出発点として、直前に選んでいたプリセットの内容が入ります。</td></tr>
+</tbody>
+</table></div>
+<p>Custom Rules には、クラスのルール (アセット クラス、任意でブループリントのタイプと親クラス、プレフィックス、サフィックス)、フォルダのルール、文字セット、大文字小文字、アンダースコア、フォルダ名のチェック、<span class="ui">Max All-Caps Part Length</span>、<span class="ui">Max Path Length</span> (0: 上限なし)、ルールごとの重大度が含まれます。</p>
+
+<h2 id="checks">保存、インポート、名前変更時の警告</h2>
+<p>名前が規則に違反するアセットを保存、インポート (再インポートは除く)、または名前変更すると、通知にそのアセットが一覧表示されます。たとえば <span class="ui">3 assets break the naming rules</span> と表示され、アセットごとに <code>crate -&gt; SM_Crate (Prefix, Casing)</code> のような行が続きます。ボタン:</p>
+<ul>
+<li><span class="ui">Open Report</span>: これらのアセットの命名レポート。</li>
+<li><span class="ui">Fix...</span>: 名前変更で修正できるアセットの Fix ダイアログ (<a href="safe_move.html">Safe Move &amp; Rename</a> がオンの間のみ)。</li>
+<li><span class="ui">Settings...</span>: Validator のプロジェクト設定。</li>
+<li><span class="ui">Stop Warning</span>: 自分の <span class="ui">Show Warnings</span> をオフにします。</li>
+</ul>
+<div class="note">これらのチェックは警告するだけです。保存、インポート、名前変更がブロックされることはありません。ブロックするのは、Data Validation を通じた <span class="ui">Block
+Submit</span> だけです。</div>
+<p>最初の通知には、適用中のルールが示されます。ほかの Content Browser Pro の操作、Undo、Redo による名前変更では警告は出ません。重大度が Info に設定されたルールの指摘も警告されず、レポートに表示されます。</p>
+
+<h2 id="rename_on_import">Rename on Import</h2>
+<p>チーム ルール <span class="ui">Rename on Import</span> がオンの場合、新しくインポートしたものは、各インポートの完了後に期待される名前に変更されます。<code>crate</code> は <code>SM_Crate</code> として取り込まれます。</p>
+<ul>
+<li>名前変更は Safe Move &amp; Rename を通じて行われます。参照が修正され、名前変更は <span class="ui">Undo</span> 付きの 1 つの操作になります。インポートしたアセットは新しい名前で保存されます。</li>
+<li>インポートごとに 1 つの通知に、名前変更と保存されたパッケージが <span class="ui">Undo</span>、<span class="ui">Open Report</span>、<span class="ui">Settings...</span> とともに一覧表示されます。</li>
+<li>Play In Editor、ダイアログ、アセットの検出が終わるのを待ちます。それ以外の待機は最大 5 分です。</li>
+<li>Safe Move &amp; Rename がオンである必要があります。</li>
+<li>対象外: 再インポート、既存のアセットへの上書きインポート、External Libraries のインポート、Fab パック。</li>
+<li>オフの間は、インポートの警告に設定を開く <span class="ui">Rename Imports Automatically...</span> ボタンが表示されます。</li>
+</ul>
+
+<h2 id="data_validation">Data Validation と Block Submit</h2>
+<p><span class="ui">Use in Data Validation</span> がオンの間、バリデータ <span class="ui">Content Browser Pro Naming
+Validator</span> は、エンジンの Data Validation (<span class="ui">Validate Assets</span>、Validate Changelist、Submit Content のチェック、クック時の検証) にルールを報告します。違反したルールごとに 1 つのメッセージで、ルールと期待される名前が示されます。</p>
+<ul>
+<li><span class="ui">Enforcement</span> = <span class="ui">Warn</span> (既定): Warning と Error の指摘は警告になり、Info の指摘は Info のままです。アセットは有効なままです。</li>
+<li><span class="ui">Enforcement</span> = <span class="ui">Block Submit</span>: Warning と Error の指摘はエラーとして報告されるため、Submit Content がチェンジリストを拒否します。Info の指摘は Info のままです。</li>
+<li>フォルダ名は Data Validation には報告されず、命名レポートにのみ表示されます。</li>
+<li>Data Validation 自体は、検証するアセットを読み込みます (エンジンの動作)。</li>
+</ul>
+
+<h2 id="report">Naming レポート</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span> は、Included Folders を対象に <span class="ui">Naming</span> タブを開きます。<span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> は、選択したフォルダとそのサブフォルダを対象に開きます。</p>
+<figure class="shot">
+<img src="../images/validator_report.png" width="986" height="296" alt="名前がルールに違反しているアセットを、提案された名前とともに一覧表示する Naming Report" loading="lazy" decoding="async">
+<figcaption><span class="ui">Naming Report</span>。</figcaption>
+</figure>
+<ul>
+<li>上部には、適用中のルール (<span class="ui">Rules: Allar-style rules</span>)、スコープ、<span class="ui">Fix All Shown...</span>、<span class="ui">Settings...</span> が表示されます。</li>
+<li>リストには、検索、重大度フィルタ、グループ化、および列 Severity、Rule、Item、Message、<span class="ui">Class</span>、<span class="ui">Expected Name</span>、<span class="ui">Path</span> (パスの長さ) があります。列 <span class="ui">Fixable</span> は表示するまで非表示です。</li>
+<li>行のアクション: <span class="ui">Rename to Expected Name...</span> と <span class="ui">Naming Rules...</span>。</li>
+<li><span class="ui">Export...</span> は、レポート全体を JSON、JUnit XML、CSV として書き出します。</li>
+<li>開いている間、タブはアセットの変更に追従します。空のフォルダはチェックされません。</li>
+</ul>
+
+<h2 id="fix_all">すべて修正する</h2>
+<ol class="steps">
+<li>タブの <span class="ui">Fix All Shown...</span>、行の <span class="ui">Rename to Expected Name...</span>、または警告の <span class="ui">Fix...</span> をクリックします。<span class="ui">Fix Asset Names</span> ダイアログが開きます。この時点ではまだ何も変更されていません。</li>
+<li>計画を確認します。各アセットの行にはチェックが入っており、新しい名前とステータスが表示されます。除外する行のチェックを外します (<span class="ui">Check All</span>、<span class="ui">Check None</span>、<span class="ui">Invert</span>)。</li>
+<li>各セクションを確認します: <span class="ui">Unsaved Changes</span> (パッケージごとに <span class="ui">Save</span> または <span class="ui">Skip</span>、<span class="ui">Save All</span>、<span class="ui">Skip All</span>)、<span class="ui">To Rename</span>、<span class="ui">Left Out</span>、<span class="ui">Refused by Safe Move &amp; Rename</span>、<span class="ui">Not Fixed Automatically</span>、<span class="ui">Referencers to Save</span>、<span class="ui">Referencers Not Saved</span>、<span class="ui">Blockers</span>、<span class="ui">Warnings</span>、<span class="ui">Notes</span>。<span class="ui">Copy Plan</span> で Markdown としてコピーします。</li>
+<li><span class="ui">Fix 3 Assets</span> (数は変わります) をクリックします。プロジェクトが変更されていた場合、ダイアログは新しい計画を表示し、もう一度クリックされるのを待ちます。</li>
+<li>結果の通知には <span class="ui">Undo</span> と <span class="ui">Copy Result</span> が表示されます。</li>
+</ol>
+<ul>
+<li>使用済みの名前には、<span class="ui">Name Collisions</span> の設定に従って番号が付く (<code>SM_Crate_1</code>) か、スキップされます。</li>
+<li>リビジョン コントロールがオンの間は、大文字と小文字だけを変える名前変更は拒否されます。</li>
+<li>通知または <a href="journal.html">Operation Journal</a> から元に戻せます。パッケージに未保存の変更がある場合は Save and Undo を使用します。<kbd>Ctrl</kbd>+<kbd>Z</kbd> では修正を元に戻せません。</li>
+<li>Path Length と Folder の指摘が自動的に修正されることはありません。</li>
+</ul>
+
+<h3 id="folder_renames">フォルダの名前変更</h3>
+<p><span class="ui">Folders (a rename moves everything inside)</span> セクションには、名前がフォルダのルールに違反するフォルダが、それぞれ移動されるアセットとともに一覧表示されます。これらは<strong>既定でチェックが外れています</strong>。名前を変更するフォルダにチェックを入れると、ボタンの表示が変わります (例: <span class="ui">Fix 3 Assets and 1 Folder</span>)。</p>
+<ul>
+<li>Windows とエンジンは大文字と小文字だけの変更を無視するため、フォルダは一時的な名前を経由して 2 回の移動で名前変更されます (<code>badFolder</code> -&gt; <code>badFolder_CaseFix</code> -&gt; <code>BadFolder</code>)。アセットの名前変更が先に実行され、その後フォルダが深い順に処理されます。</li>
+<li>行に理由が表示されて拒否される場合: リビジョン コントロールがオンの間。リダイレクタ、アセット以外のファイル、外部アクタを持つマップ、ローカライズされたバリアントを持つアセット、Validator がチェックしないコンテンツを含むフォルダ。<code>&lt;Map&gt;_sharedassets</code> フォルダ (代わりにマップの名前を変更してください)、新しい名前のフォルダが隣にすでに存在するフォルダ、空のフォルダ。Safe Move &amp; Rename のリダイレクタ修正がオフの間は、すべてのフォルダ。</li>
+<li>修正は Undo 付きの 1 つの操作で、やり直すことはできません。フォルダの色も一緒に移動します。</li>
+</ul>
+<p>スクリプト: <a href="scripting.html#validator">スクリプトと CI</a> を参照してください。CI 用のコマンドライン チェックは <a href="scripting.html#commandlets">コマンドレット</a> で説明しています。</p>
+
+<h2 id="settings">設定</h2>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preset</span></td><td>Allar Style</td><td>ルール: Allar Style、Fab Ready、Custom。</td></tr>
+<tr><td><span class="ui">Custom Rules</span></td><td>空</td><td>プロジェクト独自のルール。Preset が Custom の場合に使用されます。</td></tr>
+<tr><td><span class="ui">Included Folders</span></td><td><code>/Game</code></td><td>チェックするフォルダ (サブフォルダを含む)。</td></tr>
+<tr><td><span class="ui">Excluded Folders</span></td><td><code>/Game/Developers</code></td><td>その中でチェックしないフォルダ。</td></tr>
+<tr><td><span class="ui">Check on Save</span></td><td>オン</td><td>保存したアセットが規則に違反する場合に警告します。</td></tr>
+<tr><td><span class="ui">Check on Import</span></td><td>オン</td><td>新しくインポートしたものが規則に違反する場合に警告します。</td></tr>
+<tr><td><span class="ui">Rename on Import</span></td><td>オフ</td><td>新しくインポートしたものを期待される名前に変更します。</td></tr>
+<tr><td><span class="ui">Check on Rename</span></td><td>オン</td><td>名前変更または移動したアセットが規則に違反する場合に警告します。</td></tr>
+<tr><td><span class="ui">Use in Data Validation</span></td><td>オン</td><td>エンジンの Data Validation にルールを報告します。</td></tr>
+<tr><td><span class="ui">Enforcement</span></td><td>Warn</td><td>Warn または Block Submit。</td></tr>
+<tr><td><span class="ui">Name Collisions</span></td><td>Add Number</td><td>期待される名前が使用済みの場合: <code>_1</code>、<code>_2</code>... を付ける、またはそのアセットを Skip する。</td></tr>
+<tr><td><span class="ui">Commandlet Fails On</span></td><td>Warning</td><td>コマンドライン チェックを失敗させる最低の重大度。</td></tr>
+</tbody>
+</table></div>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Warnings</span></td><td>オン</td><td>自分の保存、インポート、名前変更に対する警告。オフ: レポートと Data Validation は引き続きチェックします。</td></tr>
+<tr><td><span class="ui">Warning Seconds</span></td><td>8 秒 (2 ～ 120)</td><td>警告を表示しておく時間。</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming &amp;
+Structure Validator</span></span> で機能をオフにします。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>保存、インポート、名前変更はブロックできず、警告されるだけです。</li>
+<li>Rename on Import はインポートのあとに名前を変更します。数フレームの間、アセットはインポート時の名前で存在します。名前を変更したインポート アセットは、確認なしで保存されます。</li>
+<li>Path Length と Folder の指摘は自動的に修正されません。フォルダ名は、チェックを入れた場合にのみ修正されます。</li>
+<li>リビジョン コントロールがオンの間は、フォルダの名前変更と、大文字と小文字だけのアセットの名前変更は拒否されます。</li>
+<li>空のフォルダはチェックされません。ルールのないクラスのアセットには、プレフィックスやサフィックスの指摘はありません。</li>
+<li>非常に大きなプロジェクトでは、開いている Naming タブが変更後の再構築に数百ミリ秒かかることがあります。不要なときは閉じてください。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="favorites.html"><span>前へ</span>Asset Favorites</a><a class="next" href="asset_zoo.html"><span>次へ</span>Asset Zoo</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#rules">ルール</a></li><li><a href="#presets">プリセット</a></li><li><a href="#checks">保存、インポート、名前変更時の警告</a></li><li><a href="#rename_on_import">Rename on Import</a></li><li><a href="#data_validation">Data Validation と Block Submit</a></li><li><a href="#report">Naming レポート</a></li><li><a href="#fix_all">すべて修正する</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

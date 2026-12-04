@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="actor_palette">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actor Palette · Content Browser Pro</title>
+<meta name="description" content="Wyświetlaj inne poziomy na kartach palety obok swojego poziomu i przeciągaj z nich aktorów jako pełne kopie.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Język"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Polski</span></summary>
+      <ul><li><a href="../actor_palette.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/actor_palette.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/actor_palette.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/actor_palette.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/actor_palette.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/actor_palette.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/actor_palette.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/actor_palette.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/actor_palette.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/actor_palette.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="../tr/actor_palette.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatyczny" data-light="Jasny" data-dark="Ciemny" title="Motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatyczny</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Szukaj w dokumentacji" aria-label="Szukaj w dokumentacji" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Brak wyników"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Pierwsze kroki</p><ul><li><a href="index.html">Przegląd</a></li><li><a href="menus.html">Gdzie co jest</a></li></ul><p class="nav-group">Funkcje</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Karty i Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html" aria-current="page">Actor Palette</a></li></ul><p class="nav-group">Informacje</p><ul><li><a href="general.html">Przełączniki i plakietki</a></li><li><a href="scripting.html">Skrypty i CI</a></li><li><a href="troubleshooting.html">Rozwiązywanie problemów</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Actor Palette</h1>
+        <p class="lead">Wyświetlaj inne poziomy na kartach palety obok swojego poziomu i przeciągaj z nich aktorów jako pełne kopie.</p>
+      </header>
+      <p>Karty palety pokazują inne poziomy obok edytowanego poziomu, każdy z własnym podglądem, Outlinerem i zaznaczeniem. Przeciągnij aktorów z palety na swój poziom, a trafią tam jako pełne kopie, w jednym kroku cofania. Paleta nigdy nie zmienia zaznaczenia poziomu ani panelu Details i niczego nie zapisuje za Ciebie.</p>
+
+<h2 id="where">Gdzie to znaleźć</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Gdzie</th><th>Co</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">+</span> na prawym końcu głównego wiersza kart lub w nagłówku ostatniej karty palety</td><td>wybierz poziom; otwiera się na nowej karcie palety na prawo od karty poziomu</td></tr>
+<tr><td><span class="ui">3 ▾</span> obok (liczba kart palety)</td><td>wszystkie karty palety z polem <span class="ui">Search palette tabs</span>; kliknięcie przenosi kartę na wierzch</td></tr>
+<tr><td><span class="ui">▾</span> w nagłówku karty palety</td><td>menu poziomów: pokaż inny poziom na tej karcie</td></tr>
+<tr><td><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</td><td>menu poziomów; wybór otwiera nową kartę palety</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (pasek narzędzi Content Browser)</td><td>to samo</td></tr>
+<tr><td>Menu kontekstowe mapy, sekcja <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in Palette Tab</span> (<span class="ui">Open in Palette Tabs</span> dla kilku map)</td></tr>
+<tr><td>Menu kontekstowe karty palety, sekcja <span class="ui">Actor Palette</span></td><td><span class="ui">Change Level</span>, <span class="ui">Reload Level</span>, <span class="ui">Reset Palette Layout</span>, <span class="ui">Show Level in Content Browser</span></td></tr>
+</tbody>
+</table></div>
+<p>Jeśli <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> jest już używany przez inne polecenie, <span class="ui">New Palette Tab</span> nie dostaje skrótu, a Output Log podaje, które polecenie go zajmuje. Przypisz skrót w <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Actor Palette</span></span>.</p>
+
+<h2 id="tabs">Karty palety</h2>
+<ul>
+<li>Menu poziomów ma pole <span class="ui">Search levels</span>, a pod nim <span class="ui">Recent</span> (Twoje ostatnie 10 poziomów palety), <span class="ui">Zoo Levels</span> (poziomy utworzone przez <a href="asset_zoo.html">Asset Zoo</a>) i <span class="ui">All Levels</span>. Wpisz fragmenty nazwy lub ścieżki; <kbd>Up</kbd>/<kbd>Down</kbd> i <kbd>Enter</kbd> otwierają poziom. Gdy <a href="fuzzy_search.html">Fuzzy Search</a> jest włączone, przybliżone dopasowania nazw są na początku.</li>
+<li>Etykieta to nazwa poziomu, przyciemniona, gdy poziom nie jest wczytany.</li>
+<li>Zamknij kartę krzyżykiem, kliknięciem środkowym przyciskiem myszy lub poleceniami edytora <span class="ui">Close Other Tabs</span> / <span class="ui">Close Tabs to the Right</span>.</li>
+<li>Przeciągnij nagłówek, aby zmienić kolejność, przenieść kartę do osobnego pływającego okna albo zadokować ją w edytorze poziomów obok viewportu lub panelu takiego jak Details. Układ edytora zapamiętuje, gdzie zadokowana jest każda paleta.</li>
+<li>Wyświetlenie karty wczytuje jej poziom. Wczytanych pozostaje najwyżej <span class="ui">Loaded Palette Levels</span> poziomów; ten, który najdawniej był widoczny, jest zwalniany i wczytuje się ponownie po wyświetleniu.</li>
+<li>Po ponownym uruchomieniu (<span class="ui">Restore Tabs</span>) karty wracają ze swoimi poziomami, kamerami, układem i opcjami viewportu, niewczytane, dopóki nie zostaną wyświetlone. Są przechowywane osobno dla każdego użytkownika w <code>&lt;Project&gt;/Saved/ContentBrowserPro/Palette/Tabs.json</code>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> nowa karta palety otwiera się na końcu wiersza karty poziomu, a układ edytora nie zapamiętuje, gdzie zadokowana jest paleta: po ponownym uruchomieniu karty palet wracają na koniec wiersza karty poziomu (lub wiersza panelu, obok którego były zadokowane).</div>
+
+<h2 id="inside">Wnętrze karty palety</h2>
+<ul>
+<li><strong>Pasek narzędzi</strong>: przycisk poziomu, wyszukiwanie aktorów, <span class="ui">Outliner</span> i <span class="ui">Bookmarks</span> (pokazują lub ukrywają te karty), <span class="ui">Play</span> i jego przycisk restartu, <span class="ui">Show in Content Browser</span> i <span class="ui">Open Asset</span> (główny zasób zaznaczenia w palecie) oraz koło zębate ustawień z najczęściej używanymi ustawieniami i pozycją <span class="ui">All Actor Palette Settings...</span>.</li>
+<li><strong>Viewport, Outliner, Bookmarks</strong>: trzy osobne karty. Zadokuj Outliner lub Bookmarks z dowolnej strony albo ustaw je jako pływające; każda paleta zachowuje swój układ, a nowe palety zaczynają od ostatniego. <span class="ui">Reset Palette Layout</span> przywraca je na lewą stronę.</li>
+<li><strong>Outliner</strong>: tylko do odczytu, z folderami i rodzicami przyłączenia (attach parents) oraz kolumnami <span class="ui">Focus</span> (kadruje aktora w viewporcie palety) i <span class="ui">Play</span>. Jego pasek filtrów zawiera typy aktorów z edytora poziomów, Twoje własne filtry tekstowe i <span class="ui">Palette Selection</span> (w <span class="ui">Actor Palette</span>: tylko zaznaczeni aktorzy).</li>
+<li><strong>Wyszukiwanie</strong>: każde słowo musi występować w etykiecie aktora, klasie, nazwie głównego zasobu lub <a href="tags.html">tagu Pro</a> jego głównego zasobu (gdy <a href="fuzzy_search.html">Fuzzy Search</a> jest włączone, liczą się też przybliżone dopasowania etykiety lub nazwy zasobu). Filtruje Outliner. <kbd>Enter</kbd> lub <kbd>F3</kbd> zaznacza następne dopasowanie i przenosi do niego kamerę, <kbd>Shift</kbd>+<kbd>F3</kbd> poprzednie.</li>
+<li><strong>Viewport</strong>: zwykłe sterowanie kamerą; kliknięcie zaznacza w palecie, <kbd>Ctrl</kbd>+kliknięcie dodaje lub usuwa z zaznaczenia, <kbd>Esc</kbd> czyści zaznaczenie. Polecenia edycji edytora poziomów (<kbd>Delete</kbd>, kopiowanie, wklejanie, duplikowanie i podobne) nic nie robią w palecie.</li>
+<li><strong>Pasek narzędzi viewportu</strong>: menu kamery, trybu widoku, <span class="ui">Show</span> i wydajności z viewportu poziomu. <span class="menu"><span class="ui">Camera</span><span class="sep" aria-hidden="true">›</span><span class="ui">Exposure</span></span> oferuje <span class="ui">Match Level Editor</span> (domyślnie), <span class="ui">Auto</span> lub <span class="ui">Fixed EV100</span> z polem <span class="ui">EV100</span>. Te opcje są zapisywane osobno dla każdej karty palety.</li>
+<li><strong>Bookmarks</strong>: zakładki poziomu palety (kamery poziomu Asset Zoo) z kolumnami <span class="ui">Key</span>, <span class="ui">Name</span> i <span class="ui">Camera</span>. Kliknij wiersz, aby pokazać zakładkę. Gdy fokus jest w viewporcie palety, pokazują je też klawisze Jump to Bookmark; dwie cyfry wpisane szybko pozwalają dotrzeć do zakładek powyżej 9. Paleta nigdy nie ustawia ani nie usuwa zakładek.</li>
+<li><strong>Play</strong> (domyślnie wył., osobno dla każdej karty): uruchamia efekty i animacje poziomu w palecie, tak jak podgląd w edytorze zasobu. To nie jest Play in Editor: bez rozgrywki, fizyki i dźwięku. Play nie jest dostępne na poziomie z aktorami Level Instance i wstrzymuje się, gdy działa Play in Editor. Podświetlony przycisk <span class="ui">Play</span> zatrzymuje wszystko, co jest odtwarzane na kartach palety tego poziomu. Przycisk <span class="ui">Play</span> w wierszu Outlinera odtwarza w pętli tylko tego aktora, łącznie z dźwiękiem.</li>
+<li><strong>Zapisana wersja</strong>: paleta pokazuje poziom w postaci zapisanej na dysku. Gdy jest to edytowany przez Ciebie poziom z niezapisanymi zmianami, informuje o tym uwaga.</li>
+</ul>
+<figure class="shot">
+<img src="../images/palette_tab.jpg" width="1000" height="640" alt="Karta palety obok karty poziomu, pokazująca aktorów innego poziomu gotowych do skopiowania" loading="lazy" decoding="async">
+<figcaption>Karta palety.</figcaption>
+</figure>
+
+<h2 id="copy">Kopiowanie aktorów na swój poziom</h2>
+<ol class="steps">
+<li>Naciśnij przycisk myszy na aktorze w viewporcie palety lub na wierszach w Outlinerze i przeciągnij. Zaznaczony aktor przeciąga całe zaznaczenie palety; niezaznaczony przeciąga tylko siebie.</li>
+<li>Aby dotrzeć do poziomu, przytrzymaj kursor nad nagłówkiem karty poziomu przez <span class="ui">Drag Hover Switch Delay</span>; karta przejdzie na wierzch, gdy nadal przeciągasz.</li>
+<li>Nad viewportem poziomu podgląd upuszczenia pokazuje, gdzie staną kopie. Przytrzymaj <kbd>Alt</kbd>, aby obrócić każdego aktora o losowy kąt yaw (według siatki obrotu, gdy w edytorze poziomów włączone jest przyciąganie obrotu).</li>
+<li>Zwolnij przycisk. Kopie lądują pod kursorem, najniższym punktem na powierzchni. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span> usuwa je wszystkie w jednym kroku. Zwolnienie w innym miejscu lub naciśnięcie <kbd>Esc</kbd> niczego nie umieszcza.</li>
+</ol>
+<ul>
+<li><strong>Place at Camera</strong>: <kbd>Enter</kbd> lub dwukrotne kliknięcie (w viewporcie palety lub na wierszu Outlinera) albo <span class="ui">Place at Camera</span> w menu wiersza umieszcza zaznaczenie przed kamerą ostatnio używanego viewportu poziomu, w takiej odległości, aby zmieściło się w widoku.</li>
+<li><strong>Co jest kopiowane razem</strong>: wybrani aktorzy i wszystko, co jest do nich przyłączone poniżej.</li>
+<li><strong>Co zachowuje kopia</strong>: to samo, co zachowuje kopiowanie i wklejanie w edytorze: siatkę, skalę, obrót, nadpisania materiałów, komponenty dodane do instancji, tagi, warstwy, etykietę (zmienianą na unikalną) i wartości zmiennych Blueprint oznaczonych jako <span class="ui">Instance Editable</span>. Referencje między skopiowanymi aktorami wskazują kopie; referencje do aktorów palety, których nie skopiowano, są czyszczone, a powiadomienie podaje ich liczbę.</li>
+<li><strong>Kilku aktorów</strong> ustawia się zgodnie z ustawieniem <span class="ui">Multiple Actors</span>: <span class="ui">Compact</span> (obok siebie, w odstępie <span class="ui">Compact Spacing</span>) lub <span class="ui">Keep Their Layout</span> (jak w palecie).</li>
+<li><strong>Przyciąganie do siatki</strong>: gdy włączone są <span class="ui">Follow Grid Snap</span> i przyciąganie do siatki w edytorze poziomów, kopie lądują na siatce w osiach X i Y.</li>
+<li><strong>Folder w Outlinerze</strong>: gdy <span class="ui">Keep Outliner Folder</span> jest wyłączone, kopie trafiają do bieżącego folderu edytora poziomów lub do korzenia poziomu; gdy jest włączone, zachowują swój folder z palety.</li>
+</ul>
+
+<h3 id="refused">Kiedy upuszczenie jest odrzucane</h3>
+<p>Powiadomienie podaje przyczynę:</p>
+<ul>
+<li>Działa Play in Editor lub Simulate: najpierw je zatrzymaj.</li>
+<li>Bieżący poziom jest zablokowany: odblokuj go w panelu Levels.</li>
+<li>Plik poziomu jest otwarty do edycji przez kogoś innego lub nie jest w najnowszej rewizji: najpierw pobierz najnowszą rewizję.</li>
+<li>Aktorów nie można skopiować (child actors i infrastruktura poziomu, taka jak world settings, pozostają w palecie).</li>
+</ul>
+
+<h2 id="world_partition">Poziomy World Partition</h2>
+<p>Mapy World Partition nie są jeszcze obsługiwane w paletach. Menu poziomów pokazuje je wyszarzone z tą przyczyną, a <span class="ui">Open in Palette Tab</span> je pomija. Nadal możesz upuszczać aktorów z palety na edytowany poziom World Partition.</p>
+<p>Skrypty: zobacz <a href="scripting.html#actor_palette">Skrypty i maszyny buildów</a>.</p>
+
+<h2 id="settings">Ustawienia</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span> (dla każdego użytkownika osobno):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ustawienie</th><th>Domyślnie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Loaded Palette Levels</span></td><td>8</td><td>Ile poziomów palety pozostaje wczytanych jednocześnie (od 1 do 32).</td></tr>
+<tr><td><span class="ui">Restore Tabs</span></td><td>Wł.</td><td>Karty palety wracają po ponownym uruchomieniu, niewczytane.</td></tr>
+<tr><td><span class="ui">Drag Hover Switch Delay</span></td><td>0,3 s</td><td>Jak długo przeciąganie z palety musi trwać nad nagłówkiem karty, zanim ta karta zostanie pokazana (od 0,1 do 2,0 s).</td></tr>
+<tr><td><span class="ui">Select Placed Actors</span></td><td>Wł.</td><td>Kopie są zaznaczane po upuszczeniu, w tym samym kroku cofania.</td></tr>
+<tr><td><span class="ui">Multiple Actors</span></td><td>Compact</td><td><span class="ui">Compact</span> lub <span class="ui">Keep Their Layout</span>.</td></tr>
+<tr><td><span class="ui">Compact Spacing</span></td><td>50 cm</td><td>Odstęp między aktorami w układzie Compact (od 0 do 1000 cm).</td></tr>
+<tr><td><span class="ui">Follow Grid Snap</span></td><td>Wł.</td><td>Kopie lądują na siatce edytora poziomów, gdy włączone jest przyciąganie do siatki.</td></tr>
+<tr><td><span class="ui">Random Yaw Range</span></td><td>360°</td><td>Zakres losowego kąta yaw przy <kbd>Alt</kbd> (od 0 do 360°).</td></tr>
+<tr><td><span class="ui">Show Drop Preview</span></td><td>Wł.</td><td>Pokazuje kopie podczas przeciągania nad viewportem poziomu.</td></tr>
+<tr><td><span class="ui">Drop Preview Limit</span></td><td>1000</td><td>Powyżej tej liczby aktorów podgląd to jeden prostopadłościan (od 1 do 100000).</td></tr>
+<tr><td><span class="ui">Keep Outliner Folder</span></td><td>Wył.</td><td>Wł.: kopie zachowują swój folder z palety. Wył.: bieżący folder lub korzeń poziomu.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers</span></td><td>Wł.</td><td>Klawisze Jump to Bookmark pokazują zakładki poziomu palety.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 s</td><td>Jak szybko druga cyfra musi nastąpić po pierwszej (od 0,2 do 1,5 s).</td></tr>
+</tbody>
+</table></div>
+<p>Aby wyłączyć funkcję: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span>. Lista kart zostaje zapisana, każda karta palety się zamyka, a jej poziomy są zwalniane; po ponownym włączeniu karty wracają.</p>
+
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li>Map World Partition nie można pokazać w palecie.</li>
+<li>Referencje zagnieżdżone w strukturach, zbiorach (sets) lub mapach (maps) nie są ponownie łączone w kopiach.</li>
+<li>Oświetlenie może różnić się od edytora poziomów: paleta nie ma odbitego światła Lumen. Jeśli boki obiektów na poziomie ze słońcem, ale bez Sky Light, renderują się na czarno, dodaj Sky Light do tego poziomu. Poziom bez żadnego światła jest pokazywany z domyślnym słońcem i niebem.</li>
+<li>Brak <span class="ui">+</span> w wierszu karty poziomu: to miejsce zajmuje inne narzędzie; użyj <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span>.</li>
+<li>Paleta pokazuje starą wersję: pokazuje poziom w postaci zapisanej; zapisz go lub użyj <span class="ui">Reload Level</span>.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="rich_hover.html"><span>Poprzednia</span>Rich Hover</a><a class="next" href="general.html"><span>Następna</span>Przełączniki i plakietki</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro — wtyczka do Unreal Editora od Double Cat Punch. Tylko dla edytora: żadna jej część nie działa w spakowanej grze ani na serwerze.</footer>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p>Na tej stronie</p>
+    <ul><li><a href="#where">Gdzie to znaleźć</a></li><li><a href="#tabs">Karty palety</a></li><li><a href="#inside">Wnętrze karty palety</a></li><li><a href="#copy">Kopiowanie aktorów na swój poziom</a></li><li><a href="#world_partition">Poziomy World Partition</a></li><li><a href="#settings">Ustawienia</a></li><li><a href="#limits">Ograniczenia</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pl.js"></script>
+<script src="../site/site.js" data-copy="Kopiuj" data-copied="Skopiowano" data-close="Zamknij"></script>
+</body>
+</html>

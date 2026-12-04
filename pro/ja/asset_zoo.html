@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="asset_zoo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Zoo · Content Browser Pro</title>
+<meta name="description" content="フォルダ、コレクション、タグ、選択から、ラベル付きでライティング済みのショーケース レベルを 1 回の操作で作成し、元に戻すこともできます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../asset_zoo.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/asset_zoo.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/asset_zoo.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/asset_zoo.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/asset_zoo.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/asset_zoo.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/asset_zoo.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/asset_zoo.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/asset_zoo.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/asset_zoo.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/asset_zoo.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html" aria-current="page">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Zoo</h1>
+        <p class="lead">フォルダ、コレクション、タグ、選択から、ラベル付きでライティング済みのショーケース レベルを 1 回の操作で作成し、元に戻すこともできます。</p>
+      </header>
+      <p>Asset Zoo は、アセットごとに 1 つのアクタを配置した新しいレベルです。アクタはラベル付きのグリッドに並び、ライトとグループごとのカメラが配置されます。パックの確認、整理前のフォルダのチェック、マテリアルの比較などに使用します。</p>
+
+<h2 id="where">場所</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>場所</th><th>対象</th></tr></thead>
+<tbody>
+<tr><td>アセットの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション › <span class="ui">Create Asset Zoo...</span></td><td>選択したアセット</td></tr>
+<tr><td>フォルダの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション › <span class="ui">Create Asset Zoo...</span></td><td>選択したフォルダとその下にあるすべてのもの</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Create Asset Zoo...</span></span> (コンテンツ ブラウザのツールバー)</td><td>ブラウザで選択したアセットとフォルダ。選択がない場合は、ダイアログでコレクション、タグ、グループを選びます</td></tr>
+</tbody>
+</table></div>
+<p>フォルダとアセットを一緒に右クリックすると、エンジンのフォルダ メニューが開き、フォルダしか認識されません。両方から Zoo を作成するには、ツールバーの項目を使用してください。</p>
+
+<h2 id="create">Zoo を作成する</h2>
+<ol class="steps">
+<li><span class="ui">Create Asset Zoo...</span> を開きます。起動直後、エディタがまだアセットを検出している間は、あとでやり直すよう求められます。</li>
+<li><span class="ui">Source</span> で、<span class="ui">Assets from</span> とそのパラメータを確認します。ダイアログはアセット数と、そのうち配置できる数を表示します。</li>
+<li><span class="ui">Level</span>、<span class="ui">Layout</span>、<span class="ui">Environment</span> を設定します (下記)。</li>
+<li><span class="ui">Details</span> を開くと、<span class="ui">Create</span> で何が行われるかを確認できます。理由付きの <span class="ui">Not supported</span> のアセット、<span class="ui">Left out by the source</span> のアイテム、<span class="ui">Can be placed</span> のものがグループごとに表示されます。ソースやオプションを変更すると更新されます。</li>
+<li><span class="ui">Create</span> をクリックします。開いているレベルに未保存の変更がある場合は、エディタが先に保存するよう求めます。そこで <span class="ui">Cancel</span> を選ぶと何も変更されません。</li>
+<li>進行状況ウィンドウでアセットが配置されます。完了すると、Zoo レベルがカメラ 0 で開き、<span class="ui">Undo</span>、<span class="ui">Show Report</span>、<span class="ui">Open Folder</span> 付きの通知が表示されます。</li>
+</ol>
+<figure class="shot">
+<img src="../images/zoo_dialog.png" width="626" height="820" alt="Source、Level、Layout、Environment のオプションがある Create Asset Zoo ダイアログ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Create Asset Zoo...</span> ダイアログ。</figcaption>
+</figure>
+<p><span class="ui">Create</span> をクリックすると、ダイアログは次回の Zoo のためにオプションを記憶します (ソースとレベル名は除く)。</p>
+
+<h3 id="sources">ソース</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ソース</th><th>アセット</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Picked assets and folders</span></td><td>ダイアログを開いたときの選択。フォルダにはサブフォルダも含まれます (<span class="ui">Include Subfolders</span>)</td></tr>
+<tr><td><span class="ui">Collection</span></td><td>プロジェクトの静的コレクション。必要に応じて <span class="ui">Include Child Collections</span></td></tr>
+<tr><td><span class="ui">Asset Registry tag</span></td><td><span class="ui">Folder</span> (既定は <code>/Game</code>) 以下にある、<span class="ui">Tag</span> (任意の値、または 1 つの <span class="ui">Value</span>) を持つアセット。必要に応じて 1 つの <span class="ui">Class</span> に限定</td></tr>
+<tr><td><span class="ui">Pro tag query</span></td><td><code>Biome.* AND NOT Status.WIP</code> のような <a href="tags.html">Tag Manager</a> のクエリ。入力中にフィールドがタグを提案し、タグ ボタンにはすべてのタグが件数付きで一覧表示されます</td></tr>
+<tr><td><span class="ui">Favorites group</span></td><td><a href="favorites.html">Asset Favorites</a> のグループ (その機能がオンの場合)</td></tr>
+<tr><td><span class="ui">Smart Search</span>、<span class="ui">Smart Folder</span></td><td>検索テキスト、または自分の Smart Folders の 1 つ (<a href="smart_search.html">Smart Search</a> がオンの場合)</td></tr>
+<tr><td><span class="ui">Asset Zoo level</span></td><td>既存の Zoo レベルが表示しているアセット (<a href="#zoo_source">下記</a> を参照)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="options">オプション</h3>
+<ul>
+<li><span class="ui">Level</span>: <span class="ui">Folder</span> (既定は <code>/Game/AssetZoo</code>。ない場合は作成されます)、<span class="ui">Name</span> (空の場合: <code>L_Zoo_</code> にソースを付けたもの。使用済みの名前には <code>_2</code>、<code>_3</code>... が付きます)、<span class="ui">World Partition</span> (オフ: 通常のレベル。オン: アクタごとに 1 ファイル、ストリーミングはオフで、すべてのアクタが常に読み込まれます)。</li>
+<li><span class="ui">Layout</span>: <span class="ui">Group by</span> は <span class="ui">None</span>、<span class="ui">Type</span> (既定)、<span class="ui">Folder</span>、または <span class="ui">Pro tag</span> (<code>Biome.</code> のような <span class="ui">Tag prefix</span> を指定。一致するタグのないアセットは「Other」に入ります)。<span class="ui">Sort by</span> は <span class="ui">Name</span>、<span class="ui">Size</span>、<span class="ui">Triangles</span>。<span class="ui">Spacing (cm)</span> (既定は 100、10 ～ 1000)。<span class="ui">Text color</span> (プリセットまたは <span class="ui">Custom...</span>) と <span class="ui">Backing plate</span> 付きの <span class="ui">Labels</span>。<span class="ui">Materials on</span> は <span class="ui">Sphere</span>、<span class="ui">Cube</span>、<span class="ui">Plane</span>。<span class="ui">Floor grid</span>。<span class="ui">Scale figure</span> (180 cm)。<span class="ui">Play animations</span>。<span class="ui">Place Blueprints</span>。</li>
+<li><span class="ui">Environment</span>: <span class="ui">Lighting</span> は <span class="ui">Neutral studio</span> (太陽、スカイライト、大気、フォグ)、<span class="ui">HDRI sky</span>、または <span class="ui">None</span>。<span class="ui">Camera bookmark per group</span>。<span class="ui">Wait until shaders and textures are compiled</span> (既定でオフ。オン: コンパイルが完了してから Zoo が保存され、進行状況ウィンドウの <span class="ui">Cancel</span> は待機だけを停止します)。</li>
+</ul>
+
+<h2 id="placed">配置されるもの</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>アセット</th><th>Zoo での表示</th></tr></thead>
+<tbody>
+<tr><td>スタティック メッシュ</td><td>スタティック メッシュ アクタ</td></tr>
+<tr><td>スケルタル メッシュ</td><td>そのスケルトンの最初のアニメーション シーケンス (アセット パス順) をループ再生します。<span class="ui">Play animations</span> がオフの場合はリファレンス ポーズ</td></tr>
+<tr><td>アニメーション シーケンス、コンポジット、モンタージュ、ブレンドスペース</td><td>スケルトンのプレビュー メッシュ上でループ再生します</td></tr>
+<tr><td>アニメーション ブループリント</td><td>そのプレビュー メッシュ (ない場合はターゲット スケルトンのプレビュー メッシュ) 上で実行します</td></tr>
+<tr><td>ブループリント (Actor クラス)</td><td>そのクラスのアクタ。コンストラクション スクリプトが実行されます</td></tr>
+<tr><td>サーフェス マテリアルまたはマテリアル インスタンス</td><td><span class="ui">Materials on</span> の形状上</td></tr>
+<tr><td>ディファード デカール マテリアル</td><td>小さなタイルに投影</td></tr>
+<tr><td>テクスチャ 2D、キューブ、ボリューム</td><td>垂直な平面、球、立方体</td></tr>
+<tr><td>Niagara システムと Cascade システム</td><td>エフェクト アクタ (エンジンのアクタ ファクトリで配置)</td></tr>
+<tr><td>サウンド ウェーブ、キュー、MetaSound ソース</td><td>自動では再生しない Ambient Sound</td></tr>
+</tbody>
+</table></div>
+<p>それ以外のもの (カーブ、データ アセット、物理アセット、ポスト プロセスや UI のマテリアルなど) は配置されず、理由とともにレポートに記載されます。スケルトンにプレビュー メッシュがないアニメーションは失敗として記載されます。スケルトン エディタで設定してください。アニメーションは、Zoo レベルを開くたびに再び再生されます。</p>
+<div class="warn">ブループリントを配置すると、レベルにドラッグしたときと同様にコンストラクション スクリプトが実行されます。アクタをスポーンしたり、ほかのアセットを変更したりする可能性があります。信頼できないセットでは <span class="ui">Place Blueprints</span> をオフにしてください。</div>
+
+<h2 id="layout">レイアウトとラベル</h2>
+<p>各グループは、タイトルと専用のカメラを持つブロックです。ブロック内では、アセットが行に並び、それぞれがバウンドに間隔を加えた大きさのセルに入るため、重なることはありません。ブロックは読む順序でコンパクトなグリッドを形成します。ラベルには名前、三角形数、サイズが表示され、カメラの方を向き、ライティングの影響を受けません。そのため、テキストの色 (既定は白) はどのライト プリセットでも同じように読めます。</p>
+<figure class="shot">
+<img src="../images/zoo_level.jpg" width="1000" height="582" alt="生成された Asset Zoo レベル。メッシュの列の手前に Static Meshes グループ タイトルがあり、各メッシュには名前、三角形数、サイズのラベルが付いています。奥にはさらに列と Materials グループがあります" loading="lazy" decoding="async">
+<figcaption>生成された Asset Zoo レベル。</figcaption>
+</figure>
+
+<h2 id="cameras">カメラ</h2>
+<ul>
+<li>カメラ <kbd>0</kbd> は、Zoo 全体を正面の 50 度上から映します。各グループには、ラベルが読める距離のカメラ 1 ～ 99 が割り当てられます。その番号がグループ タイトルの先頭に付きます (例: <code>11 · Materials</code>)。</li>
+<li>レベル ビューポートをクリックして数字キーを押すと、カメラに移動します。10 ～ 99 は 2 桁をすばやく入力します。<kbd>1</kbd> に続けて <kbd>5</kbd> でカメラ 15 です (先にカメラ 1 が一瞬表示されます)。<kbd>Ctrl</kbd>+数字では、引き続きエンジンのブックマークが設定されます。</li>
+<li>Zoo レベルでは、レベル ビューポートの <span class="ui">Camera</span> メニューに <span class="ui">Zoo Cameras</span> があり、Zoo 全体とすべてのグループのカメラが名前で表示されます。クリックするとそこに移動します。</li>
+</ul>
+
+<h2 id="outliner">アウトライナとアクタのタグ</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>アクタ</th><th>アウトライナのフォルダ</th><th>タグ</th></tr></thead>
+<tbody>
+<tr><td>配置されたアセット</td><td><code>Asset Zoo/&lt;group&gt;</code></td><td><code>CBProZoo</code>、<code>CBProZoo.Item</code></td></tr>
+<tr><td>ラベルとグループ タイトル</td><td><code>Asset Zoo/Labels</code></td><td><code>CBProZoo</code>、<code>CBProZoo.Label</code></td></tr>
+<tr><td>床、タイル、スケール フィギュアとそのラベル、ライト、空</td><td><code>Asset Zoo/Environment</code></td><td><code>CBProZoo</code>、<code>CBProZoo.Helper</code></td></tr>
+</tbody>
+</table></div>
+<p>レベルにはプラグインのクラスが保存されないため、プラグインのないプロジェクトでも開けます。</p>
+
+<h2 id="zoo_source">Zoo レベルをソースにする</h2>
+<p>ソース <span class="ui">Asset Zoo level</span> は、既存の Zoo が表示しているアセットを一覧表示します。レベルを読み込まずにアセット レジストリから読み取り、表示用のヘルパーは含みません。別のオプションで Zoo を作り直すのに使用します。Asset Zoo がオフの間に保存された Zoo レベルは、機能をオンにした状態で開いて保存し直すまで、このリストから外れます。Zoo レベルは <a href="actor_palette.html">Actor Palette</a> としても使用できます。</p>
+
+<h2 id="large">大きなセット</h2>
+<ul>
+<li>アセットはバッチ (<span class="ui">Batch Size</span>) 単位で読み込まれ、配置されます。進行状況ウィンドウの <span class="ui">Cancel</span> は 2 つのアセットの間で停止し、それまでに配置したものでレベルを保存します。</li>
+<li>レベルを開いている間、配置したアセットはすべて読み込まれたままになるため、セットに応じてメモリが増えます。ダイアログは 300 アセットから警告を出します。配置可能なアセットが <span class="ui">Max Assets Per Zoo</span> (1000) を超えるソースは拒否されます。ソースを絞り込むか、上限を上げてください。</li>
+</ul>
+
+<h2 id="undo">元に戻す操作とレポート</h2>
+<ul>
+<li>通知または <a href="journal.html">Operation Journal</a> の <span class="ui">Undo</span> は、レベルとそれが作成したすべてのファイルを削除します。Zoo が開いている場合は、その前に開いていたレベル (または新しい空のレベル) に戻ります。</li>
+<li>Zoo に未保存の変更がある間、Play In Editor の実行中、別のアセットがレベルを参照している間、ファイルが他のユーザーにチェックアウトされている、別のブランチで変更されている、または最新リビジョンでない間は、Undo は拒否されます。あとで再試行できます。</li>
+<li>Zoo レベルが変更されて保存された (アクタの追加、移動、削除) あとは、Undo は恒久的に拒否されます。コンテンツ ブラウザで自分でレベルを削除してください。</li>
+<li>Redo はありません。Zoo を再度作成してください。</li>
+<li><span class="ui">Show Report</span> はすべてのアセットを一覧表示します: <span class="ui">Placed</span>、<span class="ui">Placed with warnings</span>、<span class="ui">Not supported</span>、<span class="ui">Failed</span> (理由付き)、<span class="ui">Not placed (cancelled)</span>、<span class="ui">Left out by the source</span>。<span class="ui">Export...</span> で JSON、JUnit XML、CSV として書き出します。</li>
+</ul>
+<p>スクリプト: <a href="scripting.html#asset_zoo">スクリプトとビルド マシン</a> を参照してください。</p>
+
+<h2 id="settings">設定</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span> (ユーザーごと):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Max Assets Per Zoo</span></td><td>1000</td><td>1 つの Zoo で扱える配置可能なアセットの最大数 (1 ～ 10000)。</td></tr>
+<tr><td><span class="ui">Warn From (Assets)</span></td><td>300</td><td>アセットがこの数以上になると、ダイアログが時間とメモリについて警告します。</td></tr>
+<tr><td><span class="ui">Batch Size</span></td><td>50</td><td>2 回のメモリ クリーンアップの間に配置するアセット数 (1 ～ 500)。バッチが小さいほど Cancel への反応が早くなります。</td></tr>
+<tr><td><span class="ui">Defaults</span> (オプションのグループ)</td><td><a href="#options">オプション</a> を参照</td><td>ダイアログの初期値。<span class="ui">Create</span> で選択内容がここに保存されます (レベル名は除く)。その <span class="ui">Batch Size</span> が 0 の場合は、上記の Batch Size を使用します。</td></tr>
+<tr><td><span class="ui">Type Camera Numbers Above 9</span></td><td>オン</td><td>Zoo レベルのビューポートで 2 桁をすばやく入力すると、カメラ 10 ～ 99 に移動します。</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0.6 秒</td><td>数字を入力してから、次の数字で 2 桁の数になるまでの時間 (0.2 ～ 1.5 秒)。</td></tr>
+</tbody>
+</table></div>
+<p>機能をオフにするには: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>。既存の Zoo レベルは通常のレベルとして残ります。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>Zoo ごとに 1 つのレベルで、アセットは最大 <span class="ui">Max Assets Per Zoo</span> 個です。</li>
+<li>External Libraries のアセットは先にインポートする必要があります。除外した数はダイアログに表示されます。</li>
+<li>静的コレクションのみです。動的コレクションは拒否されます。</li>
+<li>スケルタル メッシュごとに 1 つのアニメーション (そのスケルトンのアセット パス順で最初のアニメーション シーケンス) です。アニメーションは、そのスケルトンのプレビュー メッシュ上でのみ再生されます。</li>
+<li>グループのカメラは最大 99 個です。99 を超えるグループにはカメラがありません。</li>
+<li>Zoo レベルはツールであり、ゲームのレベルではありません。クックするマップには含めないでください。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="validator.html"><span>前へ</span>Naming Validator</a><a class="next" href="journal.html"><span>次へ</span>Operation Journal</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#create">Zoo を作成する</a></li><li><a href="#placed">配置されるもの</a></li><li><a href="#layout">レイアウトとラベル</a></li><li><a href="#cameras">カメラ</a></li><li><a href="#outliner">アウトライナとアクタのタグ</a></li><li><a href="#zoo_source">Zoo レベルをソースにする</a></li><li><a href="#large">大きなセット</a></li><li><a href="#undo">元に戻す操作とレポート</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

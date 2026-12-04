@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="fuzzy_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Search · Content Browser Pro</title>
+<meta name="description" content="콘텐츠 브라우저 자체 검색창에서 머리글자, 오타, CamelCase 단어, 팀 동의어로 에셋을 찾습니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../fuzzy_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/fuzzy_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/fuzzy_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/fuzzy_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/fuzzy_search.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/fuzzy_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/fuzzy_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/fuzzy_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/fuzzy_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/fuzzy_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/fuzzy_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html" aria-current="page">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Fuzzy Search</h1>
+        <p class="lead">콘텐츠 브라우저 자체 검색창에서 머리글자, 오타, CamelCase 단어, 팀 동의어로 에셋을 찾습니다.</p>
+      </header>
+      <p>Fuzzy Search는 일치 항목을 추가하기만 합니다. 콘텐츠 브라우저가 원래 찾는 항목은 모두 그대로 찾습니다. 새 검색
+필드는 없습니다.</p>
+
+<h2 id="where">위치</h2>
+<ul>
+<li>콘텐츠 브라우저의 모든 검색창에 입력합니다. 콘텐츠 브라우저 탭, 콘텐츠 드로어, 에셋 피커(예: 디테일 패널의
+에셋 드롭다운)가 해당됩니다. 일반 단어, 즉 <code>Type=</code> 같은 키가 없는 단어는 퍼지 방식으로 일치합니다.</li>
+<li>검색창의 추천 목록에 <span class="ui">Best Matches</span>가 표시되고, 일치하는 항목이 없으면
+<span class="ui">Did You Mean</span>이 표시됩니다.</li>
+<li>기본적으로 켜져 있습니다. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(<span class="ui">Fuzzy Search</span>)에서 전환합니다.</li>
+</ul>
+
+<h2 id="matching">일반 단어의 일치 방식</h2>
+<p>각 일반 단어를 각 에셋의 이름과 비교합니다. 다음 중 하나에 해당하면 이름이 일치합니다. 위에 있을수록
+우선순위가 높습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>종류</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td>이름이 입력한 단어와 같음</td><td><code>sm_prop_chest</code>는 <code>SM_Prop_Chest</code>를 찾습니다</td></tr>
+<tr><td>이름이 입력한 단어로 시작함(타입 접두사 뒤 포함)</td><td><code>prop</code>은 <code>SM_Prop_Chest</code>를 찾습니다</td></tr>
+<tr><td>이름 속 단어 하나가 입력한 단어로 시작함</td><td><code>che</code>는 <code>SM_Prop_Chest</code>를 찾습니다</td></tr>
+<tr><td>이름에 입력한 단어가 포함됨</td><td><code>hes</code>는 <code>SM_Prop_Chest</code>를 찾습니다</td></tr>
+<tr><td>이름 속 단어 하나가 동의어로 시작함</td><td><code>stone</code>은 <code>SM_Env_Rock</code>을 찾습니다(그룹 <code>rock, stone</code>)</td></tr>
+<tr><td>머리글자</td><td><code>smpc</code>는 <code>SM_Prop_Chest</code>를, <code>rcklrg</code>는 <code>SM_RockLarge</code>를 찾습니다</td></tr>
+<tr><td>오타</td><td><code>chset</code>은 <code>SM_Prop_Chest</code>를, <code>rokc</code>는 Rock 에셋을 찾습니다</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>이름의 단어</strong>: 밑줄, CamelCase, 숫자를 기준으로 이름을 단어로 나눕니다.
+<code>SM_RockLarge</code>는 SM, Rock, Large입니다.</li>
+<li><strong>머리글자</strong>: 이름에서 연속된 단어들의 첫 글자입니다. 아무 단어에서나 시작할 수 있으며, 각 글자 뒤에
+그 단어의 글자가 더 올 수 있습니다(<code>smpc</code>: <strong>S</strong>M <strong>P</strong>rop
+<strong>C</strong>hest, <code>rcklrg</code>는 Rock에서 시작). 단어를 건너뛸 수는 없습니다. <code>smc</code>는
+SM_Prop_Chest를 찾지 못합니다. 단어 안에서는 모음과
+중복 글자를 건너뛸 수 있습니다(<code>chst</code>는 Chest를 찾습니다).</li>
+<li><strong>오타</strong>는 첫 글자가 맞고 단어가 4글자 이상이어야 합니다. 4글자에서는 이웃한 두 글자가
+바뀐 경우, 5글자부터는 한 글자가 빠지거나 더해진 경우도, 6글자부터는 한 글자가 틀린 경우도, 9글자부터는 이 중
+두 가지까지 허용합니다.</li>
+<li>1~2글자 단어, 숫자로만 된 단어, 다른 문자(<code>/</code>, <code>*</code>)가 있는 단어는
+콘텐츠 브라우저 고유의 의미를 유지합니다.</li>
+<li>단어가 여러 개이면 순서와 관계없이 모두 일치해야 합니다. <code>chest sm</code>은 <code>SM_Prop_Chest</code>를 찾습니다.</li>
+<li>퍼지 일치는 이름에만 적용됩니다. 경로, 클래스, 컬렉션은 콘텐츠 브라우저의 포함 일치를 유지합니다.</li>
+</ul>
+
+<h2 id="syntax">검색 구문은 그대로입니다</h2>
+<ul>
+<li><code>+word</code>는 정확히 일치합니다. <code>+chset</code>은 아무것도 찾지 못합니다.</li>
+<li><code>-word</code>는 퍼지 일치 항목도 숨깁니다. <code>-chst</code>는 Chest 에셋을 숨깁니다.</li>
+<li><code>word...</code>, <code>...word</code>, 공백이 있는 따옴표 구문(<code>"big rock"</code>)은 원래
+의미를 유지합니다.</li>
+<li>따옴표로 묶은 단어 하나(<code>"chest"</code>)는 따옴표가 없는 단어처럼 퍼지 방식으로 일치합니다. 검색창이 먼저
+따옴표를 제거하기 때문입니다. 정확한 단어에는 <code>+chest</code>를 사용하세요.</li>
+<li>키(<code>Type=</code>, <code>tag=</code>, <code>disksize&gt;</code>)는 바뀌지 않습니다.</li>
+<li><span class="ui">Search Box Mode</span>를 <span class="ui">Only Words Starting With ~</span>로 설정하면
+<code>~smpc</code>처럼 쓴 단어만 퍼지 방식으로 일치합니다.</li>
+</ul>
+
+<h2 id="best_matches">Best Matches와 Did You Mean</h2>
+<ol class="steps">
+<li>콘텐츠 브라우저 탭이나 콘텐츠 드로어에 3글자 이상의 일반 단어를 입력합니다.</li>
+<li>추천 목록에 <span class="ui">Best Matches</span>가 표시됩니다. 프로젝트에서 가장 잘 일치하는 에셋 이름이 일치도가 높은 순으로 나옵니다.
+여러 에셋이 공유하는 이름에는 개수가 표시됩니다(예: <span class="ui">SM_Rock (3 assets)</span>).</li>
+<li>행을 선택하면 그 이름이 입력한 단어를 대체하고, 브라우저에 그 이름의 에셋(그리고 이름이나 경로에 그 이름이
+포함된 에셋)이 나열됩니다.</li>
+</ol>
+<figure class="shot">
+<img src="../images/fuzzy_best_matches.png" width="726" height="357" alt="철자가 틀린 단어에 대한 Best Matches를 보여 주는 검색창 추천 목록" loading="lazy" decoding="async">
+<figcaption>오타에 대한 <span class="ui">Best Matches</span>.</figcaption>
+</figure>
+<ul>
+<li>Best Matches는 열린 폴더뿐 아니라 프로젝트 전체를 봅니다. 프로젝트 에셋과 프로젝트 플러그인 에셋이 대상이며, 엔진
+콘텐츠와 리디렉터는 제외됩니다.</li>
+<li>단어와 일치하는 에셋 이름이 없으면, 충분히 가까운 이름이 있을 때(최대 2글자 차이, 9글자 이상 단어는 3글자)
+가장 가까운 이름을 제안합니다. 예:
+<span class="ui">Did you mean SM_Prop_Chest?</span>. 한 번 클릭하면 검색창에 입력됩니다. 4글자 미만이거나 16글자를 넘는 단어에는
+이 행이 표시되지 않습니다.</li>
+<li>에셋 피커에는 추천 목록이 없으므로 둘 다 표시되지 않습니다.</li>
+<li>에디터가 에셋 탐색을 마칠 때까지 목록은 비어 있습니다.</li>
+</ul>
+
+<h2 id="elsewhere">적용되는 다른 위치</h2>
+<ul>
+<li><strong>에셋 피커</strong>는 같은 텍스트 필터를 사용하므로 검색도 퍼지 방식입니다.</li>
+<li><a href="smart_search.html">Smart Search</a>: 빌더의 개수, Smart Folders, Smart Search 에셋 소스는
+검색창처럼 Fuzzy Search와 그 <span class="ui">Search Box Mode</span>를 따릅니다. 빌더는 일치 항목을 잘 일치하는 순으로 나열하며, 필드 목록과 값 추천도 순위가 매겨집니다
+(<code>trgl</code>은 Triangles를 찾습니다).</li>
+<li><a href="actor_palette.html">Actor Palette</a>: 레벨 메뉴의 검색은 퍼지 일치 항목을 먼저 표시하며
+(<code>lstrt</code>는 <code>L_Start</code>를 찾습니다), 액터 검색도 퍼지 방식으로 일치합니다.</li>
+</ul>
+
+<h2 id="synonyms">팀 동의어</h2>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>를 엽니다.</li>
+<li><span class="ui">Synonym Groups</span>에서 그룹마다 항목을 하나씩 추가하고, 멤버는 쉼표로 구분합니다.
+<code>rock, stone, boulder</code>.</li>
+<li>이제 한 멤버를 검색하면 다른 멤버로 시작하는 단어가 있는 이름도 나열됩니다.</li>
+</ol>
+<p>멤버는 글자와 숫자로 된 단어 하나입니다. 그 밖의 멤버는 출력 로그에 경고를 남기고 무시됩니다. 입력하는 단어는
+3글자 이상인 멤버 전체여야 하며(<code>ston</code>은 그룹을 사용하지 않습니다), 그룹에는 유효한 멤버가 두 개
+필요합니다. 동의어 그룹과
+타입 접두사는 <code>Config/DefaultEditor.ini</code>에 저장되는 팀 규칙이므로, 공유하려면 이 파일을 커밋하세요.</p>
+
+<h2 id="settings">설정</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>(사용자별):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Search Box Mode</span></td><td><span class="ui">Every Plain Word</span></td><td><span class="ui">Every Plain Word</span>,
+<span class="ui">Only Words Starting With ~</span>(<code>~smpc</code>), <span class="ui">Off</span>(검색창이 고유의
+의미를 유지하고 Best Matches가 숨겨집니다. Smart Search 빌더의 개수, Smart Folders, Smart Search 에셋 소스도
+퍼지 일치 항목을 잃지만, Smart Search 목록의 순서와 Actor Palette의 검색은 계속 Fuzzy
+Search를 사용합니다).</td></tr>
+<tr><td><span class="ui">Forgive Typos</span></td><td>On</td><td>오타 규칙입니다.</td></tr>
+<tr><td><span class="ui">Match Initials</span></td><td>On</td><td>머리글자 규칙입니다.</td></tr>
+<tr><td><span class="ui">Num Best Matches</span></td><td>8</td><td>Best Matches 아래의 행 수(0~20, 0이면 숨김).</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>(팀 규칙,
+<code>Config/DefaultEditor.ini</code>에 저장):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Type Prefixes</span></td><td>SM, SK, SKEL, T, M, MI, MF, BP, WBP, ABP, A, S, SC, C, L, DA, DT, NS,
+NE, PHYS, BS, AM, RT, TC, CR, BT, BB, IMC, IA, SB, LS, FX</td><td>이름의 첫 단어가 이 중 하나이면 "이름이 단어로
+시작함" 규칙에서 건너뜁니다. <code>prop</code>은 <code>SM_Prop_Chair</code>를 <code>Prop_Chair</code>와 같은 순위로 매깁니다. 대소문자는
+구분하지 않습니다.</td></tr>
+<tr><td><span class="ui">Synonym Groups</span></td><td>비어 있음</td><td>같은 의미의 단어 그룹입니다(
+<a href="#synonyms">팀 동의어</a> 참고).</td></tr>
+</tbody>
+</table></div>
+<p>변경 사항은 즉시 적용되며, 열려 있는 검색이 다시 필터링됩니다. Features 페이지에서 끄면 검색창, 빌더,
+팔레트가 일반 포함 일치로 돌아갑니다. 스크립팅: <a href="scripting.html#fuzzy_search">Fuzzy Search
+스크립팅</a>.</p>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+<li>콘텐츠 브라우저 목록은 열 정렬을 유지하며 관련성 순서가 없습니다. 순위는 Best Matches, Smart
+Search 빌더, Actor Palette에 표시됩니다.</li>
+<li>퍼지 일치는 에셋 이름에만 적용되며 폴더, 경로, 클래스, 컬렉션에는 적용되지 않습니다.</li>
+<li>따옴표로 묶은 단어 하나는 퍼지 방식으로 일치합니다. 정확히 일치시키려면 <code>+word</code>를 사용하세요.</li>
+<li>Best Matches에는 엔진 콘텐츠, 엔진 플러그인, 리디렉터가 나열되지 않습니다.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="smart_search.html"><span>이전</span>Smart Search</a><a class="next" href="rich_hover.html"><span>다음</span>Rich Hover</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#where">위치</a></li><li><a href="#matching">일반 단어의 일치 방식</a></li><li><a href="#syntax">검색 구문은 그대로입니다</a></li><li><a href="#best_matches">Best Matches와 Did You Mean</a></li><li><a href="#elsewhere">적용되는 다른 위치</a></li><li><a href="#synonyms">팀 동의어</a></li><li><a href="#settings">설정</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

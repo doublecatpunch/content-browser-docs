@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="validator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming &amp; Structure Validator · Content Browser Pro</title>
+<meta name="description" content="에셋과 폴더 이름을 팀의 명명 규칙에 따라 검사하고 경고를 받으며, 계획과 실행 취소를 통해 이름을 수정합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../validator.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/validator.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/validator.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/validator.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/validator.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/validator.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/validator.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/validator.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/validator.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/validator.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/validator.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html" aria-current="page">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Naming &amp; Structure Validator</h1>
+        <p class="lead">에셋과 폴더 이름을 팀의 명명 규칙에 따라 검사하고 경고를 받으며, 계획과 실행 취소를 통해 이름을 수정합니다.</p>
+      </header>
+      <p>모든 검사는 에셋 레지스트리 데이터만 읽습니다. Validator는 이름을 검사하기 위해 에셋을 로드하지 않습니다.</p>
+
+<h2 id="where">위치</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>위치</th><th>항목</th></tr></thead>
+<tbody>
+<tr><td>콘텐츠 브라우저 툴바 버튼 <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>메인 메뉴</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>폴더 우클릭 메뉴, <span class="ui">Content Browser Pro</span> 섹션</td><td><span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span>(여러 개일 때는 <span class="ui">Check Naming in Folders</span>)</td></tr>
+<tr><td>경고 알림</td><td>이름이 규칙에 어긋나는 에셋을 저장, 임포트 또는 이름 변경한 후</td></tr>
+<tr><td>설정</td><td><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>(팀 규칙), <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>(개인 설정)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rules">규칙</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>규칙</th><th>이름 변경으로 수정</th><th>검사 내용</th></tr></thead>
+<tbody>
+<tr><td>Prefix</td><td>예</td><td>이름이 해당 에셋 클래스의 접두사로 시작합니다(텍스처는 <code>T_</code>, 스태틱 메시는 <code>SM_</code>). 다른 클래스의 접두사는 교체됩니다.</td></tr>
+<tr><td>Suffix</td><td>예</td><td>이름이 클래스에 필요한 접미사로 끝납니다(Sound Cue는 <code>_Cue</code>).</td></tr>
+<tr><td>Characters</td><td>예</td><td>Fab Safe 문자 집합을 사용하면 영문자, 숫자, 밑줄만 허용됩니다.</td></tr>
+<tr><td>Casing</td><td>예</td><td>PascalCase입니다. 4글자 이하의 부분은 모두 대문자여도 되며(<code>HUD</code>), <code>v3</code> 같은 버전 부분은 통과합니다.</td></tr>
+<tr><td>Underscores</td><td>예</td><td>밑줄이 연속되지 않고, 처음이나 끝에 밑줄이 없습니다.</td></tr>
+<tr><td>Path Length</td><td>아니요</td><td>경로가 제한보다 길지 않습니다(아래 참고).</td></tr>
+<tr><td>Folder</td><td>아니요</td><td>특정 클래스의 에셋이 지정된 이름의 폴더 아래에 있습니다. 커스텀 규칙에만 해당합니다.</td></tr>
+<tr><td>Folder Name</td><td>체크한 폴더만</td><td>폴더 이름이 PascalCase입니다.</td></tr>
+</tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/validator_rules.png" width="780" height="684" alt="Preset이 Custom으로 설정된 프로젝트 세팅의 Validator 페이지: 클래스 규칙 세 개, 접두사 BP_와 접미사 Component가 보이도록 펼친 Actor Component Blueprint 규칙, 그 아래 Max Path Length까지의 일반 검사" loading="lazy" decoding="async">
+<figcaption><span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>의 클래스 규칙.</figcaption>
+</figure>
+<ul>
+<li>예상 이름은 수정 가능한 규칙을 순서대로 적용한 결과입니다. <code>rock_diffuse</code>는 <code>T_Rock_Diffuse</code>가 되고,
+<code>Crate</code>는 <code>SM_Crate</code>가 됩니다.</li>
+<li>클래스에 규칙이 없는 에셋에는 접두사나 접미사 검사 결과가 나오지 않습니다.</li>
+<li><strong>경로 길이</strong>는 Fab과 같은 방식으로 셉니다. <code>Content/</code> + 콘텐츠 루트 아래의 경로 +
+<code>.uasset</code> 또는 <code>.umap</code>입니다. <code>/Game/Props/SM_Chair</code>는 29입니다. 액터를 별도 파일에 저장하는
+맵은 가장 긴 외부 파일로 측정하고, 빌드 데이터가 있는 맵은 <code>_BuiltData</code> 파일로 측정합니다.</li>
+<li><strong>엔진이 이름을 붙이는 폴더</strong>는 엔진이 붙인 부분에 대해 지적하지 않습니다. <code>__</code>로 시작하는 폴더
+(<code>__ExternalActors__</code> 등)는 건너뛰고, <code>&lt;Map&gt;_sharedassets</code>에서는 맵 이름 부분만
+검사합니다.</li>
+<li>항상 건너뛰는 항목: 리디렉터, External Libraries, 격리 폴더, 엔진 콘텐츠, 맵의 빌드 데이터
+패키지.</li>
+</ul>
+
+<h2 id="presets">프리셋</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span><span class="sep" aria-hidden="true">›</span><span class="ui">Preset</span></span>에서 선택합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>프리셋</th><th>규칙</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allar Style</span>(기본값)</td><td>클래스별 접두사와 접미사(Allar UE5 스타일 가이드 기준), Casing, Underscores, Folder Name, Fab Safe 문자. 경로 제한과 폴더 규칙은 없습니다. <code>SM_</code>과 <code>C_</code>를 허용하며, 맵에는 접두사 규칙이 없습니다.</td></tr>
+<tr><td><span class="ui">Fab Ready</span></td><td>에셋 및 폴더 이름의 Fab Safe 문자와 최대 140자의 경로(Fab은 170자까지 허용하며, 140자로 하면 이름 변경 여유가 생깁니다). 그 외에는 없습니다.</td></tr>
+<tr><td><span class="ui">Custom</span></td><td>직접 정의한 <span class="ui">Custom Rules</span>입니다. 규칙이 비어 있을 때 Custom을 선택하면 이전에 선택한 프리셋으로 채워져 시작점이 됩니다.</td></tr>
+</tbody>
+</table></div>
+<p>Custom Rules에는 클래스 규칙(에셋 클래스, 선택 사항인 블루프린트 타입과 부모 클래스, 접두사, 접미사), 폴더 규칙,
+문자 집합, 대소문자, 밑줄, 폴더 이름 검사, <span class="ui">Max All-Caps Part Length</span>,
+<span class="ui">Max Path Length</span>(0: 제한 없음), 규칙별 심각도가 들어 있습니다.</p>
+
+<h2 id="checks">저장, 임포트, 이름 변경 시 경고</h2>
+<p>이름이 규칙에 어긋나는 에셋을 저장, 임포트(리임포트 제외) 또는 이름 변경하면 알림에 해당 에셋이 나열됩니다.
+예: <span class="ui">3 assets break the naming rules</span>. 에셋마다
+<code>crate -&gt; SM_Crate (Prefix, Casing)</code> 같은 줄이 하나씩 표시됩니다. 알림의 버튼은 다음과 같습니다.</p>
+<ul>
+<li><span class="ui">Open Report</span>: 이 에셋들의 명명 보고서입니다.</li>
+<li><span class="ui">Fix...</span>: 이름 변경으로 수정할 수 있는 에셋에 대한 Fix 대화 상자입니다(<a href="safe_move.html">Safe Move &amp; Rename</a>이 켜져 있을 때만).</li>
+<li><span class="ui">Settings...</span>: Validator의 프로젝트 세팅입니다.</li>
+<li><span class="ui">Stop Warning</span>: 개인 설정 <span class="ui">Show Warnings</span>를 끕니다.</li>
+</ul>
+<div class="note">이 검사는 경고만 합니다. 저장, 임포트, 이름 변경은 절대 차단되지 않습니다. 데이터 유효성 검사를 통한 <span class="ui">Block
+Submit</span>만 차단합니다.</div>
+<p>첫 번째 알림에는 적용 중인 규칙이 표시됩니다. 다른 Content Browser Pro 작업, 실행 취소, 다시 실행으로 인한 이름 변경에는
+경고하지 않습니다. 심각도가 Info로 설정된 규칙의 검사 결과에도 경고하지 않으며, 보고서에 표시됩니다.</p>
+
+<h2 id="rename_on_import">Rename on Import</h2>
+<p>팀 규칙 <span class="ui">Rename on Import</span>가 켜져 있으면 각 임포트가 끝날 때 새로 임포트한 에셋의 이름이
+예상 이름으로 바뀝니다. <code>crate</code>는 <code>SM_Crate</code>로 들어옵니다.</p>
+<ul>
+<li>이름 변경은 Safe Move &amp; Rename을 거칩니다. 레퍼런스가 수정되며, 이름 변경은 <span class="ui">Undo</span>가 있는
+하나의 작업입니다. 임포트한 에셋은 새 이름으로 저장됩니다.</li>
+<li>임포트마다 알림 하나에 이름 변경과 저장된 패키지가 <span class="ui">Undo</span>,
+<span class="ui">Open Report</span>, <span class="ui">Settings...</span>와 함께 나열됩니다.</li>
+<li>Play In Editor, 대화 상자, 에셋 탐색이 끝날 때까지 기다리며, 그 밖의 대기는 최대 5분입니다.</li>
+<li>Safe Move &amp; Rename이 켜져 있어야 합니다.</li>
+<li>적용되지 않는 경우: 리임포트, 기존 에셋 위에 덮어쓰는 임포트, External Libraries 임포트, Fab 팩.</li>
+<li>이 설정이 꺼져 있으면 임포트 경고에 설정을 여는 <span class="ui">Rename Imports Automatically...</span> 버튼이
+있습니다.</li>
+</ul>
+
+<h2 id="data_validation">데이터 유효성 검사와 Block Submit</h2>
+<p><span class="ui">Use in Data Validation</span>이 켜져 있으면 밸리데이터 <span class="ui">Content Browser Pro Naming
+Validator</span>가 엔진의 데이터 유효성 검사(Data Validation)에 규칙을 보고합니다. <span class="ui">Validate Assets</span>, Validate
+Changelist, Submit Content 검사, 쿠킹 유효성 검사가 해당됩니다. 어긋난 규칙마다 메시지 하나가 규칙과 예상
+이름을 알려 줍니다.</p>
+<ul>
+<li><span class="ui">Enforcement</span> = <span class="ui">Warn</span>(기본값): Warning 및 Error 검사 결과는 경고가 되고,
+Info 검사 결과는 Info로 남습니다. 에셋은 유효한 상태로 유지됩니다.</li>
+<li><span class="ui">Enforcement</span> = <span class="ui">Block Submit</span>: Warning 및 Error 검사 결과를 오류로
+보고하므로 Submit Content가 체인지리스트를 거부합니다. Info 검사 결과는 Info로 남습니다.</li>
+<li>폴더 이름은 데이터 유효성 검사에 보고되지 않고 명명 보고서에만 나옵니다.</li>
+<li>데이터 유효성 검사 자체는 검사하는 에셋을 로드합니다(엔진 동작).</li>
+</ul>
+
+<h2 id="report">Naming 보고서</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span>는 Included Folders에 대한 <span class="ui">Naming</span> 탭을
+엽니다. <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span>는 선택한 폴더와 그 하위 폴더에 대한 탭을
+엽니다.</p>
+<figure class="shot">
+<img src="../images/validator_report.png" width="986" height="296" alt="이름이 규칙에 어긋나는 에셋을 제안된 이름과 함께 나열하는 Naming Report" loading="lazy" decoding="async">
+<figcaption><span class="ui">Naming Report</span>.</figcaption>
+</figure>
+<ul>
+<li>맨 위에는 적용 중인 규칙(<span class="ui">Rules: Allar-style rules</span>), 범위,
+<span class="ui">Fix All Shown...</span>, <span class="ui">Settings...</span>가 표시됩니다.</li>
+<li>목록에는 검색, 심각도 필터, 그룹화가 있고 심각도, 규칙, 항목, 메시지,
+<span class="ui">Class</span>, <span class="ui">Expected Name</span>, <span class="ui">Path</span>(경로
+길이) 열이 있습니다. <span class="ui">Fixable</span> 열은 표시하기 전까지 숨겨져 있습니다.</li>
+<li>행 액션: <span class="ui">Rename to Expected Name...</span> 및 <span class="ui">Naming Rules...</span>.</li>
+<li><span class="ui">Export...</span>는 보고서 전체를 JSON, JUnit XML 또는 CSV로 씁니다.</li>
+<li>탭이 열려 있는 동안에는 에셋 변경을 따라갑니다. 빈 폴더는 검사하지 않습니다.</li>
+</ul>
+
+<h2 id="fix_all">모두 수정</h2>
+<ol class="steps">
+<li>탭의 <span class="ui">Fix All Shown...</span>, 행의 <span class="ui">Rename to Expected Name...</span>,
+또는 경고의 <span class="ui">Fix...</span>를 클릭합니다. <span class="ui">Fix Asset Names</span> 대화 상자가 열리며, 아직 아무것도
+바뀌지 않습니다.</li>
+<li>계획을 확인합니다. 각 에셋 행은 새 이름 및 상태와 함께 체크되어 있습니다. 제외할 행은 체크를 해제합니다
+(<span class="ui">Check All</span>, <span class="ui">Check None</span>, <span class="ui">Invert</span>).</li>
+<li>섹션을 읽습니다. <span class="ui">Unsaved Changes</span>(패키지별 <span class="ui">Save</span> 또는
+<span class="ui">Skip</span>, <span class="ui">Save All</span>, <span class="ui">Skip All</span>),
+<span class="ui">To Rename</span>, <span class="ui">Left Out</span>, <span class="ui">Refused by Safe Move &amp; Rename</span>,
+<span class="ui">Not Fixed Automatically</span>, <span class="ui">Referencers to Save</span>,
+<span class="ui">Referencers Not Saved</span>, <span class="ui">Blockers</span>, <span class="ui">Warnings</span>,
+<span class="ui">Notes</span>입니다.
+<span class="ui">Copy Plan</span>은 계획을 Markdown으로 복사합니다.</li>
+<li><span class="ui">Fix 3 Assets</span>(숫자는 달라짐)를 클릭합니다. 프로젝트가 바뀌었으면 대화 상자가 새 계획을 표시하고
+다시 클릭하기를 기다립니다.</li>
+<li>결과 알림에서 <span class="ui">Undo</span>와 <span class="ui">Copy Result</span>를 제공합니다.</li>
+</ol>
+<ul>
+<li>이미 사용 중인 이름은 <span class="ui">Name Collisions</span> 설정에 따라 번호가 붙거나(<code>SM_Crate_1</code>) 건너뜁니다.</li>
+<li>리비전 컨트롤이 켜져 있으면 대소문자만 바꾸는 이름 변경은 거부됩니다.</li>
+<li>알림이나 <a href="journal.html">Operation Journal</a>에서 실행 취소합니다. 패키지에 저장하지 않은 변경 사항이 있으면
+Save and Undo를 사용합니다. <kbd>Ctrl</kbd>+<kbd>Z</kbd>로는 수정을 실행 취소할 수 없습니다.</li>
+<li>Path Length와 Folder 검사 결과는 자동으로 수정하지 않습니다.</li>
+</ul>
+
+<h3 id="folder_renames">폴더 이름 변경</h3>
+<p><span class="ui">Folders (a rename moves everything inside)</span> 섹션에는 이름이 폴더 규칙에 어긋나는 폴더가
+이동될 에셋과 함께 나열됩니다. 폴더는 <strong>기본적으로 체크 해제되어 있습니다</strong>. 이름을 바꿀 폴더를 체크하면
+버튼이 예를 들어 <span class="ui">Fix 3 Assets and 1 Folder</span>로 바뀝니다.</p>
+<ul>
+<li>Windows와 엔진은 대소문자만 바뀐 것을 무시하므로, 폴더 이름은 임시 이름을 거쳐 두 번의 이동으로 바뀝니다(<code>badFolder</code> -&gt;
+<code>badFolder_CaseFix</code> -&gt; <code>BadFolder</code>).
+에셋 이름 변경이 먼저 실행되고, 그다음 폴더가 가장 깊은 것부터 실행됩니다.</li>
+<li>다음 경우에는 거부되며 행에 이유가 표시됩니다. 리비전 컨트롤이 켜져 있을 때, 리디렉터, 에셋이 아닌 파일,
+외부 액터가 있는 맵, 현지화된 배리언트이 있는 에셋, Validator가 검사하지 않는 콘텐츠가 들어 있는 폴더, 그리고 <code>&lt;Map&gt;_sharedassets</code>
+폴더(대신 맵의 이름을 바꾸세요), 새 이름의 폴더가 옆에 이미 있는 폴더, 빈 폴더입니다. Safe Move &amp; Rename의 리디렉터 수정이
+꺼져 있으면 모든 폴더가 거부됩니다.</li>
+<li>수정은 실행 취소할 수 있는 하나의 작업이며, 다시 실행할 수는 없습니다. 폴더 색도 함께 이동합니다.</li>
+</ul>
+<p>스크립팅: <a href="scripting.html#validator">스크립팅 및 CI</a>를 참고하세요. CI용 명령줄 검사는
+<a href="scripting.html#commandlets">커맨드렛</a>에 설명되어 있습니다.</p>
+
+<h2 id="settings">설정</h2>
+<p>팀 규칙: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>,
+<code>Config/DefaultEditor.ini</code>에 저장됩니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preset</span></td><td>Allar Style</td><td>규칙: Allar Style, Fab Ready 또는 Custom.</td></tr>
+<tr><td><span class="ui">Custom Rules</span></td><td>비어 있음</td><td>프로젝트 자체 규칙이며, Preset이 Custom일 때 사용됩니다.</td></tr>
+<tr><td><span class="ui">Included Folders</span></td><td><code>/Game</code></td><td>검사할 폴더(하위 폴더 포함)입니다.</td></tr>
+<tr><td><span class="ui">Excluded Folders</span></td><td><code>/Game/Developers</code></td><td>그 안에서 검사하지 않는 폴더입니다.</td></tr>
+<tr><td><span class="ui">Check on Save</span></td><td>On</td><td>저장한 에셋이 규칙에 어긋나면 경고합니다.</td></tr>
+<tr><td><span class="ui">Check on Import</span></td><td>On</td><td>새 임포트가 규칙에 어긋나면 경고합니다.</td></tr>
+<tr><td><span class="ui">Rename on Import</span></td><td>Off</td><td>새 임포트의 이름을 예상 이름으로 바꿉니다.</td></tr>
+<tr><td><span class="ui">Check on Rename</span></td><td>On</td><td>이름을 바꾸거나 이동한 에셋이 규칙에 어긋나면 경고합니다.</td></tr>
+<tr><td><span class="ui">Use in Data Validation</span></td><td>On</td><td>엔진의 데이터 유효성 검사에 규칙을 보고합니다.</td></tr>
+<tr><td><span class="ui">Enforcement</span></td><td>Warn</td><td>Warn 또는 Block Submit.</td></tr>
+<tr><td><span class="ui">Name Collisions</span></td><td>Add Number</td><td>예상 이름이 이미 사용 중일 때 <code>_1</code>, <code>_2</code>, ...를 붙이거나 에셋을 건너뜁니다(Skip).</td></tr>
+<tr><td><span class="ui">Commandlet Fails On</span></td><td>Warning</td><td>명령줄 검사를 실패시키는 가장 낮은 심각도입니다.</td></tr>
+</tbody>
+</table></div>
+<p>사용자별: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Warnings</span></td><td>On</td><td>저장, 임포트, 이름 변경에 대한 경고입니다. 꺼도 보고서와 데이터 유효성 검사는 계속 검사합니다.</td></tr>
+<tr><td><span class="ui">Warning Seconds</span></td><td>8초(2~120)</td><td>경고가 표시되는 시간입니다.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming &amp;
+Structure Validator</span></span>에서 기능을 끕니다.</p>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+<li>저장, 임포트, 이름 변경은 차단할 수 없으며 경고만 합니다.</li>
+<li>Rename on Import는 임포트 후에 이름을 바꿉니다. 에셋은 몇 프레임 동안 임포트된 이름으로 존재합니다. 이름이 바뀐
+임포트는 묻지 않고 저장됩니다.</li>
+<li>Path Length와 Folder 검사 결과는 자동으로 수정하지 않으며, 폴더 이름은 체크할 때만 수정합니다.</li>
+<li>리비전 컨트롤이 켜져 있으면 폴더 이름 변경과 대소문자만 바꾸는 에셋 이름 변경은 거부됩니다.</li>
+<li>빈 폴더는 검사하지 않습니다. 규칙이 없는 클래스의 에셋에는 접두사나 접미사 검사 결과가 나오지 않습니다.</li>
+<li>매우 큰 프로젝트에서는 Naming 탭이 열려 있으면 변경 후 다시 빌드하는 데 수백 밀리초가 걸릴 수 있습니다. 필요하지 않을 때는
+닫아 두세요.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="favorites.html"><span>이전</span>Asset Favorites</a><a class="next" href="asset_zoo.html"><span>다음</span>Asset Zoo</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#where">위치</a></li><li><a href="#rules">규칙</a></li><li><a href="#presets">프리셋</a></li><li><a href="#checks">저장, 임포트, 이름 변경 시 경고</a></li><li><a href="#rename_on_import">Rename on Import</a></li><li><a href="#data_validation">데이터 유효성 검사와 Block Submit</a></li><li><a href="#report">Naming 보고서</a></li><li><a href="#fix_all">모두 수정</a></li><li><a href="#settings">설정</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="tags">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag Manager · Content Browser Pro</title>
+<meta name="description" content="Додавайте асетам теги «ключ/значення», знаходьте їх через tag= і фільтри та керуйте ними для всієї команди.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../tags.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tags.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/tags.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tags.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tags.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tags.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/tags.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tags.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tags.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tags.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tags.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html" aria-current="page">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Tag Manager</h1>
+        <p class="lead">Додавайте асетам теги «ключ/значення», знаходьте їх через tag= і фільтри та керуйте ними для всієї команди.</p>
+      </header>
+      <p>Теги зберігаються в текстових файлах поруч із проєктом, а не в асетах: позначення тегами ніколи не бере асет на редагування, не позначає його
+зміненим і не перезберігає.</p>
+
+<h2 id="where">Де це знайти</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Де</th><th>Пункти</th></tr></thead>
+<tbody>
+<tr><td>Кнопка <span class="ui">Content Browser Pro</span> на панелі інструментів Content Browser</td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Import Tags from CSV...</span></span> і <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export All Tags to CSV...</span></span></td></tr>
+<tr><td>Контекстне меню асета, розділ <span class="ui">Content Browser Pro</span></td><td><span class="ui">Assign Tags...</span>, <span class="ui">Quick Tags</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Tags to CSV...</span></span></td></tr>
+<tr><td>Контекстне меню папки, розділ <span class="ui">Content Browser Pro</span></td><td><span class="ui">Assign Tags to Folder Contents...</span>, <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Export Folder Tags to CSV...</span></span></td></tr>
+<tr><td>Головне меню</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span></td></tr>
+<tr><td>Меню <span class="ui">Add Filter</span> у Content Browser</td><td><span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Tags</span></span>, <span class="menu"><span class="ui">Pro Tags</span><span class="sep" aria-hidden="true">›</span><span class="ui">No Pro Tags</span></span></td></tr>
+<tr><td>Поле пошуку Content Browser</td><td><code>tag=...</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tags">Як працюють теги</h2>
+<ul>
+<li>Тег — це шлях із рівнів, з’єднаних через <code>.</code>: <code>Hero</code> (ключ), <code>Biome.Desert</code> (ключ
+<code>Biome</code>, значення <code>Desert</code>), <code>Biome.Desert.Dunes</code> (глибші рівні).</li>
+<li>Рівень має від 1 до 64 символів: літери й цифри (будь-якої писемності), <code>_</code> і <code>-</code>, і не може починатися
+з <code>-</code>. Тег має не більше 8 рівнів і 255 символів.</li>
+<li>Теги порівнюються без урахування регістру лише для літер A–Z. Інші літери (з діакритикою, кириличні) порівнюються точно.</li>
+<li>Тег не потребує визначення: щойно ви введете його для асета, його буде створено. Визначення (<span class="ui">New Tag...</span> у
+Tag Manager) додає колір, опис або прапорець ексклюзивності.</li>
+<li><strong>Ексклюзивні ключі</strong> дозволяють лише один тег цього ключа на асет. Якщо <code>Status</code> ексклюзивний, призначення
+<code>Status.Review</code> замінює <code>Status.WIP</code>; план повідомляє, скільки значень буде замінено, ще до застосування.</li>
+<li><strong>Стани</strong>: <em>Assigned</em> (призначений; використовується пошуком, фільтрами, чипами й CSV), <em>Suggested</em> (запропонований
+джерелом, наприклад імпортом CSV, з необов’язковим рівнем упевненості; переглядається в Tag Manager) і <em>Rejected</em> (відхилений: пропозиція,
+яку ви відкинули; для цього асета її більше не пропонуватимуть).</li>
+<li><strong>Шари</strong>: теги <span class="ui">Team</span> поширюються через систему контролю версій у
+<code>Config/ContentBrowserPro/AssetTags/</code>. Теги <span class="ui">Personal</span> належать лише вам і зберігаються в
+<code>Saved/ContentBrowserPro/AssetTags/</code>. Теги асета — це теги обох шарів.</li>
+<li><strong>Кольори</strong>: власний колір тегу, інакше колір найближчого тегу над ним, інакше автоматичний колір (один
+із 12, однаковий на всіх комп’ютерах).</li>
+</ul>
+
+<h2 id="assign">Призначення тегів</h2>
+<ol class="steps">
+<li>Виділіть асети (або папки) в Content Browser, клацніть правою кнопкою і виберіть <span class="ui">Assign Tags...</span> (або
+<span class="ui">Assign Tags to Folder Contents...</span> для всіх асетів у папках та їхніх підпапках).</li>
+<li>У полі <span class="ui">Add tags</span> введіть один чи кілька тегів через коми, крапки з комою або пробіли
+(<code>Biome.Desert, Status.WIP</code>) і натисніть <kbd>Enter</kbd> або кнопку <span class="ui">Add</span>. Автодоповнення
+пропонує визначені й використані теги, спершу ваші нещодавні.</li>
+<li>У розділі <span class="ui">Current tags</span> клацніть тег, щоб прибрати його з усіх виділених асетів. Біля кожного тегу показано, скільки
+асетів його мають, наприклад <span class="ui">120/240</span>.</li>
+<li>Позначте прапорець <span class="ui">Only for me (personal)</span>, щоб додані теги зберігалися у вашому особистому шарі.</li>
+<li>Прочитайте підсумок плану (додані й прибрані теги, ексклюзивні заміни, нові ключі, відмови), а потім натисніть
+<span class="ui">Apply</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/tags_assign.png" width="572" height="380" alt="Діалог Assign Tags для трьох асетів із тегами Hero, Outdoor і Prototype, кожен з яких призначено деяким із них" loading="lazy" decoding="async">
+<figcaption>Діалог <span class="ui">Assign Tags</span>.</figcaption>
+</figure>
+<p>Застосування — це одна операція, навіть для тисяч асетів. Сповіщення пропонує кнопку <span class="ui">Undo</span>.</p>
+<p><strong>Quick Tags</strong> показує 8 тегів, які ви використовували останніми. Тег позначено, якщо його мають усі виділені асети.
+Клацніть його, щоб додати до всіх виділених асетів або, якщо він позначений, прибрати з усіх.</p>
+
+<h2 id="search">Пошук через tag=</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Пошук</th><th>Знаходить асети з</th></tr></thead>
+<tbody>
+<tr><td><code>tag=Biome</code></td><td><code>Biome</code> або будь-яким тегом під ним</td></tr>
+<tr><td><code>tag=+Biome</code></td><td>точно <code>Biome</code></td></tr>
+<tr><td><code>tag=Biome.</code></td><td>будь-яким тегом під <code>Biome</code>, але не самим <code>Biome</code></td></tr>
+<tr><td><code>tag=*.Desert</code></td><td>символами підстановки: <code>*</code> — будь-які символи, <code>?</code> — один символ</td></tr>
+<tr><td><code>tag=Bio...</code> / <code>tag=...Desert</code></td><td>тегом, що починається / закінчується цим текстом</td></tr>
+<tr><td><code>tag!=Status.WIP</code></td><td>не <code>Status.WIP</code> (і не тегом під ним)</td></tr>
+<tr><td><code>tag=*</code> / <code>tag!=*</code></td><td>будь-яким тегом / без тегів</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Поєднуйте умови з <code>AND</code>, <code>OR</code>, дужками та іншими ключами рушія:
+<code>tag=Biome.Desert AND Type=StaticMesh</code>.</li>
+<li>Пишіть <code>NOT</code> із дужками, <code>NOT (tag=X)</code>, або використовуйте <code>tag!=X</code>. Без дужок
+рушій розбирає <code>NOT tag=X</code> інакше, і пошук нічого не знаходить.</li>
+<li>Враховуються лише призначені теги. Папки, елементи External Libraries і класи C++ ніколи не збігаються з умовою <code>tag=</code>.</li>
+<li>Поки Tag Manager увімкнено, <code>tag=</code> означає теги Pro. Щоб шукати колекції, використовуйте ключ рушія
+<code>Collection=</code>.</li>
+<li>Поле пошуку пропонує теги під заголовком <span class="ui">Pro Tags</span> з кількістю асетів, наприклад
+<span class="ui">Biome.Desert (120)</span>.</li>
+</ul>
+
+<h2 id="filters">Фільтрування за тегами</h2>
+<ul>
+<li><span class="ui">Pro Tags</span>: асети з будь-яким із вибраних тегів (або тегом під ними); якщо нічого не вибрано — будь-який
+асет із тегами. Клацніть фільтр правою кнопкою, щоб позначити теги, вибрати <span class="ui">Match Any</span> чи
+<span class="ui">Match All</span>, <span class="ui">Clear Selection</span> або <span class="ui">Open Tag Manager</span>.
+Мітка фільтра показує вибір, наприклад <span class="ui">Pro Tags: Biome.Desert +1</span>.</li>
+<li><span class="ui">No Pro Tags</span>: асети без тегів.</li>
+<li>Поки ввімкнено будь-який із цих фільтрів, папки, елементи External Libraries і класи C++ приховано.</li>
+</ul>
+
+<h2 id="chips">Кольорові чипи й підказки</h2>
+<ul>
+<li>Рядки асетів у режимах Tile і List показують по одному кольоровому чипу на кожен призначений тег, не більше
+<span class="ui">Max Chips Per Asset</span>. Наведіть курсор на чип, щоб побачити його теги; особисті мають у кінці позначку
+<span class="ui">(personal)</span>. Останній чип показує теги, яким чипа не вистачило.</li>
+<li>Чипи враховуються в ліміті значків, описаному на сторінці <a href="general.html#badges">Перемикачі й значки</a>.</li>
+<li>Підказка <a href="rich_hover.html">Rich Hover</a> показує рядки на кшталт <span class="ui">Tags: Biome.Desert</span>,
+<span class="ui">Personal: ...</span> і <span class="ui">Suggested: ...</span>.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tags_chips.png" width="604" height="377" alt="Плитки асетів у Content Browser з кольоровими чипами тегів у верхньому лівому куті мініатюр" loading="lazy" decoding="async">
+<figcaption>Чипи тегів на плитках асетів.</figcaption>
+</figure>
+
+<h2 id="manager">Вкладка Tag Manager</h2>
+<p>Панель інструментів містить <span class="ui">New Tag...</span>, <span class="ui">Rename...</span>,
+<span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Color</span>
+(<span class="ui">Choose Color...</span>, <span class="ui">Clear Color</span>), <span class="ui">Exclusive</span>,
+<span class="ui">Show Assets</span>, <span class="ui">Import CSV...</span>, <span class="ui">Export CSV...</span>,
+<span class="ui">Undo</span> і поле пошуку. Контекстне меню тегу містить <span class="ui">Rename...</span>,
+<span class="ui">Merge Into...</span>, <span class="ui">Delete</span>, <span class="ui">Choose Color...</span>,
+<span class="ui">Clear Color</span>, <span class="ui">Exclusive</span> і <span class="ui">Show Assets</span>.
+<kbd>F2</kbd> (або подвійне клацання) перейменовує виділений тег, <kbd>Delete</kbd> видаляє його.</p>
+<figure class="shot">
+<img src="../images/tags_manager.png" width="946" height="426" alt="Вкладка Tag Manager зі списком тегів, їхніми кольорами й кількістю асетів" loading="lazy" decoding="async">
+<figcaption>Вкладка <span class="ui">Tag Manager</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Стовпець</th><th>Показує</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Tag</span></td><td>тег і зразок його кольору (клацніть, щоб змінити колір)</td></tr>
+<tr><td><span class="ui">Assets</span></td><td>асети з цим тегом або тегом під ним</td></tr>
+<tr><td><span class="ui">Deleted</span></td><td>видалені асети, які досі мають цей тег</td></tr>
+<tr><td><span class="ui">Suggested</span></td><td>асети, яким цей тег запропоновано</td></tr>
+<tr><td><span class="ui">Layer</span></td><td><span class="ui">Team</span> або <span class="ui">Personal</span>: куди потрапляють нові призначення</td></tr>
+<tr><td><span class="ui">Exclusive</span></td><td>лише для ключів: прапорець ексклюзивності</td></tr>
+<tr><td><span class="ui">Description</span></td><td>опис (можна редагувати)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">Rename...</span> перейменовує тег і всі теги під ним на всіх асетах. <span class="ui">Merge Into...</span>
+переносить їх у наявний тег. <span class="ui">Delete</span> прибирає їх звідусіль. Кожна дія спершу показує план; натисніть
+<span class="ui">Execute</span>, щоб застосувати його.</li>
+<li>Ключ можна зробити ексклюзивним, лише поки жоден асет не має двох його тегів.</li>
+<li><span class="ui">Show Assets</span> запускає в Content Browser пошук <code>tag=</code> для цього тегу. Для асетів у вмісті плагінів чи рушія
+він вмикає в Content Browser <span class="ui">Show Plugin Content</span> або <span class="ui">Show Engine Content</span>.</li>
+<li><span class="ui">Suggestions</span>: приймайте чи відхиляйте виділені рядки кнопками <span class="ui">Accept</span> і <span class="ui">Reject</span>
+або всі одразу кнопками <span class="ui">Accept All...</span> / <span class="ui">Reject All...</span>.</li>
+<li><span class="ui">Issues</span>: <span class="ui">Deleted assets</span> (<span class="ui">Remove Their Tags...</span>),
+<span class="ui">Moved assets</span> на місці редиректорів (<span class="ui">Follow...</span> переносить їхні теги на асет),
+<span class="ui">Unsaved tag files</span> (<span class="ui">Retry</span>), <span class="ui">File problems</span>, а також
+асети вимкненого плагіна (їхні теги зберігаються, показано для довідки).</li>
+</ul>
+
+<h2 id="undo">Скасування і повтор</h2>
+<ul>
+<li>Кожна зміна — одна операція: діалог, клацання в Quick Tags, дія в Tag Manager, імпорт CSV, очищення.</li>
+<li>Скасуйте її кнопкою <span class="ui">Undo</span> у сповіщенні, кнопкою <span class="ui">Undo</span> у Tag Manager
+(операції з тегами поточного сеансу редактора) або на вкладці <a href="journal.html">Operation Journal</a> (також після перезапуску).
+Повторити операцію можна в Operation Journal.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> не скасовує зміни тегів: теги не є частиною асетів.</li>
+<li>Скасування зберігає пізніші зміни — ваші чи колег. Його буде відхилено з поясненням причини, якщо змінений ним асет зник або
+якщо воно порушило б ексклюзивний ключ.</li>
+</ul>
+
+<h2 id="renames">Перейменування, переміщення й видалення</h2>
+<ul>
+<li>Теги переходять разом з асетами, перейменованими чи переміщеними в редакторі (Content Browser, перейменування папок, <a href="safe_move.html">Safe
+Move</a>).</li>
+<li>Переміщення, зроблені, поки Tag Manager був вимкнений, або поза редактором, показуються в розділі <span class="ui">Issues</span> як переміщені чи
+видалені асети.</li>
+<li>Видалений асет зберігає свої теги, доки ви не приберете їх у розділі <span class="ui">Issues</span>. Асет, відновлений за тим самим
+шляхом, отримує свої теги назад.</li>
+</ul>
+
+<h2 id="csv">Експорт та імпорт CSV</h2>
+<ul>
+<li>Експортуйте виділення, папки або весь проєкт. Файл має заголовок <code>Asset,Tag,Tag,...</code> і по одному рядку
+на асет: шлях об’єкта, а далі по одному призначеному тегу в комірці. Експорт виділення і папок містить асети без тегів, щоб їх можна було
+заповнити.</li>
+<li>Імпорт: виберіть файл, режим, прочитайте план і натисніть <span class="ui">Import</span>. Перший рядок має починатися
+з <code>Asset</code>. Комірка може містити кілька тегів; файли з роздільником <code>;</code> теж підходять. Якщо теги чи шляхи містять символи поза ASCII,
+зберігайте з Excel у форматі «CSV UTF-8».</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Режим</th><th>Дія</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Replace</span> (типово)</td><td>Теги рядка стають тегами асета; інші прибираються. Рядок із некоректною коміркою пропускається.</td></tr>
+<tr><td><span class="ui">Add</span></td><td>Теги рядка додаються; інші теги залишаються.</td></tr>
+<tr><td><span class="ui">Suggest</span></td><td>Теги рядка стають пропозиціями для перегляду в Tag Manager.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="source_control">Контроль версій</h2>
+<ul>
+<li>Командні файли тегів беруться на редагування перед записом, а нові позначаються для додавання. Файл, заблокований іншим користувачем,
+не записується: уся операція нічого не змінює й пояснює причину.</li>
+<li>Операція записує або всі свої файли, або жодного.</li>
+<li>Якщо ви працюєте з Git чи Subversion, надсилайте командні файли через
+<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> або однойменний пункт у меню контролю версій у рядку
+стану.</li>
+<li>Зміни, отримані під час синхронізації, зчитуються повторно автоматично. Особиста папка ніколи не перебуває під контролем версій.</li>
+</ul>
+<p>Скриптинг: див. <a href="scripting.html#tags">Скриптинг і CI</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Chips</span></td><td>Увімкнено</td><td>Показує на рядках асетів кольоровий чип для кожного тегу.</td></tr>
+<tr><td><span class="ui">Max Chips Per Asset</span></td><td>3 (1–8)</td><td>Найбільша кількість чипів в одному рядку.</td></tr>
+<tr><td><span class="ui">Show Suggested in Tooltip</span></td><td>Увімкнено</td><td>Показує в підказці пропозиції разом із їхнім джерелом.</td></tr>
+<tr><td><span class="ui">Match Plain Search Terms</span></td><td>Вимкнено</td><td>Прості слова в полі пошуку знаходять також асети, теги яких їх містять.</td></tr>
+<tr><td><span class="ui">Undo Notification Seconds</span></td><td>8 (2–60)</td><td>Скільки секунд показується сповіщення з кнопкою <span class="ui">Undo</span>.</td></tr>
+</tbody>
+</table></div>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tags</span></span>, зберігаються в
+<code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Only Defined Keys</span></td><td>Вимкнено</td><td>Тег, ключ якого не має визначення, не можна призначити, імпортувати чи прийняти. Теги, які асети вже мають, залишаються.</td></tr>
+<tr><td><span class="ui">Allow Personal Tags</span></td><td>Увімкнено</td><td>Якщо вимкнено, нові теги й пропозиції потрапляють у командний шар, а особисті зміни відхиляються.</td></tr>
+</tbody>
+</table></div>
+<p>Вимкнути функцію можна в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tag Manager</span></span>.
+Файли тегів залишаються як є.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>Лише асети проєкту: папкам і елементам External Libraries теги не призначаються.</li>
+<li>Теги не записуються в асети чи Asset Registry, тому інші інструменти їх не бачать.</li>
+<li>Немає чипів у режимі Column, на папках і на рядках External Libraries.</li>
+<li>Теги, що відрізняються лише регістром літер поза A–Z, — це різні теги (об’єднайте їх через
+<span class="ui">Merge Into...</span>).</li>
+<li>Content Browser на фоновій вкладці зберігає старі результати <code>tag=</code> до наступного переходу чи зміни
+пошуку.</li>
+<li><span class="ui">Undo</span> у Tag Manager пам’ятає останні 50 операцій із тегами цього сеансу; старіші доступні в
+Operation Journal.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="safe_move.html"><span>Назад</span>Safe Move &amp; Rename</a><a class="next" href="unused_assets.html"><span>Далі</span>Unused Assets</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#tags">Як працюють теги</a></li><li><a href="#assign">Призначення тегів</a></li><li><a href="#search">Пошук через tag=</a></li><li><a href="#filters">Фільтрування за тегами</a></li><li><a href="#chips">Кольорові чипи й підказки</a></li><li><a href="#manager">Вкладка Tag Manager</a></li><li><a href="#undo">Скасування і повтор</a></li><li><a href="#renames">Перейменування, переміщення й видалення</a></li><li><a href="#csv">Експорт та імпорт CSV</a></li><li><a href="#source_control">Контроль версій</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

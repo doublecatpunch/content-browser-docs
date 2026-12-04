@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" data-page="tabs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Tabs · Content Browser Pro</title>
+<meta name="description" content="Mantén varios Exploradores de contenido en pestañas como las de un navegador, añade pestañas de ubicación al Content Drawer y selecciona elementos con un rectángulo.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../tabs.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/tabs.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/tabs.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/tabs.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/tabs.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/tabs.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/tabs.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/tabs.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/tabs.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/tabs.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/tabs.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html" aria-current="page">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Content Browser Tabs</h1>
+        <p class="lead">Mantén varios Exploradores de contenido en pestañas como las de un navegador, añade pestañas de ubicación al Content Drawer y selecciona elementos con un rectángulo.</p>
+      </header>
+      <p>El panel <span class="ui">Content Browser Tabs</span> contiene cualquier número de pestañas, cada una un Explorador de contenido completo con su propia carpeta o colección, selección, búsqueda, vista y filtros. El Content Drawer recibe pestañas de ubicación, y todos los Exploradores de contenido reciben Drag Selection (selección por arrastre).</p>
+
+<h2 id="where">Dónde encontrarlo</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Dónde</th><th>Qué</th></tr></thead>
+<tbody>
+<tr><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span></td><td>abre el panel o lo trae al frente</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tabs</span></span> (barra de herramientas del Explorador de contenido)</td><td><span class="ui">Open Content Browser Tabs</span>, <span class="ui">Open This Folder in a New Tab</span></td></tr>
+<tr><td>Menú contextual de carpetas, sección <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span> (<span class="ui">Open in 3 New Tabs</span> para tres carpetas, como máximo 20); en el Content Drawer añade en su lugar pestañas de ubicación</td></tr>
+<tr><td>Menú contextual de colecciones (panel Sources), sección <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span></td></tr>
+<tr><td>Menú contextual del encabezado de una pestaña</td><td>los comandos de pestaña (ver más abajo)</td></tr>
+<tr><td>Barra de herramientas del Content Drawer</td><td>la fila de pestañas de ubicación, en una línea propia</td></tr>
+</tbody>
+</table></div>
+<p>Acopla el panel donde quieras: la disposición del editor lo recuerda.</p>
+
+<h2 id="tabs">Trabajar con pestañas</h2>
+<ul>
+<li><span class="ui">+</span>, tras la última pestaña, abre una pestaña en la carpeta de la pestaña que está al frente, con los mismos ajustes de vista y sin selección. Hacer doble clic en la franja vacía hace lo mismo; las carpetas soltadas en la franja se abren en pestañas nuevas.</li>
+<li>La etiqueta es el nombre de la carpeta (o de la colección, o uno propio); la descripción emergente muestra la ruta.</li>
+<li>Arrastra un encabezado a otro lugar de la franja para reordenar las pestañas (las pestañas fijadas se quedan a la izquierda).</li>
+<li>Cierra una pestaña con su aspa o con un clic central (una pestaña fijada no tiene aspa: usa <span class="ui">Close Tab</span> o <kbd>Ctrl</kbd>+<kbd>W</kbd>). La última pestaña no se puede cerrar.</li>
+<li>Los encabezados se encogen a medida que se añaden pestañas y luego la franja se desplaza. El recuento con <span class="ui">▾</span> en el extremo derecho enumera todas las pestañas con un cuadro <span class="ui">Search tabs</span>: escribe partes del nombre o la ruta de una carpeta y pulsa <kbd>Enter</kbd> o haz clic en una pestaña.</li>
+<li>Arrastra recursos o carpetas sobre un encabezado: tras el <span class="ui">Drag Hover Delay</span>, esa pestaña pasa al frente y muestra sus elementos mientras sigues arrastrando, para que puedas soltar en su lista o en una subcarpeta. Soltar recursos sobre un encabezado no hace nada.</li>
+</ul>
+<figure class="shot">
+<img src="../images/tabs_row.png" width="986" height="503" alt="Un Explorador de contenido con una fila de pestañas sobre su árbol de carpetas y el menú de una pestaña abierto" loading="lazy" decoding="async">
+<figcaption>Pestañas del Explorador de contenido y el menú de una pestaña.</figcaption>
+</figure>
+
+<h3 id="tab_menu">El menú del encabezado</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Entrada</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">New Tab</span></td><td>una pestaña en la carpeta de esta pestaña, con sus ajustes de vista</td></tr>
+<tr><td><span class="ui">Duplicate Tab</span></td><td>una copia con carpeta, ajustes de vista, selección y búsqueda</td></tr>
+<tr><td><span class="ui">Reopen Closed Tab</span></td><td>la última pestaña cerrada (las 10 últimas de esta sesión del editor)</td></tr>
+<tr><td><span class="ui">Close Tab</span>, <span class="ui">Close Other Tabs</span>, <span class="ui">Close Tabs to the Right</span></td><td>cierran pestañas; las fijadas siguen abiertas con las dos últimas opciones y con un clic central</td></tr>
+<tr><td><span class="ui">Pin Tab</span> / <span class="ui">Unpin Tab</span></td><td>mantiene la pestaña a la izquierda; una pestaña fijada nunca se suspende</td></tr>
+<tr><td><span class="ui">Rename Tab...</span> / <span class="ui">Reset Name</span></td><td>un nombre propio (64 caracteres como máximo; <kbd>Enter</kbd> lo conserva, <kbd>Esc</kbd> cancela); si se deja vacío, muestra el nombre de la carpeta</td></tr>
+<tr><td><span class="ui">Move to Content Browser 2</span> (el número varía)</td><td>abre la pestaña en el primero libre de los Content Browser 1-4 propios del editor (sustituyendo la carpeta y la vista guardadas de ese explorador) y cierra la pestaña (la última pestaña se mantiene); con los cuatro abiertos dice <span class="ui">Move to Content Browser</span> y está desactivada</td></tr>
+<tr><td><span class="ui">Sleep Tab</span></td><td>suspende ahora una pestaña en segundo plano (no una fijada ni la del explorador principal)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="shortcuts">Atajos</h3>
+<p>Mientras el foco del teclado está en el panel. Reasígnalos en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Tabs</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Atajo</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span> (la última pestaña se mantiene)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Next Tab</span> / <span class="ui">Previous Tab</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="collections">Colecciones y grupos de favoritos en una pestaña</h2>
+<p><span class="ui">Open in New Tab</span> en el menú contextual de una colección abre una pestaña que muestra la colección; también funciona con un grupo de favoritos de <a href="favorites.html">Asset Favorites</a>. La pestaña conserva la colección mientras está suspendida y tras un reinicio. Navegar a una carpeta dentro de ella la convierte en una pestaña de carpeta. Una colección que se eliminó o se renombró no se encuentra: la pestaña muestra su última carpeta.</p>
+<div class="note"><strong>UE 5.7:</strong> cuando una pestaña de colección muestra su colección (la pestaña se abre o se reactiva, vuelve tras un reinicio o se mueve con <span class="ui">Move to Content Browser</span>), cada Content Browser abierto reconstruye una vez la sección que contiene esa colección, lo que borra el texto de búsqueda de esa sección y las entradas de Atrás/Adelante que apuntan a ella. Seleccionar tú mismo una colección en el panel Sources no lo hace.</div>
+
+<h2 id="sleeping">Pestañas suspendidas</h2>
+<p>Cada explorador activo se actualiza cuando cambian los recursos, aunque esté oculto, así que solo algunas pestañas mantienen uno:</p>
+<ul>
+<li>Cuando hay más de <span class="ui">Live Browsers</span> pestañas activas, se suspenden las pestañas en segundo plano que llevan más tiempo sin mostrarse.</li>
+<li>Una pestaña en segundo plano oculta durante más de <span class="ui">Sleep After (Minutes)</span> se suspende.</li>
+<li>La pestaña que está al frente, las fijadas y la del explorador principal nunca se suspenden.</li>
+</ul>
+<p>Una pestaña suspendida aparece atenuada y su descripción emergente lo indica. Conserva su carpeta o colección, su selección y su texto de búsqueda, y se reactiva al mostrarla. Reactivar una pestaña sustituye los recursos seleccionados del editor por la selección de la pestaña, como hace cualquier Explorador de contenido recién abierto.</p>
+
+<h2 id="primary">Find in Content Browser y el explorador principal</h2>
+<ul>
+<li>El Explorador de contenido en el que hiciste clic por última vez (una pestaña, el Content Drawer o un Content Browser 1-4) es el explorador principal.</li>
+<li><span class="ui">Find in Content Browser</span>, los recursos nuevos creados desde menús y comandos similares van al explorador principal. Si es una pestaña, el panel y esa pestaña pasan al frente.</li>
+<li>Las pestañas suspendidas no reciben nada hasta que se reactivan.</li>
+</ul>
+
+<h2 id="restart">Tras reiniciar el editor</h2>
+<p>El panel se vuelve a abrir donde lo guarda tu disposición, con sus pestañas, su orden, sus carpetas y selecciones, y la misma pestaña al frente. Solo la pestaña del frente recibe un explorador de inmediato; las demás se reactivan al mostrarlas. Cerrar el panel conserva sus pestañas para la próxima vez. Las pestañas se guardan por usuario en <code>&lt;Project&gt;/Saved/ContentBrowserPro/Workspaces/Tabs.json</code> (no para el control de código fuente).</p>
+
+<h2 id="drawer">Pestañas de ubicación del Content Drawer</h2>
+<p>El Content Drawer es un único Explorador de contenido, así que recibe pestañas de ubicación: chips que guardan cada uno una carpeta y los elementos seleccionados en ella.</p>
+<figure class="shot">
+<img src="../images/tabs_drawer.png" width="966" height="295" alt="El Content Drawer con su fila de pestañas de ubicación (Props, Materials, Blueprints) entre el cuadro de búsqueda y los mosaicos de recursos" loading="lazy" decoding="async">
+<figcaption>Pestañas de ubicación en el Content Drawer.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">+</span> (con la etiqueta <span class="ui">Location Tab</span> mientras la fila está vacía) guarda la carpeta y la selección actuales como un chip nuevo.</li>
+<li>Haz clic en un chip para mostrar su carpeta y volver a seleccionar sus elementos. Mientras un chip está activo, sigue al cajón cuando navegas.</li>
+<li>El aspa o un clic central quita un chip. Como máximo 20 chips por fila.</li>
+<li><span class="ui">Open in New Tab</span> en el menú de una carpeta dentro del cajón añade un chip por carpeta y muestra el primero.</li>
+<li>Arrastra recursos o carpetas sobre un chip: tras el <span class="ui">Drag Hover Delay</span> muestra su carpeta mientras sigues arrastrando. Las carpetas soltadas en la fila se convierten en chips.</li>
+<li>Con <span class="ui">Location Tabs in Content Browser 1-4</span> (activado de forma predeterminada), los Content Browser 1-4 propios del editor reciben la misma fila, cada uno con sus propios chips.</li>
+</ul>
+
+<h3 id="keep_open">Mantener abierto un Explorador de contenido</h3>
+<p>El Content Drawer se cierra cuando pierde el foco; es el comportamiento del motor. Para tener un explorador a mano, usa el acoplamiento del motor:</p>
+<ol class="steps">
+<li>En el Content Drawer, haz clic en <span class="ui">Dock in Layout</span>. Se abre un Explorador de contenido acoplado con la carpeta del cajón.</li>
+<li>Haz clic derecho en la pestaña de ese explorador y elige <span class="ui">Dock to Sidebar</span>.</li>
+<li>Pasa el cursor sobre su pestaña de la barra lateral y haz clic en la chincheta (<span class="ui">Pin Tab</span>). Ahora se queda abierto cuando haces clic en otro lugar.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>Space</kbd> sigue abriendo el Content Drawer.</p>
+
+<h2 id="drag_selection">Drag Selection</h2>
+<p>Arrastra un rectángulo sobre elementos para seleccionarlos, en las vistas Tile, List y Column de cualquier Explorador de contenido: Content Browser 1-4, las pestañas y el Content Drawer. Es una función con su propio interruptor.</p>
+<figure class="shot">
+<img src="../images/tabs_drag_selection.png" width="980" height="503" alt="Un rectángulo de selección trazado sobre varios mosaicos de recursos en el Explorador de contenido" loading="lazy" decoding="async">
+<figcaption>Drag Selection en la vista de recursos.</figcaption>
+</figure>
+<ul>
+<li>Empieza a arrastrar en el espacio vacío de la lista; en la vista Tile, también en el hueco entre dos mosaicos; en las vistas List y Column, también en una fila a la derecha del texto de su nombre; o en cualquier sitio manteniendo <kbd>Alt</kbd> (también sobre un elemento). Pulsar sobre un elemento sin <kbd>Alt</kbd> sigue arrastrando el recurso como siempre. Con <kbd>Alt</kbd>, un clic en un elemento sin arrastrar simplemente lo selecciona.</li>
+<li>Sin modificador se sustituye la selección, <kbd>Ctrl</kbd> alterna los elementos bajo el rectángulo y <kbd>Shift</kbd> los añade. <kbd>Esc</kbd> durante el arrastre restaura la selección con la que empezaste.</li>
+<li>Mantén el ratón cerca del borde superior o inferior, o más allá, y la lista se desplaza; la selección puede abarcar más de una pantalla.</li>
+<li>Al soltar, la lista tiene el foco del teclado, así que <kbd>Delete</kbd>, <kbd>F2</kbd> y <kbd>Ctrl</kbd>+<kbd>C</kbd> actúan sobre la selección.</li>
+</ul>
+<p>Scripting: consulta <a href="scripting.html#tabs">Scripting y máquinas de compilación</a>.</p>
+
+<h2 id="settings">Configuración</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> (por usuario):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Live Browsers</span></td><td>6</td><td>Cuántas pestañas mantienen un explorador activo (de 1 a 32).</td></tr>
+<tr><td><span class="ui">Sleep After (Minutes)</span></td><td>20</td><td>Una pestaña en segundo plano oculta durante más tiempo se suspende; 0: solo el límite de Live Browsers.</td></tr>
+<tr><td><span class="ui">Drag Hover Delay</span></td><td>0,3 s</td><td>Cuánto tiempo debe pasar un arrastre sobre un encabezado de pestaña o una pestaña de ubicación antes de que se muestre (de 0,1 a 2,0 s).</td></tr>
+<tr><td><span class="ui">Location Tabs in the Content Drawer</span></td><td>Activado</td><td>Muestra la fila de pestañas de ubicación en el Content Drawer.</td></tr>
+<tr><td><span class="ui">Location Tabs in Content Browser 1-4</span></td><td>Activado</td><td>La muestra también en los Content Browser 1-4 propios del editor.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span> (por usuario):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Alt+Drag Over Items</span></td><td>Activado</td><td><kbd>Alt</kbd> + arrastrar empieza un rectángulo en cualquier lugar de la lista.</td></tr>
+<tr><td><span class="ui">Start in the Gaps Between Tiles</span></td><td>Activado</td><td>En la vista Tile, un arrastre desde el hueco entre mosaicos selecciona.</td></tr>
+<tr><td><span class="ui">Start in Rows Outside the Name</span></td><td>Activado</td><td>En las vistas List y Column, un arrastre desde una fila a la derecha de su nombre selecciona; arrastra los recursos por su miniatura, su icono o su nombre.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Desactivado</td><td>También en los selectores de recursos que permiten seleccionar varios elementos.</td></tr>
+<tr><td><span class="ui">Start Distance (Pixels)</span></td><td>0</td><td>Cuánto se mueve el ratón antes de que empiece el rectángulo (de 0 a 50; 0: la distancia de arrastre del sistema).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Edge (Pixels)</span></td><td>32</td><td>A qué distancia del borde superior o inferior empieza a desplazarse la lista (de 4 a 200).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Speed (Pixels per Second)</span></td><td>1200</td><td>La velocidad de desplazamiento en el borde (de 100 a 10000).</td></tr>
+</tbody>
+</table></div>
+<p>Interruptores: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> y <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span>. Con Content Browser Tabs desactivado, el panel guarda sus pestañas y se cierra, y desaparecen las entradas de menú, los atajos y las filas de pestañas de ubicación; al volver a activarlo, vuelven las mismas pestañas.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+<li>Una pestaña no se puede arrastrar fuera del panel; usa <span class="ui">Move to Content Browser 2</span> (o 1, 3, 4) para tener un explorador junto a otro. Un panel por editor.</li>
+<li><span class="ui">Reopen Closed Tab</span> solo recuerda las pestañas cerradas en esta sesión del editor.</li>
+<li>Una pestaña de colección no sigue un cambio de nombre de su colección.</li>
+<li>Las pestañas de ubicación comparten el tipo de vista y los filtros del cajón.</li>
+<li>Los filtros de texto personalizados los comparten todos los Exploradores de contenido; las píldoras de filtro activas se eligen en cada pestaña.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="journal.html"><span>Anterior</span>Operation Journal</a><a class="next" href="dependencies.html"><span>Siguiente</span>Dependency Insights</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#tabs">Trabajar con pestañas</a></li><li><a href="#collections">Colecciones y grupos de favoritos en una pestaña</a></li><li><a href="#sleeping">Pestañas suspendidas</a></li><li><a href="#primary">Find in Content Browser y el explorador principal</a></li><li><a href="#restart">Tras reiniciar el editor</a></li><li><a href="#drawer">Pestañas de ubicación del Content Drawer</a></li><li><a href="#drag_selection">Drag Selection</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

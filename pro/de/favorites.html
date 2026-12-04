@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de" data-page="favorites">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Favorites · Content Browser Pro</title>
+<meta name="description" content="Assets mit einem Stern markieren, danach filtern und Assets und Ordner in farbige Gruppen einordnen – eigene oder mit dem Team geteilte.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Deutsch</span></summary>
+      <ul><li><a href="../favorites.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/favorites.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/favorites.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/favorites.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/favorites.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/favorites.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/favorites.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/favorites.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/favorites.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/favorites.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/favorites.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatisch" data-light="Hell" data-dark="Dunkel" title="Design"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatisch</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Keine Treffer"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Erste Schritte</p><ul><li><a href="index.html">Übersicht</a></li><li><a href="menus.html">Wo Sie was finden</a></li></ul><p class="nav-group">Funktionen</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html" aria-current="page">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referenz</p><ul><li><a href="general.html">Schalter &amp; Badges</a></li><li><a href="scripting.html">Skripting &amp; CI</a></li><li><a href="troubleshooting.html">Fehlerbehebung</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Favorites</h1>
+        <p class="lead">Assets mit einem Stern markieren, danach filtern und Assets und Ordner in farbige Gruppen einordnen – eigene oder mit dem Team geteilte.</p>
+      </header>
+      <p>Sterne und Gruppen werden in Textdateien neben dem Projekt gespeichert, nicht in den Assets: Das Markieren mit einem Stern checkt ein Asset nie aus, markiert es nie als geändert und speichert es nie neu.</p>
+
+<h2 id="where">Wo Sie es finden</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Wo</th><th>Einträge</th></tr></thead>
+<tbody>
+<tr><td>Kontextmenü für Assets, Abschnitt <span class="ui">Content Browser Pro</span></td><td><span class="ui">Add to Favorites</span> / <span class="ui">Remove from Favorites</span>, <span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">New Group...</span>, <span class="ui">Team Groups</span>)</td></tr>
+<tr><td>Kontextmenü für Ordner, Abschnitt <span class="ui">Content Browser Pro</span></td><td><span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">Team Groups</span>, <span class="ui">Remove</span>)</td></tr>
+<tr><td>Symbolleisten-Schaltfläche <span class="ui">Content Browser Pro</span> des Content-Browsers</td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>: <span class="ui">New Favorite Group...</span>, <span class="ui">Show Favorite Group</span>, <span class="ui">Share Favorite Group</span>, <span class="ui">Team Favorite Groups</span>, <span class="ui">Clean Up Missing Favorites...</span></td></tr>
+<tr><td>Hauptmenü</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups</span></span></td></tr>
+<tr><td>Panel Sources</td><td>Abschnitte <span class="ui">Favorite Groups</span> (sobald Sie eine Gruppe haben) und <span class="ui">Team Favorite Groups</span> (wenn das Projekt Teamgruppen hat)</td></tr>
+<tr><td><span class="ui">Add Filter</span> des Content-Browsers</td><td><span class="menu"><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span></td></tr>
+<tr><td>Einstellungsmenü (Zahnrad) des Content-Browsers, Abschnitt <span class="ui">Content Browser Pro</span></td><td><span class="ui">Show Favorite Groups Section</span>, <span class="ui">Show Team Favorite Groups Section</span></td></tr>
+<tr><td>Das Menü Add New des Content-Browsers</td><td><span class="ui">Favorites</span> und <span class="ui">Recent</span> ganz oben</td></tr>
+<tr><td>Tastatur</td><td><span class="ui">Toggle Favorite</span>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (neu belegen unter <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Favorites</span></span>)</td></tr>
+</tbody>
+</table></div>
+<p><span class="ui">Share Favorite Group</span> und <span class="ui">Team Favorite Groups</span> erscheinen nur, solange das Projekt Teamgruppen erlaubt; <span class="ui">Team Favorite Groups</span> setzt außerdem mindestens eine Teamgruppe voraus.</p>
+
+<h2 id="stars">Assets mit einem Stern markieren</h2>
+<ol class="steps">
+<li>Wählen Sie Assets im Content-Browser aus.</li>
+<li>Klicken Sie mit der rechten Maustaste und wählen Sie <span class="ui">Add to Favorites</span>, oder drücken Sie <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/favorites_stars.png" width="1000" height="331" alt="Asset-Kacheln mit Stern-Badges und dem aktiven Filter Pro Favorites in der Filterleiste" loading="lazy" decoding="async">
+<figcaption>Stern-Badges und der Filter <span class="ui">Pro Favorites</span>.</figcaption>
+</figure>
+<ul>
+<li>Das Tastenkürzel entfernt den Stern von der Auswahl, wenn jedes ausgewählte Asset ein Favorit ist; andernfalls markiert es die übrigen.</li>
+<li><span class="ui">Remove from Favorites</span> nimmt die Assets auch aus Ihren Gruppen heraus (Teamgruppen behalten sie).</li>
+<li>C++-Klassen, Elemente aus External Libraries (zuerst importieren) und Redirectors (markieren Sie das Asset, zu dem sie führen) werden mit einer Warnung übersprungen.</li>
+<li>Sterne gehören nur Ihnen. <kbd>Ctrl</kbd>+<kbd>Z</kbd> macht sie nicht rückgängig: Verwenden Sie <span class="ui">Remove from Favorites</span>.</li>
+</ul>
+
+<h3 id="badge">Das Stern-Badge</h3>
+<ul>
+<li>Asset-Zeilen in der Kachel- und der Listenansicht zeigen einen gefüllten Stern: in der Farbe der ersten Ihrer Gruppen, in der das Asset ist, sonst in Ihrer <span class="ui">Star Color</span>.</li>
+<li>Ein Umriss-Stern kennzeichnet ein Asset, das nur in Teamgruppen ist.</li>
+<li>Der Tooltip zeigt <span class="ui">One of your favorites</span> oder <span class="ui">In a team favorite group</span> und listet <span class="ui">Your groups: ...</span> und <span class="ui">Team groups: ...</span>.</li>
+</ul>
+
+<h3 id="filter">Der Filter Pro Favorites</h3>
+<p><span class="menu"><span class="ui">Add Filter</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span> zeigt Ihre mit Stern markierten Assets. Ordner, Elemente aus External Libraries und C++-Klassen sind ausgeblendet, solange er aktiv ist. Klicken Sie mit der rechten Maustaste auf den Filter, um <span class="ui">My Favorites</span> (Standard) oder <span class="ui">My Favorites and Team Groups</span> zu wählen; der Filter heißt dann <span class="ui">Pro Favorites + Team</span>. Jeder Content-Browser behält seine eigene Wahl.</p>
+
+<h2 id="groups">Eigene Gruppen</h2>
+<ol class="steps">
+<li>Wählen Sie <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Favorite Group...</span></span> oder, bei ausgewählten Assets, <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Group...</span></span> im Asset-Menü (das fügt sie auch hinzu).</li>
+<li>Geben Sie einen Namen mit höchstens 64 Zeichen ein. Namen folgen den Regeln der Engine für Sammlungen: Buchstaben, Ziffern, <code>_</code> und <code>-</code>; keine Leerzeichen und keine Zeichen wie <code>. , / : ( )</code>.</li>
+<li>Die Gruppe erscheint im Panel Sources im Abschnitt <span class="ui">Favorite Groups</span>.</li>
+</ol>
+<ul>
+<li>Ihre Gruppen sind Sammlungen (Collections) der Engine: Die Schaltfläche <strong>+</strong> des Abschnitts, Umbenennen, Farbe, untergeordnete Gruppen, Drag-and-Drop von Assets und <span class="ui">Manage Collections</span> funktionieren damit.</li>
+<li>Wenn Sie ein Asset einer Ihrer Gruppen hinzufügen, erhält es einen Stern.</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span> hat ein Untermenü pro Gruppe: <span class="ui">Select Group</span> wählt sie im Panel Sources aus; darunter sind die Ordner der Gruppe aufgeführt.</li>
+</ul>
+
+<h2 id="team">Teamgruppen</h2>
+<p>Eine Teamgruppe wird über die Versionskontrolle geteilt: eine Datei pro Gruppe in <code>Config/ContentBrowserPro/Favorites/Groups/</code>. Sie erscheint schreibgeschützt im Abschnitt <span class="ui">Team Favorite
+Groups</span> und aktualisiert sich nach einer Synchronisierung von selbst.</p>
+<ol class="steps">
+<li>Wählen Sie <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Share Favorite Group</span></span> und eine Ihrer Gruppen. Bestätigen Sie: Eine Kopie wird zur Teamgruppe; Ihre eigene Gruppe bleibt.</li>
+<li>Fügen Sie Assets mit <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add to &lt;group&gt;</span></span> (oder <span class="ui">Remove from &lt;group&gt;</span>) unter der Überschrift Team Groups des Asset- oder Ordnermenüs hinzu oder entfernen Sie sie.</li>
+<li>Unter <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Team Favorite Groups</span></span> hat jede Gruppe <span class="ui">Rename...</span>, <span class="ui">Set Color...</span>, <span class="ui">Copy to My Groups</span> und <span class="ui">Delete...</span>.</li>
+</ol>
+<ul>
+<li>Jeder, dem die Versionskontrolle das Auschecken der Datei erlaubt, darf eine Teamgruppe bearbeiten. Eine von jemand anderem gesperrte Datei wird abgelehnt, und nichts ändert sich.</li>
+<li><span class="ui">Delete...</span> markiert die Datei zum Löschen; nach dem Einreichen ist die Gruppe für das ganze Team weg (der Verlauf der Versionskontrolle kann sie zurückholen).</li>
+<li>Mit Git oder Subversion reichen Sie die Dateien über <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> ein.</li>
+</ul>
+
+<h2 id="folders">Ordner in Gruppen</h2>
+<p>Eine Gruppe (Ihre eigene oder eine des Teams) kann Content-Ordner als Lesezeichen enthalten.</p>
+<ol class="steps">
+<li>Klicken Sie mit der rechten Maustaste auf einen oder mehrere Ordner und öffnen Sie <span class="ui">Favorite Groups</span>.</li>
+<li>Wählen Sie eine Ihrer Gruppen, <span class="ui">New Group...</span> oder <span class="ui">Add to &lt;group&gt;</span> einer Teamgruppe (unter der Überschrift Team Groups).</li>
+<li>Um einen Ordner herauszunehmen, verwenden Sie <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Remove Folder from &lt;group&gt;</span></span> (unter der Überschrift Remove).</li>
+</ol>
+<ul>
+<li>Ein Stern hinter dem Ordnernamen im Ordnerbaum sowie auf Ordnerkacheln und -zeilen kennzeichnet ihn; sein Tooltip nennt die Gruppen.</li>
+<li>Wenn Sie die Gruppe im Panel Sources auswählen, werden ihre Ordner neben ihren Assets angezeigt. Es sind die echten Ordner: <strong>Delete löscht dort den echten Ordner und seine Assets</strong> (die Engine fragt vorher). Umbenennen ist dort deaktiviert.</li>
+<li>Das Panel Sources zeigt neben der Asset-Anzahl der Gruppe eine Ordneranzahl.</li>
+<li>Ein Rechtsklick auf eine Gruppe im Panel Sources bietet <span class="ui">Favorite Group Folders</span>: jede Gruppe, die Ordner enthält, mit ihren Ordnern und <span class="ui">Open in Favorite Groups Panel</span>.</li>
+<li>Ein Ordner in einer Gruppe vergibt keine Sterne. Seine Assets passieren den Filter Pro Favorites nur, wenn <span class="ui">Folders in Groups Pass the Filter</span> eingeschaltet ist.</li>
+<li>Ordner aus External Libraries, Klassenordner und virtuelle Ordner können nicht hinzugefügt werden.</li>
+</ul>
+
+<h2 id="panel">Das Panel Favorite Groups</h2>
+<p>Öffnen Sie es mit <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>. Es ist ein andockbarer Tab.</p>
+<figure class="shot">
+<img src="../images/favorites_panel.png" width="906" height="357" alt="Das Panel Favorite Groups mit zwei eigenen Gruppen, einer Teamgruppe sowie den Ordnern und Assets der ausgewählten Gruppe" loading="lazy" decoding="async">
+<figcaption>Das Panel <span class="ui">Favorite Groups</span>.</figcaption>
+</figure>
+<ul>
+<li>Links: <span class="ui">My Groups</span> und <span class="ui">Team Groups</span>, jeweils mit Farbe und Anzahlen, zum Beispiel <span class="ui">2 folders, 10 assets, 1 missing</span>.</li>
+<li>Rechts: die Ordner der ausgewählten Gruppe, dann ihre Assets, mit den Spalten <span class="ui">Name</span>, <span class="ui">Path</span> und <span class="ui">State</span> (zum Beispiel <span class="ui">Missing (kept)</span>, <span class="ui">Folder not found (kept)</span>), sowie ein Suchfeld. <span class="ui">Missing (kept)</span> zeigt ein Mitglied, dessen Asset beim Laden der Gruppe nicht mehr vorhanden war, oder ein Mitglied einer Teamgruppe.</li>
+<li>Doppelklicken Sie auf einen Ordner, um ihn im Content-Browser anzuzeigen, oder auf ein Asset, um es dort auszuwählen.</li>
+<li>Rechtsklick auf Zeilen: <span class="ui">Browse to Folder</span> / <span class="ui">Browse to Asset</span>, <span class="ui">Remove from Group</span>, <span class="ui">Copy Path</span>. Rechtsklick auf eine Gruppe: <span class="ui">Select in Sources Panel</span>, <span class="ui">Rename...</span>, <span class="ui">Set Color...</span>, <span class="ui">Delete...</span>.</li>
+<li>Legen Sie Assets oder Ordner aus einem Content-Browser auf einer Gruppe ab, um sie hinzuzufügen.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> Zeigt <span class="ui">Select Group</span> (<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span>) oder <span class="ui">Select in Sources Panel</span> eine Gruppe in einem Content Browser an, baut jeder geöffnete Content Browser seinen Abschnitt <span class="ui">Favorite Groups</span> einmal neu auf (bei einer Teamgruppe <span class="ui">Team Favorite Groups</span>). Dabei werden der Suchtext dieses Abschnitts und die Einträge im Zurück/Vorwärts-Verlauf gelöscht, die auf ihn verweisen. Wählen Sie eine Gruppe selbst im Panel Sources aus, geschieht das nicht.</div>
+<p>Andere Funktionen wie <a href="asset_zoo.html">Asset Zoo</a> können eine Gruppe als Asset-Liste verwenden (Quelle <span class="ui">Favorites group</span>).</p>
+
+<h2 id="add_new">Favoriten im Menü Add New</h2>
+<p>Das Menü Add New des Content-Browsers (Rechtsklick auf eine leere Stelle, die Schaltfläche <span class="ui">Add</span>, <span class="ui">Add/Import Content</span> eines Ordners) beginnt mit zwei Zeilen:</p>
+<figure class="shot">
+<img src="../images/favorites_add_new.png" width="419" height="480" alt="Das Menü Add New des Content-Browsers mit Favorites und Recent ganz oben und dem geöffneten Untermenü Favorites" loading="lazy" decoding="async">
+<figcaption>Favoriten im Menü <span class="ui">Add New</span>.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">Favorites</span>: Ihre Ordner mit Asset-Typen, dann die übrigen Favoritentypen, dann <span class="ui">Edit Favorites...</span>. Erstellt wird dabei wie gewohnt durch die Engine selbst.</li>
+<li><span class="ui">Recent</span> (sobald Sie etwas über das Menü Add New erstellt haben): die letzten 5 Typen, die Sie darüber erstellt haben, der neueste zuerst, und <span class="ui">Clear Recent</span>. Importe und von Skripten erstellte Assets werden nicht gezählt.</li>
+</ul>
+<ol class="steps">
+<li>Wählen Sie <span class="menu"><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Edit Favorites...</span></span>.</li>
+<li>Suchen Sie in <span class="ui">All Types</span> und klicken Sie auf den Stern eines Typs, um ihn hinzuzufügen.</li>
+<li>Klicken Sie in <span class="ui">My Favorites</span> auf <span class="ui">New Folder</span>, benennen Sie den Ordner um (<kbd>F2</kbd>) und ziehen Sie Typen hinein. Beim Löschen eines Ordners bleiben seine Typen unter <span class="ui">Not in a Folder</span> erhalten.</li>
+</ol>
+<p>Jede Änderung wird sofort gespeichert. Die Liste gilt pro Benutzer und Projekt.</p>
+
+<h2 id="moves">Verschieben, Umbenennen und Löschen</h2>
+<ul>
+<li>Sterne, Gruppenmitglieder und Gruppenordner folgen Verschiebungen und Umbenennungen im Editor, <a href="safe_move.html">Safe Move</a>, Redirector-Bereinigungen sowie Undo und Redo von Verschiebungen im Operation Journal.</li>
+<li>Ein Asset in einer Gruppe behält einen Redirector, wenn es mit Move Here des Editors, per Drag-and-Drop oder mit <kbd>F2</kbd> verschoben wird (die Regel der Engine für Sammlungsmitglieder). Safe Move mit Redirector-Bereinigung und Fix Up Redirectors entfernen ihn.</li>
+<li>Gelöschte Assets behalten ihren Stern, und Teamgruppen und Ordner in Gruppen führen sie als fehlend weiter. Ihre eigenen Gruppen verlieren ein gelöschtes Asset sofort, wie jede Sammlung: Das Panel und Clean Up listen es nicht mehr auf, und die Datei der Gruppe lässt es beim nächsten Speichern der Gruppe weg. Ein Asset, das bei geschlossenem Editor gelöscht wurde (etwa durch eine Synchronisierung), bleibt in Ihren Gruppen als fehlend erhalten. <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Clean Up Missing Favorites...</span></span> listet die fehlenden Favoriten, Mitglieder und Ordner und entfernt sie nach Ihrer Bestätigung. Mitglieder und Ordner von Teamgruppen werden nur entfernt, wenn Sie <span class="ui">Also remove them from the team groups: ...</span> aktivieren, und zwar nach dem Einreichen für das ganze Team. Lassen Sie es ausgeschaltet, wenn ein Plugin hier nicht aktiviert ist oder Ihr Workspace nicht synchronisiert ist.</li>
+<li>Verschiebungen bei ausgeschalteter Funktion werden aufgezeichnet und angewendet, wenn Sie sie wieder einschalten.</li>
+</ul>
+
+<h2 id="engine_favorites">Die eigenen Favoriten der Engine</h2>
+<p>Die Ordnerfavoriten der Engine (der eigene Abschnitt <span class="ui">Favorites</span> im Panel Sources) sind eine separate Liste. Asset Favorites liest und ändert sie nicht, und <span class="ui">Pro Favorites</span> ist ein anderer Filter als der der Engine.</p>
+<p>Skripting: siehe <a href="scripting.html#favorites">Skripting &amp; CI</a>.</p>
+
+<h2 id="settings">Einstellungen</h2>
+<p>Pro Benutzer: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show My Groups Section</span></td><td>Ein</td><td>Zeigt den Abschnitt <span class="ui">Favorite Groups</span>. Gruppen, Badge und Filter funktionieren in beiden Fällen.</td></tr>
+<tr><td><span class="ui">Show Team Groups Section</span></td><td>Ein</td><td>Zeigt den Abschnitt <span class="ui">Team Favorite Groups</span>.</td></tr>
+<tr><td><span class="ui">Show Folder Count in Favorite Groups</span></td><td>Ein</td><td>Die Ordneranzahl neben einer Gruppe im Panel Sources.</td></tr>
+<tr><td><span class="ui">Star Color</span></td><td>Gold</td><td>Badge-Farbe eines Favoriten, der in keiner Ihrer Gruppen ist; Farbe einer neuen Gruppe, die ohne Farbe erstellt wird.</td></tr>
+<tr><td><span class="ui">Show Team Members Badge</span></td><td>Ein</td><td>Der Umriss-Stern an Assets und Ordnern, die nur in Teamgruppen enthalten sind.</td></tr>
+<tr><td><span class="ui">Folders in Groups Pass the Filter</span></td><td>Aus</td><td>Pro Favorites zeigt auch die Assets in den Ordnern Ihrer Gruppen und darunter.</td></tr>
+<tr><td><span class="ui">Favorites in the Add New Menu</span></td><td>Ein</td><td>Die Zeile <span class="ui">Favorites</span> des Menüs Add New.</td></tr>
+<tr><td><span class="ui">Recently Created Types in the Add New Menu</span></td><td>Ein</td><td>Die Zeile <span class="ui">Recent</span>. Aus: Nichts wird aufgezeichnet.</td></tr>
+</tbody>
+</table></div>
+<p>Teamregel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>, gespeichert in <code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allow Team Groups</span></td><td>Ein</td><td>Aus: kein Teamabschnitt, keine Menüs und kein Teilen; die Dateien bleiben unberührt.</td></tr>
+</tbody>
+</table></div>
+<p>Schalten Sie die Funktion unter <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset
+Favorites</span></span> aus. Die Dateien bleiben unverändert.</p>
+
+<h2 id="limits">Grenzen</h2>
+<ul>
+<li>Nur Assets: keine Sterne an Elementen aus External Libraries, C++-Klassen oder Redirectors.</li>
+<li>Keine Einträge im Operation Journal und kein Undo für Änderungen an Favoriten.</li>
+<li>Kein Stern-Badge in der Spaltenansicht oder an Zeilen von External Libraries.</li>
+<li>Ihre Gruppen werden über ihren Namen identifiziert: Eine Umbenennung ändert, wie Skripte und andere Funktionen auf sie verweisen.</li>
+<li>Solange ein Favoritenabschnitt angezeigt wird, ist der Sammlungsteil des Menüs <span class="ui">Save Search</span> der Engine in ein Untermenü pro Abschnitt aufgeteilt, unter der Überschrift <span class="ui">Collection Containers</span>.</li>
+<li>Ein Content-Browser, der bei ausgeschalteter Funktion geöffnet wurde, erhält das Tastenkürzel erst, nachdem er neu geöffnet wurde.</li>
+<li>Asset-Auswahlen zeigen keine Gruppen.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="redirectors.html"><span>Zurück</span>Redirector Dashboard</a><a class="next" href="validator.html"><span>Weiter</span>Naming Validator</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, ein Unreal-Editor-Plugin von Double Cat Punch. Nur für den Editor: Nichts davon läuft in einem paketierten Spiel oder auf einem Server.</footer>
+  </main>
+  <aside class="toc" aria-label="Auf dieser Seite">
+    <p>Auf dieser Seite</p>
+    <ul><li><a href="#where">Wo Sie es finden</a></li><li><a href="#stars">Assets mit einem Stern markieren</a></li><li><a href="#groups">Eigene Gruppen</a></li><li><a href="#team">Teamgruppen</a></li><li><a href="#folders">Ordner in Gruppen</a></li><li><a href="#panel">Das Panel Favorite Groups</a></li><li><a href="#add_new">Favoriten im Menü Add New</a></li><li><a href="#moves">Verschieben, Umbenennen und Löschen</a></li><li><a href="#engine_favorites">Die eigenen Favoriten der Engine</a></li><li><a href="#settings">Einstellungen</a></li><li><a href="#limits">Grenzen</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_de.js"></script>
+<script src="../site/site.js" data-copy="Kopieren" data-copied="Kopiert" data-close="Schließen"></script>
+</body>
+</html>

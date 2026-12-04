@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トラブルシューティングと FAQ · Content Browser Plus</title>
+<meta name="description" content="よくある質問と問題への回答、およびサポートへの問い合わせ時に送る情報です。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="troubleshooting.html" aria-current="page">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>トラブルシューティングと FAQ</h1>
+        <p class="lead">よくある質問と問題への回答、およびサポートへの問い合わせ時に送る情報です。</p>
+      </header>
+      <h2 id="install_menus">インストールとメニュー</h2>
+
+<h3 id="no_button">Content Browser Plus ボタンが表示されません。</h3>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> でプラグインが有効になっていることを確認し、エディタを再起動してください。ボタンはコンテンツ ブラウザのツールバーにあります。プラグインは Windows のエディタでのみ動作します。</p>
+
+
+
+
+<h3 id="restart">エディタの再起動が必要なのはどのようなときですか。</h3>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> でプラグイン (どちらのエディションでも) を有効化または無効化したあとです。</p>
+
+
+<h3 id="plus_and_pro">両方のエディションが有効になっています。</h3>
+
+<p data-edition="plus">この場合、このエディションは無効のままになり、<span class="ui">Open Plugins</span> リンク付きの通知を表示します。<span class="edition-pro">Content Browser Pro</span> には、このエディションの機能がすべて含まれています。<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> でこのエディションを無効にし、再起動してください。Pro エディションは初回起動時に、ライブラリとインポート履歴を取り込みます。</p>
+
+<h3 id="reset_settings">機能の設定をリセットするにはどうすればよいですか。</h3>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span></span> でその機能のページを開き、<span class="ui">Reset to Defaults</span> をクリックします。値を残しておきたい場合は、先に <span class="ui">Export...</span> でページの値を保存してください。</p>
+
+
+<h3 id="docs_tab">ドキュメントがエディタ内で開きません。</h3>
+<p><span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> は、エディタに組み込まれた Web ブラウザを使って、これらのページをエディタのタブに表示します。エディタがレンダリングなしで実行されている場合 (<code>-NullRHI</code>)、<code>-nocef</code> 付きで実行されている場合、または組み込みブラウザがオフになっている場合 (エンジン設定の <code>[Browser] bEnabled=False</code>) は、この項目は使用できず、その理由がツールチップに表示されます。代わりに <span class="ui">In a Web Browser</span> を使うと、同じページをプラグインのフォルダから既定の Web ブラウザで開けます。</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">ライブラリにアセットが表示されません。</h3>
+<ol class="steps">
+  <li><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> でフォルダを確認します。</li>
+  <li><span class="ui">External Libraries</span> の下にあるライブラリのフォルダを右クリックし、<span class="ui">Rescan Library</span> を選択します。</li>
+</ol>
+
+<h3 id="cannot_import">アセットをプロジェクトに追加できません。</h3>
+<p>理由はツールチップに表示されます。使用中のエンジンより新しいエンジンで保存されたアセットや、有効になっていないプラグインのコードを必要とするアセットは追加できません。<span class="ui">Include dependencies</span> がオンの場合、依存関係が欠けているとインポートはブロックされます。インポート ダイアログでこれをオフにできます。欠けているパッケージを追加するまで、そのようなアセットは保存しないでください。</p>
+
+<h3 id="library_readonly">ライブラリのアセットの名前変更や削除ができないのはなぜですか。</h3>
+<p>ライブラリのアセットは、プロジェクトに追加するまで読み取り専用です。そのため、これらのメニュー項目は表示されません。まずアセットを追加し、プロジェクト側のコピーを操作してください。</p>
+
+<h3 id="slow_scan">大きなライブラリのインデックス作成に時間がかかります。</h3>
+<p>ライブラリのインデックス作成はバックグラウンドで行われます。次回以降の起動では、変更されていないファイルはキャッシュから読み込まれます。<span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> で中止できます (この項目はインデックス作成中にのみ表示されます)。あとで <span class="ui">Rescan Library</span> を使用してください。</p>
+
+
+
+<h2 id="performance">パフォーマンス</h2>
+
+<h3 id="slow_scroll">コンテンツ ブラウザの動作が遅く感じます。</h3>
+<ol class="steps">
+  
+  
+  <li>プラグインの行装飾が原因かどうかを切り分けるには、コンソールに <code>ContentBrowserPlus.RowDecorations.Enable 0</code> と入力します。以降の新しい行はエンジンが作成したままになります。確認後は 1 に戻してください。</li>
+</ol>
+
+<h2 id="support">サポート</h2>
+
+
+
+
+
+<h3 id="logs">どのログ行が役立ちますか。</h3>
+<p><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span> で、プラグインのカテゴリ <code>LogContentBrowserPlus</code> と <code>LogExternalLibrariesPlus</code> でフィルタしてください。ログ ファイル全体は投稿しないでください。ランチャーのログイン コードが含まれていることがあります。</p>
+
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>前へ</span>External Libraries</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#install_menus">インストールとメニュー</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#performance">パフォーマンス</a></li><li><a href="#support">サポート</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

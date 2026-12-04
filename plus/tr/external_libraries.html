@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="external_libraries">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Libraries · Content Browser Plus</title>
+<meta name="description" content="Proje dışındaki varlık klasörlerine Content Browser&#x27;da göz atın ve varlıkları istediğinizde bağımlılıklarıyla birlikte ekleyin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../external_libraries.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/external_libraries.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/external_libraries.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/external_libraries.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/external_libraries.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/external_libraries.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/external_libraries.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/external_libraries.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/external_libraries.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/external_libraries.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/external_libraries.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html" aria-current="page">External Libraries</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge">UE 5.7–5.9</span></div>
+        <h1>External Libraries</h1>
+        <p class="lead">Proje dışındaki varlık klasörlerine Content Browser&#x27;da göz atın ve varlıkları istediğinizde bağımlılıklarıyla birlikte ekleyin.</p>
+      </header>
+      <p>Kütüphane, diskte proje dışında bulunan bir klasördür: başka bir proje, bir Vault paketi, bir eklenti veya <code>.uasset</code> dosyalarından oluşan sıradan bir klasör. Varlıkları Content Browser'da <span class="ui">External Libraries</span> kök klasörünün altında görünür. Siz eklemeden projeye hiçbir şey kopyalanmaz.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li>Content Browser araç çubuğu: <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> (<span class="ui">Add Local Library...</span>, <span class="ui">Add Global Library...</span>, <span class="ui">Rescan All Libraries</span> ve bir kütüphane dizinlenirken <span class="ui">Cancel Indexing</span>).</li>
+  <li>Klasör ağacı: <span class="ui">Local</span> ve <span class="ui">Global</span> alt klasörleriyle <span class="ui">External Libraries</span>, ardından her kütüphane için bir klasör.</li>
+  <li>Bir kütüphane varlığına veya klasörüne sağ tıklayın: menünün en üstündeki <span class="ui">External Libraries</span> bölümü.</li>
+  <li>Ayarlar: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+</ul>
+
+<h2 id="libraries">Yerel ve genel kütüphaneler</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tür</th><th>Nerede kullanılabilir</th><th>Nerede saklanır</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local</span></td><td>Yalnızca bu proje</td><td>Projenin kullanıcıya özel editör ayarları (ekiple paylaşılmaz)</td></tr>
+    <tr><td><span class="ui">Global</span></td><td>Bu bilgisayarda eklentinin etkin olduğu tüm projeler</td><td><code>%LOCALAPPDATA%/UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/GlobalLibraries.json</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="add-library">Kütüphane ekleme</h3>
+<ol class="steps">
+  <li><span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> (veya <span class="ui">Add Global Library...</span>) girdisine tıklayın. Aynı girdiler <span class="ui">External Libraries</span>, <span class="ui">Local</span> ve <span class="ui">Global</span> klasörlerinin sağ tık menüsünde de bulunur.</li>
+  <li>Klasörü seçin. Kütüphane arka planda okunurken bir bildirim <span class="ui">Indexing External Libraries... (120/480 files)</span> gösterir; bildirimdeki <span class="ui">Cancel</span> düğmesi işlemi durdurur.</li>
+  <li>Göz atmak için <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span><span class="sep" aria-hidden="true">›</span><span class="ui"><i>library name</i></span></span> klasörünü açın.</li>
+</ol>
+<p>Windows Gezgini'nden bir klasörü <span class="ui">External Libraries</span>, <span class="ui">Local</span> veya <span class="ui">Global</span> üzerine de sürükleyebilirsiniz (<span class="ui">External Libraries</span> üzerine bırakmak yerel bir kütüphane oluşturur). Bu projenin Content, Saved veya Intermediate klasörü içindeki bir klasör reddedilir; zaten kütüphane olan bir klasör de reddedilir.</p>
+<p>Bir kütüphaneyi yeniden adlandırmak, devre dışı bırakmak veya yeniden etkinleştirmek için ayar sayfasındaki <span class="ui">Local Libraries (this project)</span> ve <span class="ui">Global Libraries (all projects on this computer)</span> listelerinde <span class="ui">Name</span> veya <span class="ui">Enabled</span> değerini düzenleyin.</p>
+<div class="note"><strong>UE 5.7:</strong> bir kütüphane devre dışı bırakıldığında veya klasörüne erişilemediğinde, klasörleri Content Browser'ın <span class="ui">Favorites</span> bölümünden kaldırılır. Kütüphane geri geldiğinde onları yeniden ekleyin.</div>
+
+<h3 id="remove-library">Kaldırma, yeniden tarama, diskte gösterme</h3>
+<p>Kütüphane klasörüne sağ tıklayın:</p>
+<ul>
+  <li><span class="ui">Remove Library...</span>, bir onaydan sonra kütüphanenin kaydını kaldırır. Diskteki dosyalar silinmez. Genel bir kütüphane bu bilgisayardaki tüm projelerden kaldırılır.</li>
+  <li><span class="ui">Rescan Library</span> kütüphaneyi yeniden okur. Değişmemiş dosyalar önbellekten okunur, bu yüzden yeniden taramalar hızlıdır.</li>
+  <li><span class="ui">Show in Explorer</span> klasörü diskte açar (bir kütüphanenin içindeki herhangi bir klasörde de).</li>
+</ul>
+<p><span class="ui">Rescan All Libraries</span>, etkin tüm kütüphaneleri yeniden okur. <span class="ui">Cancel Indexing</span>, çalışan tüm taramaları durdurur; kütüphaneler bir sonraki yeniden taramaya kadar gösterdiklerini korur.</p>
+
+<h2 id="browse">Kütüphane varlıklarına göz atma</h2>
+<ul>
+  <li><strong>Küçük resimler</strong>: varlığın dosyasına kaydedilmiş küçük resim. Küçük resim olmadan kaydedilmiş bir varlık (örneğin bir betikle) motorun o sınıf için kullandığı simgeyi gösterir.</li>
+  <li><strong>Araç ipucu</strong>: bir varlığın üzerine gelince türü, kütüphanesi, paket yolu, projede olup olmadığı, durumu ve sorunları, onu kaydeden motor sürümü ve dosya boyutu görünür. Durum, nedenleriyle birlikte (örneğin eksik bir bağımlılık) <span class="ui">Valid</span>, <span class="ui">Warning</span> veya <span class="ui">Invalid</span> olur.</li>
+  
+  <li><strong>In Project göstergesi</strong>: küçük yeşil bir klasör, projede özgün yolunda veya başka bir klasöre içe aktarılmış olarak zaten bulunan varlıkları işaretler (kutucuğun sağ üstünde; List ve Column görünümlerinde adın ardından). Araç ipucu nerelerde olduğunu listeler.</li>
+  <li><strong>Sesler</strong>: Sound Wave ve Sound Cue varlıkları doğrudan kütüphaneden çalınır. Küçük resimdeki düğmeye tıklayın, <kbd>Space</kbd> tuşuna basın ya da sağ tıklayıp <span class="ui">Play</span> / <span class="ui">Stop</span> seçin.</li>
+  <li><strong>Find in Project</strong>: sağ tıklayıp <span class="ui">Find in Project</span> seçildiğinde seçili varlıkların projedeki kopyaları seçilir.</li>
+  <li><strong>Filtreler</strong>: Content Browser filtre menüsünde <span class="ui">External Libraries</span> kategorisinde <span class="ui">In Project</span> ve <span class="ui">Not in Project</span> bulunur. Proje varlıkları bunlarla filtrelenmez.</li>
+</ul>
+<figure class="shot">
+<img src="../images/libraries_tree.png" width="820" height="345" alt="Klasör ağacında bir yerel ve bir genel kütüphane içeren External Libraries klasörü; varlık görünümünde bir kütüphanenin materyal örnekleri ve mesh'leri" loading="lazy" decoding="async">
+<figcaption>Content Browser'da <span class="ui">External Libraries</span> altındaki kütüphane varlıkları.</figcaption>
+</figure>
+<p>Content Browser'ın ayarlar (dişli) menüsündeki <span class="ui">Content Browser Plus</span> bölümünde <span class="ui">Show In Project Indicator</span> ve araç ipucu için <span class="ui">Show Information</span> (satırları seçin), <span class="ui">Show Thumbnail</span> ve <span class="ui">Thumbnail Size</span> bulunur.</p>
+
+<h2 id="add-to-project">Projeye varlık ekleme</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Nasıl</th><th>Varlıklar nereye gider</th></tr></thead>
+  <tbody>
+    <tr><td>Sağ tık › <span class="ui">Add to Project...</span>, çift tıklama veya <kbd>Enter</kbd></td><td>Özgün yollarına (<code>/Game/Pack/Meshes/SM_Chair</code>, <code>/Game/Pack/Meshes/SM_Chair</code> olarak kalır)</td></tr>
+    <tr><td>Bir seviye viewport'una sürükleme</td><td>Özgün yollarına; ardından bırakma noktasında seviyeye yerleştirilirler</td></tr>
+    <tr><td>Sağ tık › <span class="ui">Add to Folder...</span> veya bir proje klasörüne sürükleme</td><td>O klasöre. Kopyalanan varlıklar arasındaki referanslar yeni yollarına göre yeniden yazılır.</td></tr>
+    <tr><td>Bir kütüphane klasörüne sağ tık › <span class="ui">Add Folder to Project...</span> veya <span class="ui">Add to Folder...</span></td><td>Klasördeki ve alt klasörlerindeki her şey, yukarıdaki gibi</td></tr>
+  </tbody>
+</table></div>
+<p>Bağımlılıklar (materyaller, dokular, iskeletler...) varlıklarla birlikte kopyalanır. Projede özgün yolunda zaten aynısı bulunan bir bağımlılık oradan kullanılır.</p>
+
+<h3 id="import-dialog">İçe aktarma iletişim kutusu</h3>
+<p><span class="ui">Show Import Dialog</span> açıkken (varsayılan) önce <span class="ui">Add to Project — External Libraries</span> açılır:</p>
+<figure class="shot">
+<img src="../images/libraries_import.png" width="986" height="600" alt="Bir mesh'i ve onun ihtiyaç duyduğu materyal fonksiyonlarını, materyalleri ve dokuları listeleyen, hedefi ve seçenekleri gösteren Add to Project iletişim kutusu" loading="lazy" decoding="async">
+<figcaption><span class="ui">Add to Project...</span> içe aktarma iletişim kutusu</figcaption>
+</figure>
+<ul>
+  <li><span class="ui">Destination:</span> <span class="ui">Original location</span> veya <span class="ui">Project folder</span> (<span class="ui">Choose Folder...</span> ile).</li>
+  <li><span class="ui">Include dependencies</span> (açık): kapalıysa yalnızca seçili varlıklar kopyalanır; referansları özgün yolları göstermeye devam eder.</li>
+  <li><span class="ui">Include soft references</span>: yalnızca istendiğinde yüklenen varlıkları da kopyalar.</li>
+  <li><span class="ui">Files that differ:</span> <span class="ui">Skip existing files</span> (varsayılan) projenin dosyasını korur; <span class="ui">Overwrite (back up old files)</span> projedeki dosyanın yerine geçer.</li>
+  <li>Paket listesi (<span class="ui">State</span>, <span class="ui">Package</span>, <span class="ui">Target</span>, <span class="ui">Size</span>, <span class="ui">Note</span>). Durumlar: <span class="ui">New</span>, <span class="ui">Identical</span> (atlanır), <span class="ui">Reload</span>, <span class="ui">Conflict</span> (projede farklı bir dosya var), <span class="ui">Update</span>, <span class="ui">Blocked</span> (nedeni <span class="ui">Note</span> içinde yazar).</li>
+  <li><span class="ui">External dependencies</span>: referans verilen ancak kopyalanmayan paketler (<span class="ui">Engine content</span>, <span class="ui">Plugin content</span>, <span class="ui">Project content</span>, <span class="ui">Native type</span>, <span class="ui">Not found</span>, <span class="ui">Left out</span>); her biri <span class="ui">Hard</span> veya <span class="ui">Soft</span>, <span class="ui">Available</span> veya <span class="ui">Missing</span>.</li>
+  <li>Bağımlılık sağlayan kurulu bir eklenti etkin değilse <span class="ui">Enable Plugins...</span> onu etkinleştirir. Editörün yeniden başlaması gerekir; içe aktarmayı ondan sonra yeniden başlatırsınız.</li>
+</ul>
+<p>Kopyalamak için <span class="ui">Add to Project</span> düğmesine, vazgeçmek için <span class="ui">Cancel</span> (<kbd>Esc</kbd>) düğmesine tıklayın.</p>
+<p><span class="ui">Show Import Dialog</span> kapalıyken içe aktarmalar tüm bağımlılıklarla hemen başlar ve farklı olan proje dosyaları korunur. Menü girdileri bu durumda <span class="ui">Add to Project</span> ve <span class="ui">Add Folder to Project</span> olarak, <code>...</code> olmadan görünür.</p>
+
+<h3 id="missing-dependencies">Eksik bağımlılıklar</h3>
+<p>Ne kütüphanede ne de projede bulunan sabit (hard) bir bağımlılık (eksik bir dosya, bu motor sürümünde bulunmayan motor içeriği, etkin olmayan bir eklentinin içeriği), "Turn off Include dependencies to add these assets without ..." ipucuyla <span class="ui">The import cannot start:</span> altında içe aktarmayı engeller.</p>
+<p><span class="ui">Include dependencies</span> kapalıyken varlıklar yine de eklenir ve paket <span class="ui">Imported with missing references:</span> altında listelenir. Eksik paket eklenene kadar varlıklar onsuz görünür (varsayılan materyal, boş bir yuva).</p>
+<div class="warn">Eksik paket projeye eklenmeden önce bu varlıkları kaydetmeyin; aksi hâlde referans kaybolur.</div>
+<p>Şunlar <span class="ui">Include dependencies</span> kapalıyken bile engelli kalır: haritalar ve aktörleri, sınıfı veya üst sınıfı eksik pakette olan Blueprint'ler, sınıfı orada tanımlı varlıklar, eksik kod modülleri ve bir klasöre giden, UE 5.1'den önce kaydedilmiş paketler. İletişim kutusu olmadan yapılan içe aktarmalar her zaman bağımlılıkları içerir: eksik bir paketi dışarıda bırakmak için <span class="ui">Show Import Dialog</span> seçeneğini açın.</p>
+
+<h3 id="after-import">İçe aktarmadan sonra</h3>
+<ul>
+  <li>Bir bildirim kaç paketin içe aktarıldığını söyler. <span class="ui">Overwrite</span> ile değiştirilen proje dosyaları önce <code>Saved/ContentBrowserPlus/ImportBackups/<i>date_time</i>/</code> klasörüne taşınır; bildirimdeki <span class="ui">Open backup folder</span> bu klasörü açar.</li>
+  <li>Kopyalama sırasında iptal etmek projeyi eski hâline getirir.</li>
+  <li>Kaynak kontrolü bağlıyken ve editörün yeni dosyaları otomatik ekleme ayarı açıkken yeni dosyalar eklemeye işaretlenir.</li>
+  <li>İçe aktarma hatırlanır (<code>Saved/ContentBrowserPlus/ExternalLibraries/ImportHistory.json</code>, projeye ve kullanıcıya özel); böylece başka bir klasöre içe aktarılan varlıklar da projede var olarak görünür.</li>
+  <li><span class="ui">Browse to Imported Assets</span> açıkken Content Browser içe aktarılan varlıkları seçer.</li>
+</ul>
+
+
+
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>. <span class="ui">External Libraries</span> klasörüne sağ tıklayıp <span class="ui">Open Content Browser Plus Settings...</span> seçmek bu sayfayı açar.</p>
+<figure class="shot">
+<img src="../images/libraries_settings.png" width="846" height="622" alt="Yerel ve genel kütüphane listeleri ile içe aktarma seçeneklerini içeren External Libraries ayarları" loading="lazy" decoding="async">
+<figcaption>Editor Preferences içindeki External Libraries ayarları.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local Libraries (this project)</span></td><td>Boş</td><td>Bu projenin kütüphaneleri: <span class="ui">Name</span>, <span class="ui">Path</span>, <span class="ui">Enabled</span>.</td></tr>
+    <tr><td><span class="ui">Global Libraries (all projects on this computer)</span></td><td>Boş</td><td>Bu bilgisayardaki tüm projelerin kütüphaneleri.</td></tr>
+    <tr><td><span class="ui">Ignored Folder Names</span></td><td><code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>Config</code>, <code>Source</code>, <code>Build</code></td><td>Bir kütüphanede içerik aranırken atlanan klasörler (büyük/küçük harf duyarsız). Content klasörlerinin içinde yalnızca <code>.</code> ile başlayan klasörler atlanır.</td></tr>
+    <tr><td><span class="ui">Show Import Dialog</span></td><td>Açık</td><td>Varlık eklemeden önce içe aktarma iletişim kutusunu gösterir.</td></tr>
+    <tr><td><span class="ui">Browse to Imported Assets</span></td><td>Kapalı</td><td>İçe aktarmadan sonra içe aktarılan varlıkları Content Browser'da seçer.</td></tr>
+    <tr><td><span class="ui">Include Soft References by Default</span></td><td>Açık</td><td><span class="ui">Include soft references</span> seçeneğinin başlangıç durumu.</td></tr>
+    <tr><td><span class="ui">Show In Project Indicator</span></td><td>Açık</td><td>Projede zaten bulunan varlıklarda yeşil klasörü gösterir.</td></tr>
+    <tr><td><span class="ui">Show Thumbnail in Tooltip</span></td><td>Açık</td><td>Kütüphane varlıklarının araç ipucunda küçük resmi gösterir.</td></tr>
+    <tr><td><span class="ui">Tooltip Thumbnail Size</span></td><td>128</td><td>Bu küçük resmin kenar uzunluğu, 64 ile 512 arası.</td></tr>
+    <tr><td><span class="ui">Tooltip Information</span></td><td><span class="ui">Disk Path</span> (dişli menüsünde <span class="ui">File Path</span>) dışındaki tüm satırlar</td><td>Araç ipucunun satırları.</td></tr>
+    <tr><td><span class="ui">Max Cached Thumbnails</span></td><td>1024</td><td>Bellekte tutulan kütüphane küçük resmi sayısı (64 ile 16384 arası).</td></tr>
+  </tbody>
+</table></div>
+<p>Kütüphane önbellekleri: yerel kütüphaneler için projede <code>Saved/ContentBrowserPlus/ExternalLibraries/Cache</code>, genel kütüphaneler için <code>GlobalLibraries.json</code> dosyasının yanındaki bir <code>Cache</code> klasörü.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Kütüphane varlıkları salt okunurdur: onlar için yeniden adlandırma, çoğaltma, kaydetme ve silme sunulmaz.</li>
+  <li>Daha yeni bir motor sürümüyle kaydedilmiş varlıklar, cook edilmiş paketler ve bu editörde bulunmayan bir eklentinin veya projenin koduna ihtiyaç duyan varlıklar eklenemez. Nedeni araç ipucunda yazar.</li>
+  <li>UE 5.1'den önce kaydedilmiş haritalar ve aktörlerini ayrı dosyalarda tutan haritalar (One File Per Actor) yalnızca özgün konumlarına eklenebilir.</li>
+  <li>Bir klasöre eklenen, UE 5.1'den önce kaydedilmiş paketler bu editör tarafından yüklenip yeniden kaydedilir; bu daha yavaştır.</li>
+  <li>MetaSound kaynakları gösterilir ancak yalnızca projeye eklendikten sonra çalınır.</li>
+  <li>Editörde açık olan veya kaydedilmemiş değişiklikleri bulunan bir varlık ya da açık bir seviye, değiştirilmesini engelleyebilir; ne yapılacağı <span class="ui">Note</span> içinde yazar. İçe aktarmadan önce Play In Editor'ü durdurun.</li>
+  <li>Dosyaları kaydedildikten sonra kendi Content klasörü içinde taşınmış bir paket eksik adlar gösterir. Bu durumda varlığın araç ipucundaki Status satırı, kütüphane klasörü olarak kullanılması gereken klasörü belirtir: ayar sayfasında kütüphanenin <span class="ui">Path</span> değerini değiştirin ya da kütüphaneyi kaldırıp o klasörü ekleyin.</li>
+  <li>Yalnızca editör için. Paketlenmiş bir oyunda hiçbir şey çalışmaz ve özellik hiçbir ağ çağrısı yapmaz.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="menus.html"><span>Önceki</span>Her şey nerede</a><a class="next" href="troubleshooting.html"><span>Sonraki</span>Sorun giderme</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#libraries">Yerel ve genel kütüphaneler</a></li><li><a href="#browse">Kütüphane varlıklarına göz atma</a></li><li><a href="#add-to-project">Projeye varlık ekleme</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

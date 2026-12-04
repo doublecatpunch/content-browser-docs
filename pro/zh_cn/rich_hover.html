@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="rich_hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich Hover &amp; Quick Look · Content Browser Pro</title>
+<meta name="description" content="将鼠标悬停在资产上，查看带实时 3D 预览、按类型统计数据和详细信息的卡片；按 Shift+Space 打开 Quick Look。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="菜单"><span></span><span></span><span></span><b class="sr">菜单</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>简体中文</span></summary>
+      <ul><li><a href="../rich_hover.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/rich_hover.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/rich_hover.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li><li><a href="../ja/rich_hover.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/rich_hover.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/rich_hover.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/rich_hover.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/rich_hover.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/rich_hover.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/rich_hover.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/rich_hover.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自动" data-light="浅色" data-dark="深色" title="主题"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自动</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="没有匹配项"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">入门</p><ul><li><a href="index.html">概述</a></li><li><a href="menus.html">功能位置</a></li></ul><p class="nav-group">功能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">选项卡与框选</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html" aria-current="page">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">参考</p><ul><li><a href="general.html">开关与徽标</a></li><li><a href="scripting.html">脚本与 CI</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Rich Hover &amp; Quick Look</h1>
+        <p class="lead">将鼠标悬停在资产上，查看带实时 3D 预览、按类型统计数据和详细信息的卡片；按 Shift+Space 打开 Quick Look。</p>
+      </header>
+      <p>Rich Hover 会将资产的工具提示替换为一张卡片：名称栏、一个大的方形预览和一个信息面板。预览起初是保存的缩略图，短暂延迟后变为实时预览。文件夹保留其原有的工具提示。</p>
+
+<h2 id="where">位置</h2>
+<ul>
+<li>在内容浏览器选项卡或内容侧滑菜单中，于平铺视图、列表视图或列视图中将鼠标悬停在资产上。</li>
+<li>资产选取器：细节面板中的资产下拉列表（静态网格体、材质插槽、Niagara 系统）、Open Asset 选项卡，以及打开和保存资产对话框（设置<span class="ui">In Asset Pickers</span>）。</li>
+<li>External Libraries 资产（设置<span class="ui">In External Libraries</span>；请参阅<a href="#libraries">External Libraries 资产</a>）。</li>
+<li>Quick Look：选中一个资产并按<kbd>Shift</kbd>+<kbd>Space</kbd>。</li>
+<li>选项：内容浏览器的设置菜单（齿轮）› <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>，内容侧滑菜单和资产选取器中也有。</li>
+</ul>
+
+<h2 id="card">卡片显示的内容</h2>
+<ul>
+<li><strong>名称栏</strong>：类图标、名称和类型。</li>
+<li><strong>预览</strong>：先立即显示保存的缩略图，然后显示实时预览（默认为 Large，384）。</li>
+<li>右侧的<strong>信息面板</strong>：该类型的统计数据（无需加载资产即可读取）和<span class="ui">Disk Size</span>、材质的<span class="ui">Textures</span>，然后是默认折叠的可展开区块：<span class="ui">Details</span>（路径、源文件、<span class="ui">Unsaved Changes</span>）、其他功能的分段，以及<span class="ui">All Properties (24)</span>（示例数量：统计数据中尚未显示的所有资产注册表标签）。</li>
+</ul>
+<figure class="shot">
+<img src="../images/hover_card.png" width="980" height="727" alt="网格体图块上方的悬停卡片，带有实时 3D 预览和多个信息分段" loading="lazy" decoding="async">
+<figcaption>Rich Hover 卡片。已调高<span class="ui">Max Auto Load Size MB</span>，使这个大型网格体无需<span class="ui">Interactive Key</span>即可加载其实时预览（<a href="#settings">设置</a>）。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>统计数据</th><th>实时预览</th></tr></thead>
+<tbody>
+<tr><td>静态网格体</td><td>Triangles、Vertices、LODs、Nanite、Materials、UV Channels、Approx Size、Collision Prims</td><td>3D；UV 布局</td></tr>
+<tr><td>骨骼网格体</td><td>Triangles、Vertices、LODs、Bones、Morph Targets、Nanite</td><td>3D；UV 布局</td></tr>
+<tr><td>动画</td><td>Length、Frames、Frame Rate、Skeleton、Root Motion、Additive、Compressed Size</td><td>在其预览网格体上循环播放</td></tr>
+<tr><td>Niagara 系统</td><td>Emitters、GPU Emitters、Effect Type、Warmup</td><td>编译完成后循环播放</td></tr>
+<tr><td>纹理</td><td>Dimensions、Format、Alpha Channel、Compression、sRGB、LOD Group、Virtual Texture</td><td>2D 纹理以完整尺寸显示；R、G、B、A 通道</td></tr>
+<tr><td>材质、材质实例</td><td>Parent（实例）、Domain、Blend Mode、Shading Model；一条最多显示 8 个其所用纹理的条带</td><td>表面材质显示在球体、立方体、平面或圆柱体上；UI 材质以 2D 显示</td></tr>
+<tr><td>声音</td><td>Duration、Channels、Sample Rate、Loudness、Sample Peak、Looping</td><td>无；Play 和 Stop</td></tr>
+<tr><td>蓝图</td><td>Parent Class、Native Parent、Type、Data Only、Interfaces、Components</td><td>无</td></tr>
+<tr><td>地图</td><td>World Partition、One File Per Actor、Actors、Bounds</td><td>无（悬停时永远不会加载地图）</td></tr>
+<tr><td>其他所有内容</td><td>Disk Size</td><td>无</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>在引擎对 Sound Wave 运行响度分析之前，其 Loudness 显示为<span class="ui">not analyzed</span>；Sound Cue 则始终显示该文本。</li>
+<li>贴花、光照函数、体积和后期处理材质保留其缩略图。</li>
+<li>立方体纹理、纹理数组、体积纹理和渲染目标只显示其保存的缩略图。</li>
+</ul>
+
+<h2 id="live_preview">实时预览</h2>
+<ul>
+<li>卡片保持打开<span class="ui">Preview Delay</span>（0.4 秒）后，资产会在后台加载：<span class="ui">Loading...</span>、<span class="ui">Compiling...</span>，然后显示实时预览。快速划过许多行不会加载任何内容。</li>
+<li>加载永远不会阻塞编辑器。着色器仍在编译的材质会显示引擎的默认材质和<span class="ui">Compiling shaders...</span>，直到着色器就绪。</li>
+<li>大于<span class="ui">Max Auto Load Size MB</span>（64 MB）的资产只在交互式卡片上加载：<span class="ui">Large asset (210.37 MiB): hold Shift to load the preview</span>（示例大小）。对于动画，其预览网格体也计入大小；对于材质，其显示的纹理也计入。</li>
+<li>每种类型都可以设为<span class="ui">Auto</span>、<span class="ui">With Interactive Key</span>或<span class="ui">Never</span>加载。</li>
+<li>最近预览的 4 个资产会保持加载，因此再次悬停时会立即显示。在删除之前它们会被释放，因此 Rich Hover 永远不会导致删除时要求 Force Delete。</li>
+</ul>
+
+<div class="note"><strong>UE 5.7：</strong>与所选 Actor 的某个材质共享基础材质的材质会显示为其缩略图，并附有 <span class="ui">Shown as a thumbnail on UE 5.7: it shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span> 一行。使用此类材质的网格体也是如此：<span class="ui">Shown as a thumbnail on UE 5.7: a material of this mesh shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>。实时预览会使编辑器重建该 Actor 的 Details 面板，从而关闭其中打开的下拉列表并使其失去焦点。卡片在任何位置打开时都是如此。取消选择该 Actor 即可看到实时预览。</div>
+
+<h2 id="interactive">交互模式</h2>
+<p>在卡片打开时按住<kbd>Shift</kbd>（默认的<span class="ui">Interactive Key</span>）。卡片会停止跟随光标，你可以把光标移入卡片。如果使用的是按一下而非按住的键（例如<span class="ui">Middle Mouse Button</span>），请按一次；再按一次、按<kbd>Esc</kbd>或将光标移出卡片即可解除。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>资产</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>网格体</td><td>拖动以环绕旋转，鼠标滚轮缩放，双击重置；<span class="ui">UV0</span>、<span class="ui">UV1</span>……显示该 UV 通道的布局，<span class="ui">3D</span>返回</td></tr>
+<tr><td>材质</td><td>环绕旋转和缩放；<span class="ui">Sphere</span>、<span class="ui">Cube</span>、<span class="ui">Plane</span>、<span class="ui">Cylinder</span>（会被记住）</td></tr>
+<tr><td>动画、Niagara</td><td><span class="ui">Pause</span> / <span class="ui">Play</span>、环绕旋转和缩放</td></tr>
+<tr><td>纹理</td><td><span class="ui">R</span>、<span class="ui">G</span>、<span class="ui">B</span>、<span class="ui">A</span>切换通道</td></tr>
+<tr><td>声音</td><td><span class="ui">Play</span> / <span class="ui">Stop</span>（声音永远不会自动播放）</td></tr>
+<tr><td>任何 3D 预览</td><td>按住<kbd>L</kbd>并拖动可旋转灯光（Neutral Environment 中没有灯光，因此不可用；下一个资产会重新从 Lighting 设置开始）</td></tr>
+<tr><td>卡片</td><td><kbd>Ctrl</kbd>+鼠标滚轮调整预览大小（128 到 1024，保存为自定义大小；Quick Look 中不可用，其卡片跟随窗口大小）；点击区块标题可展开或折叠它；鼠标滚轮滚动信息面板；名称栏末端的信息按钮可隐藏或显示信息面板</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">All Properties</span>列出统计数据中未显示的所有资产注册表标签，使用引擎的显示名称；<span class="ui">Copy All</span>会复制它们，每行一个“Name: Value”。</li>
+<li>在卡片内右键点击：<span class="ui">Copy Name</span>、<span class="ui">Copy Path</span>、<span class="ui">Copy Value of ...</span>、<span class="ui">Copy Name and Value</span>、<span class="ui">Copy All Properties</span>、<span class="ui">Hide Info Panel</span> / <span class="ui">Show Info Panel</span>、针对光标下区块的<span class="ui">Hide ...</span>，以及<span class="ui">Show Hidden Information</span>。</li>
+<li>置顶行：右键点击 Details、某个分段或 All Properties 中的一行，选择<span class="ui">Show "..." at the Top</span>（分段则为<span class="ui">Show at the Top</span>）。此后，该行会显示在每张有对应值的卡片的统计数据中，被动卡片也是如此。<span class="ui">Remove "..." from the Top</span>可取消置顶。</li>
+<li>按<kbd>Esc</kbd>、在卡片外点击，或在光标位于卡片外时松开按住的键，卡片都会关闭。</li>
+</ul>
+
+<h2 id="quick_look">Quick Look</h2>
+<ol class="steps">
+<li>在内容浏览器或内容侧滑菜单中选中一个资产（External Libraries 资产也可以）。</li>
+<li>按<kbd>Shift</kbd>+<kbd>Space</kbd>。一个<span class="ui">Quick Look</span>窗口会打开并显示该资产的卡片，始终处于交互模式，其预览会立即加载，无论大小如何（除非该类型的 Show Preview 已关闭或其 Load 为 Never）。</li>
+<li>用方向键或点击更改所选内容：窗口会随之更新。</li>
+<li>再次按<kbd>Shift</kbd>+<kbd>Space</kbd>或按<kbd>Esc</kbd>，或关闭窗口。</li>
+</ol>
+<figure class="shot">
+<img src="../images/hover_quick_look.png" width="826" height="600" alt="Quick Look 窗口，显示一个网格体的大尺寸实时预览、其统计数据，以及已展开的 Project Index 和 Dependencies 分段" loading="lazy" decoding="async">
+<figcaption>Quick Look。</figcaption>
+</figure>
+<p>窗口的位置和大小会被记住。窗口打开期间，Rich Hover 的工具提示保持关闭。可在<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span></span>的<span class="ui">Content Browser Pro: Rich Hover</span>类别中，通过命令<span class="ui">Quick Look</span>更改快捷键。</p>
+
+<h2 id="sections">其他功能的分段</h2>
+<p>其他功能在开启时会向信息面板添加可折叠的分段：<a href="tags.html">Tag Manager</a> 的标签、<a href="project_index.html">Project Index</a> 的大小和引用者，以及 <a href="dependencies.html">Dependency Insights</a> 的引用。<span class="ui">Show Pro Sections</span>可将它们全部隐藏。External Libraries 卡片没有分段。</p>
+
+<h2 id="libraries">External Libraries 资产</h2>
+<p>库资产会显示从文件中读取的统计数据、文件中内嵌的缩略图以及 External Libraries 的信息（项目中是否已有、所属库、路径、状态、保存时使用的版本、大小）。静态网格体、骨骼网格体、2D 纹理和材质会获得从临时副本加载的实时预览（<span class="ui">Copying from the library...</span>）；不会导入任何内容。库中的动画和 Niagara 系统会显示<span class="ui">Only meshes, 2D textures and materials of external libraries have a live preview:
+import it to preview it.</span>此编辑器无法从库中加载的网格体、纹理或材质（已烘焙、由更新的引擎保存）会显示<span class="ui">Import it to see its live preview: <i>reason</i>.</span>请参阅 <a href="external_libraries.html">External
+Libraries</a>。</p>
+
+<h2 id="choose">选择显示的内容</h2>
+<p>齿轮菜单 › <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>中有<span class="ui">Enabled</span>、<span class="ui">Preview Size</span>（<span class="ui">Small</span>到<span class="ui">Custom</span>，以及<span class="ui">Custom Size</span>）、<span class="ui">Lighting</span>、<span class="ui">Preview Delay</span>、<span class="ui">Auto-Load 3D</span>、<span class="ui">Interactive Key</span>、<span class="ui">In Asset Pickers</span>、<span class="ui">In External Libraries</span>、<span class="ui">Info Panel</span>、<span class="ui">Stats</span>、<span class="ui">Shown Information</span>和<span class="ui">Settings...</span>。</p>
+<ul>
+<li><span class="ui">Stats</span>：先是<span class="ui">Every Asset</span>字段，然后是<span class="ui">At the Top</span>（置顶行），再是各类型的统计数据。Every Asset 字段在你开启之前处于关闭状态：Saved With、Modified、File、Object Path、Source File、Dependencies、Referencers。</li>
+<li><span class="ui">Shown Information</span>：卡片的区块和分段，以及<span class="ui">Show All</span>。隐藏的区块根本不会被构建。</li>
+<li>同样的列表也位于编辑器偏好设置的<span class="ui">Shown Information</span>下。</li>
+</ul>
+
+<h2 id="settings">设置</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>（个人设置；没有团队设置）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preview Delay</span></td><td>0.4 秒</td><td>卡片保持打开多久后才加载实时预览（0 到 3）。</td></tr>
+<tr><td><span class="ui">Preview Size</span></td><td>Large</td><td>Small 160、Medium 256、Large 384、Extra Large 512、Custom。</td></tr>
+<tr><td><span class="ui">Lighting</span></td><td>Studio</td><td><span class="ui">Studio</span>（天空加主光、补光和轮廓光）、<span class="ui">Neutral Environment</span>（仅天空）、<span class="ui">Single Light</span>。</td></tr>
+<tr><td><span class="ui">Custom Preview Size</span></td><td>512</td><td>Custom 的预览大小（128 到 1024）。</td></tr>
+<tr><td><span class="ui">Max Auto Load Size MB</span></td><td>64 MB</td><td>更大的资产只在交互式卡片上加载（0：无限制）。</td></tr>
+<tr><td><span class="ui">Kept Loaded Previews</span></td><td>4</td><td>保持加载的最近预览数量（0 到 16）。</td></tr>
+<tr><td><span class="ui">Interactive Key</span></td><td>Left Shift</td><td>Shift、Ctrl 或 Alt 需按住；其他键或鼠标按钮按一下即可。不允许：鼠标左键和右键、滚轮、Esc、L（改用 Shift）。</td></tr>
+<tr><td><span class="ui">Static Meshes</span>、<span class="ui">Skeletal Meshes</span>、<span class="ui">Animations</span>、<span class="ui">Niagara Systems</span>、<span class="ui">Textures</span>、<span class="ui">Materials</span>、<span class="ui">Sounds</span></td><td>Show Preview 开，Load 为 Auto</td><td>按类型设置：<span class="ui">Show Preview</span>和<span class="ui">Load</span>（<span class="ui">Auto</span>、<span class="ui">With Interactive Key</span>、<span class="ui">Never</span>）。</td></tr>
+<tr><td><span class="ui">Material Preview Shape</span></td><td>Sphere</td><td>绘制材质所用的形状。</td></tr>
+<tr><td><span class="ui">Show Material Textures</span></td><td>开</td><td>材质的纹理条带。</td></tr>
+<tr><td><span class="ui">Show Info Panel</span></td><td>开</td><td>预览旁边的面板（关：仅显示名称和预览）。</td></tr>
+<tr><td><span class="ui">Info Panel Width</span></td><td>300</td><td>面板的宽度（200 到 600）。</td></tr>
+<tr><td><span class="ui">Show Details</span></td><td>开</td><td>Details 区块（关：仅显示路径）。</td></tr>
+<tr><td><span class="ui">Show Stats</span></td><td>开</td><td>统计数据区块、Every Asset 字段和置顶行。</td></tr>
+<tr><td><span class="ui">Show Pro Sections</span></td><td>开</td><td>其他功能的分段。</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>开</td><td>在资产选取器中使用 Rich Hover（关：使用引擎的工具提示）。</td></tr>
+<tr><td><span class="ui">In External Libraries</span></td><td>开</td><td>对库资产使用 Rich Hover（关：使用 External Libraries 自己的工具提示）。</td></tr>
+</tbody>
+</table></div>
+<p>可在<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>中（<span class="ui">Rich Hover</span>）或通过齿轮菜单中的<span class="ui">Enabled</span>关闭整个功能；无需重启。关闭后，引擎的工具提示会恢复，所有预览都会被释放。脚本：<a href="scripting.html#rich_hover">Rich Hover
+脚本</a>。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+<li>在实时预览加载之前，保存的缩略图在大尺寸预览中可能显得模糊。</li>
+<li>当光标经过另一行时，被动卡片会关闭；请先使其进入交互模式，再将光标移入其中。</li>
+<li>悬停卡片最多占用约半个屏幕；更大的预览尺寸只有在交互式卡片上才能完整显示。</li>
+<li>预览中没有地面或阴影。</li>
+<li>如果这台计算机从未编译过某个资产的着色器，该资产的首次预览可能需要一段时间。</li>
+<li>Quick Look 跟随第一个所选资产；文件夹会被跳过。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="fuzzy_search.html"><span>上一页</span>Fuzzy Search</a><a class="next" href="actor_palette.html"><span>下一页</span>Actor Palette</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro，Double Cat Punch 出品的 Unreal Editor 插件。仅限编辑器：它的任何部分都不会在打包后的游戏或服务器上运行。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p>本页内容</p>
+    <ul><li><a href="#where">位置</a></li><li><a href="#card">卡片显示的内容</a></li><li><a href="#live_preview">实时预览</a></li><li><a href="#interactive">交互模式</a></li><li><a href="#quick_look">Quick Look</a></li><li><a href="#sections">其他功能的分段</a></li><li><a href="#libraries">External Libraries 资产</a></li><li><a href="#choose">选择显示的内容</a></li><li><a href="#settings">设置</a></li><li><a href="#limits">限制</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_zh_cn.js"></script>
+<script src="../site/site.js" data-copy="复制" data-copied="已复制" data-close="关闭"></script>
+</body>
+</html>

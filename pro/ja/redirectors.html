@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="redirectors">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirector Dashboard · Content Browser Pro</title>
+<meta name="description" content="すべてのリダイレクタをチェーン、ターゲット、リファレンサとともに一覧表示し、事前の計画と元に戻す機能付きでまとめて修正します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../redirectors.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/redirectors.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/redirectors.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/redirectors.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/redirectors.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/redirectors.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/redirectors.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/redirectors.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/redirectors.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/redirectors.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/redirectors.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html" aria-current="page">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Redirector Dashboard</h1>
+        <p class="lead">すべてのリダイレクタをチェーン、ターゲット、リファレンサとともに一覧表示し、事前の計画と元に戻す機能付きでまとめて修正します。</p>
+      </header>
+      <p>アセットの名前を変更したり移動したりすると、元のパスにリダイレクタが残ります。ダッシュボードはそれらを一覧表示して修正します。リファレンサをバッチ単位で再保存してからリダイレクタを削除し、元に戻すこともできます。</p>
+
+<h2 id="where">場所</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirector Dashboard</span></span> で <span class="ui">Redirectors</span> タブを開きます。</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors</span></span> でタブを開きます。</li>
+  <li>プロジェクトのフォルダを 1 つ右クリック: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors in This Folder</span></span> で、そのフォルダとサブフォルダを対象にタブを開きます。</li>
+  <li>移動後の通知にある <span class="ui">Fix Redirector...</span> または <span class="ui">Fix Redirectors (3)...</span> (<a href="#after-a-move">移動後にリダイレクタを修正する</a> を参照)。</li>
+</ul>
+<p>リダイレクタを含むフォルダ、またはリダイレクタを含むサブフォルダがあるフォルダには、リンク アイコンが表示されます。そのツールチップには件数が表示されます (例: <span class="ui">3 redirectors in this folder, 5 in folders below it.</span>)。コンテンツ ルートにはマークが付きません。</p>
+<div class="note">コンテンツ ブラウザは、<span class="menu"><span class="ui">Filters</span><span class="sep" aria-hidden="true">›</span><span class="ui">Other Filters</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Redirectors</span></span> がオンでない限りリダイレクタを非表示にするため、リダイレクタだけを含むフォルダは空に見えることがあります。ダッシュボードはそれでも一覧表示し、<span class="ui">Browse to Redirector</span> は Show Redirectors を自動的にオンにします。</div>
+
+<h2 id="what-it-lists">一覧表示される内容</h2>
+<p>プロジェクトのコンテンツ (<code>/Game</code> とプロジェクトのプラグイン) のすべてのリダイレクタです。エンジン コンテンツ、エンジン プラグイン、External Libraries、<span class="ui">Excluded Folders</span> は、一覧表示も修正もされません。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>ルール</th><th>重大度</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Cycle</span></td><td>エラー</td><td>チェーンがループしており、それを経由する参照は失敗します。自動的には修正されないため、手動で修正してください。</td></tr>
+    <tr><td><span class="ui">Dangling</span></td><td>エラー</td><td>チェーンの終点に何もありません (削除されたアセット、マウントされていないプラグイン)。それを経由する参照は壊れています。</td></tr>
+    <tr><td><span class="ui">Unsaved</span></td><td>警告</td><td>リダイレクタ自体、チェーンの途中のリンク、またはターゲットがまだ保存されていません。保存してから修正してください。</td></tr>
+    <tr><td><span class="ui">Mixed Package</span></td><td>警告</td><td>パッケージに実際のアセットも含まれています。修正されることはありません。</td></tr>
+    <tr><td><span class="ui">Chain</span></td><td>警告</td><td>ほかのリダイレクタを経由してアセットに至ります。修正すると、そのリファレンサが最終ターゲットを直接指すようになります。</td></tr>
+    <tr><td><span class="ui">Referenced</span></td><td>警告</td><td>プロジェクトのパッケージがそれを参照しています。修正するとそれらを再保存し、リダイレクタを削除します。</td></tr>
+    <tr><td><span class="ui">Orphan</span></td><td>情報</td><td>プロジェクト内の何からも参照されていません。チェックを入れた場合にのみ削除されます (<a href="#orphans">孤立したリダイレクタ</a> を参照)。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="tab">Redirectors タブ</h2>
+<p>上部には、スコープ (<span class="ui">All project content</span>、またはクリア ボタン付きのフォルダ) と、<span class="ui">12 redirectors: 3 chains, 1 dangling, 5 orphans, 0 locked by others</span> のようなサマリーが表示されます。</p>
+<figure class="shot">
+<img src="../images/redirectors_tab.png" width="1006" height="276" alt="4 つのリダイレクタをそのルール、メッセージ、チェーン、リファレンサ数とともに一覧表示する Redirectors タブ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Redirectors</span> タブ。</figcaption>
+</figure>
+<p>列: Severity、Rule、Item、Message、<span class="ui">Target</span>、<span class="ui">Chain</span>、<span class="ui">Hops</span>、<span class="ui">Refs</span> (参照しているパッケージ。0 は孤立を意味します)、<span class="ui">Maps</span>、<span class="ui">Age</span> (日数)、<span class="ui">Status</span> (リビジョン コントロール)、<span class="ui">Orphan</span>。<span class="ui">Checked Out By</span> は表示するまで非表示です。列ヘッダーを右クリックして表示します。検索、重大度フィルタ、グループ化、<kbd>Ctrl</kbd>+<kbd>C</kbd>、<span class="ui">Export...</span> (JSON、JUnit XML、CSV) は、ほかの Content Browser Pro のレポートと同様に機能します。</p>
+<ul>
+  <li><span class="ui">Fix Selected...</span> と <span class="ui">Fix All in Scope...</span> で修正ダイアログを開きます。</li>
+  <li><span class="ui">Refresh Revision Control Status</span> は、ファイルの状態をサーバーに問い合わせます。</li>
+  <li>行のメニュー: <span class="ui">Fix Up...</span>、<span class="ui">Browse to Target</span>、<span class="ui">Browse to Redirector</span>、<span class="ui">Reference Viewer...</span>、<span class="ui">Move Back Here...</span>。行をダブルクリックするとターゲットに移動します。</li>
+</ul>
+<p><span class="ui">Live Refresh</span> がオンの場合、タブを開いている間、リストはアセットの変更に追従します。</p>
+
+<h2 id="fix">リダイレクタを修正する</h2>
+<ol class="steps">
+  <li>リダイレクタを選択して <span class="ui">Fix Selected...</span> をクリックするか、<span class="ui">Fix All in Scope...</span> をクリックします。<span class="ui">Fix Up Redirectors</span> ダイアログに計画が表示されます。この時点ではまだ何も変更されていません。</li>
+  <li>各セクションを確認します: <span class="ui">To Fix</span>、<span class="ui">To Delete</span>、<span class="ui">Pointed at the Final Target</span>、<span class="ui">Kept</span> (それぞれ理由付き)、<span class="ui">Config Values</span>、<span class="ui">Referencers to Save</span>、<span class="ui">Referencers Not Saved</span>、<span class="ui">Notes</span>。</li>
+  <li><span class="ui">Unsaved Changes</span> で、未保存の変更があるパッケージごとに <span class="ui">Save</span> または <span class="ui">Skip</span> を選択します (または <span class="ui">Save All</span> / <span class="ui">Skip All</span>)。Skip を選ぶとそのパッケージは変更されず、それが参照するリダイレクタは残ります。</li>
+  <li>孤立したリダイレクタのチェックボックスと、<span class="ui">Rewrite config values that name these redirectors (Rewrite Config References)</span> を決めます。選択を変えるたびに計画が作り直されます。</li>
+  <li><span class="ui">Fix</span> をクリックします。計画の表示後にプロジェクトが変更されていた場合、ダイアログは新しい計画を表示し、もう一度クリックされるのを待ちます。<span class="ui">Copy Plan</span> は計画を Markdown としてコピーします。<span class="ui">Cancel</span> では何も変更されません。</li>
+</ol>
+<figure class="shot">
+<img src="../images/redirectors_fix.png" width="986" height="720" alt="複数のリダイレクタの修正を実行前に計画するダイアログ" loading="lazy" decoding="async">
+<figcaption>リダイレクタの修正。</figcaption>
+</figure>
+<p>修正はバッチ単位で行われます。フォルダごとに (一度に <span class="ui">Fix Batch Size</span> 個のパッケージ)、マップはそのアクタとともに 1 つずつ処理されます。リダイレクタは、それを参照するすべてのパッケージが保存された場合にのみ削除されます。バッチの読み込み中にキャンセルできます。完了したバッチはそのまま残ります。他のユーザーがロックまたはチェックアウトしているファイル、最新リビジョンでないファイル、読み取り専用のファイルは変更されません。</p>
+<p>完了後、<span class="ui">Undo</span>、<span class="ui">Copy Result</span>、<span class="ui">Show Dashboard</span> 付きのサマリーが通知に表示されます。</p>
+
+<h3 id="config-values">リダイレクタを指定しているプロジェクト設定</h3>
+<p>Game Default Map などの設定は、アセット レジストリに認識されないままリダイレクタを指定していることがあります。<span class="ui">Rewrite Config References</span> にチェックが入っている場合 (既定)、プロジェクトの <code>Config/Default*.ini</code> ファイル内のそのような値は、リダイレクタが削除される前に最終ターゲットに書き換えられます。<span class="ui">Config Values</span> にそれらが一覧表示されます。ほかの場所 (別の <code>.ini</code>、C++ クラスのデフォルト、構造体の設定) でまだ指定されているリダイレクタは残され、理由にその設定が示されます。手動で変更してから、もう一度修正してください。</p>
+
+<h3 id="orphans">孤立したリダイレクタ</h3>
+<p>孤立したリダイレクタでも、エディタからは見えないものが使用している可能性があります。たとえば、パスで読み込む C++ コード、別のブランチ、別のプロジェクトです。そのため、孤立したリダイレクタはチェックを入れた場合にのみ削除されます。</p>
+<ul>
+  <li><span class="ui">Delete 2 orphaned links of the chains being fixed</span> (チェックあり): 何からも参照されておらず、修正対象のリダイレクタにつながるリダイレクタ、つまりチェーンの使われていない先頭のリンクです。チェックを外すと残され、最終ターゲットを指すように再保存されます。修正対象のチェーンのほかのリダイレクタは、チェーンと一緒に修正されます。</li>
+  <li><span class="ui">Delete 5 other redirectors nothing in this project references</span> (チェックなし): スコープ内のその他すべての孤立したリダイレクタ。</li>
+</ul>
+
+<h2 id="undo">元に戻す</h2>
+<p>各修正は <a href="journal.html">Operation Journal</a> の 1 つの操作 (例: <span class="ui">Fix up 12 redirectors</span>) となり、通知とジャーナルに <span class="ui">Undo</span> があります。Undo は、削除されたすべてのリダイレクタを、修正前に作成したコピーから、必要に応じてリビジョン コントロールを通じて復元します。リファレンサと書き換えられたコンフィグ値は、修正で保存されたままです。それらはアセット自体を指しているため、何も壊れません。リダイレクタのパスが再び使用されている場合や、そのコピーがなくなっている場合、Undo は拒否されます。</p>
+
+<h2 id="move-back">Move Back Here</h2>
+<p>リダイレクタを残した名前変更を元に戻すには、行を 1 つ右クリックして <span class="ui">Move Back Here...</span> を選択します。Safe Move &amp; Rename が、リダイレクタの指すアセットをリダイレクタのパスに戻し、リダイレクタを置き換えて、そのアセットを参照しているものを再保存します。ダイアログには Safe Move の計画が <span class="ui">Move Back</span>、<span class="ui">Copy Plan</span>、<span class="ui">Cancel</span> とともに表示され、結果では Safe Move の元に戻す操作が提示されます。Cycle と Dangling のリダイレクタにはこの項目はありません。複数の行を選択している場合、混在パッケージの場合、未保存の変更がある場合、または Safe Move &amp; Rename がオフの場合は、グレー表示になり、ツールチップに理由が表示されます。<a href="safe_move.html">Safe Move &amp; Rename</a> を参照してください。</p>
+
+<h2 id="after-a-move">移動後にリダイレクタを修正する</h2>
+<p>移動によってリダイレクタが残った場合、Safe Move &amp; Rename の結果通知に <span class="ui">Fix Redirector...</span> または <span class="ui">Fix Redirectors (3)...</span> が表示されます。<span class="ui">Show Undo Notification After Editor Renames</span> がオンの間は、コンテンツ ブラウザでの移動後の Operation Journal の通知にも表示されます。これらのリダイレクタを対象に修正ダイアログが開き、<span class="ui">Fix</span> を押すまで何も変更されません。</p>
+
+<h2 id="fix-log">チームの修正ログ</h2>
+<p>リダイレクタを削除する修正は、<code>Config/ContentBrowserPro/Redirects/FixLog/</code> にファイル (各リダイレクタの行き先) を書き込みます。これはソース コントロール用のチーム データなので、修正と一緒にサブミットしてください。チームメイトのエディタは同期後にこれを 1 回適用し、タグなどの Content Browser Pro のデータがアセットに追従します。</p>
+
+<h2 id="team-rules">リダイレクタを残すチーム ルール</h2>
+<p>次のいずれかがオフの間、修正はリファレンサを再保存するだけで、すべてのリダイレクタを残します。計画にはその設定が示されます。</p>
+<ul>
+  <li><span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Allow Redirector Fix-Up</span></span> (複数のブランチで作業するチームは、オフにすることがよくあります)。</li>
+  <li>エンジンの <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors</span><span class="sep" aria-hidden="true">›</span><span class="ui">Prompt to Delete Unreferenced Redirectors</span></span>。</li>
+</ul>
+<p><span class="ui">Minimum Age to Delete (Days)</span> (下記) は新しいリダイレクタを残し、ほかのブランチがマージするための時間を確保します。</p>
+<p>スクリプト: <a href="scripting.html#redirectors">Python とブループリントからの Redirector Dashboard</a>。CI でのレポートと修正: <a href="scripting.html#commandlets">コマンドレット</a>。</p>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span>。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Live Refresh</span></td><td>オン</td><td>開いているダッシュボードがアセットの変更に追従します。オフ: 更新したときにのみ変わります。</td></tr>
+    <tr><td><span class="ui">Mark Folders with Redirectors</span></td><td>オン</td><td>リダイレクタを含むフォルダにリンク アイコンを表示します。</td></tr>
+    <tr><td><span class="ui">Fix Batch Size</span></td><td>200</td><td>修正で一度に読み込み、保存するパッケージ数 (10 ～ 2000)。小さいほどメモリ使用量が少なくなります。</td></tr>
+  </tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span> (<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Excluded Folders</span></td><td>なし</td><td>ダッシュボード、レポート、修正の対象外とするフォルダ (サブフォルダを含む)。</td></tr>
+    <tr><td><span class="ui">Minimum Age to Delete (Days)</span></td><td>0 (オフ)</td><td>ファイルがこれより新しいリダイレクタは削除されませんが、そのリファレンサは再保存されます。経過日数が不明なファイルは新しいものとして扱われます。新しくチェックアウトするとすべてのファイルが新しくなるため、修正を行うビルド マシンではオフのままにしてください。</td></tr>
+    <tr><td><span class="ui">Fix Log Retention (Days)</span></td><td>180</td><td>チームの修正ログのエントリを保持する期間。0 ではすべて保持します。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>リファレンサは、アセット レジストリに加えて、読み込まれた C++ クラスのデフォルトとコンフィグ設定から取得されます。リテラルのパスでアセットを読み込む C++ コード、読み込まれていないクラスの <code>.ini</code> 値、プラットフォーム専用の <code>.ini</code> ファイル、ほかのブランチ、ほかのプロジェクトは検出されません。孤立したリダイレクタを要求時にしか削除しないのはこのためです。</li>
+  <li>Cycle と混在パッケージは報告されるだけで、修正されることはありません。</li>
+  <li>修正にはエディタがアイドル状態である必要があります。Play In Editor 中でなく、ほかの修正が実行中でなく、アセットの検出が完了していること。</li>
+  <li>Undo は、リファレンサを古いパスに戻して再保存することも、コンフィグ値を元に戻すこともしません。</li>
+  <li>コンフィグ値が書き換えられるのは、プロジェクト自体の <code>Config/Default*.ini</code> ファイルだけです。</li>
+  <li>コマンドレットの修正は、どのエディタもプロジェクトを開いていないときにのみ実行してください。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="project_index.html"><span>前へ</span>Project Index</a><a class="next" href="favorites.html"><span>次へ</span>Asset Favorites</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#what-it-lists">一覧表示される内容</a></li><li><a href="#tab">Redirectors タブ</a></li><li><a href="#fix">リダイレクタを修正する</a></li><li><a href="#undo">元に戻す</a></li><li><a href="#move-back">Move Back Here</a></li><li><a href="#after-a-move">移動後にリダイレクタを修正する</a></li><li><a href="#fix-log">チームの修正ログ</a></li><li><a href="#team-rules">リダイレクタを残すチーム ルール</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

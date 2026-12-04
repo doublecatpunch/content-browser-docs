@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="favorites">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Favorites · Content Browser Pro</title>
+<meta name="description" content="アセットに星を付けてフィルタし、アセットとフォルダを色付きのグループに整理します。グループは自分専用にも、チームと共有することもできます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../favorites.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/favorites.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/favorites.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/favorites.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/favorites.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/favorites.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/favorites.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/favorites.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/favorites.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/favorites.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/favorites.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html" aria-current="page">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Favorites</h1>
+        <p class="lead">アセットに星を付けてフィルタし、アセットとフォルダを色付きのグループに整理します。グループは自分専用にも、チームと共有することもできます。</p>
+      </header>
+      <p>星とグループはアセット内ではなく、プロジェクトの横にあるテキスト ファイルに保持されます。星を付けても、アセットがチェックアウト、ダーティ化、再保存されることはありません。</p>
+
+<h2 id="where">場所</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>場所</th><th>項目</th></tr></thead>
+<tbody>
+<tr><td>アセットの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="ui">Add to Favorites</span> / <span class="ui">Remove from Favorites</span>、<span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>、<span class="ui">New Group...</span>、<span class="ui">Team Groups</span>)</td></tr>
+<tr><td>フォルダの右クリック メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>、<span class="ui">Team Groups</span>、<span class="ui">Remove</span>)</td></tr>
+<tr><td>コンテンツ ブラウザのツールバー ボタン <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>。<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>: <span class="ui">New Favorite Group...</span>、<span class="ui">Show Favorite Group</span>、<span class="ui">Share Favorite Group</span>、<span class="ui">Team Favorite Groups</span>、<span class="ui">Clean Up Missing Favorites...</span></td></tr>
+<tr><td>メイン メニュー</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups</span></span></td></tr>
+<tr><td>ソース パネル</td><td><span class="ui">Favorite Groups</span> セクション (グループを作成すると表示) と <span class="ui">Team Favorite Groups</span> セクション (プロジェクトにチーム グループがある場合)</td></tr>
+<tr><td>コンテンツ ブラウザの <span class="ui">Add Filter</span></td><td><span class="menu"><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span></td></tr>
+<tr><td>コンテンツ ブラウザの設定 (歯車) メニューの <span class="ui">Content Browser Pro</span> セクション</td><td><span class="ui">Show Favorite Groups Section</span>、<span class="ui">Show Team Favorite Groups Section</span></td></tr>
+<tr><td>コンテンツ ブラウザの Add New メニュー</td><td>上部の <span class="ui">Favorites</span> と <span class="ui">Recent</span></td></tr>
+<tr><td>キーボード</td><td><span class="ui">Toggle Favorite</span>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Favorites</span></span> で割り当てを変更できます)</td></tr>
+</tbody>
+</table></div>
+<p><span class="ui">Share Favorite Group</span> と <span class="ui">Team Favorite Groups</span> は、プロジェクトでチーム グループが許可されている間にのみ表示されます。<span class="ui">Team Favorite Groups</span> には、チーム グループが 1 つ以上必要です。</p>
+
+<h2 id="stars">アセットに星を付ける</h2>
+<ol class="steps">
+<li>コンテンツ ブラウザでアセットを選択します。</li>
+<li>右クリックして <span class="ui">Add to Favorites</span> を選択するか、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> を押します。</li>
+</ol>
+<figure class="shot">
+<img src="../images/favorites_stars.png" width="1000" height="331" alt="星のバッジが付いたアセット タイルと、フィルタ バーでオンになっている Pro Favorites フィルタ" loading="lazy" decoding="async">
+<figcaption>星のバッジと <span class="ui">Pro Favorites</span> フィルタ。</figcaption>
+</figure>
+<ul>
+<li>選択したアセットがすべてお気に入りの場合、ショートカットは選択の星を外します。そうでない場合は、お気に入りでないものに星を付けます。</li>
+<li><span class="ui">Remove from Favorites</span> は、アセットを自分のグループからも外します (チーム グループには残ります)。</li>
+<li>C++ クラス、External Libraries のアイテム (先にインポートしてください)、リダイレクタ (その行き先のアセットに星を付けてください) は、警告とともにスキップされます。</li>
+<li>星は自分専用です。<kbd>Ctrl</kbd>+<kbd>Z</kbd> では元に戻せません。<span class="ui">Remove from Favorites</span> を使用してください。</li>
+</ul>
+
+<h3 id="badge">星のバッジ</h3>
+<ul>
+<li>タイル ビューとリスト ビューのアセット行に、塗りつぶされた星が表示されます。色は、そのアセットが属する自分の最初のグループの色で、ない場合は <span class="ui">Star Color</span> です。</li>
+<li>輪郭だけの星は、チーム グループにだけ属するアセットを示します。</li>
+<li>ツールチップには <span class="ui">One of your favorites</span> または <span class="ui">In a team favorite group</span> と表示され、<span class="ui">Your groups: ...</span> と <span class="ui">Team groups: ...</span> が一覧表示されます。</li>
+</ul>
+
+<h3 id="filter">Pro Favorites フィルタ</h3>
+<p><span class="menu"><span class="ui">Add Filter</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span> は、星を付けたアセットを表示します。オンの間は、フォルダ、External Libraries のアイテム、C++ クラスは非表示です。フィルタを右クリックすると、<span class="ui">My Favorites</span> (既定) または <span class="ui">My Favorites and Team Groups</span> を選択できます。後者ではフィルタのラベルが <span class="ui">Pro Favorites + Team</span> になります。選択はコンテンツ ブラウザごとに保持されます。</p>
+
+<h2 id="groups">自分のグループ</h2>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Favorite Group...</span></span> を選択するか、アセットを選択した状態でアセット メニューの <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Group...</span></span> を選択します (後者ではアセットも追加されます)。</li>
+<li>64 文字以内で名前を入力します。名前はエンジンのコレクションの規則に従います。英字、数字、<code>_</code>、<code>-</code> が使用でき、スペースや <code>. , / : ( )</code> などの文字は使用できません。</li>
+<li>グループが ソース パネルの <span class="ui">Favorite Groups</span> セクションに表示されます。</li>
+</ol>
+<ul>
+<li>自分のグループはエンジンのコレクションです。セクションの <strong>+</strong> ボタン、名前変更、色、子グループ、アセットのドラッグ アンド ドロップ、<span class="ui">Manage Collections</span> がすべて使用できます。</li>
+<li>自分のグループにアセットを追加すると、そのアセットに星が付きます。</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span> には、グループごとのサブメニューがあります。<span class="ui">Select Group</span> を選ぶと、ソース パネルでそのグループが選択されます。グループのフォルダはその下に一覧表示されます。</li>
+</ul>
+
+<h2 id="team">チーム グループ</h2>
+<p>チーム グループは、ソース コントロールを通じて共有されます。グループごとに 1 ファイルが <code>Config/ContentBrowserPro/Favorites/Groups/</code> に保存されます。<span class="ui">Team Favorite
+Groups</span> セクションに読み取り専用で表示され、同期後に自動的に更新されます。</p>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Share Favorite Group</span></span> を選択し、自分のグループを 1 つ選びます。確認すると、そのコピーがチーム グループになります。自分のグループはそのまま残ります。</li>
+<li>アセットやフォルダのメニューの Team Groups 見出しの下にある <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add to &lt;group&gt;</span></span> (または <span class="ui">Remove from &lt;group&gt;</span>) で、アセットを追加または削除します。</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Team Favorite Groups</span></span> では、各グループに <span class="ui">Rename...</span>、<span class="ui">Set Color...</span>、<span class="ui">Copy to My Groups</span>、<span class="ui">Delete...</span> があります。</li>
+</ol>
+<ul>
+<li>ソース コントロールでファイルをチェックアウトできるユーザーなら誰でも、チーム グループを編集できます。他のユーザーがロックしているファイルへの変更は拒否され、何も変更されません。</li>
+<li><span class="ui">Delete...</span> はファイルを削除用にマークします。サブミットすると、チーム全体でグループがなくなります (ソース コントロールの履歴から復元できます)。</li>
+<li>Git または Subversion では、<span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> でファイルをサブミットしてください。</li>
+</ul>
+
+<h2 id="folders">グループ内のフォルダ</h2>
+<p>グループ (自分のものでもチームのものでも) には、コンテンツ フォルダをブックマークとして含めることができます。</p>
+<ol class="steps">
+<li>1 つ以上のフォルダを右クリックし、<span class="ui">Favorite Groups</span> を開きます。</li>
+<li>自分のグループの 1 つ、<span class="ui">New Group...</span>、またはチーム グループの <span class="ui">Add to &lt;group&gt;</span> (Team Groups 見出しの下) を選びます。</li>
+<li>フォルダを外すには、<span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Remove Folder from &lt;group&gt;</span></span> (Remove 見出しの下) を使用します。</li>
+</ol>
+<ul>
+<li>フォルダ ツリー、フォルダ タイル、フォルダ行で、フォルダ名のあとの星がそれを示します。ツールチップにはグループ名が表示されます。</li>
+<li>ソース パネルでグループを選択すると、そのアセットの横にフォルダが表示されます。これらは実際のフォルダです。<strong>そこで削除すると、実際のフォルダとそのアセットが削除されます</strong> (エンジンが先に確認します)。そこでは名前変更は無効です。</li>
+<li>ソース パネルでは、グループのアセット数の横にフォルダ数が表示されます。</li>
+<li>ソース パネルでグループを右クリックすると <span class="ui">Favorite Group Folders</span> があり、フォルダを含むすべてのグループが、そのフォルダと <span class="ui">Open in Favorite Groups Panel</span> とともに表示されます。</li>
+<li>グループ内のフォルダは、何にも星を付けません。そのアセットが Pro Favorites フィルタを通過するのは、<span class="ui">Folders in Groups Pass the Filter</span> がオンの場合だけです。</li>
+<li>External Libraries のフォルダ、クラス フォルダ、仮想フォルダは追加できません。</li>
+</ul>
+
+<h2 id="panel">Favorite Groups パネル</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span> で開きます。ドッキングできるタブです。</p>
+<figure class="shot">
+<img src="../images/favorites_panel.png" width="906" height="357" alt="2 つの個人用グループ、1 つのチーム グループ、選択したグループのフォルダとアセットがある Favorite Groups パネル" loading="lazy" decoding="async">
+<figcaption><span class="ui">Favorite Groups</span> パネル。</figcaption>
+</figure>
+<ul>
+<li>左側: <span class="ui">My Groups</span> と <span class="ui">Team Groups</span>。それぞれに色と件数が表示されます (例: <span class="ui">2 folders, 10 assets, 1 missing</span>)。</li>
+<li>右側: 選択したグループのフォルダ、続いてそのアセット。列は <span class="ui">Name</span>、<span class="ui">Path</span>、<span class="ui">State</span> (例: <span class="ui">Missing (kept)</span>、<span class="ui">Folder not found (kept)</span>) で、検索ボックスがあります。<span class="ui">Missing (kept)</span> は、グループの読み込み時にアセットがなくなっていたメンバー、またはチーム グループのメンバーを示します。</li>
+<li>フォルダをダブルクリックするとコンテンツ ブラウザに表示され、アセットをダブルクリックするとそこで選択されます。</li>
+<li>行を右クリック: <span class="ui">Browse to Folder</span> / <span class="ui">Browse to Asset</span>、<span class="ui">Remove from Group</span>、<span class="ui">Copy Path</span>。グループを右クリック: <span class="ui">Select in Sources Panel</span>、<span class="ui">Rename...</span>、<span class="ui">Set Color...</span>、<span class="ui">Delete...</span>。</li>
+<li>コンテンツ ブラウザからアセットやフォルダをグループにドロップすると、追加されます。</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> <span class="ui">Select Group</span> (<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span>) または <span class="ui">Select in Sources Panel</span> で Content Browser にグループを表示すると、開いているすべての Content Browser が <span class="ui">Favorite Groups</span> セクション (チーム グループの場合は <span class="ui">Team Favorite Groups</span>) を一度作り直します。そのため、そのセクションの検索テキストと、そのセクションを指す「戻る/進む」の履歴項目が消去されます。ソース パネルで自分でグループを選択した場合は起こりません。</div>
+<p><a href="asset_zoo.html">Asset Zoo</a> などのほかの機能は、グループをアセットのリストとして使用できます (ソース <span class="ui">Favorites group</span>)。</p>
+
+<h2 id="add_new">Add New メニューのお気に入り</h2>
+<p>コンテンツ ブラウザの Add New メニュー (空き領域の右クリック、<span class="ui">Add</span> ボタン、フォルダの <span class="ui">Add/Import Content</span>) の先頭に 2 行が表示されます。</p>
+<figure class="shot">
+<img src="../images/favorites_add_new.png" width="419" height="480" alt="上部に Favorites と Recent があり、Favorites サブメニューが開いている、コンテンツ ブラウザの Add New メニュー" loading="lazy" decoding="async">
+<figcaption><span class="ui">Add New</span> メニューのお気に入り。</figcaption>
+</figure>
+<ul>
+<li><span class="ui">Favorites</span>: アセット タイプの自分のフォルダ、その他のお気に入りのタイプ、<span class="ui">Edit Favorites...</span> の順です。ここからの作成は、エンジン自体の作成機能で行われます。</li>
+<li><span class="ui">Recent</span> (Add New メニューで何かを作成すると表示): Add New メニューで最後に作成した 5 つのタイプ (新しい順) と <span class="ui">Clear Recent</span>。インポートやスクリプトで作成したアセットは数えません。</li>
+</ul>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Edit Favorites...</span></span> を選択します。</li>
+<li><span class="ui">All Types</span> で検索し、タイプの星をクリックして追加します。</li>
+<li><span class="ui">My Favorites</span> で <span class="ui">New Folder</span> をクリックし、名前を変更 (<kbd>F2</kbd>) してから、タイプをそこにドラッグします。フォルダを削除すると、そのタイプは <span class="ui">Not in a Folder</span> の下に残ります。</li>
+</ol>
+<p>変更はすべてすぐに保存されます。リストはユーザーごと、プロジェクトごとです。</p>
+
+<h2 id="moves">移動、名前変更、削除</h2>
+<ul>
+<li>星、グループのメンバー、グループのフォルダは、エディタでの移動と名前変更、<a href="safe_move.html">Safe Move</a>、リダイレクタの修正、Operation Journal での移動の元に戻す/やり直しに追従します。</li>
+<li>グループ内のアセットは、エディタの Move Here、ドラッグ アンド ドロップ、<kbd>F2</kbd> で移動するとリダイレクタを残します (コレクション メンバーに関するエンジンの規則)。リダイレクタの修正を伴う Safe Move と Fix Up Redirectors はそれを削除します。</li>
+<li>削除されたアセットの星は残り、チーム グループとグループ内のフォルダには見つからない項目として残ります。自分のグループからは、すべてのコレクションと同様に、削除されたアセットがすぐに外れます。パネルにも Clean Up にも表示されなくなり、次にグループを保存したときにグループのファイルからも削除されます。エディタを閉じている間に (同期などで) 削除されたアセットは、見つからない項目として自分のグループに残ります。<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Clean Up Missing Favorites...</span></span> は、見つからないお気に入り、メンバー、フォルダを一覧表示し、確認後に削除します。チーム グループのメンバーとフォルダは、<span class="ui">Also remove them from the team groups: ...</span> にチェックを入れた場合にのみ削除され、サブミットするとチーム全体で削除されます。ここでプラグインが有効になっていない場合や、ワークスペースが同期されていない場合は、オフのままにしてください。</li>
+<li>機能がオフの間に行われた移動は記録され、再びオンにしたときに適用されます。</li>
+</ul>
+
+<h2 id="engine_favorites">エンジン自体のお気に入り</h2>
+<p>エンジンのフォルダのお気に入り (ソース パネル自体の <span class="ui">Favorites</span> セクション) は別のリストです。Asset Favorites はそれを読み取ることも変更することもなく、<span class="ui">Pro Favorites</span> はエンジンのものとは別のフィルタです。</p>
+<p>スクリプト: <a href="scripting.html#favorites">スクリプトと CI</a> を参照してください。</p>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show My Groups Section</span></td><td>オン</td><td><span class="ui">Favorite Groups</span> セクションを表示します。グループ、バッジ、フィルタはどちらの場合でも機能します。</td></tr>
+<tr><td><span class="ui">Show Team Groups Section</span></td><td>オン</td><td><span class="ui">Team Favorite Groups</span> セクションを表示します。</td></tr>
+<tr><td><span class="ui">Show Folder Count in Favorite Groups</span></td><td>オン</td><td>ソース パネルでグループの横にフォルダ数を表示します。</td></tr>
+<tr><td><span class="ui">Star Color</span></td><td>ゴールド</td><td>自分のどのグループにも属さないお気に入りのバッジの色。色を指定せずに作成した新しいグループの色。</td></tr>
+<tr><td><span class="ui">Show Team Members Badge</span></td><td>オン</td><td>チーム グループだけが保持するアセットとフォルダに、輪郭だけの星を表示します。</td></tr>
+<tr><td><span class="ui">Folders in Groups Pass the Filter</span></td><td>オフ</td><td>Pro Favorites で、自分のグループのフォルダとその下にあるアセットも表示します。</td></tr>
+<tr><td><span class="ui">Favorites in the Add New Menu</span></td><td>オン</td><td>Add New メニューの <span class="ui">Favorites</span> の行。</td></tr>
+<tr><td><span class="ui">Recently Created Types in the Add New Menu</span></td><td>オン</td><td><span class="ui">Recent</span> の行。オフ: 何も記録されません。</td></tr>
+</tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span> (<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allow Team Groups</span></td><td>オン</td><td>オフ: チームのセクション、メニュー、共有はなくなります。ファイルは変更されません。</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset
+Favorites</span></span> で機能をオフにします。ファイルはそのまま残ります。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>対象はアセットのみです。External Libraries のアイテム、C++ クラス、リダイレクタには星を付けられません。</li>
+<li>お気に入りの変更には、Operation Journal のエントリも元に戻す操作もありません。</li>
+<li>カラム ビューと External Libraries の行には星のバッジが表示されません。</li>
+<li>自分のグループは名前で識別されます。名前を変更すると、スクリプトやほかの機能からの参照方法が変わります。</li>
+<li>お気に入りのセクションが表示されている間、エンジンの <span class="ui">Save Search</span> メニューのコレクション部分は、<span class="ui">Collection Containers</span> 見出しの下でセクションごとのサブメニューに分かれます。</li>
+<li>機能がオフの間に開いたコンテンツ ブラウザでは、開き直すまでショートカットが使用できません。</li>
+<li>アセット ピッカーにはグループが表示されません。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="redirectors.html"><span>前へ</span>Redirector Dashboard</a><a class="next" href="validator.html"><span>次へ</span>Naming Validator</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#stars">アセットに星を付ける</a></li><li><a href="#groups">自分のグループ</a></li><li><a href="#team">チーム グループ</a></li><li><a href="#folders">グループ内のフォルダ</a></li><li><a href="#panel">Favorite Groups パネル</a></li><li><a href="#add_new">Add New メニューのお気に入り</a></li><li><a href="#moves">移動、名前変更、削除</a></li><li><a href="#engine_favorites">エンジン自体のお気に入り</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

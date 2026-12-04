@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="asset_zoo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Zoo · Content Browser Pro</title>
+<meta name="description" content="Bir klasör, koleksiyon, etiket veya seçim için etiketli ve aydınlatılmış bir vitrin seviyesini tek adımda oluşturun ve gerekirse geri alın.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../asset_zoo.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/asset_zoo.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/asset_zoo.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/asset_zoo.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/asset_zoo.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/asset_zoo.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/asset_zoo.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/asset_zoo.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/asset_zoo.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/asset_zoo.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/asset_zoo.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html" aria-current="page">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Zoo</h1>
+        <p class="lead">Bir klasör, koleksiyon, etiket veya seçim için etiketli ve aydınlatılmış bir vitrin seviyesini tek adımda oluşturun ve gerekirse geri alın.</p>
+      </header>
+      <p>Asset Zoo, her varlık için bir aktör içeren, ışıklı ve her grup için bir kamerası olan etiketli bir ızgaradan oluşan yeni bir seviyedir. Bir paketi incelemek, temizlikten önce bir klasörü denetlemek veya materyalleri karşılaştırmak için kullanın.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Ne kullanır</th></tr></thead>
+<tbody>
+<tr><td>Varlık sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü › <span class="ui">Create Asset Zoo...</span></td><td>seçili varlıklar</td></tr>
+<tr><td>Klasör sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü › <span class="ui">Create Asset Zoo...</span></td><td>seçili klasörler ve altlarındaki her şey</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Create Asset Zoo...</span></span> (Content Browser araç çubuğu)</td><td>tarayıcının seçili varlıkları ve klasörleri; seçim yoksa iletişim kutusunda bir koleksiyon, etiket veya grup seçersiniz</td></tr>
+</tbody>
+</table></div>
+<p>Klasörlere ve varlıklara birlikte sağ tıklamak motorun klasör menüsünü açar; bu menü yalnızca klasörleri bilir. İkisinden birden bir Zoo oluşturmak için araç çubuğu girdisini kullanın.</p>
+
+<h2 id="create">Zoo oluşturma</h2>
+<ol class="steps">
+<li><span class="ui">Create Asset Zoo...</span> komutunu açın. Açılıştan hemen sonra, editör hâlâ varlıkları keşfederken daha sonra yeniden denemenizi ister.</li>
+<li><span class="ui">Source</span> içinde <span class="ui">Assets from</span> seçimini ve parametrelerini denetleyin. İletişim kutusu varlıkları sayar ve kaçının yerleştirilebileceğini gösterir.</li>
+<li><span class="ui">Level</span>, <span class="ui">Layout</span> ve <span class="ui">Environment</span> seçeneklerini ayarlayın (aşağıda).</li>
+<li><span class="ui">Create</span>'in ne yapacağını görmek için <span class="ui">Details</span> bölümünü açın: nedenleriyle <span class="ui">Not supported</span> varlıklar, <span class="ui">Left out by the source</span> öğeleri ve gruplara göre <span class="ui">Can be placed</span> olanlar. Kaynağı veya seçenekleri değiştirdikçe güncellenir.</li>
+<li><span class="ui">Create</span> düğmesine tıklayın. Açık seviyelerde kaydedilmemiş değişiklikler varsa editör önce bunları kaydetmenizi ister; orada <span class="ui">Cancel</span> hiçbir şeyi değiştirmez.</li>
+<li>Bir ilerleme penceresi varlıkları yerleştirir. İşlem bittiğinde Zoo seviyesi 0 numaralı kamerada açılır ve bir bildirim <span class="ui">Undo</span>, <span class="ui">Show Report</span> ve <span class="ui">Open Folder</span> seçeneklerini sunar.</li>
+</ol>
+<figure class="shot">
+<img src="../images/zoo_dialog.png" width="626" height="820" alt="Source, Level, Layout ve Environment seçenekleriyle Create Asset Zoo iletişim kutusu" loading="lazy" decoding="async">
+<figcaption><span class="ui">Create Asset Zoo...</span> iletişim kutusu.</figcaption>
+</figure>
+<p><span class="ui">Create</span> düğmesine tıkladığınızda iletişim kutusu seçeneklerinizi bir sonraki Zoo için hatırlar (kaynağı veya seviye adını hatırlamaz).</p>
+
+<h3 id="sources">Kaynaklar</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Kaynak</th><th>Varlıklar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Picked assets and folders</span></td><td>iletişim kutusunun açıldığı seçim; klasörler alt klasörlerini de getirir (<span class="ui">Include Subfolders</span>)</td></tr>
+<tr><td><span class="ui">Collection</span></td><td>projenin statik bir koleksiyonu, isteğe bağlı olarak <span class="ui">Include Child Collections</span> ile</td></tr>
+<tr><td><span class="ui">Asset Registry tag</span></td><td>bir <span class="ui">Folder</span> altında (varsayılan <code>/Game</code>), isteğe bağlı olarak tek bir <span class="ui">Class</span> türünden, bir <span class="ui">Tag</span> içeren (herhangi bir değerle veya tek bir <span class="ui">Value</span> ile) varlıklar</td></tr>
+<tr><td><span class="ui">Pro tag query</span></td><td><code>Biome.* AND NOT Status.WIP</code> gibi bir <a href="tags.html">Tag Manager</a> sorgusu; alan siz yazarken etiket önerir, etiket düğmesi her etiketi sayısıyla listeler</td></tr>
+<tr><td><span class="ui">Favorites group</span></td><td>bir <a href="favorites.html">Asset Favorites</a> grubu (o özellik açıkken)</td></tr>
+<tr><td><span class="ui">Smart Search</span>, <span class="ui">Smart Folder</span></td><td>bir arama metni veya Smart Folder'larınızdan biri (<a href="smart_search.html">Smart Search</a> açıkken)</td></tr>
+<tr><td><span class="ui">Asset Zoo level</span></td><td>var olan bir Zoo seviyesinin gösterdiği varlıklar (<a href="#zoo_source">aşağıya</a> bakın)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="options">Seçenekler</h3>
+<ul>
+<li><span class="ui">Level</span>: <span class="ui">Folder</span> (varsayılan <code>/Game/AssetZoo</code>, yoksa oluşturulur), <span class="ui">Name</span> (boş: <code>L_Zoo_</code> artı kaynak; kullanılmış bir ad <code>_2</code>, <code>_3</code>... alır), <span class="ui">World Partition</span> (kapalı: sıradan bir seviye; açık: aktör başına bir dosya, streaming kapalı, her aktör her zaman yüklü).</li>
+<li><span class="ui">Layout</span>: <span class="ui">Group by</span> <span class="ui">None</span>, <span class="ui">Type</span> (varsayılan), <span class="ui">Folder</span> veya <span class="ui">Pro tag</span> (<code>Biome.</code> gibi bir <span class="ui">Tag prefix</span> ile; eşleşen etiketi olmayan varlıklar "Other" grubuna gider); <span class="ui">Sort by</span> <span class="ui">Name</span>, <span class="ui">Size</span> veya <span class="ui">Triangles</span>; <span class="ui">Spacing (cm)</span> (varsayılan 100, 10 ile 1000 arası); <span class="ui">Text color</span> (hazır ayarlar veya <span class="ui">Custom...</span>) ve <span class="ui">Backing plate</span> ile <span class="ui">Labels</span>; <span class="ui">Materials on</span> <span class="ui">Sphere</span>, <span class="ui">Cube</span> veya <span class="ui">Plane</span>; <span class="ui">Floor grid</span>; <span class="ui">Scale figure</span> (180 cm); <span class="ui">Play animations</span>; <span class="ui">Place Blueprints</span>.</li>
+<li><span class="ui">Environment</span>: <span class="ui">Lighting</span> <span class="ui">Neutral studio</span> (güneş, sky light, atmosfer, sis), <span class="ui">HDRI sky</span> veya <span class="ui">None</span>; <span class="ui">Camera bookmark per group</span>; <span class="ui">Wait until shaders and textures are compiled</span> (varsayılan olarak kapalı; açık: Zoo, derleme bittikten sonra kaydedilir ve ilerleme penceresindeki <span class="ui">Cancel</span> yalnızca beklemeyi durdurur).</li>
+</ul>
+
+<h2 id="placed">Neler yerleştirilir</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Varlık</th><th>Zoo'da</th></tr></thead>
+<tbody>
+<tr><td>Static Mesh</td><td>bir Static Mesh aktörü</td></tr>
+<tr><td>Skeletal Mesh</td><td>iskeletinin ilk animasyon sekansını (varlık yoluna göre) döngüyle oynatır; <span class="ui">Play animations</span> kapalıyken referans pozunu gösterir</td></tr>
+<tr><td>Animasyon sekansı, composite, montage, blend space</td><td>iskeletinin önizleme mesh'i üzerinde döngüyle oynatılır</td></tr>
+<tr><td>Animation Blueprint</td><td>kendi önizleme mesh'inde (yoksa hedef iskeletinin önizleme mesh'inde) çalışır</td></tr>
+<tr><td>Blueprint (Actor sınıfı)</td><td>sınıfın bir aktörü; construction script'i çalışır</td></tr>
+<tr><td>Yüzey materyali veya materyal örneği</td><td><span class="ui">Materials on</span> şeklinin üzerinde</td></tr>
+<tr><td>Deferred decal materyali</td><td>küçük bir karonun üzerine yansıtılır</td></tr>
+<tr><td>Texture 2D, cube, volume</td><td>dik bir düzlem; bir küre; bir küp</td></tr>
+<tr><td>Niagara ve Cascade sistemleri</td><td>efekt aktörü (motorun actor factory'si tarafından yerleştirilir)</td></tr>
+<tr><td>Sound wave, cue, MetaSound source</td><td>kendiliğinden çalmayan bir Ambient Sound</td></tr>
+</tbody>
+</table></div>
+<p>Diğer her şey (curve'ler, data asset'ler, physics asset'ler, post process veya UI materyalleri, ...) yerleştirilmez ve raporda nedeniyle listelenir. İskeletinin önizleme mesh'i olmayan bir animasyon başarısız olarak listelenir: iskelet editöründe bir tane ayarlayın. Bir Zoo seviyesi her açıldığında animasyonlar yeniden oynatılır.</p>
+<div class="warn">Bir Blueprint'i yerleştirmek, onu bir seviyeye sürüklemek gibi construction script'ini çalıştırır: aktör oluşturabilir veya başka varlıkları değiştirebilir. Güvenmediğiniz bir set için <span class="ui">Place Blueprints</span> seçeneğini kapatın.</div>
+
+<h2 id="layout">Yerleşim ve etiketler</h2>
+<p>Her grup, başlığı ve kendi kamerası olan bir bloktur. Bir bloğun içinde varlıklar sıralar hâlinde durur; her biri sınırları artı boşluk kadar büyük bir hücrededir, bu yüzden hiçbir şey çakışmaz. Bloklar okuma sırasında kompakt bir ızgara oluşturur. Etiketler adı, üçgen sayısını ve boyutu gösterir, kameraya bakar ve aydınlatılmaz; böylece metin rengi (varsayılan olarak beyaz) her ışık hazır ayarında aynı şekilde okunur.</p>
+<figure class="shot">
+<img src="../images/zoo_level.jpg" width="1000" height="582" alt="Oluşturulmuş bir Asset Zoo seviyesi: bir mesh sırasının önünde Static Meshes grup başlığı, her mesh adı, üçgen sayısı ve boyutuyla etiketli; arkada başka sıralar ve Materials grubu" loading="lazy" decoding="async">
+<figcaption>Oluşturulmuş bir Asset Zoo seviyesi.</figcaption>
+</figure>
+
+<h2 id="cameras">Kameralar</h2>
+<ul>
+<li><kbd>0</kbd> numaralı kamera tüm Zoo'yu önden, 50 derece yukarıdan gösterir. Her grup, etiketlerini okuyabilecek kadar yakın, 1 ile 99 arasında bir kamera alır; numarası grup başlığının başında yer alır (örneğin <code>11 · Materials</code>).</li>
+<li>Bir kameraya atlamak için seviye viewport'una tıklayın ve bir rakam tuşuna basın. 10 ile 99 arası için iki rakamı hızlıca yazın: <kbd>1</kbd> ardından <kbd>5</kbd>, 15 numaralı kameradır (önce kısa bir süre 1 numaralı kamera görünür). <kbd>Ctrl</kbd>+rakam yine motorun bir yer imini ayarlar.</li>
+<li>Bir Zoo seviyesinde seviye viewport'unun <span class="ui">Camera</span> menüsünde <span class="ui">Zoo Cameras</span> bulunur: tüm Zoo ve her grup kamerası adıyla. Bir öğeye tıklamak görünümü oraya götürür.</li>
+</ul>
+
+<h2 id="outliner">Outliner ve aktör etiketleri</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Aktörler</th><th>Outliner klasörü</th><th>Etiketler</th></tr></thead>
+<tbody>
+<tr><td>Yerleştirilen varlıklar</td><td><code>Asset Zoo/&lt;group&gt;</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Item</code></td></tr>
+<tr><td>Etiketler ve grup başlıkları</td><td><code>Asset Zoo/Labels</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Label</code></td></tr>
+<tr><td>Zemin, karolar, ölçek figürü ve etiketi, ışıklar, gökyüzü</td><td><code>Asset Zoo/Environment</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Helper</code></td></tr>
+</tbody>
+</table></div>
+<p>Seviyeye hiçbir eklenti sınıfı kaydedilmez, bu yüzden seviye eklentinin olmadığı bir projede de açılır.</p>
+
+<h2 id="zoo_source">Kaynak olarak bir Zoo seviyesi</h2>
+<p><span class="ui">Asset Zoo level</span> kaynağı, var olan bir Zoo'nun gösterdiği varlıkları listeler; bunlar seviye yüklenmeden ve görüntüleme yardımcıları olmadan Asset Registry'den okunur. Bir Zoo'yu başka seçeneklerle yeniden oluşturmak için kullanın. Asset Zoo kapalıyken kaydedilen bir Zoo seviyesi, özellik açıkken yeniden açılıp kaydedilene kadar bu listeden düşer. Bir Zoo seviyesi bir <a href="actor_palette.html">Actor Palette</a> olarak da çalışır.</p>
+
+<h2 id="large">Büyük setler</h2>
+<ul>
+<li>Varlıklar gruplar hâlinde (<span class="ui">Batch Size</span>) yüklenir ve yerleştirilir. İlerleme penceresindeki <span class="ui">Cancel</span>, iki varlık arasında durur ve seviyeyi yerleştirilenlerle kaydeder.</li>
+<li>Seviye açık olduğu sürece yerleştirilen her varlık yüklü kalır, bu yüzden bellek kullanımı setle birlikte büyür. İletişim kutusu 300 varlıktan itibaren uyarır; <span class="ui">Max Assets Per Zoo</span> (1000) değerinden fazla yerleştirilebilir varlık içeren kaynaklar reddedilir: kaynağı daraltın veya sınırı yükseltin.</li>
+</ul>
+
+<h2 id="undo">Geri alma ve rapor</h2>
+<ul>
+<li>Bildirimdeki veya <a href="journal.html">Operation Journal</a>'daki <span class="ui">Undo</span>, seviyeyi ve oluşturduğu her dosyayı siler. Zoo açıksa önceden açık olan seviye (veya yeni boş bir seviye) geri gelir.</li>
+<li>Zoo'da kaydedilmemiş değişiklikler varken, Play In Editor çalışırken, başka bir varlık seviyeye referans verirken ya da bir dosya başkası tarafından check out edilmiş, başka bir branch'te değiştirilmiş veya en son revizyonda değilken Undo reddedilir ve daha sonra yeniden denenebilir.</li>
+<li>Zoo seviyesi değiştirilip kaydedildikten sonra (aktör eklendi, taşındı veya silindi) Undo kalıcı olarak reddedilir: seviyeyi Content Browser'da kendiniz silin.</li>
+<li>Redo yoktur: Zoo'yu yeniden oluşturun.</li>
+<li><span class="ui">Show Report</span> her varlığı listeler: <span class="ui">Placed</span>, <span class="ui">Placed with warnings</span>, <span class="ui">Not supported</span>, <span class="ui">Failed</span> (nedeniyle), <span class="ui">Not placed (cancelled)</span> ve <span class="ui">Left out by the source</span>. <span class="ui">Export...</span> raporu JSON, JUnit XML veya CSV olarak yazar.</li>
+</ul>
+<p>Betik yazımı: bkz. <a href="scripting.html#asset_zoo">Betik yazımı ve derleme makineleri</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span> (kullanıcıya özel):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Max Assets Per Zoo</span></td><td>1000</td><td>Bir Zoo'nun alabileceği en fazla yerleştirilebilir varlık sayısı (1 ile 10000 arası).</td></tr>
+<tr><td><span class="ui">Warn From (Assets)</span></td><td>300</td><td>İletişim kutusu bu sayıdan itibaren süre ve bellek konusunda uyarır.</td></tr>
+<tr><td><span class="ui">Batch Size</span></td><td>50</td><td>İki bellek temizliği arasında yerleştirilen varlık sayısı (1 ile 500 arası); daha küçük gruplar Cancel'a daha çabuk tepki verir.</td></tr>
+<tr><td><span class="ui">Defaults</span> (seçeneklerden oluşan bir grup)</td><td>bkz. <a href="#options">Seçenekler</a></td><td>İletişim kutusunun başlangıç değerleri; <span class="ui">Create</span> seçimlerinizi buraya kaydeder (seviye adı hariç). Buradaki <span class="ui">Batch Size</span> değeri 0 ise yukarıdaki Batch Size kullanılır.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers Above 9</span></td><td>Açık</td><td>Bir Zoo seviyesinin viewport'unda hızlıca yazılan iki rakam 10 ile 99 arasındaki kameralara atlar.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 sn</td><td>Bir rakamdan sonra bir sonrakinin ne kadar süre içinde iki basamaklı sayı oluşturacağı (0,2 ile 1,5 sn arası).</td></tr>
+</tbody>
+</table></div>
+<p>Özelliği kapatmak için: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>. Var olan Zoo seviyeleri sıradan seviyeler olarak kalır.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Zoo başına bir seviye, en fazla <span class="ui">Max Assets Per Zoo</span> varlık.</li>
+<li>External Libraries varlıkları önce içe aktarılmalıdır; iletişim kutusu kaç tanesini dışarıda bıraktığını söyler.</li>
+<li>Yalnızca statik koleksiyonlar; dinamik bir koleksiyon reddedilir.</li>
+<li>Skeletal mesh başına bir animasyon (iskeletinin varlık yoluna göre ilk animasyon sekansı); bir animasyon yalnızca iskeletinin önizleme mesh'inde oynatılır.</li>
+<li>En fazla 99 grup kamerası; 99'dan sonraki gruplar kamera almaz.</li>
+<li>Zoo seviyeleri oyun seviyeleri değil, araçlardır: onları cook ettiğiniz haritaların dışında tutun.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="validator.html"><span>Önceki</span>Naming Validator</a><a class="next" href="journal.html"><span>Sonraki</span>Operation Journal</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#create">Zoo oluşturma</a></li><li><a href="#placed">Neler yerleştirilir</a></li><li><a href="#layout">Yerleşim ve etiketler</a></li><li><a href="#cameras">Kameralar</a></li><li><a href="#outliner">Outliner ve aktör etiketleri</a></li><li><a href="#zoo_source">Kaynak olarak bir Zoo seviyesi</a></li><li><a href="#large">Büyük setler</a></li><li><a href="#undo">Geri alma ve rapor</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-page="tabs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Tabs · Content Browser Pro</title>
+<meta name="description" content="Keep many Content Browsers in browser-like tabs, give the Content Drawer location tabs, and select items with a rectangle.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="tabs.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/tabs.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/tabs.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/tabs.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/tabs.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/tabs.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/tabs.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/tabs.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/tabs.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/tabs.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/tabs.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html" aria-current="page">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Content Browser Tabs</h1>
+        <p class="lead">Keep many Content Browsers in browser-like tabs, give the Content Drawer location tabs, and select items with a rectangle.</p>
+      </header>
+      <p>The <span class="ui">Content Browser Tabs</span> panel holds any number of tabs, each a full Content Browser with its own folder or collection, selection, search, view and filters. The Content Drawer gets location tabs, and every Content Browser gets Drag Selection.</p>
+
+<h2 id="where">Where to find it</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>What</th></tr></thead>
+<tbody>
+<tr><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span></td><td>opens the panel or brings it to front</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Tabs</span></span> (Content Browser toolbar)</td><td><span class="ui">Open Content Browser Tabs</span>, <span class="ui">Open This Folder in a New Tab</span></td></tr>
+<tr><td>Folder right-click menu, section <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span> (<span class="ui">Open in 3 New Tabs</span> for three folders, at most 20); in the Content Drawer it adds location tabs instead</td></tr>
+<tr><td>Collection right-click menu (Sources panel), section <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in New Tab</span></td></tr>
+<tr><td>A tab header's right-click menu</td><td>the tab commands (below)</td></tr>
+<tr><td>Content Drawer toolbar</td><td>the location tabs row, on a line of its own</td></tr>
+</tbody>
+</table></div>
+<p>Dock the panel anywhere: the editor's layout remembers it.</p>
+
+<h2 id="tabs">Work with tabs</h2>
+<ul>
+<li><span class="ui">+</span> after the last tab opens a tab at the folder of the tab in front, with the same view settings and no selection. Double-clicking the empty strip does the same; folders dropped on the strip open in new tabs.</li>
+<li>The label is the folder's name (or the collection's, or your own); the tooltip shows the path.</li>
+<li>Drag a header to another place in the strip to reorder the tabs (pinned tabs stay at the left).</li>
+<li>Close a tab with its cross or a middle-click (a pinned tab has no cross: use <span class="ui">Close Tab</span> or <kbd>Ctrl</kbd>+<kbd>W</kbd>). The last tab cannot be closed.</li>
+<li>Headers shrink as tabs are added, then the strip scrolls. The count with <span class="ui">▾</span> at the right end lists every tab with a <span class="ui">Search tabs</span> box: type parts of a folder name or path, press <kbd>Enter</kbd> or click a tab.</li>
+<li>Drag assets or folders over a header: after the <span class="ui">Drag Hover Delay</span> that tab comes to front and shows its items while you keep dragging, so you can drop into its list or a subfolder. Dropping assets on a header does nothing.</li>
+</ul>
+<figure class="shot">
+<img src="images/tabs_row.png" width="986" height="503" alt="A Content Browser with a row of tabs above its folder tree and the menu of one tab open" loading="lazy" decoding="async">
+<figcaption>Content Browser tabs and a tab's menu.</figcaption>
+</figure>
+
+<h3 id="tab_menu">The header menu</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Entry</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">New Tab</span></td><td>a tab at this tab's folder, with its view settings</td></tr>
+<tr><td><span class="ui">Duplicate Tab</span></td><td>a copy with folder, view settings, selection and search</td></tr>
+<tr><td><span class="ui">Reopen Closed Tab</span></td><td>the last closed tab (the last 10 of this editor session)</td></tr>
+<tr><td><span class="ui">Close Tab</span>, <span class="ui">Close Other Tabs</span>, <span class="ui">Close Tabs to the Right</span></td><td>close tabs; pinned tabs stay open on the last two and on a middle-click</td></tr>
+<tr><td><span class="ui">Pin Tab</span> / <span class="ui">Unpin Tab</span></td><td>keeps the tab at the left; a pinned tab never sleeps</td></tr>
+<tr><td><span class="ui">Rename Tab...</span> / <span class="ui">Reset Name</span></td><td>a name of your own (at most 64 characters; <kbd>Enter</kbd> keeps, <kbd>Esc</kbd> cancels); empty shows the folder name</td></tr>
+<tr><td><span class="ui">Move to Content Browser 2</span> (the number varies)</td><td>opens the tab in the first free one of the editor's own Content Browser 1-4 (replacing that browser's saved folder and view) and closes the tab (the last tab stays); with all four open it reads <span class="ui">Move to Content Browser</span> and is disabled</td></tr>
+<tr><td><span class="ui">Sleep Tab</span></td><td>puts a background tab to sleep now (not a pinned tab or the primary browser's tab)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="shortcuts">Shortcuts</h3>
+<p>While keyboard focus is in the panel. Rebind them under <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Tabs</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Shortcut</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span class="ui">New Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td><span class="ui">Close Tab</span> (the last tab stays)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><span class="ui">Reopen Closed Tab</span></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Up</kbd></td><td><span class="ui">Next Tab</span> / <span class="ui">Previous Tab</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="collections">Collections and favorite groups in a tab</h2>
+<p><span class="ui">Open in New Tab</span> in a collection's right-click menu opens a tab that shows the collection; this also works for a favorite group of <a href="favorites.html">Asset Favorites</a>. The tab keeps the collection while it sleeps and after a restart. Navigating to a folder in it turns it into a folder tab. A collection that was deleted or renamed is not found: the tab shows its last folder.</p>
+<div class="note"><strong>UE 5.7:</strong> when a collection tab shows its collection (the tab opens or wakes, comes back after a restart, or is moved with <span class="ui">Move to Content Browser</span>), every open Content Browser rebuilds the section that holds that collection once, which clears that section's search text and the Back/Forward entries that point into it. Selecting a collection in the Sources panel yourself does not do this.</div>
+
+<h2 id="sleeping">Sleeping tabs</h2>
+<p>Every live browser updates itself when assets change, even hidden, so only some tabs keep one:</p>
+<ul>
+<li>When more than <span class="ui">Live Browsers</span> tabs are awake, the background tabs shown least recently go to sleep.</li>
+<li>A background tab hidden longer than <span class="ui">Sleep After (Minutes)</span> goes to sleep.</li>
+<li>The tab in front, pinned tabs and the tab of the primary browser never sleep.</li>
+</ul>
+<p>A sleeping tab is dimmed and its tooltip says so. It keeps its folder or collection, selection and search text, and wakes when you show it. Waking a tab replaces the editor's selected assets with the tab's selection, as any newly opened Content Browser does.</p>
+
+<h2 id="primary">Find in Content Browser and the primary browser</h2>
+<ul>
+<li>The Content Browser you clicked last (a tab, the Content Drawer or Content Browser 1-4) is the primary browser.</li>
+<li><span class="ui">Find in Content Browser</span>, new assets created from menus and similar commands go to the primary browser. When that is a tab, the panel and that tab come to front.</li>
+<li>Sleeping tabs receive nothing until they wake.</li>
+</ul>
+
+<h2 id="restart">After an editor restart</h2>
+<p>The panel reopens where your layout keeps it, with its tabs, their order, folders and selections, and the same tab in front. Only the tab in front gets a browser at once; the others wake when shown. Closing the panel keeps its tabs for the next time. The tabs are saved per user in <code>&lt;Project&gt;/Saved/ContentBrowserPro/Workspaces/Tabs.json</code> (not for source control).</p>
+
+<h2 id="drawer">Content Drawer location tabs</h2>
+<p>The Content Drawer is a single Content Browser, so it gets location tabs: chips that each keep a folder and the items selected there.</p>
+<figure class="shot">
+<img src="images/tabs_drawer.png" width="966" height="295" alt="The Content Drawer with its row of location tabs (Props, Materials, Blueprints) between the search box and the asset tiles" loading="lazy" decoding="async">
+<figcaption>Location tabs in the Content Drawer.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">+</span> (labelled <span class="ui">Location Tab</span> while the row is empty) keeps the current folder and selection as a new chip.</li>
+<li>Click a chip to show its folder and select its items again. While a chip is active it follows the drawer as you navigate.</li>
+<li>The cross or a middle-click removes a chip. At most 20 chips per row.</li>
+<li><span class="ui">Open in New Tab</span> in a folder's menu inside the drawer adds a chip per folder and shows the first.</li>
+<li>Drag assets or folders over a chip: after the <span class="ui">Drag Hover Delay</span> it shows its folder while you keep dragging. Folders dropped on the row become chips.</li>
+<li>With <span class="ui">Location Tabs in Content Browser 1-4</span> (on by default), the editor's own Content Browser 1-4 get the same row, each with its own chips.</li>
+</ul>
+
+<h3 id="keep_open">Keep a Content Browser open</h3>
+<p>The Content Drawer closes when focus leaves it; that is the engine's behaviour. To keep a browser at hand, use the engine's docking:</p>
+<ol class="steps">
+<li>In the Content Drawer, click <span class="ui">Dock in Layout</span>. A docked Content Browser opens with the drawer's folder.</li>
+<li>Right-click that browser's tab and choose <span class="ui">Dock to Sidebar</span>.</li>
+<li>Hover its sidebar tab and click the pin (<span class="ui">Pin Tab</span>). It now stays open when you click elsewhere.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>Space</kbd> still opens the Content Drawer.</p>
+
+<h2 id="drag_selection">Drag Selection</h2>
+<p>Drag a rectangle over items to select them, in Tile, List and Column view of every Content Browser: Content Browser 1-4, the tabs and the Content Drawer. It is a feature with its own switch.</p>
+<figure class="shot">
+<img src="images/tabs_drag_selection.png" width="980" height="503" alt="A selection rectangle drawn across several asset tiles in the Content Browser" loading="lazy" decoding="async">
+<figcaption>Drag Selection in the asset view.</figcaption>
+</figure>
+<ul>
+<li>Start the drag on the list's empty space, in Tile view also in the gap between two tiles, in List and Column view also on a row right of its name text, or anywhere with <kbd>Alt</kbd> held (also on an item). A press on an item without <kbd>Alt</kbd> still drags the asset as usual. With <kbd>Alt</kbd>, a click on an item without dragging just selects it.</li>
+<li>No modifier replaces the selection, <kbd>Ctrl</kbd> toggles the items under the rectangle, <kbd>Shift</kbd> adds them. <kbd>Esc</kbd> during the drag restores the selection you started with.</li>
+<li>Hold the mouse near the top or bottom edge, or beyond it, and the list scrolls; the selection can span more than one screen.</li>
+<li>After the release the list has keyboard focus, so <kbd>Delete</kbd>, <kbd>F2</kbd> and <kbd>Ctrl</kbd>+<kbd>C</kbd> act on the selection.</li>
+</ul>
+<p>Scripting: see <a href="scripting.html#tabs">Scripting &amp; build machines</a>.</p>
+
+<h2 id="settings">Settings</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> (per user):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Live Browsers</span></td><td>6</td><td>How many tabs keep a live browser (1 to 32).</td></tr>
+<tr><td><span class="ui">Sleep After (Minutes)</span></td><td>20</td><td>A background tab hidden longer goes to sleep; 0: only the Live Browsers limit.</td></tr>
+<tr><td><span class="ui">Drag Hover Delay</span></td><td>0.3 s</td><td>How long a drag hovers a tab header or location tab before it is shown (0.1 to 2.0 s).</td></tr>
+<tr><td><span class="ui">Location Tabs in the Content Drawer</span></td><td>On</td><td>Shows the location tabs row in the Content Drawer.</td></tr>
+<tr><td><span class="ui">Location Tabs in Content Browser 1-4</span></td><td>On</td><td>Shows it in the editor's own Content Browser 1-4 too.</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span> (per user):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Alt+Drag Over Items</span></td><td>On</td><td><kbd>Alt</kbd> + drag starts a rectangle anywhere over the list.</td></tr>
+<tr><td><span class="ui">Start in the Gaps Between Tiles</span></td><td>On</td><td>In Tile view a drag from the gap between tiles selects.</td></tr>
+<tr><td><span class="ui">Start in Rows Outside the Name</span></td><td>On</td><td>In List and Column view a drag from a row right of its name selects; drag assets by their thumbnail, icon or name.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Off</td><td>Also in asset pickers that select several items.</td></tr>
+<tr><td><span class="ui">Start Distance (Pixels)</span></td><td>0</td><td>How far the mouse moves before the rectangle starts (0 to 50; 0: the system's drag distance).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Edge (Pixels)</span></td><td>32</td><td>How close to the top or bottom edge the list starts to scroll (4 to 200).</td></tr>
+<tr><td><span class="ui">Auto-Scroll Speed (Pixels per Second)</span></td><td>1200</td><td>The scroll speed at the edge (100 to 10000).</td></tr>
+</tbody>
+</table></div>
+<p>Switches: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Tabs</span></span> and <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Drag Selection</span></span>. With Content Browser Tabs off, the panel saves its tabs and closes, and the menu entries, shortcuts and location tab rows go away; switched on again, the same tabs come back.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A tab cannot be dragged out of the panel; use <span class="ui">Move to Content Browser 2</span> (or 1, 3, 4) to get a browser beside another one. One panel per editor.</li>
+<li><span class="ui">Reopen Closed Tab</span> remembers only the tabs closed in this editor session.</li>
+<li>A collection tab does not follow a rename of its collection.</li>
+<li>Location tabs share the drawer's view type and filters.</li>
+<li>Custom text filters are shared by every Content Browser; which filter pills are on is per tab.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="journal.html"><span>Previous</span>Operation Journal</a><a class="next" href="dependencies.html"><span>Next</span>Dependency Insights</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#tabs">Work with tabs</a></li><li><a href="#collections">Collections and favorite groups in a tab</a></li><li><a href="#sleeping">Sleeping tabs</a></li><li><a href="#primary">Find in Content Browser and the primary browser</a></li><li><a href="#restart">After an editor restart</a></li><li><a href="#drawer">Content Drawer location tabs</a></li><li><a href="#drag_selection">Drag Selection</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

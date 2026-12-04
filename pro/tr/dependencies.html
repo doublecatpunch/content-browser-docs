@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="Bir varlığı neyin kullandığını ve varlığın beraberinde ne kadar veri yüklediğini varlık satırlarında görün, ağır Blueprint&#x27;leri fark edin ve referansları bir panelde inceleyin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">Bir varlığı neyin kullandığını ve varlığın beraberinde ne kadar veri yüklediğini varlık satırlarında görün, ağır Blueprint&#x27;leri fark edin ve referansları bir panelde inceleyin.</p>
+      </header>
+      <p>Tüm sayılar <a href="project_index.html">Project Index</a>'ten gelir.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li>Rozetler: her Content Browser'ın ve Content Drawer'ın Tile ve List görünümlerinde varlık satırlarında.</li>
+  <li>Klasör boyutu işaretleri: klasör ağacında, klasör kutucuklarında ve klasör satırlarında klasör adının ardından.</li>
+  <li><span class="ui">Dependencies</span> paneli: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>, <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span> ya da varlıklara sağ tıklayıp <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>.</li>
+</ul>
+<p>Panel, bir Content Browser'ın kendi sekme yığını dışında her yere yerleştirebileceğiniz bir sekmedir (orada tarayıcının arkasında kalırdı); oraya bırakılırsa kendi penceresinde açılır.</p>
+
+<h2 id="badges">Rozetler</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Rozet</th><th>Ne zaman gösterilir (varsayılanlar)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span> (gri)</td><td>Hiçbir paket varlığa referans vermez ve hiçbir config veya kaynak kodu satırı onu anmaz. <span class="ui">Zero Refs On Maps</span> açık değilse haritalarda gösterilmez.</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>Varlığın en az <span class="ui">Min Referencers</span> (5) kadar referans vereni vardır. 1.000'den itibaren <span class="ui">Used by 1.2k</span> gibi görünür.</td></tr>
+    <tr><td>Size Map simgeli <span class="ui">1.2 GB</span></td><td>Varlığın sabit (hard) referanslarla birlikte boyutu (onunla birlikte yüklenen her şey) <span class="ui">Pulls Threshold MB</span> (100) değerine ulaşır.</td></tr>
+    <tr><td>Uyarı simgeli, turuncu <span class="ui">1.2 GB</span></td><td>Ağır bir Blueprint: sabit referanslarla birlikte boyutu ekibin <span class="ui">Heavy Blueprint Threshold MB</span> (256) değerine ulaşır.</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="Bağımlılık rozetli Content Browser kutucukları (BP_Door üzerinde ağır Blueprint'i gösteren turuncu bir boyut, Used by sayıları, boyut rozetleri) ve klasör ağacında klasör boyutu işaretleri" loading="lazy" decoding="async">
+<figcaption>Bağımlılık rozetleri ve klasör boyutu işaretleri.</figcaption>
+</figure>
+<p>"Used by", varlığı neyin kullandığını sayar. List görünümünde olduğu gibi satırda sözcüklere yer olmadığında referans veren rozeti yalnızca sayıyı gösterir (örneğin <span class="ui">37</span>). Rozetler kısa ikili birimler kullanır (1 GB = 1024 MB); araç ipuçları ve panel aynı birimleri en fazla üç ondalıkla MiB ve GiB olarak yazar (örneğin <span class="ui">1.172 GiB</span>).</p>
+<p>Ayrıntılar için imleci rozetlerin üzerine getirin, örneğin <span class="ui">Used by 3 hard, 1 soft</span>, <span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span> ve <span class="ui">Uses 12 hard, 4 soft (1 missing)</span>.</p>
+<div class="note"><strong>"Used by 0", "kullanılmıyor" demek değildir.</strong> Hiçbir şeyin referans vermediği bir varlık yine de cook edilebilir: bir harita listesi, cook edilen bir klasör, bir Asset Manager kuralı veya bir config satırı aracılığıyla. Buna <a href="unused_assets.html">Unused Assets</a> karar verir; panelin <span class="ui">Why is this used?</span> komutu ona sorar.</div>
+<p><span class="ui">Referencers</span> ve <span class="ui">Hard Reference Size</span> adlı iki rozet sağlayıcısını rozet ayarlarında yeniden sıralayabilir veya kapatabilirsiniz (<a href="general.html">Anahtarlar ve rozetler</a>).</p>
+
+<h3 id="when-silent">Rozetler ne zaman hiçbir şey göstermez</h3>
+<p>Rozetler, klasör işaretleri ve araç ipucu satırları yalnızca Project Index, denetlenmiş ve eksiksiz sayılarla <span class="ui">Up to date</span> veya <span class="ui">Updating</span> durumundayken görünür. Varlık keşfi veya bir tarama sırasında, iptal edilmiş bir taramadan sonra, dizin oluşturulmadan önce ya da dizin kapalıyken yanlış gösterilmek yerine hiç gösterilmezler.</p>
+<p>Column görünümü rozet göstermez (motor orada onlara yer ayırmaz). External Libraries öğeleri hiç rozet almaz.</p>
+
+<h2 id="folder-sizes">Klasör boyutu işaretleri</h2>
+<p>Disk Size değeri (klasör ve alt klasörleri) <span class="ui">Folder Size Threshold MB</span> (100) değerine ulaşan bir klasör, boyutunu adının ardından gösterir, örneğin <span class="ui">1.2 GB</span>. Araç ipucu, doğrudan klasörde bulunanlarla birlikte boyutu ve paket sayısını verir. Bu yalnızca klasörün kendi içeriğidir: varlıklarının başka klasörlerden yüklediği şeyler sayılmaz (bunu <a href="project_index.html">Project Index</a> görünümü gösterir). Sanallaştırılmış (virtualized) yükler sayılmaz.</p>
+
+<h2 id="heavy-blueprints">Ağır Blueprint'ler ve zincirleri</h2>
+<p>Bir Blueprint (Widget, Anim ve Editor Utility Blueprint'leri dahil), sabit referanslarla birlikte boyutu ekibin eşiğine ulaştığında ağırdır. Rozeti turuncuya döner ve araç ipucu, <span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span> gibi bir başlık altında en büyük sabit referans zincirlerinden en fazla üçünü listeler, örneğin <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>.</p>
+<ul>
+  <li>Bir zincir, ağırlığın en az yarısını taşıyan referansı adım adım, en fazla 8 adım boyunca izler.</li>
+  <li>Bir zincirin boyutu, ilk referansının yüklediği şeydir. Zincirler paketleri paylaşabilir, bu yüzden boyutlarının toplamı Blueprint'in boyutuna eşit olmaz.</li>
+</ul>
+
+<h2 id="panel">Dependencies paneli</h2>
+<ol class="steps">
+  <li>Paneli açın ve herhangi bir Content Browser'da veya Content Drawer'da varlıkları seçin. <span class="ui">Follow Selection</span> açıkken (varsayılan) panel onları gösterir; <span class="ui">Lock</span>, ne seçerseniz seçin gösterileni sabit tutar.</li>
+  <li>Başlığı okuyun: ad, paket, sınıf, <span class="ui">Disk Size</span> ve <span class="ui">With Hard References</span>, sayılar (örneğin <span class="ui">Used by 3 · Uses 12</span>) ve ağır bir Blueprint için zincirleri.</li>
+  <li><span class="ui">Used by</span> ve <span class="ui">Uses</span> adlı iki listeyi kullanın. Her birinin bir arama kutusu ve sıralanabilir sütunları vardır: <span class="ui">Name</span>, <span class="ui">Reference</span> (<span class="ui">Hard</span>, <span class="ui">Soft</span>, <span class="ui">Hard + Soft</span>; uygun olduğunda <span class="ui">(editor only)</span> olarak işaretlenir), <span class="ui">Type</span>, <span class="ui">Disk Size</span> ve <span class="ui">With Hard References</span>. Var olmayan bir pakete olan bağımlılık <span class="ui">Missing</span> olarak işaretlenir. C++ sınıf paketleri listelenmez, liste başlığında sayılır.</li>
+  <li>O paketin varlıklarını Content Browser'da seçmek için bir satıra çift tıklayın. <span class="ui">Browse to Asset</span>, <span class="ui">Show Dependencies of This</span>, <span class="ui">Copy Package Path</span>, <span class="ui">Open Size Map</span> ve <span class="ui">Open Reference Viewer</span> için bir satıra sağ tıklayın.</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="Bir Blueprint'in ağır bağımlılık zincirini ve yumuşak (soft) olabilecek sabit referanslarını gösteren Dependencies paneli" loading="lazy" decoding="async">
+<figcaption><span class="ui">Dependencies</span> paneli.</figcaption>
+</figure>
+<ul>
+  <li>Birden fazla varlık seçiliyken (en fazla 100) listeler bunların birleşimidir ve seçili varlıkların kendileri listelenmez.</li>
+  <li>Listeler Asset Registry'den gelir ve dizin oluşturulurken bile doğrudur; yalnızca boyut sütunları onu bekler (o zamana kadar <span class="ui">-</span> gösterilir).</li>
+  <li>Hiçbir şeyin referans vermediği bir varlık için <span class="ui">Why is this used?</span>, Unused Assets'in son taramasındaki yanıtını gösterir. Varlığı bilen bir tarama yoksa <span class="ui">Open Unused Assets</span>, Unused Assets'i varlığın klasöründe açar.</li>
+</ul>
+
+<h3 id="make-soft">Yumuşak (soft) yapılacak sabit referanslar</h3>
+<p>Seçili tek bir Blueprint için panel, doğrudan sabit referanslarını, yalnızca o referans yumuşak yapılsaydı ne kadar bellek kazanılacağına göre sıralayarak listeler, örneğin:</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> kesindir; her paket bir kez sayılır. <strong>Loaded through other references too</strong>, değişikliğin hiçbir şey kazandırmayacağı anlamına gelir, çünkü Blueprint'in sabit referans verdiği başka bir şey onu zaten yükler.</li>
+  <li>Panelin önerisi: yumuşak bir referans (<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>) kullanın ve gerektiğinde yükleyin; bir Blueprint değişkeninin türü Soft Object Reference'a çevrilebilir.</li>
+  <li>Yalnızca en büyük 8 doğrudan sabit referans değerlendirilir; daha fazlası olduğunda panel bunu belirtir. Yalnızca bir öneridir: hiçbir şey değiştirilmez.</li>
+</ul>
+
+<h2 id="tooltip">Araç ipucu bölümü</h2>
+<p><a href="rich_hover.html">Rich Hover</a> açıkken varlık araç ipuçlarına bir bölüm eklenir: <span class="ui">Used by</span> (adlarıyla ilk referans verenler, örneğin <span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span> ya da <span class="ui">Used by: no package</span>), <span class="ui">Uses</span>, ağır zincirler ve "Used by 0" notu. Rich Hover kapalıyken rozet gösteren varlıklarda rozetlerin kendi araç ipuçları sayıları, boyutları ve zincirleri verir (referans verenlerin adlarını vermez).</p>
+<p>Betik yazımı: <a href="scripting.html#dependencies">Python ve Blueprint'ten Dependency Insights</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>Açık</td><td><span class="ui">Used by 0</span> rozetini gösterir.</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>Kapalı</td><td><span class="ui">Used by 0</span> rozetini haritalarda da gösterir.</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>Açık</td><td>"Used by N" rozetini gösterir.</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>"Used by N" bu sayıda referans verenden itibaren gösterilir (1: referans verilen her varlıkta).</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>Açık</td><td>Yumuşak referans verenler iki referans veren rozetinde de sayılır. Kapalı: yalnızca sabit referans verenler.</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>Açık</td><td>Boyut rozetini gösterir.</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>Boyut rozeti, sabit referanslarla birlikte bu boyuttan itibaren gösterilir.</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>Açık</td><td>Ağır Blueprint'lerde turuncu uyarı ve zincirler.</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>Açık</td><td>Klasör boyutu işaretlerini gösterir.</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Klasör boyutu işaretleri bu Disk Size değerinden itibaren gösterilir (0: paket içeren her klasör).</td></tr>
+  </tbody>
+</table></div>
+<p>Ekip kuralı: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span> (<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>Sabit referanslarla birlikte bu kadarını veya daha fazlasını yükleyen bir Blueprint herkes için ağırdır.</td></tr>
+  </tbody>
+</table></div>
+<p>Eşikler kesirli değer kabul eder (0,5 = 512 KB). Özellik yeniden başlatma olmadan kapatılabilir: <a href="general.html">Özellik anahtarları</a>.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Column görünümünde rozet yoktur; Project Index'e güvenilemediği sürece de rozet gösterilmez.</li>
+  <li>"Used by" paket referanslarını ve config veya kaynak kodu satırlarını sayar, cook kurallarını saymaz: bir varlığın gerekli olup olmadığına karar vermek için Unused Assets'i kullanın.</li>
+  <li>Eklentisi veya modülü yüklenmemiş bir Blueprint türü, rozetlerde Blueprint olarak tanınmaz.</li>
+  <li>Zincirler, ağırlığın çoğunun nereye gittiğine dair bir yol göstericidir, her yolu göstermez; boyutları örtüşür.</li>
+  <li>Klasör boyutu işaretleri klasörün kendi Disk Size değerini gösterir, sabit referanslarla birlikte boyutunu değil.</li>
+  <li>Yumuşak referans önerileri referansları teker teker değerlendirir; ikisini birlikte yumuşak yapmak listenin söylediğinden fazlasını kazandırabilir.</li>
+  <li>Boyutlar, Size Map'in varsayılan davranışında olduğu gibi editöre özel sabit referanslar dahil diskte kayıtlı olanı sayar.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>Önceki</span>Sekmeler ve sürükleyerek seçim</a><a class="next" href="smart_search.html"><span>Sonraki</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#badges">Rozetler</a></li><li><a href="#folder-sizes">Klasör boyutu işaretleri</a></li><li><a href="#heavy-blueprints">Ağır Blueprint&#x27;ler ve zincirleri</a></li><li><a href="#panel">Dependencies paneli</a></li><li><a href="#tooltip">Araç ipucu bölümü</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

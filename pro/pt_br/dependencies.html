@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="Veja nas linhas de assets o que usa um asset e quanto ele carrega junto, identifique Blueprints pesados e inspecione referências em um painel.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Português (Brasil)</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Escuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Pesquisar na documentação" aria-label="Pesquisar na documentação" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Nenhum resultado"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeiros passos</p><ul><li><a href="index.html">Visão geral</a></li><li><a href="menus.html">Onde fica cada coisa</a></li></ul><p class="nav-group">Recursos</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Abas e Drag Selection</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referência</p><ul><li><a href="general.html">Ativação e selos</a></li><li><a href="scripting.html">Scripts e CI</a></li><li><a href="troubleshooting.html">Solução de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">Veja nas linhas de assets o que usa um asset e quanto ele carrega junto, identifique Blueprints pesados e inspecione referências em um painel.</p>
+      </header>
+      <p>Todos os números vêm do <a href="project_index.html">Project Index</a>.</p>
+
+<h2 id="where">Onde encontrar</h2>
+<ul>
+  <li>Selos: nas linhas de assets das visualizações Tile e List de todos os Navegadores de Conteúdo e da Gaveta de Conteúdo.</li>
+  <li>Marcas de tamanho de pasta: depois do nome da pasta na árvore de pastas, nos blocos de pasta e nas linhas de pasta.</li>
+  <li>O painel <span class="ui">Dependencies</span>: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>, <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span> ou clique com o botão direito em assets › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>.</li>
+</ul>
+<p>O painel é uma aba que pode ser encaixada em qualquer lugar, exceto na própria pilha de abas de um Navegador de Conteúdo (ela ficaria escondida atrás do navegador); colocada ali, ela abre em uma janela própria.</p>
+
+<h2 id="badges">Os selos</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Selo</th><th>Aparece quando (padrões)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span> (cinza)</td><td>Nenhum pacote referencia o asset e nenhuma linha de configuração ou de código-fonte o cita. Não aparece em mapas, a menos que <span class="ui">Zero Refs On Maps</span> esteja ativado.</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>O asset tem pelo menos <span class="ui">Min Referencers</span> (5) referenciadores. A partir de 1.000, aparece como <span class="ui">Used by 1.2k</span>.</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> com um ícone de Size Map</td><td>O tamanho do asset com referências hard (tudo o que carrega junto com ele) atinge <span class="ui">Pulls Threshold MB</span> (100).</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> em laranja com um ícone de aviso</td><td>Um Blueprint pesado: o tamanho dele com referências hard atinge o <span class="ui">Heavy Blueprint Threshold MB</span> (256) da equipe.</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="Blocos do Navegador de Conteúdo com selos de dependências (um tamanho laranja de Blueprint pesado em BP_Door, contagens de Used by, selos de tamanho) e marcas de tamanho de pasta na árvore de pastas" loading="lazy" decoding="async">
+<figcaption>Selos de dependências e marcas de tamanho de pasta.</figcaption>
+</figure>
+<p>"Used by" conta o que usa o asset. Quando uma linha não tem espaço para as palavras, como na visualização List, o selo de referenciadores mostra só o número (por exemplo, <span class="ui">37</span>). Os selos usam unidades binárias curtas (1 GB = 1024 MB); as dicas de ferramenta e o painel escrevem as mesmas unidades como MiB e GiB, com até três casas decimais (por exemplo, <span class="ui">1.172 GiB</span>).</p>
+<p>Passe o cursor sobre os selos para ver os detalhes, por exemplo <span class="ui">Used by 3 hard, 1 soft</span>, <span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span> e <span class="ui">Uses 12 hard, 4 soft (1 missing)</span>.</p>
+<div class="note"><strong>"Used by 0" não significa "não usado".</strong> Um asset que nada referencia ainda pode entrar no cook: por uma lista de mapas, uma pasta incluída no cook, uma regra do Asset Manager ou uma linha de configuração. Quem decide isso é o <a href="unused_assets.html">Unused Assets</a>; o <span class="ui">Why is this used?</span> do painel pergunta a ele.</div>
+<p>Você pode reordenar ou desativar os dois provedores de selos, <span class="ui">Referencers</span> e <span class="ui">Hard Reference Size</span>, nas configurações de selos (<a href="general.html">Ativação e selos</a>).</p>
+
+<h3 id="when-silent">Quando os selos não mostram nada</h3>
+<p>Os selos, as marcas de pasta e as linhas da dica de ferramenta só aparecem enquanto o Project Index está <span class="ui">Up to date</span> ou <span class="ui">Updating</span> com números verificados e completos. Durante a descoberta de assets ou uma varredura, depois de uma varredura cancelada, antes de o índice ser criado ou enquanto ele está desativado, eles não aparecem, em vez de aparecerem errados.</p>
+<p>A visualização Column não mostra selos (a engine não lhes dá espaço ali). Os itens do External Libraries não recebem nenhum.</p>
+
+<h2 id="folder-sizes">Marcas de tamanho de pasta</h2>
+<p>Uma pasta cujo Disk Size (a pasta e as subpastas dela) atinge <span class="ui">Folder Size Threshold MB</span> (100) mostra o tamanho depois do nome, por exemplo <span class="ui">1.2 GB</span>. A dica de ferramenta informa o tamanho e a contagem de pacotes, com o que está diretamente na pasta. É só o conteúdo da própria pasta: o que os assets dela carregam de outras pastas não é contado (a visualização do <a href="project_index.html">Project Index</a> mostra isso). Payloads virtualizados não são contados.</p>
+
+<h2 id="heavy-blueprints">Blueprints pesados e as cadeias deles</h2>
+<p>Um Blueprint (incluindo Widget, Anim e Editor Utility Blueprints) é pesado quando o tamanho dele com referências hard atinge o limite da equipe. O selo dele fica laranja, e a dica de ferramenta lista até três das maiores cadeias de referências hard, sob um título como <span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span>, por exemplo <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>.</p>
+<ul>
+  <li>Uma cadeia segue, passo a passo, a referência que concentra pelo menos metade do peso, por no máximo 8 passos.</li>
+  <li>O tamanho de uma cadeia é o que a primeira referência dela carrega. As cadeias podem compartilhar pacotes, então os tamanhos delas não somam o tamanho do Blueprint.</li>
+</ul>
+
+<h2 id="panel">O painel Dependencies</h2>
+<ol class="steps">
+  <li>Abra o painel e selecione assets em qualquer Navegador de Conteúdo ou na Gaveta de Conteúdo. Com <span class="ui">Follow Selection</span> ativado (o padrão), o painel os mostra; <span class="ui">Lock</span> mantém o que está sendo mostrado, independentemente do que você seleciona.</li>
+  <li>Leia o cabeçalho: nome, pacote, classe, <span class="ui">Disk Size</span> e <span class="ui">With Hard References</span>, as contagens (por exemplo, <span class="ui">Used by 3 · Uses 12</span>) e, para um Blueprint pesado, as cadeias dele.</li>
+  <li>Use as duas listas, <span class="ui">Used by</span> e <span class="ui">Uses</span>. Cada uma tem uma caixa de pesquisa e as colunas ordenáveis <span class="ui">Name</span>, <span class="ui">Reference</span> (<span class="ui">Hard</span>, <span class="ui">Soft</span>, <span class="ui">Hard + Soft</span>, marcadas com <span class="ui">(editor only)</span> quando for o caso), <span class="ui">Type</span>, <span class="ui">Disk Size</span> e <span class="ui">With Hard References</span>. Uma dependência de um pacote que não existe é marcada como <span class="ui">Missing</span>. Os pacotes de classes C++ ficam de fora e são contados no título da lista.</li>
+  <li>Clique duas vezes em uma linha para selecionar os assets desse pacote no Navegador de Conteúdo. Clique com o botão direito em uma linha para <span class="ui">Browse to Asset</span>, <span class="ui">Show Dependencies of This</span>, <span class="ui">Copy Package Path</span>, <span class="ui">Open Size Map</span> e <span class="ui">Open Reference Viewer</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="O painel Dependencies de um Blueprint mostrando a cadeia de dependências pesada e as referências hard que poderiam ser soft" loading="lazy" decoding="async">
+<figcaption>O painel <span class="ui">Dependencies</span>.</figcaption>
+</figure>
+<ul>
+  <li>Com vários assets selecionados (até 100), as listas são a união deles, e os próprios assets selecionados não são listados.</li>
+  <li>As listas vêm do Asset Registry e estão corretas mesmo enquanto o índice está sendo criado; só as colunas de tamanho esperam por ele (<span class="ui">-</span> enquanto isso).</li>
+  <li>Para um asset que nada referencia, <span class="ui">Why is this used?</span> mostra a resposta do Unused Assets a partir da última varredura dele. Sem uma varredura que conheça o asset, <span class="ui">Open Unused Assets</span> o abre na pasta do asset.</li>
+</ul>
+
+<h3 id="make-soft">Referências hard que podem virar soft</h3>
+<p>Para um único Blueprint selecionado, o painel lista as referências hard diretas dele, ordenadas por quanta memória você economizaria se só aquela virasse soft, por exemplo:</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> é exato, com cada pacote contado uma vez. <strong>Loaded through other references too</strong> significa que a mudança não economizaria nada, porque outra coisa que o Blueprint referencia de forma hard a carrega de qualquer jeito.</li>
+  <li>A orientação do painel: use uma referência soft (<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>) e carregue-a quando precisar; o tipo de uma variável de Blueprint pode ser alterado para a Soft Object Reference correspondente.</li>
+  <li>Só as 8 maiores referências hard diretas são avaliadas; o painel informa quando há mais. É apenas uma recomendação: nada é alterado.</li>
+</ul>
+
+<h2 id="tooltip">Seção da dica de ferramenta</h2>
+<p>Com o <a href="rich_hover.html">Rich Hover</a> ativado, as dicas de ferramenta dos assets ganham uma seção com <span class="ui">Used by</span> (os primeiros referenciadores pelo nome, por exemplo <span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span>, ou <span class="ui">Used by: no package</span>), <span class="ui">Uses</span>, as cadeias pesadas e a observação sobre "Used by 0". Com o Rich Hover desativado, as dicas de ferramenta dos próprios selos informam as contagens, os tamanhos e as cadeias (não os nomes dos referenciadores), nos assets que mostram um selo.</p>
+<p>Scripts: <a href="scripting.html#dependencies">Dependency Insights em Python e Blueprint</a>.</p>
+
+<h2 id="settings">Configurações</h2>
+<p>Por usuário: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>Ativado</td><td>Mostra o selo <span class="ui">Used by 0</span>.</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>Desativado</td><td>Mostra <span class="ui">Used by 0</span> também em mapas.</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>Ativado</td><td>Mostra o selo "Used by N".</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>"Used by N" a partir desse número de referenciadores (1: em todos os assets referenciados).</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>Ativado</td><td>Os referenciadores soft contam para os dois selos de referenciadores. Desativado: só os referenciadores hard.</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>Ativado</td><td>Mostra o selo de tamanho.</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>O selo de tamanho a partir desse tamanho com referências hard.</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>Ativado</td><td>O aviso laranja e as cadeias nos Blueprints pesados.</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>Ativado</td><td>Mostra as marcas de tamanho de pasta.</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Marcas de tamanho de pasta a partir desse Disk Size (0: todas as pastas com pacotes).</td></tr>
+  </tbody>
+</table></div>
+<p>Regra de equipe: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span> (salva em <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Configuração</th><th>Padrão</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>Um Blueprint que carrega esse tanto ou mais com referências hard é pesado para todos.</td></tr>
+  </tbody>
+</table></div>
+<p>Os limites aceitam frações (0,5 = 512 KB). O recurso pode ser desativado sem reiniciar: <a href="general.html">Ativação de recursos</a>.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Sem selos na visualização Column, e nenhum enquanto o Project Index não for confiável.</li>
+  <li>"Used by" conta referências de pacotes e linhas de configuração ou de código-fonte, não regras de cook: use o Unused Assets para decidir se um asset é necessário.</li>
+  <li>Um tipo de Blueprint cujo plugin ou módulo não está carregado não é reconhecido como Blueprint nos selos.</li>
+  <li>As cadeias indicam para onde vai a maior parte do peso, não todos os caminhos; os tamanhos delas se sobrepõem.</li>
+  <li>As marcas de tamanho de pasta mostram o Disk Size da própria pasta, não o tamanho dela com referências hard.</li>
+  <li>As sugestões de referências soft avaliam uma referência por vez; tornar duas soft ao mesmo tempo pode economizar mais do que a lista indica.</li>
+  <li>Os tamanhos contam o que está salvo no disco, incluindo as referências hard somente de editor, como o Size Map faz por padrão.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>Anterior</span>Abas e Drag Selection</a><a class="next" href="smart_search.html"><span>Próximo</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, um plugin do Unreal Editor da Double Cat Punch. Somente para o editor: nada dele é executado em um jogo empacotado ou em um servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="Nesta página">
+    <p>Nesta página</p>
+    <ul><li><a href="#where">Onde encontrar</a></li><li><a href="#badges">Os selos</a></li><li><a href="#folder-sizes">Marcas de tamanho de pasta</a></li><li><a href="#heavy-blueprints">Blueprints pesados e as cadeias deles</a></li><li><a href="#panel">O painel Dependencies</a></li><li><a href="#tooltip">Seção da dica de ferramenta</a></li><li><a href="#settings">Configurações</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_pt_br.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Fechar"></script>
+</body>
+</html>

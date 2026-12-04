@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="actor_palette">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actor Palette · Content Browser Pro</title>
+<meta name="description" content="Diğer seviyeleri seviyenizin yanındaki palet sekmelerinde gösterin ve aktörlerini tam kopyalar olarak sürükleyip getirin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../actor_palette.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/actor_palette.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/actor_palette.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/actor_palette.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/actor_palette.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/actor_palette.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/actor_palette.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/actor_palette.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/actor_palette.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/actor_palette.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/actor_palette.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html" aria-current="page">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Actor Palette</h1>
+        <p class="lead">Diğer seviyeleri seviyenizin yanındaki palet sekmelerinde gösterin ve aktörlerini tam kopyalar olarak sürükleyip getirin.</p>
+      </header>
+      <p>Palet sekmeleri, düzenlediğiniz seviyenin yanında diğer seviyeleri gösterir; her birinin kendi önizlemesi, Outliner'ı ve seçimi vardır. Bir paletten seviyenize aktör sürükleyin; aktörler tek bir geri alma adımında tam kopyalar olarak gelir. Palet, seviyenin seçimini veya Details panelini asla değiştirmez ve sizin yerinize hiçbir şey kaydedilmez.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Ne</th></tr></thead>
+<tbody>
+<tr><td>Ana sekme satırının sağ ucundaki ya da son palet sekmesinin başlığındaki <span class="ui">+</span></td><td>bir seviye seçin; seviye sekmesinin sağında yeni bir palet sekmesinde açılır</td></tr>
+<tr><td>Yanındaki <span class="ui">3 ▾</span> (palet sekmelerinin sayısı)</td><td><span class="ui">Search palette tabs</span> kutusuyla birlikte her palet sekmesi; tıklama bir sekmeyi öne getirir</td></tr>
+<tr><td>Bir palet sekmesinin başlığındaki <span class="ui">▾</span></td><td>seviye menüsü: bu sekmede başka bir seviye göstermek için</td></tr>
+<tr><td><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</td><td>seviye menüsü; seçim yeni bir palet sekmesi açar</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (Content Browser araç çubuğu)</td><td>aynısı</td></tr>
+<tr><td>Bir haritanın sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Open in Palette Tab</span> (birden fazla harita için <span class="ui">Open in Palette Tabs</span>)</td></tr>
+<tr><td>Bir palet sekmesinin sağ tık menüsü, <span class="ui">Actor Palette</span> bölümü</td><td><span class="ui">Change Level</span>, <span class="ui">Reload Level</span>, <span class="ui">Reset Palette Layout</span>, <span class="ui">Show Level in Content Browser</span></td></tr>
+</tbody>
+</table></div>
+<p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> zaten başka bir komut tarafından kullanılıyorsa <span class="ui">New Palette Tab</span> kısayol almaz ve Output Log kısayolun hangi komutta olduğunu söyler. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Actor Palette</span></span> altında bir kısayol atayın.</p>
+
+<h2 id="tabs">Palet sekmeleri</h2>
+<ul>
+<li>Seviye menüsünde bir <span class="ui">Search levels</span> kutusu, ardından <span class="ui">Recent</span> (son 10 palet seviyeniz), <span class="ui">Zoo Levels</span> (<a href="asset_zoo.html">Asset Zoo</a> ile yapılan seviyeler) ve <span class="ui">All Levels</span> bulunur. Bir adın veya yolun parçalarını yazın; <kbd>Up</kbd>/<kbd>Down</kbd> ve <kbd>Enter</kbd> bir seviye açar. <a href="fuzzy_search.html">Fuzzy Search</a> açıkken bulanık ad eşleşmeleri en üstte gelir.</li>
+<li>Etiket seviyenin adıdır; seviye yüklü değilken soluk görünür.</li>
+<li>Bir sekmeyi çarpısıyla, orta tıklamayla veya editörün <span class="ui">Close Other Tabs</span> / <span class="ui">Close Tabs to the Right</span> komutlarıyla kapatın.</li>
+<li>Bir başlığı sürükleyerek sekmeyi yeniden sıralayın, kendi penceresinde yüzdürün ya da seviye editörüne viewport'un yanına veya Details gibi bir panelin yanına yerleştirin. Editörün yerleşimi her paletin nereye yerleştirildiğini hatırlar.</li>
+<li>Bir sekmeyi göstermek seviyesini yükler. En fazla <span class="ui">Loaded Palette Levels</span> kadar seviye yüklü kalır; en uzun süredir gösterilmeyen serbest bırakılır ve gösterildiğinde yeniden yüklenir.</li>
+<li>Yeniden başlatmadan sonra (<span class="ui">Restore Tabs</span>) sekmeler seviyeleri, kameraları, düzenleri ve viewport seçenekleriyle geri gelir; gösterilene kadar yüklenmezler. Kullanıcıya özel olarak <code>&lt;Project&gt;/Saved/ContentBrowserPro/Palette/Tabs.json</code> içinde tutulurlar.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> yeni bir palet sekmesi, seviye sekmesinin satırının sonunda açılır ve editörün yerleşimi bir paletin nereye yerleştirildiğini hatırlamaz: yeniden başlatmadan sonra palet sekmeleri seviye sekmesinin satırının sonuna (ya da yanına yerleştirildikleri panelin satırının sonuna) geri gelir.</div>
+
+<h2 id="inside">Bir palet sekmesinin içi</h2>
+<ul>
+<li><strong>Araç çubuğu</strong>: seviye düğmesi, aktör araması, <span class="ui">Outliner</span> ve <span class="ui">Bookmarks</span> (bu sekmeleri gösterir veya gizler), <span class="ui">Play</span> ve yeniden başlatma düğmesi, <span class="ui">Show in Content Browser</span> ve <span class="ui">Open Asset</span> (palet seçiminin ana varlığı) ve en çok kullanılan ayarları ve <span class="ui">All Actor Palette Settings...</span> girdisini içeren bir ayarlar dişlisi.</li>
+<li><strong>Viewport, Outliner, Bookmarks</strong>: her biri kendi sekmesi olan üç sekme. Outliner'ı veya Bookmarks'ı herhangi bir kenara yerleştirin ya da yüzdürün; her palet kendi düzenini korur ve yeni paletler sonuncusunun düzeniyle başlar. <span class="ui">Reset Palette Layout</span> onları sola geri koyar.</li>
+<li><strong>Outliner</strong>: salt okunur; klasörler ve bağlı (attach) üstlerle birlikte, <span class="ui">Focus</span> (aktörü palet viewport'unda çerçeveler) ve <span class="ui">Play</span> sütunlarıyla. Filtre çubuğunda seviye editörünün aktör türleri, kendi metin filtreleriniz ve <span class="ui">Palette Selection</span> (<span class="ui">Actor Palette</span> altında: yalnızca seçili aktörler) bulunur.</li>
+<li><strong>Arama</strong>: her sözcük bir aktörün görünen adında (label), sınıfında, ana varlığının adında veya ana varlığının bir <a href="tags.html">Pro etiketinde</a> geçmelidir (<a href="fuzzy_search.html">Fuzzy Search</a> açıkken etiketin veya varlık adının bulanık eşleşmeleri de sayılır). Outliner'ı filtreler. <kbd>Enter</kbd> veya <kbd>F3</kbd> sonraki eşleşmeyi seçer ve kamerayı ona doğru götürür, <kbd>Shift</kbd>+<kbd>F3</kbd> öncekini.</li>
+<li><strong>Viewport</strong>: alışılmış kamera kontrolleri; tıklama palette seçer, <kbd>Ctrl</kbd>+tıklama ekler veya çıkarır, <kbd>Esc</kbd> temizler. Seviye editörünün düzenleme komutları (<kbd>Delete</kbd>, kopyalama, yapıştırma, çoğaltma ve benzerleri) bir palette hiçbir şey yapmaz.</li>
+<li><strong>Viewport araç çubuğu</strong>: seviye viewport'unun kamera, görünüm modu, <span class="ui">Show</span> ve performans menüleri. <span class="menu"><span class="ui">Camera</span><span class="sep" aria-hidden="true">›</span><span class="ui">Exposure</span></span>, <span class="ui">Match Level Editor</span> (varsayılan), <span class="ui">Auto</span> veya bir <span class="ui">EV100</span> alanıyla <span class="ui">Fixed EV100</span> seçeneklerini sunar. Bu seçenekler her palet sekmesi için ayrı tutulur.</li>
+<li><strong>Bookmarks</strong>: palet seviyesinin yer imleri (bir Asset Zoo seviyesinin kameraları); <span class="ui">Key</span>, <span class="ui">Name</span> ve <span class="ui">Camera</span> sütunlarıyla. Göstermek için bir satıra tıklayın. Odak palet viewport'undayken Jump to Bookmark tuşları da onları gösterir; hızlıca yazılan iki rakam 9'dan sonraki yer imlerine ulaşır. Palet asla yer imi ayarlamaz veya silmez.</li>
+<li><strong>Play</strong> (varsayılan olarak kapalı, sekme başına): seviyenin efektlerini ve animasyonlarını, bir varlık editörünün önizlemesinin yaptığı gibi palette çalıştırır. Play in Editor değildir: oynanış yok, fizik yok, ses yok. Play, Level Instance aktörleri içeren bir seviyede kullanılamaz ve Play in Editor çalışırken duraklar. Yanan bir <span class="ui">Play</span> düğmesi, o seviyenin palet sekmelerinde çalan her şeyi durdurur. Bir Outliner satırının <span class="ui">Play</span> düğmesi yalnızca o aktörü, sesi dahil, döngüde çalar.</li>
+<li><strong>Kaydedilmiş sürüm</strong>: palet, seviyeyi diskte kaydedildiği hâliyle gösterir. Bu, düzenlediğiniz seviyeyse ve kaydedilmemiş değişiklikleri varsa bir not bunu belirtir.</li>
+</ul>
+<figure class="shot">
+<img src="../images/palette_tab.jpg" width="1000" height="640" alt="Seviye sekmesinin yanında, başka bir seviyenin kopyalanmaya hazır aktörlerini gösteren bir palet sekmesi" loading="lazy" decoding="async">
+<figcaption>Bir palet sekmesi.</figcaption>
+</figure>
+
+<h2 id="copy">Aktörleri seviyenize kopyalama</h2>
+<ol class="steps">
+<li>Palet viewport'unda bir aktöre veya Outliner satırlarına basın ve sürükleyin. Seçili bir aktör tüm palet seçimini sürükler; seçili olmayan bir aktör yalnızca kendini sürükler.</li>
+<li>Seviyeye ulaşmak için imleci <span class="ui">Drag Hover Switch Delay</span> süresi boyunca seviye sekmesinin başlığında tutun; siz sürüklemeye devam ederken sekme öne gelir.</li>
+<li>Bir seviye viewport'unun üzerinde bırakma önizlemesi, kopyaların nerede duracağını gösterir. Her aktörü rastgele bir yaw açısıyla döndürmek için <kbd>Alt</kbd> tuşunu basılı tutun (seviye editörünün döndürme yaslaması açıkken döndürme ızgarasına göre).</li>
+<li>Bırakın. Kopyalar imlecin altına, en alt noktaları yüzeyde olacak şekilde yerleşir. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span> hepsini tek adımda kaldırır. Başka bir yerde bırakmak veya <kbd>Esc</kbd> tuşuna basmak hiçbir şey yerleştirmez.</li>
+</ol>
+<ul>
+<li><strong>Kameraya yerleştirme</strong>: <kbd>Enter</kbd> veya çift tıklama (palet viewport'unda ya da bir Outliner satırında) veya bir satırın menüsündeki <span class="ui">Place at Camera</span>, seçimi en son kullandığınız seviye viewport'unun kamerasının önüne, görünüme sığacağı bir uzaklıkta yerleştirir.</li>
+<li><strong>Birlikte gelenler</strong>: seçilen aktörler ve onların altına bağlı her şey.</li>
+<li><strong>Bir kopyanın koruduğu</strong>: editörün kendi kopyala-yapıştırının koruduğu her şey: mesh, ölçek, döndürme, materyal geçersiz kılmaları (material overrides), örneğe eklenen bileşenler, etiketler, katmanlar, görünen ad (label; benzersiz yapılır) ve <span class="ui">Instance Editable</span> Blueprint değişkenlerinin değerleri. Kopyalanan aktörler arasındaki referanslar kopyaları gösterir; kopyalanmayan palet aktörlerine olan referanslar temizlenir ve bir bildirim kaç tane olduğunu söyler.</li>
+<li><strong>Birden fazla aktör</strong>, <span class="ui">Multiple Actors</span> ayarının dediği gibi durur: <span class="ui">Compact</span> (aralarında <span class="ui">Compact Spacing</span> kadar boşlukla yan yana) veya <span class="ui">Keep Their Layout</span> (paletteki gibi).</li>
+<li><strong>Izgara yaslaması</strong>: <span class="ui">Follow Grid Snap</span> açıkken ve seviye editörünün ızgara yaslaması açıkken kopyalar X ve Y'de onun ızgarasına yerleşir.</li>
+<li><strong>Outliner klasörü</strong>: <span class="ui">Keep Outliner Folder</span> kapalıyken kopyalar seviye editörünün geçerli klasörüne veya seviyenin köküne gider; açıkken palet klasörlerini korurlar.</li>
+</ul>
+
+<h3 id="refused">Bir bırakma reddedildiğinde</h3>
+<p>Bir bildirim nedenini söyler:</p>
+<ul>
+<li>Play in Editor veya Simulate çalışıyor: önce durdurun.</li>
+<li>Geçerli seviye kilitli: Levels panelinde kilidini açın.</li>
+<li>Seviyenin dosyası başka biri tarafından check out edilmiş ya da en son revizyonda değil: önce en son revizyonu alın.</li>
+<li>Aktörler kopyalanamıyor (alt aktörler ve world settings gibi seviye altyapısı palette kalır).</li>
+</ul>
+
+<h2 id="world_partition">World Partition seviyeleri</h2>
+<p>World Partition haritaları paletlerde henüz desteklenmiyor. Seviye menüsü onları bu nedenle soluk listeler ve <span class="ui">Open in Palette Tab</span> onları dışarıda bırakır. Palet aktörlerini düzenlediğiniz bir World Partition seviyesine yine de bırakabilirsiniz.</p>
+<p>Betik yazımı: bkz. <a href="scripting.html#actor_palette">Betik yazımı ve derleme makineleri</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span> (kullanıcıya özel):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Loaded Palette Levels</span></td><td>8</td><td>Aynı anda kaç palet seviyesinin yüklü kalacağı (1 ile 32 arası).</td></tr>
+<tr><td><span class="ui">Restore Tabs</span></td><td>Açık</td><td>Palet sekmeleri yeniden başlatmadan sonra yüklenmemiş olarak geri gelir.</td></tr>
+<tr><td><span class="ui">Drag Hover Switch Delay</span></td><td>0,3 sn</td><td>Bir palet sürüklemesinin, o sekme gösterilmeden önce bir sekme başlığının üzerinde ne kadar durması gerektiği (0,1 ile 2,0 sn arası).</td></tr>
+<tr><td><span class="ui">Select Placed Actors</span></td><td>Açık</td><td>Kopyalar bir bırakmadan sonra, aynı geri alma adımında seçilir.</td></tr>
+<tr><td><span class="ui">Multiple Actors</span></td><td>Compact</td><td><span class="ui">Compact</span> veya <span class="ui">Keep Their Layout</span>.</td></tr>
+<tr><td><span class="ui">Compact Spacing</span></td><td>50 cm</td><td>Compact aktörler arasındaki boşluk (0 ile 1000 cm arası).</td></tr>
+<tr><td><span class="ui">Follow Grid Snap</span></td><td>Açık</td><td>Seviye editörünün ızgara yaslaması açıkken kopyalar onun ızgarasına yerleşir.</td></tr>
+<tr><td><span class="ui">Random Yaw Range</span></td><td>360°</td><td><kbd>Alt</kbd> ile rastgele yaw açısının aralığı (0 ile 360° arası).</td></tr>
+<tr><td><span class="ui">Show Drop Preview</span></td><td>Açık</td><td>Bir seviye viewport'unun üzerinde sürüklerken kopyaları gösterir.</td></tr>
+<tr><td><span class="ui">Drop Preview Limit</span></td><td>1000</td><td>Bu sayının üzerindeki aktörlerde önizleme tek bir kutudur (1 ile 100000 arası).</td></tr>
+<tr><td><span class="ui">Keep Outliner Folder</span></td><td>Kapalı</td><td>Açık: kopyalar palet klasörlerini korur. Kapalı: geçerli klasör veya seviyenin kökü.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers</span></td><td>Açık</td><td>Jump to Bookmark tuşları palet seviyesinin yer imlerini gösterir.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 sn</td><td>İkinci rakamın birinciyi ne kadar hızlı izlemesi gerektiği (0,2 ile 1,5 sn arası).</td></tr>
+</tbody>
+</table></div>
+<p>Özelliği kapatmak için: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span>. Sekme listesi kaydedilir, her palet sekmesi kapanır ve seviyeleri serbest bırakılır; özellik yeniden açıldığında sekmeler geri gelir.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>World Partition haritaları bir palette gösterilemez.</li>
+<li>Yapıların (struct), set'lerin veya map'lerin içine yerleştirilmiş referanslar kopyalarda yeniden bağlanmaz.</li>
+<li>Aydınlatma seviye editöründen farklı olabilir: bir palette Lumen'in yansıyan ışığı (bounce light) yoktur. Güneşi olan ama Sky Light'ı olmayan bir seviyede bazı yüzeyler siyah görünüyorsa o seviyeye bir Sky Light ekleyin. Hiç ışığı olmayan bir seviye varsayılan bir güneş ve gökyüzüyle gösterilir.</li>
+<li>Seviye sekmesinin satırında <span class="ui">+</span> yok: o yeri başka bir araç kullanıyor; <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> kullanın.</li>
+<li>Bir palet eski bir sürümü gösteriyor: seviyeyi kaydedildiği hâliyle gösterir; seviyeyi kaydedin veya <span class="ui">Reload Level</span> kullanın.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="rich_hover.html"><span>Önceki</span>Rich Hover</a><a class="next" href="general.html"><span>Sonraki</span>Anahtarlar ve rozetler</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#tabs">Palet sekmeleri</a></li><li><a href="#inside">Bir palet sekmesinin içi</a></li><li><a href="#copy">Aktörleri seviyenize kopyalama</a></li><li><a href="#world_partition">World Partition seviyeleri</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

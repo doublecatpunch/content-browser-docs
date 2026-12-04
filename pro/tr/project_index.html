@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="project_index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Index · Content Browser Pro</title>
+<meta name="description" content="Her varlık ve klasör için disk boyutlarını, sabit referanslarla birlikte boyutları, referans sayılarını ve config ya da kod dosyalarında adlarının geçtiği yerleri görün.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../project_index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/project_index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/project_index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/project_index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/project_index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/project_index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/project_index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/project_index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/project_index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/project_index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/project_index.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html" aria-current="page">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Project Index</h1>
+        <p class="lead">Her varlık ve klasör için disk boyutlarını, sabit referanslarla birlikte boyutları, referans sayılarını ve config ya da kod dosyalarında adlarının geçtiği yerleri görün.</p>
+      </header>
+      <p>Project Index, proje içeriğinizdeki her paket hakkında sayılar tutar ve bunları klasör başına toplar. Arka planda güncellenir ve bir önbellek tutar, bu yüzden sayılar editör açılır açılmaz hazırdır. Unused Assets ve Dependency Insights onu kullanır.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index...</span></span>, görünümü Content Browser'ın geçerli klasöründe açar.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> görünümü açar.</li>
+  <li>Bir klasöre sağ tıklayın: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> ve <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> (<span class="ui">Data</span> bölümünde).</li>
+  <li>Bir varlığa sağ tıklayın: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span>, görünümü varlığın klasöründe, varlık seçili olarak açar.</li>
+</ul>
+<p>Bu girdiler yalnızca proje içeriği için sunulur: <code>/Game</code>, projenin kendi eklentileri ve proje klasörünün içindeki diğer içerik klasörleri. Motor ve motor eklentisi içeriği dizinlenmez.</p>
+
+<h2 id="what-it-counts">Neleri sayar</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Sayı</th><th>Anlamı</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Disk Size</span></td><td>Paketin <code>.uasset</code> veya <code>.umap</code> dosyasının boyutu. Sanallaştırılmış (virtualized) yükler sayılmaz.</td></tr>
+    <tr><td><span class="ui">Virtualized</span></td><td>Bir sanallaştırma arka ucunda saklanan yüklerin ham boyutu. Yalnızca klasörde bu tür paketler varsa gösterilir; Disk Size'a dahil değildir.</td></tr>
+    <tr><td><span class="ui">Total Size</span></td><td>Sabit (hard) referanslarla birlikte boyut: paket artı sabit referans verdiği her şey; her paket bir kez sayılır, motor içeriği dahildir.</td></tr>
+    <tr><td><span class="ui">Hard Deps</span> / <span class="ui">Soft Deps</span></td><td>Doğrudan, sabit veya yumuşak (soft) olarak referans verdiği paketler.</td></tr>
+    <tr><td><span class="ui">Missing</span></td><td>Var olmayan içerik paketlerine olan doğrudan referanslar (silinmiş, redirector olmadan yeniden adlandırılmış veya bağlanmamış (mount edilmemiş) bir eklentide).</td></tr>
+    <tr><td><span class="ui">Hard Refs</span> / <span class="ui">Soft Refs</span></td><td>Ona doğrudan referans veren dizinlenmiş paketler.</td></tr>
+    <tr><td><span class="ui">String Refs</span></td><td>Projenin config ve kaynak kodu dosyalarında onu anan satırlar (yorumlar sayılmaz).</td></tr>
+  </tbody>
+</table></div>
+<p>Klasör toplamları; klasörün ve alt klasörlerinin paketlerini ve Disk Size değerini, sabit referanslarla birlikte boyutunu ve klasöre yönelen dize referanslarını toplar. Bir World Partition haritasının aktör paketleri toplam olarak <span class="ui">-</span> gösterir: bunlar haritalarının toplamında sayılır.</p>
+<p>Dizin, diskte kayıtlı olanı gösterir: kaydedilmemiş bir değişiklik, siz onu kaydettiğinizde sayılır.</p>
+
+<h3 id="size-map">Size Map ile karşılaştırma</h3>
+<p><span class="ui">Total Size</span>, kaydedildiği hâliyle dosyalar için editörün Size Map aracındaki Disk Size toplamıyla (varsayılan bağımlılık ayarıyla) eşleşir. Dizin bellek boyutlarını bildirmez ve varlık yüklemez.</p>
+
+<h2 id="string-references">Dize referansları</h2>
+<p>Config dosyaları ve C++ kodu varlıkları çoğu zaman yollarıyla anar, örneğin <code>GameDefaultMap=/Game/Maps/L_Start.L_Start</code>. Dizin bu satırları dosya ve satır numarasıyla şu yerlerde bulur:</p>
+<ul>
+  <li>projenin <code>Config</code> ve <code>Source</code> klasörleri ve <code>Platforms/&lt;Platform&gt;/</code> altındaki aynı klasörler;</li>
+  <li>nerede bulunursa bulunsun her proje eklentisinin <code>Config</code> ve <code>Source</code> klasörleri (<code>Platforms/&lt;Platform&gt;/</code> altında da), proje klasörü dışındaki bir eklenti için ayrıca <code>Content/Python</code>, <code>Content/Script</code>, <code>Content/Scripts</code> ve <code>Content/JavaScript</code> klasörleri;</li>
+  <li>ekibinizin aşağıdaki ayarlarda eklediği klasörler ve uzantılar.</li>
+</ul>
+<p>Her referansın bir türü vardır: <span class="ui">Package</span> (mevcut bir paket), <span class="ui">Folder</span> (bir içerik klasörünü anan) veya <span class="ui">Missing</span> (bu adla hiçbir şey yok, örneğin bir config dosyasında hâlâ anılan silinmiş bir varlık). Bir yorumun içindeki satır, örneğin <span class="ui">Package (in comment)</span> olarak listelenir ve <span class="ui">String Refs</span> içinde sayılmaz.</p>
+<p><code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>.git</code>, <code>.vs</code>, <code>.svn</code>, <code>.p4</code> ve <code>.idea</code> adlı klasörler atlanır; <span class="ui">Max File Size KB</span> değerinden büyük dosyalar da atlanır.</p>
+
+<h2 id="view">Project Index görünümünü kullanma</h2>
+<ol class="steps">
+  <li>Görünümü açın. Bir klasör yazın (örneğin <code>/Game/Props</code>) ve <kbd>Enter</kbd> tuşuna basın ya da <span class="ui">Use Content Browser Folder</span> düğmesine tıklayın.</li>
+  <li>Durum satırını okuyun: <span class="ui">Up to date</span>, ilerleme çubuğu ve <span class="ui">Cancel</span> ile <span class="ui">Scanning</span>, <span class="ui">Updating</span>, <span class="ui">Waiting for the asset discovery</span> ya da <span class="ui">Build Now</span> ile <span class="ui">Not built yet</span>. Satır ayrıca kaç paketin dizinlendiğini ve sayıların ne zaman değiştiğini de gösterir (sayılar denetlenene kadar <span class="ui">from the cache</span>).</li>
+  <li>Toplamları (<span class="ui">Packages</span>, <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span>, <span class="ui">String references</span>) ve <span class="ui">Subfolders</span> listesini (en büyüğü en üstte, <span class="ui">Share</span> oranlarıyla) okuyun. Bir alt klasörü açmak için ona çift tıklayın.</li>
+  <li>Paketler listesinde sıralamak için bir sütun başlığına tıklayın; filtrelemek için <span class="ui">Filter by name, type or subfolder</span> alanına yazın. Sütunun tam anlamı için imleci başlığın üzerine getirin.</li>
+  <li>Aşağıda <span class="ui">String References</span> listesini görmek için bir paket seçin: <span class="ui">File</span>, <span class="ui">Line</span>, <span class="ui">Text</span>, <span class="ui">Kind</span>.</li>
+  <li>Bir paketi Content Browser'da göstermek için ona çift tıklayın. Sağ tık menüsünde <span class="ui">Browse to Asset</span> ve <span class="ui">Copy Package Path</span> bulunur.</li>
+</ol>
+<figure class="shot">
+<img src="../images/index_view.png" width="986" height="626" alt="Klasör boyutları, varlık sayıları ve referans sütunları içeren Project Index görünümü" loading="lazy" decoding="async">
+<figcaption><span class="ui">Project Index</span> görünümü.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Düğme</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Refresh</span></td><td>Her paketi yeniden denetler ve yalnızca değişenleri okur.</td></tr>
+    <tr><td><span class="ui">Rescan</span></td><td>Önbelleği yok sayarak tüm dizini yeniden oluşturur. İşlem bitene kadar mevcut sayılar kalır.</td></tr>
+    <tr><td><span class="ui">Rescan Folder from Disk</span></td><td>Gösterilen klasörü diskten yeniden okur (aşağıya bakın), ardından her paketi denetler.</td></tr>
+    <tr><td><span class="ui">Cancel</span></td><td>Süren bir taramayı durdurur. Önceki sayılar kalır (iptal edilmiş bir ilk taramadan sonra hiç sayı yoktur) ve durum, bir sonraki <span class="ui">Refresh</span>, <span class="ui">Rescan</span> veya editör açılışına kadar <span class="ui">Scan cancelled</span> olarak kalır.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rescan-folder">Rescan Project Folder (ağ sürücüleri)</h2>
+<p>Bir ağ paylaşımında editör, başkalarının eklediği, değiştirdiği veya sildiği dosyaları fark etmeyebilir. Değişen klasöre sağ tıklayıp <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> komutunu seçin ya da görünümde <span class="ui">Rescan Folder from Disk</span> düğmesine tıklayın. Klasör ve alt klasörleri diskten yeniden okunur: yeni dosyalar görünür, dosyaları artık bulunmayan varlıklar listeden kalkar ve dizin her paketi denetler. Bir bildirim işlemin ne kadar sürdüğünü ve öncesinde ve sonrasında kaç varlık olduğunu belirtir.</p>
+<ul>
+  <li>Klasör okunurken editör bekler ve bu işlem iptal edilemez: yavaş bir paylaşımda <code>/Game</code> yerine değişen klasörü seçin.</li>
+  <li>Editör hâlâ varlıkları keşfederken bu komut devre dışıdır; araç ipucu nedenini belirtir.</li>
+  <li>External Libraries'in kendi yeniden taraması vardır (<a href="external_libraries.html">External Libraries</a>).</li>
+</ul>
+
+<h2 id="tooltip">Varlık araç ipuçları</h2>
+<p><a href="rich_hover.html">Rich Hover</a> açıkken Content Browser'daki ve Content Drawer'daki varlık araç ipuçlarına bir bölüm eklenir: <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span> (örneğin <span class="ui">34.5 MiB (120 packages)</span>) ve <span class="ui">Used by</span> (örneğin <span class="ui">3 hard, 1 soft</span>; config veya kod varlığı andığında dize referanslarının sayısı da).</p>
+<figure class="shot">
+<img src="../images/index_tooltip.png" width="768" height="484" alt="Bir varlığın üzerine gelindiğinde açılan kart ve Project Index satırları: disk boyutu, onu kullananlar ve sabit referanslarla birlikte boyut" loading="lazy" decoding="async">
+<figcaption>Bir varlık kartındaki Project Index satırları. Bu büyük mesh'in canlı önizlemesini göstermesi için <span class="ui">Max Auto Load Size MB</span> artırıldı (<a href="rich_hover.html#settings">Rich Hover ayarları</a>).</figcaption>
+</figure>
+
+<h2 id="updates">Ne zaman güncellenir</h2>
+<ul>
+  <li><strong>İlk açılış:</strong> editör projenin varlıklarını keşfettikten sonra tüm proje arka planda taranır. Bir bildirim ilerlemeyi <span class="ui">Cancel</span> ile birlikte gösterir.</li>
+  <li><strong>Sonraki açılışlar:</strong> önbellekteki sayılar hemen görünür; yalnızca dosyaları son oturumdan bu yana değişen paketler (örneğin bir kaynak kontrolü eşitlemesinden sonra) yeniden okunur.</li>
+  <li><strong>Çalışırken:</strong> kaydetme, yeniden adlandırma, taşıma, silme ve yeni varlıklar, ilgili paketleri ve onlara bağlı toplamları bir saniyeden kısa bir süre içinde günceller. Düzenlenen config ve kaynak kodu dosyaları, değiştikten birkaç saniye sonra yeniden aranır.</li>
+  <li>Kaydedilmiş bir paketin bağımlılık sayıları, Asset Registry dosyayı yeniden okuduğunda, genellikle bir iki saniye içinde güncellenir.</li>
+  <li>Varlıkları yüklemek veya açmak hiçbir zaman güncelleme tetiklemez.</li>
+</ul>
+<p>Önbellek kullanıcıya özeldir ve <code>Saved/ContentBrowserPro/Index/ProjectIndex.bin</code> içinde tutulur. Asla paylaşılmaz ve kaynak kontrolüne eklenmesi amaçlanmamıştır. Bir motor güncellemesinden sonra arka planda bir kez yeniden oluşturulur.</p>
+<p>Betik yazımı: <a href="scripting.html#project_index">Python ve Blueprint'ten Project Index</a>. Önbelleği bir derleme makinesinde oluşturma: <a href="scripting.html#cmd-index">commandlet'ler</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Update at Startup</span></td><td>Açık</td><td>Editör açılırken dizini denetler. Kapalı: dizin, görünümü açtığınızda, <span class="ui">Refresh</span> düğmesine tıkladığınızda veya bir betik istediğinde denetlenir.</td></tr>
+    <tr><td><span class="ui">Show Scan Notification</span></td><td>Açık</td><td>Bir saniyeden uzun süren taramalar için <span class="ui">Cancel</span> içeren bildirimi gösterir.</td></tr>
+  </tbody>
+</table></div>
+<p>Ekip kuralları: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> (<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Additional Folders</span></td><td>Yok</td><td>Dize referansları için aranacak ek klasörler, proje klasörüne göre (örneğin <code>Content/Python</code>). Proje dışındaki klasörler atlanır.</td></tr>
+    <tr><td><span class="ui">File Extensions</span></td><td><code>ini, h, hpp, inl, c, cc, cpp</code></td><td>Aranan dosya türleri. Python betikleri için <code>py</code> ekleyin.</td></tr>
+    <tr><td><span class="ui">Max File Size KB</span></td><td>4096</td><td>Daha büyük dosyalar atlanır (16 ile 65536 arası).</td></tr>
+  </tbody>
+</table></div>
+<p>Özellik kapatılabilir: <a href="general.html">Özellik anahtarları</a>.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Bellek boyutları ve özellik (property) değerleri gösterilmez.</li>
+  <li>Disk Size sanallaştırılmış yükleri içermez; bunların ham (sıkıştırılmamış) boyutu ayrıca gösterilir.</li>
+  <li>Dize referansları: çalışma zamanında oluşturulan yollar (birleştirilen dizeler, makrolar, biçim şablonları), kök klasörü olmadan yazılan yollar (<code>(Path="Maps")</code>) ve aranan klasörler dışındaki dosyalar görülmez. Motor yolları listelenmez.</li>
+  <li>Referans veren sayıları yalnızca proje içeriğini sayar.</li>
+  <li>World Partition haritaları: Size Map'te olduğu gibi aktörlerin kendi referansları haritanın toplamında yer almaz.</li>
+  <li>Birkaç varlığın projenin büyük kısmına sabit referans verdiği bir projede ilk tarama daha uzun sürer; arka planda çalışır ve iptal edilebilir.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="unused_assets.html"><span>Önceki</span>Unused Assets</a><a class="next" href="redirectors.html"><span>Sonraki</span>Redirector Dashboard</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#what-it-counts">Neleri sayar</a></li><li><a href="#string-references">Dize referansları</a></li><li><a href="#view">Project Index görünümünü kullanma</a></li><li><a href="#rescan-folder">Rescan Project Folder (ağ sürücüleri)</a></li><li><a href="#tooltip">Varlık araç ipuçları</a></li><li><a href="#updates">Ne zaman güncellenir</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

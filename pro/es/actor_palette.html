@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" data-page="actor_palette">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actor Palette · Content Browser Pro</title>
+<meta name="description" content="Muestra otros niveles en pestañas de paleta junto a tu nivel y arrastra sus actores a él como copias completas.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../actor_palette.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/actor_palette.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/actor_palette.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/actor_palette.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/actor_palette.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/actor_palette.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/actor_palette.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/actor_palette.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/actor_palette.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/actor_palette.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/actor_palette.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html" aria-current="page">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Actor Palette</h1>
+        <p class="lead">Muestra otros niveles en pestañas de paleta junto a tu nivel y arrastra sus actores a él como copias completas.</p>
+      </header>
+      <p>Las pestañas de paleta muestran otros niveles junto al nivel que editas, cada uno con su propia vista previa, su Outliner y su selección. Arrastra actores desde una paleta a tu nivel y llegan como copias completas, en un solo paso de deshacer. La paleta nunca cambia la selección del nivel ni el panel Detalles, y no se guarda nada por ti.</p>
+
+<h2 id="where">Dónde encontrarlo</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Dónde</th><th>Qué</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">+</span> en el extremo derecho de la fila principal de pestañas, o en el encabezado de la última pestaña de paleta</td><td>elige un nivel; se abre en una nueva pestaña de paleta a la derecha de la pestaña del nivel</td></tr>
+<tr><td><span class="ui">3 ▾</span> a su lado (el número de pestañas de paleta)</td><td>todas las pestañas de paleta con un cuadro <span class="ui">Search palette tabs</span>; un clic trae una pestaña al frente</td></tr>
+<tr><td><span class="ui">▾</span> en el encabezado de una pestaña de paleta</td><td>el menú de niveles: muestra otro nivel en esta pestaña</td></tr>
+<tr><td><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</td><td>el menú de niveles; el nivel elegido se abre en una nueva pestaña de paleta</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (barra de herramientas del Explorador de contenido)</td><td>lo mismo</td></tr>
+<tr><td>El menú contextual de un mapa, sección <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in Palette Tab</span> (<span class="ui">Open in Palette Tabs</span> para varios mapas)</td></tr>
+<tr><td>El menú contextual de una pestaña de paleta, sección <span class="ui">Actor Palette</span></td><td><span class="ui">Change Level</span>, <span class="ui">Reload Level</span>, <span class="ui">Reset Palette Layout</span>, <span class="ui">Show Level in Content Browser</span></td></tr>
+</tbody>
+</table></div>
+<p>Si otro comando ya usa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, <span class="ui">New Palette Tab</span> se queda sin atajo y el Output Log indica qué comando lo tiene. Asigna uno en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Actor Palette</span></span>.</p>
+
+<h2 id="tabs">Pestañas de paleta</h2>
+<ul>
+<li>El menú de niveles tiene un cuadro <span class="ui">Search levels</span> y luego <span class="ui">Recent</span> (tus 10 últimos niveles de paleta), <span class="ui">Zoo Levels</span> (niveles creados con <a href="asset_zoo.html">Asset Zoo</a>) y <span class="ui">All Levels</span>. Escribe partes de un nombre o una ruta; <kbd>Up</kbd>/<kbd>Down</kbd> y <kbd>Enter</kbd> abren un nivel. Con <a href="fuzzy_search.html">Fuzzy Search</a> activado, las coincidencias aproximadas de nombre van primero.</li>
+<li>La etiqueta es el nombre del nivel, atenuado mientras el nivel no está cargado.</li>
+<li>Cierra una pestaña con su aspa, con un clic central o con <span class="ui">Close Other Tabs</span> / <span class="ui">Close Tabs to the Right</span> del editor.</li>
+<li>Arrastra un encabezado para reordenarlo, hacerlo flotar en su propia ventana o acoplarlo en el editor de niveles junto a la ventana gráfica o junto a un panel como Detalles. La disposición del editor recuerda dónde está acoplada cada paleta.</li>
+<li>Mostrar una pestaña carga su nivel. Como máximo permanecen cargados <span class="ui">Loaded Palette Levels</span>; el que lleva más tiempo sin mostrarse se libera y se vuelve a cargar al mostrarlo.</li>
+<li>Tras un reinicio (<span class="ui">Restore Tabs</span>), las pestañas vuelven con sus niveles, cámaras, disposición y opciones de la ventana gráfica, sin cargar hasta que se muestran. Se guardan por usuario en <code>&lt;Project&gt;/Saved/ContentBrowserPro/Palette/Tabs.json</code>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> una nueva pestaña de paleta se abre al final de la fila de la pestaña del nivel, y la disposición del editor no recuerda dónde está acoplada cada paleta: tras un reinicio, las pestañas de paleta vuelven al final de la fila de la pestaña del nivel (o de la fila del panel junto al que estaban acopladas).</div>
+
+<h2 id="inside">Dentro de una pestaña de paleta</h2>
+<ul>
+<li><strong>Barra de herramientas</strong>: el botón del nivel, la búsqueda de actores, <span class="ui">Outliner</span> y <span class="ui">Bookmarks</span> (muestran u ocultan esas pestañas), <span class="ui">Play</span> y su botón de reinicio, <span class="ui">Show in Content Browser</span> y <span class="ui">Open Asset</span> (el recurso principal de la selección de la paleta), y un engranaje de configuración con los ajustes más usados y <span class="ui">All Actor Palette Settings...</span>.</li>
+<li><strong>Ventana gráfica, Outliner, Bookmarks</strong>: tres pestañas propias. Acopla el Outliner o Bookmarks en cualquier lado o hazlos flotar; cada paleta conserva su disposición, y las paletas nuevas empiezan con la última. <span class="ui">Reset Palette Layout</span> los devuelve a la izquierda.</li>
+<li><strong>Outliner</strong>: de solo lectura, con carpetas y padres de anclaje y las columnas <span class="ui">Focus</span> (encuadra el actor en la ventana gráfica de la paleta) y <span class="ui">Play</span>. Su barra de filtros tiene los tipos de actor del editor de niveles, tus propios filtros de texto y <span class="ui">Palette Selection</span> (bajo <span class="ui">Actor Palette</span>: solo los actores seleccionados).</li>
+<li><strong>Búsqueda</strong>: cada palabra debe aparecer en la etiqueta de un actor, su clase, el nombre de su recurso principal o una <a href="tags.html">etiqueta Pro</a> de su recurso principal (con <a href="fuzzy_search.html">Fuzzy Search</a> activado, también cuentan las coincidencias aproximadas de la etiqueta o del nombre del recurso). Filtra el Outliner. <kbd>Enter</kbd> o <kbd>F3</kbd> selecciona la siguiente coincidencia y lleva la cámara hasta ella; <kbd>Shift</kbd>+<kbd>F3</kbd>, la anterior.</li>
+<li><strong>Ventana gráfica</strong>: los controles de cámara habituales; un clic selecciona en la paleta, <kbd>Ctrl</kbd>+clic añade o quita, <kbd>Esc</kbd> vacía la selección. Los comandos de edición del editor de niveles (<kbd>Delete</kbd>, copiar, pegar, duplicar y similares) no hacen nada en una paleta.</li>
+<li><strong>Barra de herramientas de la ventana gráfica</strong>: los menús de cámara, modo de vista, <span class="ui">Show</span> y rendimiento de la ventana gráfica del nivel. <span class="menu"><span class="ui">Camera</span><span class="sep" aria-hidden="true">›</span><span class="ui">Exposure</span></span> ofrece <span class="ui">Match Level Editor</span> (predeterminado), <span class="ui">Auto</span> o <span class="ui">Fixed EV100</span> con un campo <span class="ui">EV100</span>. Estas opciones se guardan por pestaña de paleta.</li>
+<li><strong>Bookmarks</strong>: los marcadores del nivel de la paleta (las cámaras de un nivel de Asset Zoo) con las columnas <span class="ui">Key</span>, <span class="ui">Name</span> y <span class="ui">Camera</span>. Haz clic en una fila para mostrarla. Con el foco en la ventana gráfica de la paleta, las teclas Jump to Bookmark también los muestran; dos cifras escritas rápidamente llegan a los marcadores a partir del 10. La paleta nunca crea ni borra marcadores.</li>
+<li><strong>Play</strong> (desactivado de forma predeterminada, por pestaña): ejecuta los efectos y animaciones del nivel en la paleta como lo hace la vista previa de un editor de recursos. No es Play in Editor: sin jugabilidad, sin física, sin sonido. Play no está disponible en un nivel con actores Level Instance, y se pausa mientras se ejecuta Play in Editor. Un <span class="ui">Play</span> encendido detiene todo lo que se reproduce en las pestañas de paleta de ese nivel. El botón <span class="ui">Play</span> de una fila del Outliner reproduce en bucle solo ese actor, sonido incluido.</li>
+<li><strong>Versión guardada</strong>: la paleta muestra el nivel tal como está guardado en el disco. Si es el nivel que editas y tiene cambios sin guardar, una nota lo indica.</li>
+</ul>
+<figure class="shot">
+<img src="../images/palette_tab.jpg" width="1000" height="640" alt="Una pestaña de paleta junto a la pestaña del nivel, con los actores de otro nivel listos para copiar" loading="lazy" decoding="async">
+<figcaption>Una pestaña de paleta.</figcaption>
+</figure>
+
+<h2 id="copy">Copiar actores en tu nivel</h2>
+<ol class="steps">
+<li>Pulsa sobre un actor en la ventana gráfica de la paleta, o sobre filas del Outliner, y arrastra. Un actor seleccionado arrastra toda la selección de la paleta; uno no seleccionado se arrastra solo a sí mismo.</li>
+<li>Para llegar al nivel, mantén el cursor sobre el encabezado de la pestaña del nivel durante el <span class="ui">Drag Hover Switch Delay</span>; la pestaña pasa al frente mientras sigues arrastrando.</li>
+<li>Sobre una ventana gráfica del nivel, la vista previa de soltar muestra dónde quedarán las copias. Mantén <kbd>Alt</kbd> para girar cada actor con una guiñada aleatoria (en la cuadrícula de rotación mientras el ajuste de rotación del editor de niveles esté activado).</li>
+<li>Suelta. Las copias aparecen bajo el cursor, con su punto más bajo sobre la superficie. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span> las quita todas en un solo paso. Soltar en otro lugar o pulsar <kbd>Esc</kbd> no coloca nada.</li>
+</ol>
+<ul>
+<li><strong>Colocar en la cámara</strong>: <kbd>Enter</kbd> o un doble clic (en la ventana gráfica de la paleta o en una fila del Outliner), o <span class="ui">Place at Camera</span> en el menú de una fila, coloca la selección delante de la cámara de la última ventana gráfica del nivel que usaste, a una distancia en la que cabe en la vista.</li>
+<li><strong>Qué se incluye</strong>: los actores elegidos y todo lo que tienen anclado por debajo.</li>
+<li><strong>Qué conserva una copia</strong>: lo mismo que conserva el copiar y pegar propio del editor: malla, escala, rotación, materiales sustituidos, componentes añadidos a la instancia, etiquetas, capas, la etiqueta visible (se hace única) y los valores de las variables de Blueprint <span class="ui">Instance Editable</span>. Las referencias entre actores copiados apuntan a las copias; las referencias a actores de la paleta que no se copiaron se borran, y una notificación indica cuántas.</li>
+<li><strong>Varios actores</strong> se colocan según indique <span class="ui">Multiple Actors</span>: <span class="ui">Compact</span> (uno junto a otro, separados <span class="ui">Compact Spacing</span>) o <span class="ui">Keep Their Layout</span> (como en la paleta).</li>
+<li><strong>Ajuste a la cuadrícula</strong>: con <span class="ui">Follow Grid Snap</span> activado y el ajuste a la cuadrícula del editor de niveles activado, las copias caen en su cuadrícula en X e Y.</li>
+<li><strong>Carpeta del Outliner</strong>: con <span class="ui">Keep Outliner Folder</span> desactivado, las copias van a la carpeta actual del editor de niveles o a la raíz del nivel; activado, conservan su carpeta de la paleta.</li>
+</ul>
+
+<h3 id="refused">Cuándo se rechaza soltar</h3>
+<p>Una notificación indica el motivo:</p>
+<ul>
+<li>Se está ejecutando Play in Editor o Simulate: detenlo primero.</li>
+<li>El nivel actual está bloqueado: desbloquéalo en el panel Levels.</li>
+<li>El archivo del nivel está desprotegido por otra persona o no está en la última revisión: obtén primero la última revisión.</li>
+<li>Los actores no se pueden copiar (los actores hijos y la infraestructura del nivel, como World Settings, se quedan en la paleta).</li>
+</ul>
+
+<h2 id="world_partition">Niveles World Partition</h2>
+<p>Los mapas World Partition todavía no se admiten en las paletas. El menú de niveles los muestra en gris con ese motivo, y <span class="ui">Open in Palette Tab</span> los deja fuera. Aun así, puedes soltar actores de la paleta en un nivel World Partition que estés editando.</p>
+<p>Scripting: consulta <a href="scripting.html#actor_palette">Scripting y máquinas de compilación</a>.</p>
+
+<h2 id="settings">Configuración</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span> (por usuario):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Loaded Palette Levels</span></td><td>8</td><td>Cuántos niveles de paleta permanecen cargados a la vez (de 1 a 32).</td></tr>
+<tr><td><span class="ui">Restore Tabs</span></td><td>Activado</td><td>Las pestañas de paleta vuelven tras un reinicio, sin cargar.</td></tr>
+<tr><td><span class="ui">Drag Hover Switch Delay</span></td><td>0,3 s</td><td>Cuánto tiempo debe pasar un arrastre de paleta sobre el encabezado de una pestaña antes de mostrarla (de 0,1 a 2,0 s).</td></tr>
+<tr><td><span class="ui">Select Placed Actors</span></td><td>Activado</td><td>Las copias se seleccionan tras soltarlas, en el mismo paso de deshacer.</td></tr>
+<tr><td><span class="ui">Multiple Actors</span></td><td>Compact</td><td><span class="ui">Compact</span> o <span class="ui">Keep Their Layout</span>.</td></tr>
+<tr><td><span class="ui">Compact Spacing</span></td><td>50 cm</td><td>La separación entre actores compactos (de 0 a 1000 cm).</td></tr>
+<tr><td><span class="ui">Follow Grid Snap</span></td><td>Activado</td><td>Las copias caen en la cuadrícula del editor de niveles mientras su ajuste a la cuadrícula está activado.</td></tr>
+<tr><td><span class="ui">Random Yaw Range</span></td><td>360°</td><td>El rango de la guiñada aleatoria con <kbd>Alt</kbd> (de 0 a 360°).</td></tr>
+<tr><td><span class="ui">Show Drop Preview</span></td><td>Activado</td><td>Muestra las copias mientras arrastras sobre una ventana gráfica del nivel.</td></tr>
+<tr><td><span class="ui">Drop Preview Limit</span></td><td>1000</td><td>Por encima de este número de actores, la vista previa es una sola caja (de 1 a 100000).</td></tr>
+<tr><td><span class="ui">Keep Outliner Folder</span></td><td>Desactivado</td><td>Activado: las copias conservan su carpeta de la paleta. Desactivado: la carpeta actual o la raíz del nivel.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers</span></td><td>Activado</td><td>Las teclas Jump to Bookmark muestran los marcadores del nivel de la paleta.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 s</td><td>Con qué rapidez debe seguir la segunda cifra a la primera (de 0,2 a 1,5 s).</td></tr>
+</tbody>
+</table></div>
+<p>Para desactivar la función: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span>. Se guarda la lista de pestañas, se cierran todas las pestañas de paleta y se liberan sus niveles; al volver a activarla, las pestañas vuelven.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+<li>Los mapas World Partition no se pueden mostrar en una paleta.</li>
+<li>Las referencias anidadas dentro de estructuras, sets o maps no se vuelven a enlazar en las copias.</li>
+<li>La iluminación puede diferir de la del editor de niveles: una paleta no tiene luz rebotada de Lumen. Si los laterales de un nivel con sol pero sin Sky Light se ven negros, añade un Sky Light a ese nivel. Un nivel sin ninguna luz se muestra con un sol y un cielo predeterminados.</li>
+<li>No aparece <span class="ui">+</span> en la fila de la pestaña del nivel: otra herramienta usa ese lugar; usa <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span>.</li>
+<li>Una paleta muestra una versión antigua: muestra el nivel tal como está guardado; guárdalo o usa <span class="ui">Reload Level</span>.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="rich_hover.html"><span>Anterior</span>Rich Hover</a><a class="next" href="general.html"><span>Siguiente</span>Interruptores e insignias</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#tabs">Pestañas de paleta</a></li><li><a href="#inside">Dentro de una pestaña de paleta</a></li><li><a href="#copy">Copiar actores en tu nivel</a></li><li><a href="#world_partition">Niveles World Partition</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

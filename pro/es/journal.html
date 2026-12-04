@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" data-page="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Journal y deshacer · Content Browser Pro</title>
+<meta name="description" content="Consulta cada operación de Content Browser Pro y cada cambio de nombre o movimiento del editor, y deshazlos o rehazlos, incluso tras un reinicio.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../journal.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/journal.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/journal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/journal.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/journal.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/journal.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/journal.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/journal.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/journal.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/journal.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/journal.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html" aria-current="page">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Operation Journal y deshacer</h1>
+        <p class="lead">Consulta cada operación de Content Browser Pro y cada cambio de nombre o movimiento del editor, y deshazlos o rehazlos, incluso tras un reinicio.</p>
+      </header>
+      <h2 id="where">Dónde encontrarlo</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li>En la barra de herramientas del Explorador de contenido: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show All in Operation Journal</span></span></li>
+  <li>Haz clic derecho en recursos del Explorador de contenido: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Operation Journal</span></span>. La pestaña enumera entonces solo las operaciones que cambiaron esos recursos, también con los nombres que tenían antes. Haz clic en el chip bajo la barra de herramientas (<span class="ui">Asset: SM_Chair  ✕</span>) para volver a enumerar todas las operaciones.</li>
+</ul>
+<p>Si la pestaña indica que el diario está desactivado, activa <span class="ui">Operation Journal</span> en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (consulta <a href="general.html#features">Interruptores de funciones</a>).</p>
+
+<h2 id="list">La lista</h2>
+<p>Una fila por operación, primero la más reciente. Haz clic en el encabezado de una columna para ordenar.</p>
+<figure class="shot">
+<img src="../images/journal_list.png" width="1006" height="616" alt="La pestaña Operation Journal con una lista de operaciones y los detalles de la seleccionada" loading="lazy" decoding="async">
+<figcaption>La pestaña <span class="ui">Operation Journal</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Columna</th><th>Qué muestra</th></tr></thead>
+  <tbody>
+    <tr><td>(icono)</td><td>Icono de deshacer: se puede deshacer ahora. Icono de rehacer: se puede volver a hacer. Icono de guardar: <span class="ui">Undo</span> pide guardar antes. Icono de advertencia: bloqueada por ahora. Icono de enlace: se volvió a hacer con un rehacer posterior. Candado: ninguna de las dos cosas. La descripción emergente explica el motivo. Las operaciones con más de 500 elementos solo se comprueban al seleccionarlas.</td></tr>
+    <tr><td><span class="ui">Time</span></td><td>Cuándo empezó, en hora local.</td></tr>
+    <tr><td><span class="ui">User</span></td><td>El usuario del sistema operativo del editor que la registró.</td></tr>
+    <tr><td><span class="ui">Feature</span></td><td>La función que la registró; <span class="ui">Editor</span> para los cambios de nombre y movimientos propios del editor.</td></tr>
+    <tr><td><span class="ui">Operation</span></td><td>Lo que hizo, por ejemplo <span class="ui">Rename SM_Chair to SM_Seat</span> o <span class="ui">Move 3 assets to /Game/Env</span>.</td></tr>
+    <tr><td><span class="ui">Items</span></td><td>Cuántos elementos cambió; la descripción emergente tiene los recuentos.</td></tr>
+    <tr><td><span class="ui">Status</span></td><td><span class="ui">Done</span>, <span class="ui">Undone</span>, <span class="ui">Redone</span>, <span class="ui">Failed</span>, <span class="ui">Cancelled</span> o <span class="ui">Interrupted</span> (el editor se detuvo durante la operación; no se deshace automáticamente).</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>El cuadro de búsqueda (<span class="ui">Search operations, users and item paths</span>) busca en la operación, el usuario, la función y las rutas de los elementos que cambió.</li>
+  <li>Filtros de la barra de herramientas: <span class="ui">Feature: All</span>, <span class="ui">Status: All</span> y <span class="ui">Show Undo Operations</span> (desactivado de forma predeterminada: se ocultan las operaciones que deshicieron otra, <span class="ui">Undo: ...</span>).</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> copia las filas seleccionadas como texto separado por tabulaciones para una hoja de cálculo. <kbd>F5</kbd> o <span class="ui">Refresh</span> vuelve a leer el diario: las operaciones de este editor aparecen solas; las de otro editor del proyecto, tras actualizar.</li>
+  <li>Haz clic derecho en una fila para <span class="ui">Undo</span>, <span class="ui">Redo</span>, <span class="ui">Undo with Plan...</span>, <span class="ui">Redo with Plan...</span>, <span class="ui">Copy Rows</span>, <span class="ui">Copy Id</span>, <span class="ui">Export Selected...</span>, <span class="ui">Browse to Assets</span> (selecciona los recursos modificados allí donde están ahora) y <span class="ui">Open Backup Folder</span>.</li>
+  </ul>
+
+<h2 id="details">Detalles</h2>
+<p>El panel inferior muestra la operación seleccionada: tipo, hora de inicio y fin, usuario, estado y motivo del fallo, enlaces a las operaciones que la deshicieron o la volvieron a hacer (<span class="ui">Undone by:</span>, <span class="ui">Undo of:</span>, <span class="ui">Redo of:</span>, <span class="ui">Redone by:</span>; haz clic para seleccionarla), la copia de seguridad de paquetes, los elementos (<span class="ui">Action</span>, <span class="ui">Item</span>, <span class="ui">From</span>, <span class="ui">To</span>; los 2000 primeros), sus partes y los pasos sin procesar para el soporte.</p>
+<p>Una línea indica si se puede deshacer (o volver a hacer) ahora y, si no, por qué; <span class="ui">Check Again</span> la vuelve a comprobar.</p>
+
+<h2 id="undo">Deshacer una operación</h2>
+<ol class="steps">
+  <li>Selecciona la operación en la lista.</li>
+  <li>Haz clic en <span class="ui">Undo</span> en la barra de herramientas (o en el menú contextual de la fila).</li>
+  <li>Confirma. El diario vuelve a comprobar antes la operación: si no se puede deshacer, no cambia nada y se muestra el motivo.</li>
+</ol>
+<p>Se restaura toda la operación, incluidas sus partes. El deshacer se registra como una operación propia (<span class="ui">Undo: ...</span>). Deshacer también funciona tras reiniciar el editor, mientras la operación siga en el diario.</p>
+<p>Deshacer se rechaza, indicando el motivo, por ejemplo cuando:</p>
+<ul>
+  <li>un paquete que dejó la operación se ha cambiado, movido o eliminado desde entonces (deshacer podría perder ese cambio);</li>
+  <li>la operación ya se deshizo, no tuvo éxito o la función que la hizo está desactivada;</li>
+  <li>algo la bloquea por ahora (un archivo bloqueado por otro usuario, el editor aún descubriendo recursos): la fila muestra el icono de advertencia y se vuelve a comprobar tras un cambio que pueda resolverlo, o al instante con <span class="ui">Check Again</span>;</li>
+  <li>es en sí misma un deshacer. Para volver a hacer un cambio deshecho, selecciona la operación deshecha y usa <span class="ui">Redo</span>.</li>
+</ul>
+
+<h3 id="save-and-undo">Save and Undo</h3>
+<p>Cuando el único obstáculo son los cambios sin guardar en paquetes que escribiría el deshacer, <span class="ui">Undo</span> sigue activo y hace una sola pregunta: <span class="ui">Save and Undo</span> o <span class="ui">Cancel</span>. Rehacer pregunta lo mismo, con <span class="ui">Save and Redo</span>.</p>
+<div class="warn"><span class="ui">Save and Undo</span> guarda TODOS los cambios sin guardar de esos paquetes, incluidas tus propias ediciones, no solo lo que cambia el deshacer. <span class="ui">Cancel</span> no cambia nada.</div>
+
+<h3 id="undo-with-plan">Undo with Plan...</h3>
+<p>Para un Safe Move o un cambio de nombre o movimiento del editor, la flecha junto a <span class="ui">Undo</span> (o el menú contextual) ofrece <span class="ui">Undo with Plan...</span>. Abre el diálogo de plan de Safe Move con el movimiento de vuelta, por ejemplo <span class="ui">Move back to /Game/Props (undo of: Move 3 assets to /Game/Env)</span>. Los elementos están bloqueados. Se pueden cambiar <span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> y <span class="ui">Delete Empty Source Folders</span>; <span class="ui">Move Localized Variants</span> y <span class="ui">Rewrite Config References</span> se quedan como los tenía la operación. Los cambios sin guardar se deciden ahí: <span class="ui">Save</span>, o <span class="ui">Skip</span> donde eso no deje nada de la operación atrás. <span class="ui">Undo</span> del diálogo lo ejecuta; <span class="ui">Cancel</span> no cambia nada. No está disponible para los cambios de nombre de carpetas vacías. Consulta <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<figure class="shot">
+<img src="../images/journal_undo_plan.png" width="1006" height="500" alt="El diálogo Undo with Plan con la lista de lo que cambiará al deshacer una operación" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo with Plan...</span></figcaption>
+</figure>
+
+<h3 id="ctrl-z">Ctrl+Z cuando el editor no tiene nada que deshacer</h3>
+<p>Estas operaciones no están en el historial de deshacer propio del editor. Cuando pulsas <kbd>Ctrl</kbd>+<kbd>Z</kbd> en un Explorador de contenido o en la pestaña Operation Journal y el editor no tiene nada que deshacer, una notificación ofrece deshacer la última operación que hizo este editor en esta sesión (de 30 minutos de antigüedad como máximo), con <span class="ui">Undo</span> y <span class="ui">Open Operation Journal</span>. No se deshace nada sin un clic, y la tecla sigue llegando al editor. Mientras exista una operación así, <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> también muestra <span class="ui">Undo Move 3 assets to /Game/Env (Operation Journal)</span>.</p>
+
+<h2 id="redo">Rehacer una operación deshecha</h2>
+<ol class="steps">
+  <li>Selecciona una operación con el estado <span class="ui">Undone</span>.</li>
+  <li>Haz clic en <span class="ui">Redo</span> y confirma.</li>
+</ol>
+<p>La operación se vuelve a ejecutar con los mismos parámetros, planificada y comprobada como la primera vez, y se registra como una operación nueva (<span class="ui">Redo: ...</span>) que puedes deshacer; la pestaña la selecciona. Si un Safe Move fuera a mover ahora recursos distintos de los de la primera ejecución, la confirmación lo indica. <span class="ui">Redo with Plan...</span> muestra antes el movimiento en el diálogo de plan de Safe Move.</p>
+<p>Una fila que se deshizo y luego se volvió a hacer muestra el icono de enlace: su <span class="ui">Undo</span> deshace ese rehacer.</p>
+
+<h2 id="editor-moves">Cambios de nombre y movimientos del editor</h2>
+<p>Con <span class="ui">Record Editor Renames and Moves</span> activado (valor predeterminado), el diario también registra lo que renombras o mueves con las herramientas propias del editor:</p>
+<ul>
+  <li><span class="ui">Rename</span> (<kbd>F2</kbd>) de recursos y carpetas en el Explorador de contenido, incluidas las carpetas vacías;</li>
+  <li>Batch Rename (<kbd>Shift</kbd>+<kbd>F2</kbd>);</li>
+  <li><span class="ui">Move Here</span> de recursos y carpetas al arrastrar y soltar (una entrada por cada vez que sueltas);</li>
+  <li>scripts que renombran mediante las herramientas de recursos del editor.</li>
+</ul>
+<p>Deshacer una entrada así devuelve los recursos a su sitio con Safe Move y todas sus comprobaciones (paquetes sin guardar, archivos bloqueados, referenciadores, redireccionadores), así que necesita Safe Move &amp; Rename activado. Rehacer los vuelve a mover con Safe Move. Una carpeta vacía recupera su nombre con el cambio de nombre de carpetas propio del editor; esto se rechaza mientras la carpeta contenga recursos u otros archivos.</p>
+<ul>
+  <li>Una carpeta soltada sobre una carpeta existente con el mismo nombre se fusiona con ella; Deshacer deja la carpeta existente en su sitio.</li>
+  <li>Con <span class="ui">Keep Empty Subfolders When Moving Folders</span> activado, una carpeta movida conserva sus subcarpetas vacías, con sus colores. Los colores de carpeta se trasladan con ella y Deshacer los restaura.</li>
+  <li>Con <span class="ui">Show Undo Notification After Editor Renames</span> activado, cada cambio de nombre o movimiento registrado va seguido de una notificación con <span class="ui">Undo</span>. Si el editor dejó redireccionadores y el Redirector Dashboard puede corregirlos, también ofrece <span class="ui">Fix Redirectors (2)...</span> (<span class="ui">Fix Redirector...</span> para uno); consulta <a href="redirectors.html">Redirector Dashboard</a>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> el editor no indica adónde va un movimiento de carpetas antes de empezarlo, así que un color que la carpeta de destino recibió en esta sesión del editor y que aún no está guardado en la configuración del proyecto no se registra, y Deshacer no lo restaura.</div>
+<p>Los cambios de nombre que hace el propio Content Browser Pro se registran una sola vez, como parte de su propia operación.</p>
+
+<h2 id="export">Exportar a JSON</h2>
+<ol class="steps">
+  <li>Haz clic en <span class="ui">Export JSON...</span> en la barra de herramientas.</li>
+  <li>Elige <span class="ui">Export All Operations...</span>, <span class="ui">Export Shown Operations...</span> (tras la búsqueda y los filtros) o <span class="ui">Export Selected Operations...</span>.</li>
+  <li>Elige un nombre de archivo.</li>
+</ol>
+<p>El archivo contiene tu nombre de usuario del sistema operativo y las carpetas de copia de seguridad de las operaciones.</p>
+
+<h2 id="backups">Copias de seguridad y retención</h2>
+<ul>
+  <li>Con <span class="ui">Back Up Packages Before Operations</span> activado, los archivos de paquetes que cambia una operación se copian antes del cambio en <code>Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>. <span class="ui">Open Backup Folder</span> abre esa carpeta. Los cambios de nombre del editor no tienen copia de seguridad.</li>
+  <li>Los archivos de diario y las copias de seguridad antiguos se eliminan al iniciar el editor, según los ajustes de más abajo.</li>
+  <li>Una copia de seguridad que es la única copia de recursos que eliminó una operación (una purga de Unused Assets) se conserva con su operación para que su Undo pueda recuperar los recursos. Cuando supera la antigüedad de <span class="ui">Keep Backups of Deleted Assets (Days)</span>, una notificación al iniciar el editor pregunta: <span class="ui">Review...</span> las enumera con <span class="ui">Delete Selected Backups...</span> y <span class="ui">Keep for 90 More Days</span> (el número sigue al ajuste); <span class="ui">Later</span> vuelve a preguntar la próxima vez. No se elimina nada sin tu clic. Consulta <a href="unused_assets.html">Unused Assets y cuarentena</a>.</li>
+</ul>
+<p>El diario en sí es por usuario: <code>Saved/ContentBrowserPro/_Core/Journal/</code> en el proyecto. No está pensado para el control de código fuente.</p>
+<p>Los scripts pueden enumerar, deshacer, rehacer y exportar operaciones: consulta <a href="scripting.html#journal">Scripting</a>.</p>
+
+<h2 id="settings">Configuración</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (por usuario):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Desactivado</td><td>Copia los archivos de paquetes que cambia una operación antes de cambiarlos.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7 días</td><td>Las copias de seguridad de paquetes más antiguas se eliminan al iniciar el editor.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90 días</td><td>Pasado este plazo, se te pregunta por las copias de seguridad que son la única copia de recursos eliminados. Nunca se eliminan sin tu confirmación.</td></tr>
+    <tr><td><span class="ui">Keep Journal (Days)</span></td><td>30 días</td><td>Los archivos de diario más antiguos se eliminan al iniciar el editor.</td></tr>
+    <tr><td><span class="ui">Keep At Most (Operations)</span></td><td>1000</td><td>Por encima de este número, se eliminan los archivos de diario más antiguos.</td></tr>
+    <tr><td><span class="ui">Record Editor Renames and Moves</span></td><td>Activado</td><td>Registra los cambios de nombre y movimientos hechos con las herramientas propias del editor para poder deshacerlos y rehacerlos aquí.</td></tr>
+    <tr><td><span class="ui">Show Undo Notification After Editor Renames</span></td><td>Desactivado</td><td>Muestra una notificación con <span class="ui">Undo</span> tras cada cambio de nombre o movimiento del editor registrado (necesita Record Editor Renames and Moves).</td></tr>
+    <tr><td><span class="ui">Keep Empty Subfolders When Moving Folders</span></td><td>Activado</td><td>Vuelve a crear en el nuevo lugar las subcarpetas vacías de una carpeta movida, con sus colores. Se aplica mientras se registran los cambios de nombre del editor.</td></tr>
+    <tr><td><span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span></td><td>Activado</td><td>Ofrece en una notificación deshacer la última operación de esta sesión, y la muestra en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+  <li>El diario es por usuario y por proyecto: no hay un historial compartido del equipo.</li>
+  <li>Para deshacer y rehacer cambios de nombre y movimientos del editor, Safe Move &amp; Rename debe estar activado (no hace falta para los cambios de nombre de carpetas vacías).</li>
+  <li>No se registran: las copias (<span class="ui">Copy Here</span>), la eliminación de recursos ni los cambios de nombre hechos con herramientas que no pasan por las herramientas de recursos del editor.</li>
+  <li>No hay ningún comando para restaurar una copia de seguridad: los archivos de una carpeta de copia de seguridad se restauran a mano. Para Safe Move y las purgas, el Undo de la operación es el camino de vuelta.</li>
+  <li>Las operaciones que registra otro editor del proyecto aparecen tras <span class="ui">Refresh</span>.</li>
+  <li>Un rehacer hecho recurso a recurso (una carpeta fusionada con una existente, una carpeta movida que ahora contiene otros recursos) deja en su sitio la carpeta antigua vaciada.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="asset_zoo.html"><span>Anterior</span>Asset Zoo</a><a class="next" href="tabs.html"><span>Siguiente</span>Tabs y Drag Selection</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#list">La lista</a></li><li><a href="#details">Detalles</a></li><li><a href="#undo">Deshacer una operación</a></li><li><a href="#redo">Rehacer una operación deshecha</a></li><li><a href="#editor-moves">Cambios de nombre y movimientos del editor</a></li><li><a href="#export">Exportar a JSON</a></li><li><a href="#backups">Copias de seguridad y retención</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

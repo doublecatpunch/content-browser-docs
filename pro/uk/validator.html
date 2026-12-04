@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="validator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming &amp; Structure Validator · Content Browser Pro</title>
+<meta name="description" content="Перевіряйте назви асетів і папок за правилами іменування вашої команди, отримуйте попередження й виправляйте назви за планом зі скасуванням.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../validator.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/validator.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/validator.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/validator.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/validator.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/validator.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/validator.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/validator.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/validator.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/validator.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/validator.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html" aria-current="page">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Naming &amp; Structure Validator</h1>
+        <p class="lead">Перевіряйте назви асетів і папок за правилами іменування вашої команди, отримуйте попередження й виправляйте назви за планом зі скасуванням.</p>
+      </header>
+      <p>Кожна перевірка читає лише дані Asset Registry: Validator ніколи не завантажує асет, щоб перевірити його назву.</p>
+
+<h2 id="where">Де це знайти</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Де</th><th>Пункти</th></tr></thead>
+<tbody>
+<tr><td>Кнопка <span class="ui">Content Browser Pro</span> на панелі інструментів Content Browser</td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Головне меню</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Контекстне меню папки, розділ <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> (<span class="ui">Check Naming in Folders</span> для кількох)</td></tr>
+<tr><td>Сповіщення з попередженнями</td><td>після того як ви зберегли, імпортували чи перейменували асет, назва якого порушує правила</td></tr>
+<tr><td>Налаштування</td><td><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (правила команди), <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (ваші)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rules">Правила</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Правило</th><th>Виправляється перейменуванням</th><th>Що перевіряє</th></tr></thead>
+<tbody>
+<tr><td>Prefix</td><td>Так</td><td>Назва починається з префікса свого класу асета (<code>T_</code> для текстури, <code>SM_</code> для статичного меша). Префікс неправильного класу замінюється.</td></tr>
+<tr><td>Suffix</td><td>Так</td><td>Назва закінчується суфіксом, якого вимагає її клас (<code>_Cue</code> для Sound Cue).</td></tr>
+<tr><td>Characters</td><td>Так</td><td>Якщо вибрано набір символів Fab Safe: лише англійські літери, цифри й підкреслення.</td></tr>
+<tr><td>Casing</td><td>Так</td><td>PascalCase. Частини до 4 літер можуть бути повністю великими (<code>HUD</code>); частини з версією на кшталт <code>v3</code> проходять.</td></tr>
+<tr><td>Underscores</td><td>Так</td><td>Без подвійного підкреслення і без підкреслень на початку чи в кінці.</td></tr>
+<tr><td>Path Length</td><td>Ні</td><td>Шлях не довший за ліміт (див. нижче).</td></tr>
+<tr><td>Folder</td><td>Ні</td><td>Асети певного класу лежать усередині папки із заданою назвою. Лише для власних правил.</td></tr>
+<tr><td>Folder Name</td><td>Лише позначені вами папки</td><td>Назви папок у PascalCase.</td></tr>
+</tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/validator_rules.png" width="780" height="684" alt="Сторінка Validator у Project Settings, де Preset має значення Custom: три правила класів, розгорнуте правило Actor Component Blueprint із префіксом BP_ і суфіксом Component, а нижче загальні перевірки аж до Max Path Length" loading="lazy" decoding="async">
+<figcaption>Правила класів у <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</figcaption>
+</figure>
+<ul>
+<li>Очікувану назву отримують, по черзі застосовуючи правила, які можна виправити перейменуванням: <code>rock_diffuse</code> стає <code>T_Rock_Diffuse</code>,
+<code>Crate</code> стає <code>SM_Crate</code>.</li>
+<li>Асет, для класу якого немає правила, не отримує зауважень щодо префікса чи суфікса.</li>
+<li><strong>Довжина шляху</strong> рахується так само, як у Fab: <code>Content/</code> + шлях під коренем вмісту +
+<code>.uasset</code> або <code>.umap</code>. <code>/Game/Props/SM_Chair</code> має довжину 29. Мапа, що зберігає акторів в
+окремих файлах, вимірюється за її найдовшим зовнішнім файлом; мапа з даними побудови — за файлом <code>_BuiltData</code>.</li>
+<li><strong>Папки, назви яких дає рушій</strong>, не позначаються як порушення через частину назви, яку задає рушій: папки, що починаються з
+<code>__</code> (як-от <code>__ExternalActors__</code>), пропускаються, а в <code>&lt;Map&gt;_sharedassets</code> перевіряється лише
+частина з назвою мапи.</li>
+<li>Завжди пропускаються: редиректори, External Libraries, папка карантину, вміст рушія і пакет даних побудови
+мапи.</li>
+</ul>
+
+<h2 id="presets">Набори правил</h2>
+<p>Вибирайте їх у <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span><span class="sep" aria-hidden="true">›</span><span class="ui">Preset</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Набір</th><th>Правила</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allar Style</span> (типово)</td><td>Префікси й суфікси за класами (за посібником зі стилю Allar для UE5), Casing, Underscores, Folder Name і символи Fab Safe. Без обмеження довжини шляху й без правил папок. Приймаються <code>SM_</code> і <code>C_</code>; для мап правила префікса немає.</td></tr>
+<tr><td><span class="ui">Fab Ready</span></td><td>Символи Fab Safe у назвах асетів і папок, а також шляхи до 140 символів (Fab дозволяє 170; 140 залишає запас для перейменування). Більше нічого.</td></tr>
+<tr><td><span class="ui">Custom</span></td><td>Ваші власні <span class="ui">Custom Rules</span>. Якщо вибрати Custom, коли вони порожні, їх буде заповнено попередньо вибраним набором як основою.</td></tr>
+</tbody>
+</table></div>
+<p>Custom Rules містять правила класів (клас асета, необов’язкові тип Blueprint і батьківський клас, префікси, суфікси), правила папок,
+набір символів, перевірки регістру, підкреслень і назв папок, <span class="ui">Max All-Caps Part Length</span>,
+<span class="ui">Max Path Length</span> (0 — без ліміту) і по одному рівню серйозності на правило.</p>
+
+<h2 id="checks">Попередження під час збереження, імпорту й перейменування</h2>
+<p>Коли ви зберігаєте, імпортуєте (не реімпортуєте) або перейменовуєте асет, назва якого порушує правила, сповіщення перелічує ці асети,
+наприклад <span class="ui">3 assets break the naming rules</span>, по рядку на кожен асет, як-от
+<code>crate -&gt; SM_Crate (Prefix, Casing)</code>. Його кнопки:</p>
+<ul>
+<li><span class="ui">Open Report</span>: звіт про іменування цих асетів.</li>
+<li><span class="ui">Fix...</span>: діалог Fix для асетів, які можна виправити перейменуванням (лише поки ввімкнено <a href="safe_move.html">Safe Move &amp; Rename</a>).</li>
+<li><span class="ui">Settings...</span>: налаштування Validator у Project Settings.</li>
+<li><span class="ui">Stop Warning</span>: вимикає ваш параметр <span class="ui">Show Warnings</span>.</li>
+</ul>
+<div class="note">Ці перевірки лише попереджають. Збереження, імпорт чи перейменування ніколи не блокуються; блокує лише параметр <span class="ui">Block
+Submit</span> — через Data Validation.</div>
+<p>Перше сповіщення називає чинні правила. Перейменування, виконані іншими операціями Content Browser Pro, а також Undo і Redo
+не викликають попереджень. Зауваження правил із серйозністю Info теж не викликають попереджень; вони показуються у звіті.</p>
+
+<h2 id="rename_on_import">Rename on Import</h2>
+<p>Коли ввімкнено правило команди <span class="ui">Rename on Import</span>, нові імпортовані асети перейменовуються на очікувані назви після завершення
+кожного імпорту: <code>crate</code> з’являється як <code>SM_Crate</code>.</p>
+<ul>
+<li>Перейменування проходять через Safe Move &amp; Rename: посилання виправляються, а перейменування становлять одну операцію з
+<span class="ui">Undo</span>. Імпортовані асети зберігаються під новими назвами.</li>
+<li>Для кожного імпорту одне сповіщення показує перейменування й збережені пакети, з кнопками <span class="ui">Undo</span>,
+<span class="ui">Open Report</span> і <span class="ui">Settings...</span>.</li>
+<li>Перейменування чекає завершення Play In Editor, діалогів і виявлення асетів; інші очікування обмежено 5 хвилинами.</li>
+<li>Для цього має бути ввімкнено Safe Move &amp; Rename.</li>
+<li>Не охоплюються: реімпорт, імпорт поверх наявного асета, імпорт з External Libraries, паки Fab.</li>
+<li>Поки параметр вимкнено, попередження про імпорт має кнопку <span class="ui">Rename Imports Automatically...</span>, що відкриває
+цей параметр.</li>
+</ul>
+
+<h2 id="data_validation">Data Validation і Block Submit</h2>
+<p>Поки ввімкнено <span class="ui">Use in Data Validation</span>, валідатор <span class="ui">Content Browser Pro Naming
+Validator</span> передає правила в Data Validation рушія: <span class="ui">Validate Assets</span>, Validate
+Changelist, перевірку Submit Content і валідацію під час кукінгу (cook). Для кожного порушеного правила одне повідомлення називає правило й очікувану
+назву.</p>
+<ul>
+<li><span class="ui">Enforcement</span> = <span class="ui">Warn</span> (типово): зауваження Warning і Error стають попередженнями,
+зауваження Info залишаються Info; асет і далі вважається валідним.</li>
+<li><span class="ui">Enforcement</span> = <span class="ui">Block Submit</span>: зауваження Warning і Error передаються як
+помилки, тож Submit Content відхиляє changelist. Зауваження Info залишаються Info.</li>
+<li>Назви папок не передаються в Data Validation, вони показуються лише у звіті про іменування.</li>
+<li>Сама Data Validation завантажує асети, які перевіряє (так працює рушій).</li>
+</ul>
+
+<h2 id="report">Звіт Naming</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span> відкриває вкладку <span class="ui">Naming</span> для
+Included Folders; <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> відкриває її для виділених папок та
+їхніх підпапок.</p>
+<figure class="shot">
+<img src="../images/validator_report.png" width="986" height="296" alt="Naming Report зі списком асетів, назви яких порушують правила, і запропонованими назвами" loading="lazy" decoding="async">
+<figcaption><span class="ui">Naming Report</span>.</figcaption>
+</figure>
+<ul>
+<li>Угорі показано чинні правила (<span class="ui">Rules: Allar-style rules</span>), область перевірки,
+<span class="ui">Fix All Shown...</span> і <span class="ui">Settings...</span>.</li>
+<li>Список має пошук, фільтри серйозності, групування і стовпці Severity, Rule, Item, Message,
+<span class="ui">Class</span>, <span class="ui">Expected Name</span> і <span class="ui">Path</span> (довжина
+шляху); стовпець <span class="ui">Fixable</span> приховано, доки ви його не покажете.</li>
+<li>Дії з рядками: <span class="ui">Rename to Expected Name...</span> і <span class="ui">Naming Rules...</span>.</li>
+<li><span class="ui">Export...</span> записує весь звіт у форматі JSON, JUnit XML або CSV.</li>
+<li>Поки вкладка відкрита, вона стежить за змінами асетів. Порожні папки ніколи не перевіряються.</li>
+</ul>
+
+<h2 id="fix_all">Виправлення всього</h2>
+<ol class="steps">
+<li>Натисніть <span class="ui">Fix All Shown...</span> на вкладці, <span class="ui">Rename to Expected Name...</span> у рядках
+або <span class="ui">Fix...</span> у попередженні. Відкриється діалог <span class="ui">Fix Asset Names</span>; поки що нічого
+не змінюється.</li>
+<li>Перевірте план: кожен рядок асета позначено й показано з новою назвою і станом. Зніміть позначку з рядків, які треба пропустити
+(<span class="ui">Check All</span>, <span class="ui">Check None</span>, <span class="ui">Invert</span>).</li>
+<li>Прочитайте розділи: <span class="ui">Unsaved Changes</span> (<span class="ui">Save</span> або
+<span class="ui">Skip</span> для кожного пакета, <span class="ui">Save All</span>, <span class="ui">Skip All</span>),
+<span class="ui">To Rename</span>, <span class="ui">Left Out</span>, <span class="ui">Refused by Safe Move &amp; Rename</span>,
+<span class="ui">Not Fixed Automatically</span>, <span class="ui">Referencers to Save</span>,
+<span class="ui">Referencers Not Saved</span>, <span class="ui">Blockers</span>, <span class="ui">Warnings</span> і
+<span class="ui">Notes</span>.
+<span class="ui">Copy Plan</span> копіює план у форматі Markdown.</li>
+<li>Натисніть <span class="ui">Fix 3 Assets</span> (число може бути іншим). Якщо проєкт змінився, діалог показує новий план
+і чекає ще одного натискання.</li>
+<li>Сповіщення з результатом пропонує <span class="ui">Undo</span> і <span class="ui">Copy Result</span>.</li>
+</ol>
+<ul>
+<li>Зайнята назва отримує номер (<code>SM_Crate_1</code>) або пропускається — залежно від <span class="ui">Name Collisions</span>.</li>
+<li>Перейменування, що змінює лише регістр, відхиляється, поки ввімкнено контроль версій.</li>
+<li>Скасуйте виправлення зі сповіщення або в <a href="journal.html">Operation Journal</a> (якщо пакети
+мають незбережені зміни — через Save and Undo). <kbd>Ctrl</kbd>+<kbd>Z</kbd> виправлення не скасовує.</li>
+<li>Зауваження Path Length і Folder ніколи не виправляються автоматично.</li>
+</ul>
+
+<h3 id="folder_renames">Перейменування папок</h3>
+<p>Розділ <span class="ui">Folders (a rename moves everything inside)</span> показує папки, назви яких порушують
+правила папок, кожну — з асетами, які буде переміщено разом із нею. Їх <strong>типово не позначено</strong>: позначте папку, щоб перейменувати її;
+тоді напис на кнопці зміниться, наприклад, на <span class="ui">Fix 3 Assets and 1 Folder</span>.</p>
+<ul>
+<li>Папка перейменовується двома переміщеннями через тимчасову назву (<code>badFolder</code> -&gt;
+<code>badFolder_CaseFix</code> -&gt; <code>BadFolder</code>), бо Windows і рушій ігнорують саму лише зміну регістру.
+Спершу виконуються перейменування асетів, потім — папок, від найглибших.</li>
+<li>Перейменування відхиляється, а причину вказано в рядку: поки ввімкнено контроль версій, а також для папок, що містять редиректори, файли, які не
+є асетами, мапи із зовнішніми акторами, асети з локалізованими варіантами або вміст, який Validator не перевіряє; також для папки
+<code>&lt;Map&gt;_sharedassets</code> (перейменуйте натомість мапу), для папки, нова назва якої вже існує поруч, для порожньої папки й для всіх папок, поки
+виправлення редиректорів у Safe Move &amp; Rename вимкнено.</li>
+<li>Виправлення — одна операція з Undo; повторити її не можна. Кольори папок переносяться разом із ними.</li>
+</ul>
+<p>Скриптинг: див. <a href="scripting.html#validator">Скриптинг і CI</a>. Перевірку з командного рядка для CI описано в розділі
+<a href="scripting.html#commandlets">Командлети</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>, зберігаються в
+<code>Config/DefaultEditor.ini</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preset</span></td><td>Allar Style</td><td>Правила: Allar Style, Fab Ready або Custom.</td></tr>
+<tr><td><span class="ui">Custom Rules</span></td><td>Порожньо</td><td>Власні правила проєкту, що діють, коли Preset має значення Custom.</td></tr>
+<tr><td><span class="ui">Included Folders</span></td><td><code>/Game</code></td><td>Папки, що перевіряються, разом із підпапками.</td></tr>
+<tr><td><span class="ui">Excluded Folders</span></td><td><code>/Game/Developers</code></td><td>Папки всередині них, які ніколи не перевіряються.</td></tr>
+<tr><td><span class="ui">Check on Save</span></td><td>Увімкнено</td><td>Попереджати, коли збережений вами асет порушує правила.</td></tr>
+<tr><td><span class="ui">Check on Import</span></td><td>Увімкнено</td><td>Попереджати, коли новий імпорт порушує правила.</td></tr>
+<tr><td><span class="ui">Rename on Import</span></td><td>Вимкнено</td><td>Перейменовувати нові імпортовані асети на очікувані назви.</td></tr>
+<tr><td><span class="ui">Check on Rename</span></td><td>Увімкнено</td><td>Попереджати, коли асет, який ви перейменовуєте чи переміщуєте, порушує правила.</td></tr>
+<tr><td><span class="ui">Use in Data Validation</span></td><td>Увімкнено</td><td>Передавати правила в Data Validation рушія.</td></tr>
+<tr><td><span class="ui">Enforcement</span></td><td>Warn</td><td>Warn або Block Submit.</td></tr>
+<tr><td><span class="ui">Name Collisions</span></td><td>Add Number</td><td>Коли очікувану назву зайнято: додати <code>_1</code>, <code>_2</code>, ... або пропустити асет (Skip).</td></tr>
+<tr><td><span class="ui">Commandlet Fails On</span></td><td>Warning</td><td>Найнижча серйозність, за якої перевірка з командного рядка завершується невдало.</td></tr>
+</tbody>
+</table></div>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Warnings</span></td><td>Увімкнено</td><td>Попередження для ваших збережень, імпортів і перейменувань. Якщо вимкнено, звіт і Data Validation однаково виконують перевірку.</td></tr>
+<tr><td><span class="ui">Warning Seconds</span></td><td>8 с (2–120)</td><td>Скільки часу попередження залишається на екрані.</td></tr>
+</tbody>
+</table></div>
+<p>Вимкнути функцію можна в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming &amp;
+Structure Validator</span></span>.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>Збереження, імпорт і перейменування не можна заблокувати; вони лише попереджають.</li>
+<li>Rename on Import перейменовує після імпорту: кілька кадрів асети існують під імпортованими назвами. Перейменовані імпортовані асети
+зберігаються без запитання.</li>
+<li>Зауваження Path Length і Folder не виправляються автоматично; назви папок — лише тоді, коли ви їх позначите.</li>
+<li>Перейменування папок і перейменування асетів лише зі зміною регістру відхиляються, поки ввімкнено контроль версій.</li>
+<li>Порожні папки ніколи не перевіряються. Асети класу без правила не отримують зауважень щодо префікса чи суфікса.</li>
+<li>У дуже великих проєктах відкрита вкладка Naming може перебудовуватися після зміни кілька сотень мілісекунд; закривайте її, коли
+вона не потрібна.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="favorites.html"><span>Назад</span>Asset Favorites</a><a class="next" href="asset_zoo.html"><span>Далі</span>Asset Zoo</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#rules">Правила</a></li><li><a href="#presets">Набори правил</a></li><li><a href="#checks">Попередження під час збереження, імпорту й перейменування</a></li><li><a href="#rename_on_import">Rename on Import</a></li><li><a href="#data_validation">Data Validation і Block Submit</a></li><li><a href="#report">Звіт Naming</a></li><li><a href="#fix_all">Виправлення всього</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

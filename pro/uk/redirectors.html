@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="redirectors">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirector Dashboard · Content Browser Pro</title>
+<meta name="description" content="Переглядайте всі редиректори з їхнім ланцюжком, ціллю й пакетами, що на них посилаються, і виправляйте їх партіями з попереднім планом і скасуванням.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../redirectors.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/redirectors.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/redirectors.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/redirectors.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/redirectors.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/redirectors.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/redirectors.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/redirectors.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/redirectors.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/redirectors.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/redirectors.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html" aria-current="page">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Redirector Dashboard</h1>
+        <p class="lead">Переглядайте всі редиректори з їхнім ланцюжком, ціллю й пакетами, що на них посилаються, і виправляйте їх партіями з попереднім планом і скасуванням.</p>
+      </header>
+      <p>Перейменування чи переміщення асета залишає за старим шляхом редиректор. Панель Redirector Dashboard показує й виправляє їх: вона партіями перезберігає пакети, що посилаються на редиректори, а потім видаляє самі редиректори, з можливістю скасування.</p>
+
+<h2 id="where">Де це знайти</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirector Dashboard</span></span> відкриває вкладку <span class="ui">Redirectors</span>.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors</span></span> відкриває вкладку.</li>
+  <li>Клацніть правою кнопкою одну папку проєкту: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors in This Folder</span></span> відкриває вкладку для цієї папки та її підпапок.</li>
+  <li><span class="ui">Fix Redirector...</span> або <span class="ui">Fix Redirectors (3)...</span> у сповіщенні після переміщення (див. <a href="#after-a-move">Виправлення редиректорів після переміщення</a>).</li>
+</ul>
+<p>Папки, що містять редиректори або мають такі підпапки, позначено значком посилання; у його підказці вказано їхню кількість, наприклад <span class="ui">3 redirectors in this folder, 5 in folders below it.</span> Корені вмісту ніколи не позначаються.</p>
+<div class="note">Content Browser приховує редиректори, якщо не ввімкнено <span class="menu"><span class="ui">Filters</span><span class="sep" aria-hidden="true">›</span><span class="ui">Other Filters</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Redirectors</span></span>, тож папка лише з редиректорами може виглядати порожньою. Панель однаково показує їх, а команда <span class="ui">Browse to Redirector</span> сама вмикає Show Redirectors.</div>
+
+<h2 id="what-it-lists">Що показує панель</h2>
+<p>Усі редиректори вмісту проєкту: <code>/Game</code> і плагіни проєкту. Вміст рушія, плагіни рушія, External Libraries і <span class="ui">Excluded Folders</span> ніколи не показуються й не виправляються.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Правило</th><th>Серйозність</th><th>Значення</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Cycle</span></td><td>Помилка</td><td>Ланцюжок зациклюється; посилання через нього не працюють. Ніколи не виправляється автоматично: виправте вручну.</td></tr>
+    <tr><td><span class="ui">Dangling</span></td><td>Помилка</td><td>Ланцюжок нікуди не веде (видалений асет, незмонтований плагін). Посилання через нього зламані.</td></tr>
+    <tr><td><span class="ui">Unsaved</span></td><td>Попередження</td><td>Редиректор, ланку його ланцюжка або його ціль ще не збережено. Збережіть, а потім виправте.</td></tr>
+    <tr><td><span class="ui">Mixed Package</span></td><td>Попередження</td><td>Пакет містить також справжній асет. Ніколи не виправляється.</td></tr>
+    <tr><td><span class="ui">Chain</span></td><td>Попередження</td><td>Редиректор веде до асета через інші редиректори. Виправлення спрямовує пакети, що на нього посилаються, прямо на кінцеву ціль.</td></tr>
+    <tr><td><span class="ui">Referenced</span></td><td>Попередження</td><td>На нього посилаються пакети проєкту. Виправлення перезберігає їх, а потім видаляє редиректор.</td></tr>
+    <tr><td><span class="ui">Orphan</span></td><td>Інформація</td><td>Ніщо в проєкті на нього не посилається. Видаляється лише тоді, коли ви його позначите (див. <a href="#orphans">Сироти</a>).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="tab">Вкладка Redirectors</h2>
+<p>Угорі: область охоплення (<span class="ui">All project content</span> або папка з кнопкою, що її скидає) і підсумок на кшталт <span class="ui">12 redirectors: 3 chains, 1 dangling, 5 orphans, 0 locked by others</span>.</p>
+<figure class="shot">
+<img src="../images/redirectors_tab.png" width="1006" height="276" alt="Вкладка Redirectors зі списком чотирьох редиректорів, їхніх правил, повідомлень, ланцюжків і кількості пакетів, що на них посилаються" loading="lazy" decoding="async">
+<figcaption>Вкладка <span class="ui">Redirectors</span>.</figcaption>
+</figure>
+<p>Стовпці: Severity, Rule, Item, Message, <span class="ui">Target</span>, <span class="ui">Chain</span>, <span class="ui">Hops</span>, <span class="ui">Refs</span> (пакети, що посилаються; 0 означає сироту), <span class="ui">Maps</span>, <span class="ui">Age</span> (дні), <span class="ui">Status</span> (контроль версій) і <span class="ui">Orphan</span>. <span class="ui">Checked Out By</span> приховано, доки ви його не покажете: клацніть правою кнопкою заголовок стовпця. Пошук, фільтри серйозності, групування, <kbd>Ctrl</kbd>+<kbd>C</kbd> і <span class="ui">Export...</span> (JSON, JUnit XML, CSV) працюють так само, як в інших звітах Content Browser Pro.</p>
+<ul>
+  <li><span class="ui">Fix Selected...</span> і <span class="ui">Fix All in Scope...</span> відкривають діалог виправлення.</li>
+  <li><span class="ui">Refresh Revision Control Status</span> запитує в сервера стан файлів.</li>
+  <li>Меню рядка: <span class="ui">Fix Up...</span>, <span class="ui">Browse to Target</span>, <span class="ui">Browse to Redirector</span>, <span class="ui">Reference Viewer...</span>, <span class="ui">Move Back Here...</span>. Двічі клацніть рядок, щоб перейти до цілі.</li>
+</ul>
+<p>Коли ввімкнено <span class="ui">Live Refresh</span>, список стежить за змінами асетів, поки вкладка відкрита.</p>
+
+<h2 id="fix">Виправлення редиректорів</h2>
+<ol class="steps">
+  <li>Виділіть редиректори й натисніть <span class="ui">Fix Selected...</span> або натисніть <span class="ui">Fix All in Scope...</span>. Діалог <span class="ui">Fix Up Redirectors</span> показує план; поки що нічого не змінилося.</li>
+  <li>Перевірте розділи: <span class="ui">To Fix</span>, <span class="ui">To Delete</span>, <span class="ui">Pointed at the Final Target</span>, <span class="ui">Kept</span> (кожен із причиною), <span class="ui">Config Values</span>, <span class="ui">Referencers to Save</span>, <span class="ui">Referencers Not Saved</span> і <span class="ui">Notes</span>.</li>
+  <li>У розділі <span class="ui">Unsaved Changes</span> виберіть <span class="ui">Save</span> або <span class="ui">Skip</span> для кожного пакета з незбереженими змінами (або <span class="ui">Save All</span> / <span class="ui">Skip All</span>). Варіант Skip залишає пакет без змін, і редиректори, на які він посилається, залишаються.</li>
+  <li>Визначтеся з прапорцями для сиріт і прапорцем <span class="ui">Rewrite config values that name these redirectors (Rewrite Config References)</span>. Після кожної зміни план складається заново.</li>
+  <li>Натисніть <span class="ui">Fix</span>. Якщо проєкт змінився після показу плану, діалог показує новий план і чекає ще одного натискання. <span class="ui">Copy Plan</span> копіює план у форматі Markdown; <span class="ui">Cancel</span> нічого не змінює.</li>
+</ol>
+<figure class="shot">
+<img src="../images/redirectors_fix.png" width="986" height="720" alt="Діалог, що планує виправлення кількох редиректорів перед запуском" loading="lazy" decoding="async">
+<figcaption>Виправлення редиректорів.</figcaption>
+</figure>
+<p>Виправлення працює партіями: папка за папкою (по <span class="ui">Fix Batch Size</span> пакетів за раз), кожна мапа окремо разом зі своїми акторами. Редиректор видаляється, лише коли всі пакети, що на нього посилаються, збережено. Скасувати можна, поки завантажується партія; завершені партії залишаються виконаними. Файли, які заблокували чи взяли на редагування інші, файли не останньої ревізії та файли лише для читання ніколи не змінюються.</p>
+<p>Після цього сповіщення показує підсумок із кнопками <span class="ui">Undo</span>, <span class="ui">Copy Result</span> і <span class="ui">Show Dashboard</span>.</p>
+
+<h3 id="config-values">Налаштування проєкту, що називають редиректор</h3>
+<p>Налаштування на кшталт Game Default Map можуть називати редиректор так, що Asset Registry цього не бачить. Коли позначено <span class="ui">Rewrite Config References</span> (типово), такі значення у файлах проєкту <code>Config/Default*.ini</code> переписуються на кінцеву ціль перед видаленням редиректора; їх показує <span class="ui">Config Values</span>. Редиректор, який досі згадується деінде (в іншому <code>.ini</code>, у типовому значенні класу C++, у параметрі-структурі), залишається, а в причині вказано цей параметр: змініть його вручну, а потім виправте знову.</p>
+
+<h3 id="orphans">Сироти</h3>
+<p>Сироту все ще може використовувати щось, чого редактор не бачить: код C++, що завантажує її за шляхом, інша гілка, інший проєкт. Тому сироти видаляються лише тоді, коли ви їх позначите:</p>
+<ul>
+  <li><span class="ui">Delete 2 orphaned links of the chains being fixed</span> (позначено): редиректори, на які ніщо не посилається і які ведуть до редиректора, що виправляється, тобто невикористані перші ланки ланцюжка. Якщо зняти позначку, вони залишаються й перезберігаються так, щоб указувати на кінцеву ціль. Решта редиректорів ланцюжка, що виправляється, виправляються разом із ним.</li>
+  <li><span class="ui">Delete 5 other redirectors nothing in this project references</span> (не позначено): усі інші сироти в області охоплення.</li>
+</ul>
+
+<h2 id="undo">Скасування</h2>
+<p>Кожне виправлення — одна операція <a href="journal.html">Operation Journal</a> (наприклад, <span class="ui">Fix up 12 redirectors</span>) із кнопкою <span class="ui">Undo</span> у сповіщенні та в журналі. Скасування повертає кожен видалений редиректор із копії, зробленої перед виправленням, за потреби через систему контролю версій. Пакети, що посилалися, і переписані значення конфігурації залишаються такими, якими їх зберегло виправлення: вони називають сам асет, тож нічого не ламається. Скасування відхиляється, якщо шлях редиректора знову зайнято або його копія зникла.</p>
+
+<h2 id="move-back">Move Back Here</h2>
+<p>Щоб скасувати перейменування, яке залишило редиректор, клацніть правою кнопкою один рядок › <span class="ui">Move Back Here...</span>. Safe Move &amp; Rename переміщує асет, до якого веде редиректор, назад на шлях редиректора, замінюючи редиректор і перезберігаючи те, що посилається на асет. Діалог показує план Safe Move з кнопками <span class="ui">Move Back</span>, <span class="ui">Copy Plan</span> і <span class="ui">Cancel</span>; сповіщення з результатом пропонує скасування через Safe Move. Для циклів і завислих редиректорів такого пункту немає. Пункт неактивний (а його підказка пояснює причину), якщо виділено більше одного рядка, для змішаного пакета, коли є незбережені зміни, або поки Safe Move &amp; Rename вимкнено. Див. <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+
+<h2 id="after-a-move">Виправлення редиректорів після переміщення</h2>
+<p>Коли переміщення залишає редиректори, сповіщення з результатом Safe Move &amp; Rename пропонує <span class="ui">Fix Redirector...</span> або <span class="ui">Fix Redirectors (3)...</span>; те саме робить сповіщення Operation Journal після переміщення в Content Browser, поки ввімкнено <span class="ui">Show Undo Notification After Editor Renames</span>. Кнопка відкриває діалог виправлення для цих редиректорів; до натискання <span class="ui">Fix</span> нічого не змінюється.</p>
+
+<h2 id="fix-log">Командний журнал виправлень</h2>
+<p>Виправлення, що видаляє редиректори, записує файл у <code>Config/ContentBrowserPro/Redirects/FixLog/</code> (куди вів кожен із них). Це командні дані для системи контролю версій: надсилайте файл разом із виправленням. Редактори колег застосовують його один раз після синхронізації, тож дані Content Browser Pro, як-от теги, переходять услід за асетами.</p>
+
+<h2 id="team-rules">Правила команди, що зберігають редиректори</h2>
+<p>Поки будь-яке з цих налаштувань вимкнено, виправлення лише перезберігає пакети, що посилаються, і залишає всі редиректори; план називає відповідний параметр:</p>
+<ul>
+  <li><span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Allow Redirector Fix-Up</span></span> (команди, що працюють у кількох гілках, часто його вимикають);</li>
+  <li>параметр рушія <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirectors</span><span class="sep" aria-hidden="true">›</span><span class="ui">Prompt to Delete Unreferenced Redirectors</span></span>.</li>
+</ul>
+<p><span class="ui">Minimum Age to Delete (Days)</span> (нижче) залишає молоді редиректори, даючи іншим гілкам час на злиття.</p>
+<p>Скриптинг: <a href="scripting.html#redirectors">Redirector Dashboard з Python і Blueprint</a>. Звіт і виправлення в CI: <a href="scripting.html#commandlets">командлети</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Live Refresh</span></td><td>Увімкнено</td><td>Відкрита панель стежить за змінами асетів. Якщо вимкнено, вона змінюється лише після оновлення вручну.</td></tr>
+    <tr><td><span class="ui">Mark Folders with Redirectors</span></td><td>Увімкнено</td><td>Показує значок посилання на папках, що містять редиректори.</td></tr>
+    <tr><td><span class="ui">Fix Batch Size</span></td><td>200</td><td>Скільки пакетів виправлення завантажує й зберігає за раз (від 10 до 2000). Менше значення використовує менше пам’яті.</td></tr>
+  </tbody>
+</table></div>
+<p>Правила команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Redirects</span></span> (зберігаються в <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Excluded Folders</span></td><td>Немає</td><td>Папки (з підпапками), які панель, звіти й виправлення пропускають.</td></tr>
+    <tr><td><span class="ui">Minimum Age to Delete (Days)</span></td><td>0 (вимкнено)</td><td>Редиректори з молодшим файлом не видаляються; пакети, що на них посилаються, однаково перезберігаються. Файл невідомого віку вважається молодим. Після свіжого отримання файлів з репозиторію всі файли молоді, тож на збіркових машинах, що виконують виправлення, залишайте цей параметр вимкненим.</td></tr>
+    <tr><td><span class="ui">Fix Log Retention (Days)</span></td><td>180</td><td>Скільки зберігаються записи командного журналу виправлень; 0 зберігає всі.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+  <li>Пакети, що посилаються, беруться з Asset Registry, а також із завантажених типових значень класів C++ і налаштувань конфігурації. Не враховуються: код C++, що завантажує асет за буквальним шляхом, значення <code>.ini</code> незавантажених класів, файли <code>.ini</code> лише для окремих платформ, інші гілки й інші проєкти. Саме тому сироти видаляються лише на запит.</li>
+  <li>Цикли й змішані пакети лише показуються, але ніколи не виправляються.</li>
+  <li>Виправлення потребує, щоб редактор не був зайнятий: без Play In Editor, без іншого виправлення, із завершеним виявленням асетів.</li>
+  <li>Скасування не перезберігає пакети, що посилалися, назад на старі шляхи й не повертає значення конфігурації.</li>
+  <li>Значення конфігурації переписуються лише у власних файлах проєкту <code>Config/Default*.ini</code>.</li>
+  <li>Запускайте виправлення командлетом, лише тоді, коли проєкт не відкрито в жодному редакторі.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="project_index.html"><span>Назад</span>Project Index</a><a class="next" href="favorites.html"><span>Далі</span>Asset Favorites</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#what-it-lists">Що показує панель</a></li><li><a href="#tab">Вкладка Redirectors</a></li><li><a href="#fix">Виправлення редиректорів</a></li><li><a href="#undo">Скасування</a></li><li><a href="#move-back">Move Back Here</a></li><li><a href="#after-a-move">Виправлення редиректорів після переміщення</a></li><li><a href="#fix-log">Командний журнал виправлень</a></li><li><a href="#team-rules">Правила команди, що зберігають редиректори</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

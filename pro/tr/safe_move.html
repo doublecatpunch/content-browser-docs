@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Varlıkları ve klasörleri önce bir planla, doğrulamayla, otomatik geri dönüşle ve geri alma desteğiyle taşıyın ve yeniden adlandırın.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Varlıkları ve klasörleri önce bir planla, doğrulamayla, otomatik geri dönüşle ve geri alma desteğiyle taşıyın ve yeniden adlandırın.</p>
+      </header>
+      <h2 id="where">Nerede bulunur</h2>
+<ul>
+  <li>Content Browser'da (varlık görünümü veya klasör ağacı) varlıklara veya klasörlere sağ tıklayın:
+    <span class="ui">Content Browser Pro</span> bölümündeki <span class="ui">Safe Move / Rename...</span>. Varlıklar ve
+    klasörler birlikte seçilebilir. Seçimdeki hiçbir şey taşınamıyorsa girdi gizlenir.</li>
+  <li>Varlıkları veya klasörleri bir klasörün üzerine sürükleyin: motorun Move Here ve Copy Here komutlarının yanında
+    <span class="ui">Safe Move Here</span>. Planı, hedef olarak o klasörle açar ve zaten o klasörde olan öğeleri dışarıda bırakır.</li>
+  <li>Content Browser araç çubuğu: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>; içinde
+    <span class="ui">Undo Last Safe Move...</span> ve <span class="ui">Recent Safe Moves</span> bulunur.</li>
+</ul>
+<p>Yalnızca proje içeriği ve proje eklentileri taşınabilir. Editör hâlâ varlıkları keşfederken girdiler iletişim kutusu yerine bir
+bildirim gösterir: keşif bittiğinde yeniden deneyin.</p>
+
+<h2 id="plan">Bir taşıma veya yeniden adlandırma planlayın</h2>
+<ol class="steps">
+  <li><span class="ui">Safe Move / Rename...</span> komutunu açın. İletişim kutusu, <span class="ui">Execute</span>'a
+    basılana kadar hiçbir şeyi değiştirmez.</li>
+  <li>Hedefi soldan seçin (bkz. <a href="#destination">Hedef</a>). Tek bir varlık veya klasör için
+    <span class="ui">Name:</span> kutusuna (klasör için <span class="ui">Folder name:</span>) yeni bir ad da
+    yazabilirsiniz; yeniden adlandırma, aynı klasör içinde yapılan bir taşımadır.</li>
+  <li>Sekmeleri ve <span class="ui">Blockers</span> ile <span class="ui">Warnings</span> listelerini inceleyin. Plan her
+    değişiklikten sonra yeniden oluşturulur; durum satırında
+    <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (örnek sayılar) ya da neden çalışamayacağı yazar.</li>
+  <li>Kaydedilmemiş değişiklikleri olan her paket için <span class="ui">Save</span> veya <span class="ui">Skip</span> seçin (bkz.
+    <a href="#save-or-skip">Save veya Skip</a>).</li>
+  <li><span class="ui">Execute</span> düğmesine basın. Herhangi bir engel kaldığı sürece devre dışıdır. <span class="ui">Cancel</span> veya
+    <kbd>Esc</kbd>, hiçbir şeyi değiştirmeden iletişim kutusunu kapatır.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="Safe Move plan penceresi: hedef klasör ağacı, seçenekler ve /Game/Archive'a taşınan sekiz prop'u listeleyen Moves sekmesi; ayrıca klasörler, referans verenler, haritalar, atlanan ve ilgili varlıklar için sekmeler" loading="lazy" decoding="async">
+<figcaption>Çalıştırılmadan önce bir Safe Move planı.</figcaption>
+</figure>
+
+<h3 id="destination">Hedef</h3>
+<ul>
+  <li><strong>Yol kutusu</strong>: bir klasör (<code>/Game/Env/Props</code>), bir Content Browser yolu
+    (<code>/All/Game/Env/Props</code>) ya da o varlığın klasörünü temsil eden bir varlık yolu veya kopyalanmış referans yazın
+    veya yapıştırın. Uygulamak için <kbd>Enter</kbd> tuşuna basın (Execute da uygular). Henüz var olmayan bir klasör taşıma
+    sırasında oluşturulur. Kutunun kullanamadığı bir değer, siz yazarken kutunun altında açıklanır.</li>
+  <li><span class="ui">Recent</span>: varlık taşıdığınız ve hâlâ var olan son 10 klasör.
+    <span class="ui">Clear Recent Destinations</span> listeyi unutur. Liste kullanıcıya ve projeye özeldir.</li>
+  <li><span class="ui">New Folder</span>: hedef klasörde bir klasör oluşturur; ağacın kendi New Folder komutundaki gibi
+    ağaçta adlandırılır. Yeni klasör hedef olur.</li>
+  <li><strong>Klasör ağacı</strong>: bir klasörü hedef yapmak için ona tıklayın.</li>
+</ul>
+
+<h3 id="tabs">Planın listeledikleri</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Sekme veya liste</th><th>Ne gösterir</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Taşınan her varlık; From, To, Class ve Notes ile. Klasör
+      içerikleri, alt klasörler, bir haritanın <code>_BuiltData</code> verisi ve yerelleştirilmiş varyantlar dahildir.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Taşınan her klasör: istenenler ve onların
+      alt klasörleri.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Taşıma dışında kalıp taşınan bir varlığa referans veren her paket;
+      türü, durumu ve onu kimin kaydedeceğiyle: <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> veya <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Taşımanın dokunduğu her harita: World Partition, açık, kaydedilmemiş değişiklikler
+      ve taşınan varlıklara referans veren aktörleri.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>Taşınan varlıkların kullandıkları; bunları da birlikte taşıyabilirsiniz (bkz.
+      <a href="#related">İlgili varlıklar</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Yalnızca planda varsa: taşınan bir varlığı adıyla anan proje
+      ayarları (bkz. <a href="#config">Config dosyaları</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>İstekte olup yerinde kalan her şey; nereye gideceği ve neden
+      gitmediğiyle.</td></tr>
+  </tbody>
+</table></div>
+<p>Sıralamak için bir sütun başlığına tıklayın. Arama kutusu ve <span class="ui">Needs attention only</span> (kaydedilmemiş değişiklikler,
+redirector'lar, salt okunur dosyalar, kaynak kontrolü sorunları, yerinde kalan öğeler) satırları filtreler; filtreler planı asla değiştirmez.
+Taşımaları seçmek, Referencers listesini onların referans verenlerine göre filtreler. <span class="ui">Copy Plan</span>, planı
+Markdown olarak kopyalar. <span class="ui">Refresh</span> planı yeniden oluşturur; örneğin dosyaları kaydettikten, check out ettikten veya bir
+haritayı kapattıktan sonra.</p>
+
+<h3 id="choose">Neyin taşınacağını seçin</h3>
+<ul>
+  <li><span class="ui">Moves</span> ve <span class="ui">Folders</span> listelerinin her satırında başlangıçta işaretli bir onay kutusu
+    vardır. Bir varlığı yerinde bırakmak için işaretini kaldırın; bir klasörün işaretini kaldırmak onu içindeki her şeyle birlikte
+    yerinde bırakır. İşareti kaldırılan öğeler listede kalır, gri görünür ve nedeni yazar.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> ve <span class="ui">Invert</span> gösterilen
+    satırlara uygulanır. <kbd>Space</kbd>, seçili satırların işaretini değiştirir.</li>
+  <li>Bir harita ve onun build verisi tek bir birimdir. Yerelleştirilmiş varyantların onay kutusu yoktur: kaynak varlıklarını izlerler.</li>
+</ul>
+
+<h3 id="related">İlgili varlıklar</h3>
+<p><span class="ui">Related</span> sekmesi, taşınan varlıkların kullandıklarını (dokular, materyaller, mesh'ler, veriler) en fazla
+üç adım uzaklığa kadar ve en çok 300 varlık listeler. İşaretlemediğiniz sürece buradaki hiçbir şey taşınmaz.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: bunları başka hiçbir şey kullanmaz, bu yüzden taşımak geride hiçbir referans
+    bırakmaz. <span class="ui">Select All Exclusive</span> bu grubu işaretler.</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> diğer referans verenleri sayar,
+    <span class="ui">Also used by</span> ilkinin adını verir.</li>
+  <li><span class="ui">Stays where it is</span>: kullandıkları diğer her şey, <span class="ui">Why</span> ile; örneğin
+    <span class="ui">Engine content</span> veya <span class="ui">Already in the destination</span>. Motor içeriği
+    <span class="ui">Show engine content</span> ile gösterilir.</li>
+</ul>
+<p>İşaretlenen bir varlık, <span class="ui">Used by</span> içindeki varlığa göre konumlanan
+<span class="ui">Suggested destination</span> hedefine gider: materyalinin yanındaki bir doku yine onun yanına gider. Haritalar, redirector'lar,
+motor içeriği ve başka bir içerik kökündeki varlıklar asla önerilmez. Yalnızca kaydedilmiş dosyaların referans verdikleri bulunur: yeni varlıkları
+kaydedin, ardından Safe Move'u yeniden açın. Birlikte taşınamayan bir satır gri görünür ve nedenini belirtir.</p>
+
+<h3 id="config">Config dosyaları</h3>
+<p>Proje ayarlarının adıyla andığı varlıklar (Game Default Map, Editor Startup Map, Default GameMode, Game Instance Class, Maps
+To Cook, kendi C++ sınıflarınızın ayarları), değer projenin <code>Config/Default*.ini</code> dosyalarından birindeyse
+taşınabilir. <span class="ui">Rewrite Config References</span> açıkken taşıma dosyayı check out eder, yedekler, değeri yeniden yazar
+ve geri okur; durum sütununda <span class="ui">Will
+rewrite</span> ya da neden yazılamadığı yazar. Safe Move'un yeniden yazamadığı bir değer (C++ kodunda, motor, eklenti veya platform
+<code>.ini</code> dosyalarında, bir struct içinde, salt okunur bir dosyada ayarlanmış) taşımayı engeller. Maps To Cook gibi
+yeniden yazılamayan bir metin ayarı yalnızca bir uyarı alır: onu elle düzeltin. Geri alma, değerleri eski hâline yazar.</p>
+
+<h3 id="options">Seçenekler</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> ve
+<span class="ui">Delete Empty Source Folders</span> başlangıç değerlerini <a href="#settings">ayarlarınızdan</a> alır.
+<span class="ui">Move Localized Variants</span> başlangıç değerini
+<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span> ayarından alır; kapalıysa
+varyantlar yerinde kalır ve her biri bir uyarıda adıyla belirtilir. Fix Up Redirectors, Resave Referencers seçeneğini de
+açar.</p>
+
+<h3 id="save-or-skip">Save veya Skip</h3>
+<p><span class="ui">Unsaved changes</span> listesi, taşımanın yazacağı ve kaydedilmemiş değişiklikleri olan her paketi gösterir.
+Seçiminiz olmadan hiçbir şey kaydedilmez ve seçim yapılmamış bir paket taşımayı engeller. <span class="ui">Save All</span>
+ve <span class="ui">Skip All</span> tüm satırları ayarlar.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paket türü</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>Taşınan bir varlık</td><td>Tüm kaydedilmemiş değişiklikleriyle yeni yolunda kaydedilir.</td><td>Taşınmaz.</td></tr>
+    <tr><td>Motorun yeniden adlandırma işleminin kaydettiği bir referans veren</td><td>Tüm kaydedilmemiş değişiklikleriyle kaydedilir.</td><td>Referans verdiği
+      varlıklar taşınmaz.</td></tr>
+    <tr><td>Yalnızca Safe Move'un yeniden kaydettiği bir referans veren</td><td>Yeniden adlandırmadan sonra yeniden kaydedilir.</td><td>Yeniden kaydedilmez;
+      yerinde kalan redirector'ı göstermeye devam eder.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Satır eylemleri</h3>
+<p>Satırlara sağ tıklayın (Shift ve Ctrl ile birden fazlası seçilir): <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>,
+başlık satırıyla sekmeyle ayrılmış), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>,
+<span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span>
+(klasörler için <span class="ui">Browse to Folder</span>),
+<span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>,
+<span class="ui">Exclude</span> ve <span class="ui">Include</span>, Related içinde ise <span class="ui">Move Along</span>
+ve <span class="ui">Leave Where It Is</span>. İletişim kutusu kalıcı (modal) olduğundan Browse to Asset önce sorar:
+<span class="ui">Close and Browse</span> iletişim kutusunu kapatır (plan saklanmaz) ve öğeleri seçer. Bir geri alma veya yinelemenin
+planında sunulmaz.</p>
+
+<h2 id="execute">Çalıştırma ve sonuç</h2>
+<ol class="steps">
+  <li>Execute planı yeniden oluşturur. Siz plana baktıktan sonra proje değiştiyse reddeder: yeni plana bakın ve
+    yeniden çalıştırın.</li>
+  <li><span class="ui">Cancel</span> düğmeli bir ilerleme penceresi denetimleri ve yüklemeyi kapsar; oradaki Cancel hiçbir şeyi
+    değiştirmez. Taşıma projeyi değiştirmeye başladığında pencerede Cancel kalmaz.</li>
+  <li>Her şey tek bir yeniden adlandırma işlemiyle taşınır. Her varlık yeni yolunda denetlenir. Bir denetim başarısız olursa her şey
+    geri taşınır ve bildirim neyin geri yüklenemediğini ve nerede olduğunu belirtir.</li>
+  <li>Seçeneklere bağlı olarak motorun kaydetmediği referans verenler (haritalar, World Partition aktörleri) yeniden kaydedilir,
+    artık hiçbir şeyin kullanmadığı redirector'lar silinir ve boşalan kaynak klasörler kaldırılır. Klasör renkleri
+    taşınan klasörleri izler.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="Bir Safe Move sonrasındaki bildirim: 8 varlık /Game/Archive'a taşındı ve 1 referans veren kaydedildi; Undo, Show Moved ve Copy Result düğmeleriyle" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo</span> ile birlikte bir Safe Move sonucu.</figcaption>
+</figure>
+<p>Taşımadan sonraki bildirimde <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (taşınanları
+Content Browser'da seçer) ve <span class="ui">Copy Result</span> (sonucu Markdown olarak kopyalar; sonuç Output Log'a da yazılır) bulunur.
+Taşıma redirector'ları koruduysa ve <a href="redirectors.html">Redirector Dashboard</a> açıksa,
+<span class="ui">Fix Redirectors (2)...</span> (örnek sayı) bunlar için onun planını açar. Taşımadan hemen sonra Content
+Browser taşınanları seçer (200'den fazla varlıkta çoğunun gittiği klasörü açar).</p>
+<div class="note"><a href="journal.html#settings">Operation Journal ayarlarında</a> paket yedekleri açıksa, taşınan varlıkların ve
+yeniden kaydedilen referans verenlerin dosyaları taşımadan önce yedeklenir.</div>
+
+<h2 id="undo">Geri alma ve yineleme</h2>
+<ul>
+  <li>Bildirimdeki <span class="ui">Undo</span> (varsayılan olarak 30 sn kalır).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: geri alınmamış en yeni
+    taşımanız; yeniden başlatmadan sonra da.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: geri alınmamış son 5 taşımanız;
+    ad ve yerel saatle. Operation Journal açıkken listenin sonunda <span class="ui">Show All in Operation Journal</span>
+    bulunur.</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo ve geri alınmış bir taşımanın Redo'su.</li>
+</ul>
+<p><span class="ui">Undo Safe Move</span> iletişim kutusu geri taşınanları listeler (<span class="ui">Asset</span>,
+<span class="ui">Now at</span>, <span class="ui">Moves back to</span>) ve şu anda geri alınamıyorsa nedenini belirtir. Geri almayı
+yalnızca kaydedilmemiş değişiklikler engelliyorsa düğmesi <span class="ui">Save and Undo</span> olur; bu düğme o paketleri
+tüm kaydedilmemiş değişiklikleriyle kaydeder.</p>
+<p>Geri alma, ters yönde bir Safe Move'dur; her taşıma gibi planlanır ve denetlenir. Kaynak klasörleri yeniden oluşturur, taşımanın
+oluşturduğu klasörleri boşsa kaldırır ve config değerlerini eski hâline yazar. Geri alma şu durumlarda reddedilir:</p>
+<ul>
+  <li>taşınan bir varlık taşımadan sonra değiştiyse (Safe Move dışında kaydedilmiş bir düzenleme, bir silme);</li>
+  <li>taşınan bir varlık editörün Rename komutuyla (<kbd>F2</kbd>) veya sürükleyip bırakarak yeniden adlandırıldıysa veya taşındıysa: mesaj
+    onu nasıl geri koyacağınızı söyler; örneğin <span class="ui">Safe Move / Rename...</span> ile, ardından
+    <span class="ui">Recent Safe Moves</span> içinden geri alın;</li>
+  <li>eski bir yolda yeni bir şey varsa veya ters planda bir engel varsa (açık bir harita, Play In Editor...).</li>
+</ul>
+<p>Aynı varlıkları taşıyan daha yeni taşımaları önce geri alın. Yineleme, taşımanın isteğini tüm denetimlerle yeniden planlar ve
+yeni bir taşıma olarak çalıştırır: <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (örnek ad).</p>
+
+<h2 id="blocked">Neler engellenir ve neden</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Engellenen</th><th>Ne yapmalı</th></tr></thead>
+  <tbody>
+    <tr><td>Motor içeriği, motorla birlikte kurulan eklentiler, External Libraries öğeleri, projenin yazma
+      ilkesinin salt okunur yaptığı klasörler</td><td>Yalnızca proje içeriği ve proje eklentileri taşınabilir.</td></tr>
+    <tr><td>Editörde açık olan bir harita</td><td>Önce başka bir harita açın. Açık haritanın referans verdiği varlıklar
+      taşınabilir.</td></tr>
+    <tr><td>Tüm aktörleri olmadan yüklenmiş bir World Partition haritası</td><td>Editörü yeniden başlatın, ardından taşıyın.</td></tr>
+    <tr><td>Aktörleri başka bir içerik klasöründe olan (External Data Layers, Content Bundles) ya da aktör dosyaları
+      kilitli, güncel olmayan veya salt okunur olan bir harita</td><td>Desteklenmez ya da önce kaynak kontrolü durumunu düzeltin.</td></tr>
+    <tr><td>Bir C++ sınıfının varsayılan değerlerinin referans verdiği bir varlık (Safe Move'un yeniden yazdığı değerler hariç)</td><td>Referansı
+      elle değiştirin, ardından varlığı taşıyın.</td></tr>
+    <tr><td>Play In Editor veya Simulate çalışıyor</td><td>Önce durdurun.</td></tr>
+    <tr><td>Varlık keşfi hâlâ sürüyor</td><td>Bitene kadar bekleyin.</td></tr>
+    <tr><td>Kaynak kontrolü bağlı değil; bir kaynak başkası tarafından check out edilmiş, en son revizyonda değil, çakışmada,
+      silinmek üzere işaretli veya salt okunur</td><td>Önce bağlanın, en son revizyonu alın, çakışmayı çözün veya revert edin.</td></tr>
+    <tr><td>Kaynak kontrolü altında ya da aktörlerini ayrı dosyalarda tutan bir harita için yalnızca büyük/küçük harf değişikliği olan bir yeniden adlandırma</td>
+      <td>Başka bir adla yeniden adlandırın, ardından tekrar yeniden adlandırın.</td></tr>
+    <tr><td>Hedefte zaten bir şey var; aynı hedefe sahip iki öğe</td><td>Başka bir ad veya
+      klasör seçin ya da iki adımda taşıyın.</td></tr>
+    <tr><td>Bir içerik kökü, <code>Collections</code> veya <code>Developers</code> klasörleri, haritaların aktör
+      dosyalarını tutan bir klasör, bir redirector, bir C++ sınıfı, cook edilmiş bir paket</td><td>Bunlar taşınamaz. Bunun yerine redirector'ı
+      düzeltin (fix up); bir haritanın aktör klasörü haritasıyla birlikte taşınır.</td></tr>
+    <tr><td>1023 karakterden uzun yeni bir yol ya da diskte sistemin izin verdiğinden uzun yeni bir dosya yolu (uzun yollar
+      açık olmayan Windows'ta 260 karakter)</td><td>Daha kısa bir ad veya klasör kullanın.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. İlk dördü
+iletişim kutusundaki seçeneklerin varsayılan değerleridir.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>Açık</td><td>Bir taşımanın bıraktığı redirector'ları, artık hiçbir şey
+      onlara referans vermediğinde siler (referans verenler önce yeniden kaydedilir).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>Açık</td><td>Motorun yeniden adlandırma işleminin kaydetmediği
+      referans verenleri (haritalar, World Partition aktörleri) yeni yolları göstermeleri için yeniden kaydeder.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>Açık</td><td>Taşımadan sonra boş kalan taşınmış klasörleri
+      siler. Hâlâ herhangi bir dosya içeren klasör korunur.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Kapalı</td><td>İletişim kutusu
+      ilgili varlıkları ilk listelediğinde yalnızca taşınan varlıkların kullandıklarını işaretler. Paylaşılanlar asla sizin yerinize
+      işaretlenmez.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>Açık</td><td>Bir taşımadan ve onun geri alınmasından sonra
+      taşınanları Content Browser'da seçer. Kapalıysa Content Browser olduğu yerde kalır; Show Moved yine çalışır.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 sn</td><td>Undo içeren bildirimin ne kadar süre
+      kalacağı (0: siz kapatana kadar; en fazla 600 sn).</td></tr>
+  </tbody>
+</table></div>
+<p>Ekip kuralı: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>;
+<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir ve kaynak kontrolüyle paylaşılır.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>Açık</td><td>Kapalıysa taşımalar tüm redirector'ları korur ve her
+      plan bunu belirtir. Eski yollara hâlâ referans verebilecek birden fazla branch veya stream'de çalışan ekipler
+      içindir.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move, <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> içinde kapatılabilir
+(bkz. <a href="general.html">Özellik anahtarları</a>). Blueprint ve Python: bkz.
+<a href="scripting.html#safe_move">Betik yazımı</a>.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+  <li>Desen veya düzenli ifade ile yeniden adlandırma yoktur: her yeniden adlandırmada tek bir ad.</li>
+  <li>Açık haritalar taşınamaz. Açık World Partition haritasının yüklenmemiş aktörleri yeniden kaydedilmez ve
+    redirector'ı göstermeye devam eder.</li>
+  <li>Bu oturumda düzenlediğiniz bir varlığı taşımak editörün geri alma geçmişini (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) temizleyebilir;
+    plan bu konuda uyarır.</li>
+  <li>İlgili varlıklar: en fazla 300, üç adım derinliğe kadar; bir redirector'ın arkasındaki bağımlılıklar izlenmez.</li>
+  <li>Config dosyaları: yalnızca projenin <code>Config/Default*.ini</code> dosyaları yeniden yazılır; motor, eklenti,
+    platform veya <code>Saved/Config</code> dosyaları asla yazılmaz.</li>
+  <li>Bildirimden veya geri alma iletişim kutusundan yapılan geri alma Skip soramaz: belirttiği paketleri kaydedin ya da Operation
+    Journal'ın <span class="ui">Undo with Plan...</span> komutunu kullanın.</li>
+  <li>Günlüğün artık tutmadığı bir taşıma (bkz. saklama ayarları) geri alınamaz.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Önceki</span>External Libraries</a><a class="next" href="tags.html"><span>Sonraki</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#plan">Bir taşıma veya yeniden adlandırma planlayın</a></li><li><a href="#execute">Çalıştırma ve sonuç</a></li><li><a href="#undo">Geri alma ve yineleme</a></li><li><a href="#blocked">Neler engellenir ve neden</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

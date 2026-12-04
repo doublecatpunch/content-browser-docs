@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-page="rich_hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich Hover &amp; Quick Look · Content Browser Pro</title>
+<meta name="description" content="Hover an asset for a card with a live 3D preview, per-type stats and details; press Shift+Space for Quick Look.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="rich_hover.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/rich_hover.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/rich_hover.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/rich_hover.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/rich_hover.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/rich_hover.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/rich_hover.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/rich_hover.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/rich_hover.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/rich_hover.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/rich_hover.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html" aria-current="page">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Rich Hover &amp; Quick Look</h1>
+        <p class="lead">Hover an asset for a card with a live 3D preview, per-type stats and details; press Shift+Space for Quick Look.</p>
+      </header>
+      <p>Rich Hover replaces an asset's tooltip with a card: a name bar, a large square preview and an info panel. The preview
+starts as the saved thumbnail and becomes a live preview after a short delay. Folders keep their tooltips.</p>
+
+<h2 id="where">Where to find it</h2>
+<ul>
+<li>Hover an asset in a Content Browser tab or the Content Drawer, in Tile, List or Column view.</li>
+<li>Asset pickers: the Details panel's asset dropdowns (Static Mesh, a material slot, a Niagara System), the Open Asset tab
+and the Open and Save Asset dialogs (setting <span class="ui">In Asset Pickers</span>).</li>
+<li>External Libraries assets (setting <span class="ui">In External Libraries</span>; see
+<a href="#libraries">External Libraries assets</a>).</li>
+<li>Quick Look: select an asset and press <kbd>Shift</kbd>+<kbd>Space</kbd>.</li>
+<li>Options: the Content Browser's settings menu (the gear) ›
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>, also in the Content Drawer and asset pickers.</li>
+</ul>
+
+<h2 id="card">What the card shows</h2>
+<ul>
+<li><strong>Name bar</strong>: the class icon, the name and the type.</li>
+<li><strong>Preview</strong>: the saved thumbnail at once, then the live preview (Large, 384, by default).</li>
+<li><strong>Info panel</strong> on the right: the stats of the type (read without loading the asset) and
+<span class="ui">Disk Size</span>, a material's <span class="ui">Textures</span>, then folding blocks, closed by default:
+<span class="ui">Details</span> (path, source files, <span class="ui">Unsaved Changes</span>), the sections of other
+features, and <span class="ui">All Properties (24)</span> (example count: every Asset Registry tag the stats do not
+already show).</li>
+</ul>
+<figure class="shot">
+<img src="images/hover_card.png" width="980" height="727" alt="A hover card over a mesh tile with a live 3D preview and sections of facts" loading="lazy" decoding="async">
+<figcaption>A Rich Hover card. <span class="ui">Max Auto Load Size MB</span> was raised so this large mesh loads its live preview without the <span class="ui">Interactive Key</span> (<a href="#settings">Settings</a>).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Stats</th><th>Live preview</th></tr></thead>
+<tbody>
+<tr><td>Static mesh</td><td>Triangles, Vertices, LODs, Nanite, Materials, UV Channels, Approx Size, Collision Prims</td><td>3D; UV layout</td></tr>
+<tr><td>Skeletal mesh</td><td>Triangles, Vertices, LODs, Bones, Morph Targets, Nanite</td><td>3D; UV layout</td></tr>
+<tr><td>Animation</td><td>Length, Frames, Frame Rate, Skeleton, Root Motion, Additive, Compressed Size</td><td>plays looped on its preview mesh</td></tr>
+<tr><td>Niagara system</td><td>Emitters, GPU Emitters, Effect Type, Warmup</td><td>plays looped once compiled</td></tr>
+<tr><td>Texture</td><td>Dimensions, Format, Alpha Channel, Compression, sRGB, LOD Group, Virtual Texture</td><td>2D textures at full size; R, G, B, A channels</td></tr>
+<tr><td>Material, material instance</td><td>Parent (instances), Domain, Blend Mode, Shading Model; a strip of up to 8 textures it uses</td><td>surface materials on a sphere, cube, plane or cylinder; UI materials in 2D</td></tr>
+<tr><td>Sound</td><td>Duration, Channels, Sample Rate, Loudness, Sample Peak, Looping</td><td>none; Play and Stop</td></tr>
+<tr><td>Blueprint</td><td>Parent Class, Native Parent, Type, Data Only, Interfaces, Components</td><td>none</td></tr>
+<tr><td>Map</td><td>World Partition, One File Per Actor, Actors, Bounds</td><td>none (a map is never loaded on hover)</td></tr>
+<tr><td>Anything else</td><td>Disk Size</td><td>none</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>A sound wave shows <span class="ui">not analyzed</span> for Loudness until the engine's loudness analysis ran on it;
+sound cues always do.</li>
+<li>Decal, light function, volume and post process materials keep their thumbnail.</li>
+<li>Texture cubes, arrays, volume textures and render targets show their saved thumbnail only.</li>
+</ul>
+
+<h2 id="live_preview">Live previews</h2>
+<ul>
+<li>After <span class="ui">Preview Delay</span> (0.4 s) with the card still open, the asset loads in the background:
+<span class="ui">Loading...</span>, <span class="ui">Compiling...</span>, then the live preview. Sweeping the mouse over many
+rows loads nothing.</li>
+<li>Loads never block the editor. A material whose shaders are still compiling shows the engine's default material and
+<span class="ui">Compiling shaders...</span> until they are ready.</li>
+<li>Assets larger than <span class="ui">Max Auto Load Size MB</span> (64 MB) load only on an interactive card:
+<span class="ui">Large asset (210.37 MiB): hold Shift to load the preview</span> (example size). For an animation its
+preview mesh counts too, and for a material the textures it shows.</li>
+<li>Each type can be set to load <span class="ui">Auto</span>, <span class="ui">With Interactive Key</span> or
+<span class="ui">Never</span>.</li>
+<li>The last 4 previewed assets stay loaded, so hovering them again shows them at once. They are released before a delete,
+so Rich Hover never makes a delete ask for Force Delete.</li>
+</ul>
+
+<div class="note"><strong>UE 5.7:</strong> a material that shares its base material with a material of the selected actor shows as its thumbnail, with the line <span class="ui">Shown as a thumbnail on UE 5.7: it shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>. So does a mesh that uses such a material: <span class="ui">Shown as a thumbnail on UE 5.7: a material of this mesh shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>. A live preview would make the editor refresh that actor's Details panel, which closes an open dropdown there and drops its focus. It applies wherever the card opens. Deselect the actor to see the live preview.</div>
+
+<h2 id="interactive">Interactive mode</h2>
+<p>Hold <kbd>Shift</kbd> (the default <span class="ui">Interactive Key</span>) while a card is open. The card stops
+following the cursor and you can move into it. With a key that is pressed instead of held (for example
+<span class="ui">Middle Mouse Button</span>), press it once; press it again, press <kbd>Esc</kbd> or move off the card to
+release it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Asset</th><th>Controls</th></tr></thead>
+<tbody>
+<tr><td>Meshes</td><td>Drag to orbit, mouse wheel to zoom, double-click to reset; <span class="ui">UV0</span>,
+<span class="ui">UV1</span>... show that UV channel's layout, <span class="ui">3D</span> goes back</td></tr>
+<tr><td>Materials</td><td>Orbit and zoom; <span class="ui">Sphere</span>, <span class="ui">Cube</span>, <span class="ui">Plane</span>,
+<span class="ui">Cylinder</span> (remembered)</td></tr>
+<tr><td>Animations, Niagara</td><td><span class="ui">Pause</span> / <span class="ui">Play</span>, orbit and zoom</td></tr>
+<tr><td>Textures</td><td><span class="ui">R</span>, <span class="ui">G</span>, <span class="ui">B</span>, <span class="ui">A</span> switch channels</td></tr>
+<tr><td>Sounds</td><td><span class="ui">Play</span> / <span class="ui">Stop</span> (sounds never play on their own)</td></tr>
+<tr><td>Any 3D preview</td><td>Hold <kbd>L</kbd> and drag to turn the lights (not in Neutral Environment, which has
+none; the next asset starts from the Lighting setting again)</td></tr>
+<tr><td>The card</td><td><kbd>Ctrl</kbd>+mouse wheel resizes the preview (128 to 1024, saved as the custom size; not in
+Quick Look, whose card follows its window size); click a block's header to open or close it; the mouse wheel scrolls the
+info panel; the info button at the end of the name bar hides or shows the info panel</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">All Properties</span> lists every Asset Registry tag the stats do not show, with the engine's
+display names;
+<span class="ui">Copy All</span> copies them, one "Name: Value" per line.</li>
+<li>Right-click inside the card: <span class="ui">Copy Name</span>, <span class="ui">Copy Path</span>,
+<span class="ui">Copy Value of ...</span>, <span class="ui">Copy Name and Value</span>, <span class="ui">Copy All Properties</span>,
+<span class="ui">Hide Info Panel</span> / <span class="ui">Show Info Panel</span>, <span class="ui">Hide ...</span> for the block
+under the cursor, and <span class="ui">Show Hidden Information</span>.</li>
+<li>Rows at the top: right-click a row of Details, a section or All Properties and choose
+<span class="ui">Show "..." at the Top</span> (or <span class="ui">Show at the Top</span> for a section). The row then shows
+in the stats of every card that has a value for it, also on passive cards. <span class="ui">Remove "..." from the Top</span>
+takes it back.</li>
+<li>The card closes on <kbd>Esc</kbd>, a click outside it, or when you release a held key with the cursor outside it.</li>
+</ul>
+
+<h2 id="quick_look">Quick Look</h2>
+<ol class="steps">
+<li>Select an asset in a Content Browser or the Content Drawer (an External Libraries asset too).</li>
+<li>Press <kbd>Shift</kbd>+<kbd>Space</kbd>. A <span class="ui">Quick Look</span> window opens with the asset's card, always
+interactive, and its preview loads at once, whatever its size (unless that type's Show Preview is off or its Load is
+Never).</li>
+<li>Change the selection with the arrow keys or clicks: the window follows it.</li>
+<li>Press <kbd>Shift</kbd>+<kbd>Space</kbd> again or <kbd>Esc</kbd>, or close the window.</li>
+</ol>
+<figure class="shot">
+<img src="images/hover_quick_look.png" width="826" height="600" alt="The Quick Look window with a large live preview of a mesh, its stats and the Project Index and Dependencies sections open" loading="lazy" decoding="async">
+<figcaption>Quick Look.</figcaption>
+</figure>
+<p>The window's position and size are remembered. While it is open, Rich Hover's tooltips stay closed. Change the shortcut
+in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span></span>, category
+<span class="ui">Content Browser Pro: Rich Hover</span>, command <span class="ui">Quick Look</span>.</p>
+
+<h2 id="sections">Sections of other features</h2>
+<p>Other features add folding sections to the info panel while they are on: the <a href="tags.html">Tag Manager</a>'s tags,
+the <a href="project_index.html">Project Index</a>'s sizes and referencers, and
+<a href="dependencies.html">Dependency Insights</a>' references. <span class="ui">Show Pro Sections</span> hides them all.
+External Libraries cards have no sections.</p>
+
+<h2 id="libraries">External Libraries assets</h2>
+<p>A library asset shows its stats from the file, the thumbnail embedded in it, and External Libraries' facts (in the
+project or not, library, path, status, saved with, size). Static and skeletal meshes, 2D textures and materials get a live
+preview loaded from a temporary copy (<span class="ui">Copying from the library...</span>); nothing is imported. Library animations
+and Niagara systems say <span class="ui">Only meshes, 2D textures and materials of external libraries have a live preview:
+import it to preview it.</span> A mesh, texture or material this editor cannot load from the library (cooked, saved by a
+newer engine) says <span class="ui">Import it to see its live preview: <i>reason</i>.</span> See <a href="external_libraries.html">External
+Libraries</a>.</p>
+
+<h2 id="choose">Choose what is shown</h2>
+<p>The gear menu › <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> holds <span class="ui">Enabled</span>,
+<span class="ui">Preview Size</span> (<span class="ui">Small</span> to <span class="ui">Custom</span>, and
+<span class="ui">Custom Size</span>), <span class="ui">Lighting</span>, <span class="ui">Preview Delay</span>,
+<span class="ui">Auto-Load 3D</span>, <span class="ui">Interactive Key</span>, <span class="ui">In Asset Pickers</span>,
+<span class="ui">In External Libraries</span>, <span class="ui">Info Panel</span>, <span class="ui">Stats</span>,
+<span class="ui">Shown Information</span> and <span class="ui">Settings...</span>.</p>
+<ul>
+<li><span class="ui">Stats</span>: <span class="ui">Every Asset</span> fields first, then <span class="ui">At the Top</span>
+(the rows at the top), then each type's stats. The Every Asset fields are off until you switch them on: Saved With, Modified,
+File, Object Path, Source File, Dependencies, Referencers.</li>
+<li><span class="ui">Shown Information</span>: the card's blocks and sections, and <span class="ui">Show All</span>. A hidden
+block is not built at all.</li>
+<li>The same lists are in Editor Preferences under <span class="ui">Shown Information</span>.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> (per user; there are no team
+settings):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preview Delay</span></td><td>0.4 s</td><td>How long the card stays open before the live preview loads (0 to 3).</td></tr>
+<tr><td><span class="ui">Preview Size</span></td><td>Large</td><td>Small 160, Medium 256, Large 384, Extra Large 512, Custom.</td></tr>
+<tr><td><span class="ui">Lighting</span></td><td>Studio</td><td><span class="ui">Studio</span> (sky with key, fill and rim lights),
+<span class="ui">Neutral Environment</span> (sky alone), <span class="ui">Single Light</span>.</td></tr>
+<tr><td><span class="ui">Custom Preview Size</span></td><td>512</td><td>The preview size for Custom (128 to 1024).</td></tr>
+<tr><td><span class="ui">Max Auto Load Size MB</span></td><td>64 MB</td><td>Larger assets load only on an interactive card (0: no limit).</td></tr>
+<tr><td><span class="ui">Kept Loaded Previews</span></td><td>4</td><td>Recent previews that stay loaded (0 to 16).</td></tr>
+<tr><td><span class="ui">Interactive Key</span></td><td>Left Shift</td><td>Shift, Ctrl or Alt are held; another key or mouse button is
+pressed once. Not allowed: left and right mouse buttons, the wheel, Esc, L (Shift is used instead).</td></tr>
+<tr><td><span class="ui">Static Meshes</span>, <span class="ui">Skeletal Meshes</span>, <span class="ui">Animations</span>,
+<span class="ui">Niagara Systems</span>, <span class="ui">Textures</span>, <span class="ui">Materials</span>,
+<span class="ui">Sounds</span></td><td>Show Preview on, Load Auto</td><td>Per type: <span class="ui">Show Preview</span> and
+<span class="ui">Load</span> (<span class="ui">Auto</span>, <span class="ui">With Interactive Key</span>, <span class="ui">Never</span>).</td></tr>
+<tr><td><span class="ui">Material Preview Shape</span></td><td>Sphere</td><td>The shape materials are drawn on.</td></tr>
+<tr><td><span class="ui">Show Material Textures</span></td><td>On</td><td>The texture strip of materials.</td></tr>
+<tr><td><span class="ui">Show Info Panel</span></td><td>On</td><td>The panel beside the preview (off: name and preview only).</td></tr>
+<tr><td><span class="ui">Info Panel Width</span></td><td>300</td><td>The panel's width (200 to 600).</td></tr>
+<tr><td><span class="ui">Show Details</span></td><td>On</td><td>The Details block (off: the path alone).</td></tr>
+<tr><td><span class="ui">Show Stats</span></td><td>On</td><td>The stats block, Every Asset fields and rows at the top.</td></tr>
+<tr><td><span class="ui">Show Pro Sections</span></td><td>On</td><td>The sections of other features.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>On</td><td>Rich Hover in asset pickers (off: the engine's tooltip).</td></tr>
+<tr><td><span class="ui">In External Libraries</span></td><td>On</td><td>Rich Hover for library assets (off: External Libraries' own tooltip).</td></tr>
+</tbody>
+</table></div>
+<p>Switch the whole feature off in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(<span class="ui">Rich Hover</span>) or with <span class="ui">Enabled</span> in the gear menu; no restart is needed. Off, the
+engine's tooltips come back and every preview is released. Scripting: <a href="scripting.html#rich_hover">Rich Hover
+scripting</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The saved thumbnail may look soft in a large preview until the live preview loads.</li>
+<li>A passive card closes when the cursor crosses another row; make it interactive first, then move into it.</li>
+<li>A hover card uses at most about half the screen; a larger preview size shows in full only on an interactive card.</li>
+<li>The preview has no floor or shadows.</li>
+<li>The first preview of an asset whose shaders this computer never compiled can take a while.</li>
+<li>Quick Look follows the first selected asset; folders are skipped.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="fuzzy_search.html"><span>Previous</span>Fuzzy Search</a><a class="next" href="actor_palette.html"><span>Next</span>Actor Palette</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#card">What the card shows</a></li><li><a href="#live_preview">Live previews</a></li><li><a href="#interactive">Interactive mode</a></li><li><a href="#quick_look">Quick Look</a></li><li><a href="#sections">Sections of other features</a></li><li><a href="#libraries">External Libraries assets</a></li><li><a href="#choose">Choose what is shown</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

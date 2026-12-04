@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-page="general">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interruptores de funciones, insignias y diagnóstico · Content Browser Pro</title>
+<meta name="description" content="Activa o desactiva funciones Pro, configura insignias y marcas de carpeta, copias de seguridad, cuarentena y datos del equipo, y recopila diagnósticos.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../general.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/general.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/general.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/general.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/general.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/general.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/general.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/general.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/general.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/general.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/general.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html" aria-current="page">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span></div>
+        <h1>Interruptores de funciones, insignias y diagnóstico</h1>
+        <p class="lead">Activa o desactiva funciones Pro, configura insignias y marcas de carpeta, copias de seguridad, cuarentena y datos del equipo, y recopila diagnósticos.</p>
+      </header>
+      <p>Todas las funciones Pro comparten esta configuración. La configuración específica de cada función está en su propia página.</p>
+
+<h2 id="features">Interruptores de funciones</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (por usuario) tiene una fila por función Pro, cada una con un interruptor <span class="ui">Enabled</span>, una descripción y un estado.</p>
+<figure class="shot">
+<img src="../images/general_features.png" width="846" height="718" alt="La página Features de Editor Preferences: la lista de funciones Pro, con una desplegada para mostrar su interruptor Enabled" loading="lazy" decoding="async">
+<figcaption>Interruptores de funciones en Editor Preferences.</figcaption>
+</figure>
+<ul>
+  <li>Todas las funciones están activadas de forma predeterminada.</li>
+  <li>Una función desactivada no añade nada al editor: ni entradas de menú, ni insignias, ni paneles, ni trabajo en segundo plano.</li>
+  <li>El interruptor se aplica al instante. Una función que solo puede cambiar en el siguiente inicio del editor lo indica en su descripción, y su fila muestra «(restart the editor to apply)» hasta entonces.</li>
+  <li>Una función que necesita otra permanece inactiva mientras esa otra esté desactivada. Su estado explica el motivo, por ejemplo «Not active: ...». <span class="ui">Unused Assets</span> necesita <span class="ui">Safe Move &amp; Rename</span>.</li>
+  <li>Tus elecciones se conservan para las funciones cuya parte del plugin no está cargada, y vuelven con ellas.</li>
+</ul>
+<p>Los interruptores: <span class="ui">Safe Move &amp; Rename</span>, <span class="ui">Tag Manager</span>, <span class="ui">Unused Assets</span>, <span class="ui">Project Index</span>, <span class="ui">Redirector Dashboard</span>, <span class="ui">Asset Favorites</span>, <span class="ui">Naming &amp; Structure Validator</span>, <span class="ui">Asset Zoo</span>, <span class="ui">Operation Journal</span>, <span class="ui">Drag Selection</span>, <span class="ui">Content Browser Tabs</span>, <span class="ui">Dependency Insights</span>, <span class="ui">Smart Search</span>, <span class="ui">Rich Hover</span>, <span class="ui">Actor Palette</span>, <span class="ui">Fuzzy Search</span>.</p>
+<p>Los scripts también pueden activar y desactivar funciones: <a href="scripting.html#core">Scripting</a>.</p>
+
+<h2 id="badges">Insignias y marcas de carpeta</h2>
+<p>Las funciones Pro muestran pequeñas insignias en los recursos del proyecto (por ejemplo, chips de etiquetas o recuentos «Used by») y marcas tras los nombres de carpeta en el árbol de carpetas y en los mosaicos de carpeta. Algunas funciones también colorean carpetas.</p>
+<ul>
+  <li>Las insignias aparecen en las vistas Tile y List, no en la vista Column ni en los recursos de External Libraries.</li>
+  <li>Las insignias que no caben se cuentan en un marcador «+n»; la descripción emergente de la franja las enumera todas.</li>
+  <li>Los cambios se aplican al instante: las filas y las carpetas se vuelven a dibujar.</li>
+  <li>El plugin nunca cambia los colores de carpeta que hayas puesto tú.</li>
+</ul>
+<p>Configuración: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span> (por usuario).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Max Visible Badges</span></td><td>3</td><td>Número máximo de insignias que muestra la fila de un recurso (de 1 a 8).</td></tr>
+    <tr><td><span class="ui">Badge Providers</span></td><td>Todos activados</td><td>Una fila por cada función que muestra insignias: desactívala o cambia su posición (la menor va primero).</td></tr>
+    <tr><td><span class="ui">Max Visible Folder Marks</span></td><td>3</td><td>Número máximo de marcas que muestra una carpeta (de 1 a 8).</td></tr>
+    <tr><td><span class="ui">Folder Mark Providers</span></td><td>Todos activados</td><td>Lo mismo para las marcas de carpeta.</td></tr>
+    <tr><td><span class="ui">Folder Colors (UE 5.7+)</span></td><td>Activado</td><td>Permite que las funciones coloreen carpetas del proyecto en el árbol de carpetas y en los mosaicos de carpeta.</td></tr>
+    <tr><td><span class="ui">Override My Folder Colors</span></td><td>Desactivado</td><td>Activado: los colores de las funciones sustituyen a los que pusiste con Set Color. Desactivado: prevalecen los tuyos.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="backups">Copias de seguridad</h2>
+<p>Antes de que una operación masiva modifique archivos de paquetes, el plugin puede copiarlos en <code>&lt;Project&gt;/Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>. Configuración: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (por usuario).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Desactivado</td><td>Copia los archivos de los paquetes que modifica una operación, tal como están en disco, antes de modificarlos. Algunas operaciones hacen copias de seguridad por su cuenta.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7</td><td>Las copias de seguridad de paquetes más antiguas se eliminan al iniciar el editor.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90</td><td>Las copias de seguridad que son la única copia de recursos eliminados se conservan junto con su registro del diario, para que Undo pueda recuperar los recursos. Pasados estos días se te pregunta antes de eliminarlas; no se elimina nada sin tu clic.</td></tr>
+  </tbody>
+</table></div>
+<p>Los demás ajustes de esta página: <a href="journal.html#settings">Operation Journal</a>.</p>
+
+<h2 id="quarantine">Carpeta de cuarentena</h2>
+<p>Los recursos que se retiran del uso sin eliminarlos se mueven a una carpeta de cuarentena (<a href="unused_assets.html">Unused Assets</a>). Configuración: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span> (regla del equipo, guardada en <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>La carpeta bajo <code>/Game</code> a la que se mueven los recursos en cuarentena, con una subcarpeta por día; cada recurso conserva su ruta. Los recursos de un plugin se quedan en su plugin, bajo el mismo nombre de carpeta. Un valor fuera de <code>/Game</code>, o en una carpeta <code>L10N</code>, <code>Developers</code>, <code>__ExternalActors__</code> o <code>__ExternalObjects__</code>, cuenta como <code>/Game/_Quarantine</code>. Cambiarlo no mueve los recursos que ya están en cuarentena.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td>Cuánto tiempo permanece un recurso en cuarentena antes de que una purga ofrezca eliminarlo (0: de inmediato). Una purga siempre enumera lo que elimina y pregunta antes.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="team_data">Datos del equipo y control de código fuente</h2>
+<p>Los datos del equipo de las funciones Pro se guardan en <code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>; las reglas del equipo, en <code>Config/DefaultEditor.ini</code>. Ambos están pensados para el control de código fuente.</p>
+<ul>
+  <li>Con el control de código fuente activado, un archivo del equipo se desprotege (check out) antes de escribirlo, y uno nuevo se marca para añadir.</li>
+  <li>No se escribe un archivo bloqueado por otro usuario. El mensaje dice «... is locked by ... in revision control; it was not changed.»</li>
+  <li>No se escribe un archivo de solo lectura que no se puede desproteger (por ejemplo, sin conexión); nunca se le quita el atributo de solo lectura.</li>
+  <li>No se modifica un archivo escrito por una versión más reciente del plugin.</li>
+</ul>
+<p>Git y Subversion no muestran estos archivos en la ventana Submit Content del editor. Usa <span class="ui">Submit Content Browser Pro Data...</span> en el menú de control de revisiones de la barra de estado o en el menú <span class="ui">Tools</span>. Con Git, una protección (check-in) es un commit local: haz push como siempre. Mientras los datos del equipo tengan cambios sin enviar, una notificación «Uncommitted Content Browser Pro data» ofrece <span class="ui">Submit...</span>.</p>
+
+<h2 id="diagnostics">Diagnóstico</h2>
+<p>Abre <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> en la barra de herramientas del Explorador de contenido, o <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro Diagnostics</span></span>. La pestaña muestra las versiones del motor y del plugin, las funciones y su estado, y lo que cuesta cada origen de insignias, carpetas y decoraciones de filas.</p>
+<ol class="steps">
+  <li>Haz clic en <span class="ui">Copy Diagnostics</span>. El informe va al portapapeles: versiones, funciones, ajustes modificados, contadores de coste y líneas recientes del registro del plugin.</li>
+  <li>Pégalo en tu solicitud de soporte. Se eliminan de él los tokens de inicio de sesión del launcher y el nombre de tu carpeta de usuario. No se envía nada a ninguna parte.</li>
+</ol>
+<p>La tabla de costes (<span class="ui">Area</span>, <span class="ui">Provider</span>, <span class="ui">Calls</span>, <span class="ui">Calls/s</span>, <span class="ui">Total (ms)</span>, <span class="ui">Max (ms)</span>, <span class="ui">Average (us)</span>) cuenta desde que se inició el editor o desde <span class="ui">Reset Counters</span>. Se actualiza cada segundo mientras la pestaña está visible; ciérrala mientras mides.</p>
+
+<h2 id="import_export">Importar, exportar y restablecer la configuración</h2>
+<ul>
+  <li>Todas las páginas de configuración tienen los botones <span class="ui">Export...</span> e <span class="ui">Import...</span> del editor.</li>
+  <li>Las páginas de Editor Preferences también tienen <span class="ui">Reset to Defaults</span>.</li>
+  <li>Las páginas de Project Settings no se pueden restablecer: sus valores están en <code>Config/DefaultEditor.ini</code>, así que revierte ese archivo en el control de código fuente para volver atrás.</li>
+</ul>
+
+<h2 id="console">Variables de consola</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Variable</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>ContentBrowserPro.Core.FolderColors</code></td><td>1</td><td>0: el plugin no colorea carpetas.</td></tr>
+    <tr><td><code>ContentBrowserPro.Search.Suggestions</code></td><td>1</td><td>0: todos los cuadros de búsqueda del Explorador de contenido recuperan la lista de sugerencias propia del motor (desaparecen las filas Pro como <code>tag=</code>).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+  <li>No hay insignias en la vista Column ni en los recursos de External Libraries.</li>
+  <li>El diagnóstico solo cuenta el trabajo propio del plugin, no las miniaturas ni el dibujado de filas del motor.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="actor_palette.html"><span>Anterior</span>Actor Palette</a><a class="next" href="scripting.html"><span>Siguiente</span>Scripting y CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#features">Interruptores de funciones</a></li><li><a href="#badges">Insignias y marcas de carpeta</a></li><li><a href="#backups">Copias de seguridad</a></li><li><a href="#quarantine">Carpeta de cuarentena</a></li><li><a href="#team_data">Datos del equipo y control de código fuente</a></li><li><a href="#diagnostics">Diagnóstico</a></li><li><a href="#import_export">Importar, exportar y restablecer la configuración</a></li><li><a href="#console">Variables de consola</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

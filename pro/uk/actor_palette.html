@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="actor_palette">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actor Palette · Content Browser Pro</title>
+<meta name="description" content="Показуйте інші рівні на вкладках палітри поруч зі своїм рівнем і перетягуйте їхніх акторів як повні копії.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../actor_palette.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/actor_palette.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/actor_palette.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/actor_palette.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/actor_palette.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/actor_palette.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/actor_palette.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/actor_palette.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/actor_palette.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/actor_palette.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/actor_palette.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html" aria-current="page">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Actor Palette</h1>
+        <p class="lead">Показуйте інші рівні на вкладках палітри поруч зі своїм рівнем і перетягуйте їхніх акторів як повні копії.</p>
+      </header>
+      <p>Вкладки палітри показують інші рівні поруч із рівнем, який ви редагуєте, кожна з власним попереднім переглядом, Outliner і виділенням. Перетягніть акторів із палітри у свій рівень, і вони з’являться як повні копії, які можна скасувати одним кроком. Палітра ніколи не змінює виділення рівня чи панель Details і нічого не зберігає за вас.</p>
+
+<h2 id="where">Де це знайти</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Де</th><th>Що</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">+</span> у правому кінці головного рядка вкладок або в заголовку останньої вкладки палітри</td><td>вибір рівня; він відкривається в новій вкладці палітри праворуч від вкладки рівня</td></tr>
+<tr><td><span class="ui">3 ▾</span> поруч (кількість вкладок палітри)</td><td>усі вкладки палітри з полем <span class="ui">Search palette tabs</span>; клацання виводить вкладку на передній план</td></tr>
+<tr><td><span class="ui">▾</span> у заголовку вкладки палітри</td><td>меню рівнів: показати інший рівень на цій вкладці</td></tr>
+<tr><td><span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</td><td>меню рівнів; вибраний рівень відкривається в новій вкладці палітри</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span> (панель інструментів Content Browser)</td><td>те саме</td></tr>
+<tr><td>Контекстне меню мапи, розділ <span class="ui">Content Browser Pro</span></td><td><span class="ui">Open in Palette Tab</span> (<span class="ui">Open in Palette Tabs</span> для кількох мап)</td></tr>
+<tr><td>Контекстне меню вкладки палітри, розділ <span class="ui">Actor Palette</span></td><td><span class="ui">Change Level</span>, <span class="ui">Reload Level</span>, <span class="ui">Reset Palette Layout</span>, <span class="ui">Show Level in Content Browser</span></td></tr>
+</tbody>
+</table></div>
+<p>Якщо <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> уже використовує інша команда, <span class="ui">New Palette Tab</span> не отримує комбінації клавіш, а Output Log повідомляє, яка команда її займає. Призначте комбінацію в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Actor Palette</span></span>.</p>
+
+<h2 id="tabs">Вкладки палітри</h2>
+<ul>
+<li>Меню рівнів має поле <span class="ui">Search levels</span>, а далі <span class="ui">Recent</span> (ваші останні 10 рівнів палітри), <span class="ui">Zoo Levels</span> (рівні, створені <a href="asset_zoo.html">Asset Zoo</a>) і <span class="ui">All Levels</span>. Введіть частину назви чи шляху; <kbd>Up</kbd>/<kbd>Down</kbd> і <kbd>Enter</kbd> відкривають рівень. Коли ввімкнено <a href="fuzzy_search.html">Fuzzy Search</a>, нечіткі збіги назв ідуть першими.</li>
+<li>Мітка вкладки — назва рівня; вона затемнена, поки рівень не завантажено.</li>
+<li>Закрийте вкладку хрестиком, клацанням середньої кнопки миші або командами редактора <span class="ui">Close Other Tabs</span> / <span class="ui">Close Tabs to the Right</span>.</li>
+<li>Перетягніть заголовок, щоб змінити порядок, винести вкладку в окреме вікно або вбудувати її в редактор рівнів поруч із вікном перегляду чи біля панелі на кшталт Details. Макет редактора запам’ятовує, де розміщено кожну палітру.</li>
+<li>Показ вкладки завантажує її рівень. Завантаженими залишаються не більше <span class="ui">Loaded Palette Levels</span>; той, що показувався найдавніше, звільняється й завантажується знову, коли його показують.</li>
+<li>Після перезапуску (<span class="ui">Restore Tabs</span>) вкладки повертаються з їхніми рівнями, камерами, розташуванням і параметрами вікна перегляду, незавантажені, доки їх не покажуть. Вони зберігаються для кожного користувача окремо в <code>&lt;Project&gt;/Saved/ContentBrowserPro/Palette/Tabs.json</code>.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> нова вкладка палітри відкривається в кінці рядка вкладки рівня, а макет редактора не запам’ятовує, де розміщено палітру: після перезапуску вкладки палітр повертаються в кінець рядка вкладки рівня (або рядка панелі, поруч із якою їх було вбудовано).</div>
+
+<h2 id="inside">Усередині вкладки палітри</h2>
+<ul>
+<li><strong>Панель інструментів</strong>: кнопка рівня, пошук акторів, <span class="ui">Outliner</span> і <span class="ui">Bookmarks</span> (показати чи приховати ці вкладки), <span class="ui">Play</span> і кнопка перезапуску, <span class="ui">Show in Content Browser</span> і <span class="ui">Open Asset</span> (головний асет виділення палітри), а також шестерня з найуживанішими налаштуваннями і пунктом <span class="ui">All Actor Palette Settings...</span>.</li>
+<li><strong>Вікно перегляду, Outliner, Bookmarks</strong>: три окремі вкладки. Розмістіть Outliner чи Bookmarks з будь-якого боку або винесіть їх в окреме вікно; кожна палітра зберігає своє розташування, а нові палітри отримують останнє використане. <span class="ui">Reset Palette Layout</span> повертає їх ліворуч.</li>
+<li><strong>Outliner</strong>: лише для читання, з папками, ієрархією прикріплення та стовпцями <span class="ui">Focus</span> (показує актора в кадрі вікна перегляду палітри) і <span class="ui">Play</span>. На його панелі фільтрів є типи акторів редактора рівнів, ваші власні текстові фільтри й <span class="ui">Palette Selection</span> (у розділі <span class="ui">Actor Palette</span>: лише виділені актори).</li>
+<li><strong>Пошук</strong>: кожне слово має траплятися в мітці актора, класі, назві головного асета або в <a href="tags.html">тегу Pro</a> його головного асета (коли ввімкнено <a href="fuzzy_search.html">Fuzzy Search</a>, ураховуються також нечіткі збіги мітки чи назви асета). Пошук фільтрує Outliner. <kbd>Enter</kbd> або <kbd>F3</kbd> виділяє наступний збіг і плавно переміщує до нього камеру, <kbd>Shift</kbd>+<kbd>F3</kbd> — попередній.</li>
+<li><strong>Вікно перегляду</strong>: звичайне керування камерою; клацання виділяє в палітрі, <kbd>Ctrl</kbd>+клацання додає чи прибирає, <kbd>Esc</kbd> очищує виділення. Команди редагування редактора рівнів (<kbd>Delete</kbd>, копіювання, вставлення, дублювання тощо) у палітрі нічого не роблять.</li>
+<li><strong>Панель інструментів вікна перегляду</strong>: меню камери, режиму перегляду, <span class="ui">Show</span> і продуктивності вікна перегляду рівня. <span class="menu"><span class="ui">Camera</span><span class="sep" aria-hidden="true">›</span><span class="ui">Exposure</span></span> пропонує <span class="ui">Match Level Editor</span> (типово), <span class="ui">Auto</span> або <span class="ui">Fixed EV100</span> з полем <span class="ui">EV100</span>. Ці параметри зберігаються для кожної вкладки палітри окремо.</li>
+<li><strong>Bookmarks</strong>: закладки рівня палітри (камери рівня Asset Zoo) зі стовпцями <span class="ui">Key</span>, <span class="ui">Name</span> і <span class="ui">Camera</span>. Клацніть рядок, щоб перейти до закладки. Коли фокус у вікні перегляду палітри, до закладок можна перейти й клавішами Jump to Bookmark; закладки з номерами понад 9 відкриваються двома швидко введеними цифрами. Палітра ніколи не створює й не видаляє закладки.</li>
+<li><strong>Play</strong> (типово вимкнено, для кожної вкладки окремо): запускає ефекти й анімації рівня в палітрі так, як це робить попередній перегляд у редакторі асета. Це не Play in Editor: без ігрової логіки, фізики й звуку. Play недоступний у рівні з акторами Level Instance і призупиняється, поки працює Play in Editor. Підсвічена кнопка <span class="ui">Play</span> зупиняє все, що відтворюється на вкладках палітри цього рівня. Кнопка <span class="ui">Play</span> у рядку Outliner циклічно відтворює лише цього актора, зокрема звук.</li>
+<li><strong>Збережена версія</strong>: палітра показує рівень таким, яким його збережено на диску. Якщо це рівень, який ви редагуєте, і він має незбережені зміни, про це повідомляє примітка.</li>
+</ul>
+<figure class="shot">
+<img src="../images/palette_tab.jpg" width="1000" height="640" alt="Вкладка палітри поруч із вкладкою рівня, що показує акторів іншого рівня, готових до копіювання" loading="lazy" decoding="async">
+<figcaption>Вкладка палітри.</figcaption>
+</figure>
+
+<h2 id="copy">Копіювання акторів у ваш рівень</h2>
+<ol class="steps">
+<li>Натисніть на актора у вікні перегляду палітри або на рядки Outliner і перетягніть. Якщо актор виділений, перетягується все виділення палітри; якщо ні — лише він сам.</li>
+<li>Щоб дістатися рівня, затримайте курсор над заголовком вкладки рівня на час <span class="ui">Drag Hover Switch Delay</span>; вкладка вийде на передній план, а ви продовжите перетягування.</li>
+<li>Над вікном перегляду рівня попередній перегляд показує, де стоятимуть копії. Утримуйте <kbd>Alt</kbd>, щоб повернути кожного актора на випадковий кут рискання (за сіткою обертання, поки в редакторі рівнів увімкнено прив’язку обертання).</li>
+<li>Відпустіть. Копії з’являються під курсором і стають на поверхню своєю найнижчою точкою. <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo</span></span> прибирає їх усі одним кроком. Якщо відпустити деінде або натиснути <kbd>Esc</kbd>, нічого не буде розміщено.</li>
+</ol>
+<ul>
+<li><strong>Place at Camera</strong>: <kbd>Enter</kbd> або подвійне клацання (у вікні перегляду палітри чи на рядку Outliner) або пункт <span class="ui">Place at Camera</span> у меню рядка розміщує виділення перед камерою вікна перегляду рівня, яке ви використовували останнім, на відстані, де воно вміщується в кадр.</li>
+<li><strong>Що переноситься разом</strong>: вибрані актори й усе, що до них прикріплено.</li>
+<li><strong>Що зберігає копія</strong>: те саме, що зберігає звичайне копіювання й вставлення редактора: меш, масштаб, обертання, перевизначення матеріалів, компоненти, додані до екземпляра, теги, шари, мітку (її буде зроблено унікальною) і значення змінних Blueprint з <span class="ui">Instance Editable</span>. Посилання між скопійованими акторами вказують на копії; посилання на нескопійованих акторів палітри очищуються, і сповіщення повідомляє, скільки їх.</li>
+<li><strong>Кілька акторів</strong> розставляються так, як задано в параметрі <span class="ui">Multiple Actors</span>: <span class="ui">Compact</span> (поруч один з одним, із проміжком <span class="ui">Compact Spacing</span>) або <span class="ui">Keep Their Layout</span> (як у палітрі).</li>
+<li><strong>Прив’язка до сітки</strong>: коли ввімкнено <span class="ui">Follow Grid Snap</span> і прив’язку до сітки в редакторі рівнів, копії вирівнюються за його сіткою по X і Y.</li>
+<li><strong>Папка Outliner</strong>: коли <span class="ui">Keep Outliner Folder</span> вимкнено, копії потрапляють у поточну папку редактора рівнів або в корінь рівня; коли ввімкнено, вони зберігають свою папку з палітри.</li>
+</ul>
+
+<h3 id="refused">Коли розміщення відхилено</h3>
+<p>Сповіщення пояснює причину:</p>
+<ul>
+<li>Запущено Play in Editor або Simulate: спершу зупиніть сеанс.</li>
+<li>Поточний рівень заблоковано: розблокуйте його на панелі Levels.</li>
+<li>Файл рівня взяв на редагування хтось інший, або у вас не остання його ревізія: спершу отримайте останню ревізію.</li>
+<li>Акторів не можна скопіювати (дочірні актори й інфраструктура рівня, як-от world settings, залишаються в палітрі).</li>
+</ul>
+
+<h2 id="world_partition">Рівні World Partition</h2>
+<p>Мапи World Partition у палітрах поки що не підтримуються. Меню рівнів показує їх неактивними (сірими) із зазначенням цієї причини, а <span class="ui">Open in Palette Tab</span> їх пропускає. Утім, акторів із палітри можна перетягувати в рівень World Partition, який ви редагуєте.</p>
+<p>Скриптинг: див. <a href="scripting.html#actor_palette">Скриптинг і збіркові машини</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span> (для кожного користувача окремо):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Loaded Palette Levels</span></td><td>8</td><td>Скільки рівнів палітри залишаються завантаженими одночасно (від 1 до 32).</td></tr>
+<tr><td><span class="ui">Restore Tabs</span></td><td>Увімкнено</td><td>Вкладки палітри повертаються після перезапуску, незавантажені.</td></tr>
+<tr><td><span class="ui">Drag Hover Switch Delay</span></td><td>0,3 с</td><td>Скільки часу перетягування з палітри має затриматися над заголовком вкладки, щоб цю вкладку було показано (від 0,1 до 2,0 с).</td></tr>
+<tr><td><span class="ui">Select Placed Actors</span></td><td>Увімкнено</td><td>Після перетягування копії виділяються в тому самому кроці скасування.</td></tr>
+<tr><td><span class="ui">Multiple Actors</span></td><td>Compact</td><td><span class="ui">Compact</span> або <span class="ui">Keep Their Layout</span>.</td></tr>
+<tr><td><span class="ui">Compact Spacing</span></td><td>50 см</td><td>Проміжок між компактно розставленими акторами (від 0 до 1000 см).</td></tr>
+<tr><td><span class="ui">Follow Grid Snap</span></td><td>Увімкнено</td><td>Копії стають на сітку редактора рівнів, поки ввімкнено прив’язку до неї.</td></tr>
+<tr><td><span class="ui">Random Yaw Range</span></td><td>360°</td><td>Діапазон випадкового кута рискання з <kbd>Alt</kbd> (від 0 до 360°).</td></tr>
+<tr><td><span class="ui">Show Drop Preview</span></td><td>Увімкнено</td><td>Показує копії, поки ви перетягуєте над вікном перегляду рівня.</td></tr>
+<tr><td><span class="ui">Drop Preview Limit</span></td><td>1000</td><td>Якщо акторів більше, попередній перегляд показує одну габаритну рамку (від 1 до 100000).</td></tr>
+<tr><td><span class="ui">Keep Outliner Folder</span></td><td>Вимкнено</td><td>Якщо ввімкнено, копії зберігають свою папку з палітри. Якщо вимкнено — поточна папка або корінь рівня.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers</span></td><td>Увімкнено</td><td>Клавіші Jump to Bookmark показують закладки рівня палітри.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 с</td><td>Як швидко друга цифра має йти за першою (від 0,2 до 1,5 с).</td></tr>
+</tbody>
+</table></div>
+<p>Щоб вимкнути функцію: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actor Palette</span></span>. Список вкладок зберігається, кожна вкладка палітри закривається, а її рівні звільняються; після повторного ввімкнення вкладки повертаються.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>Мапи World Partition не можна показати в палітрі.</li>
+<li>Посилання, вкладені в структури, множини чи словники (set, map), у копіях не перенаправляються на скопійованих акторів.</li>
+<li>Освітлення може відрізнятися від редактора рівнів: палітра не має відбитого світла Lumen. Якщо сторони об’єктів у рівні із сонцем, але без Sky Light, відображаються чорними, додайте до цього рівня Sky Light. Рівень без жодного світла показується з типовими сонцем і небом.</li>
+<li>Немає <span class="ui">+</span> у рядку вкладки рівня: це місце займає інший інструмент; скористайтеся <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Palette Tab</span></span>.</li>
+<li>Палітра показує стару версію: вона показує рівень у збереженому вигляді; збережіть його або скористайтеся <span class="ui">Reload Level</span>.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="rich_hover.html"><span>Назад</span>Rich Hover</a><a class="next" href="general.html"><span>Далі</span>Перемикачі й значки</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#tabs">Вкладки палітри</a></li><li><a href="#inside">Усередині вкладки палітри</a></li><li><a href="#copy">Копіювання акторів у ваш рівень</a></li><li><a href="#world_partition">Рівні World Partition</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

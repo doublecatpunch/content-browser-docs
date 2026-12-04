@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="favorites">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Favorites · Content Browser Pro</title>
+<meta name="description" content="Varlıklara yıldız verin, onlara göre filtreleyin ve varlıkları ve klasörleri size özel ya da ekiple paylaşılan renkli gruplara ayırın.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../favorites.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/favorites.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/favorites.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/favorites.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/favorites.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/favorites.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/favorites.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/favorites.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/favorites.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/favorites.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/favorites.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html" aria-current="page">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Favorites</h1>
+        <p class="lead">Varlıklara yıldız verin, onlara göre filtreleyin ve varlıkları ve klasörleri size özel ya da ekiple paylaşılan renkli gruplara ayırın.</p>
+      </header>
+      <p>Yıldızlar ve gruplar varlıkların içinde değil, projenin yanındaki metin dosyalarında tutulur: yıldız vermek bir varlığı asla check out etmez,
+kirli (dirty) olarak işaretlemez veya yeniden kaydetmez.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Girdiler</th></tr></thead>
+<tbody>
+<tr><td>Varlık sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Add to Favorites</span> / <span class="ui">Remove from Favorites</span>, <span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">New Group...</span>, <span class="ui">Team Groups</span>)</td></tr>
+<tr><td>Klasör sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Favorite Groups</span> (<span class="ui">My Groups</span>, <span class="ui">Team Groups</span>, <span class="ui">Remove</span>)</td></tr>
+<tr><td>Content Browser araç çubuğu düğmesi <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span>; <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>: <span class="ui">New Favorite Group...</span>, <span class="ui">Show Favorite Group</span>, <span class="ui">Share Favorite Group</span>, <span class="ui">Team Favorite Groups</span>, <span class="ui">Clean Up Missing Favorites...</span></td></tr>
+<tr><td>Ana menü</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups</span></span></td></tr>
+<tr><td>Sources paneli</td><td><span class="ui">Favorite Groups</span> (bir grubunuz olduğunda) ve <span class="ui">Team Favorite Groups</span> (projede ekip grupları olduğunda) bölümleri</td></tr>
+<tr><td>Content Browser <span class="ui">Add Filter</span></td><td><span class="menu"><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span></td></tr>
+<tr><td>Content Browser ayarlar (dişli) menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="ui">Show Favorite Groups Section</span>, <span class="ui">Show Team Favorite Groups Section</span></td></tr>
+<tr><td>Content Browser'ın Add New menüsü</td><td>En üstte <span class="ui">Favorites</span> ve <span class="ui">Recent</span></td></tr>
+<tr><td>Klavye</td><td><span class="ui">Toggle Favorite</span>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro: Favorites</span></span> altında yeniden atayın)</td></tr>
+</tbody>
+</table></div>
+<p><span class="ui">Share Favorite Group</span> ve <span class="ui">Team Favorite Groups</span> yalnızca proje ekip
+gruplarına izin verdiğinde görünür; <span class="ui">Team Favorite Groups</span> için ayrıca en az bir ekip grubu olması gerekir.</p>
+
+<h2 id="stars">Varlıklara yıldız verme</h2>
+<ol class="steps">
+<li>Content Browser'da varlıkları seçin.</li>
+<li>Sağ tıklayıp <span class="ui">Add to Favorites</span> komutunu seçin ya da <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> tuşlarına basın.</li>
+</ol>
+<figure class="shot">
+<img src="../images/favorites_stars.png" width="1000" height="331" alt="Yıldız rozetli varlık kutucukları ve filtre çubuğunda açık Pro Favorites filtresi" loading="lazy" decoding="async">
+<figcaption>Yıldız rozetleri ve <span class="ui">Pro Favorites</span> filtresi.</figcaption>
+</figure>
+<ul>
+<li>Seçili her varlık favoriyse kısayol seçimin yıldızını kaldırır; değilse favori olmayanlara yıldız verir.</li>
+<li><span class="ui">Remove from Favorites</span>, varlıkları gruplarınızdan da çıkarır (ekip grupları onları korur).</li>
+<li>C++ sınıfları, External Libraries öğeleri (önce içe aktarın) ve redirector'lar (yönlendirdikleri varlığa yıldız verin) bir uyarıyla
+atlanır.</li>
+<li>Yıldızlar yalnızca sizindir. <kbd>Ctrl</kbd>+<kbd>Z</kbd> onları geri almaz: <span class="ui">Remove from Favorites</span> kullanın.</li>
+</ul>
+
+<h3 id="badge">Yıldız rozeti</h3>
+<ul>
+<li>Tile ve List görünümlerindeki varlık satırları dolu bir yıldız gösterir: varlığın size ait ilk grubunun renginde; yoksa
+<span class="ui">Star Color</span> renginizde.</li>
+<li>Çerçeve (içi boş) yıldız, yalnızca ekip gruplarında bulunan bir varlığı işaretler.</li>
+<li>Araç ipucunda <span class="ui">One of your favorites</span> veya <span class="ui">In a team favorite group</span> yazar ve
+<span class="ui">Your groups: ...</span> ile <span class="ui">Team groups: ...</span> listelenir.</li>
+</ul>
+
+<h3 id="filter">Pro Favorites filtresi</h3>
+<p><span class="menu"><span class="ui">Add Filter</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Pro Favorites</span></span>, yıldız verdiğiniz varlıkları gösterir. Filtre açıkken klasörler, External Libraries öğeleri ve C++ sınıfları gizlenir. <span class="ui">My Favorites</span> (varsayılan) veya <span class="ui">My Favorites and Team Groups</span> seçeneğini seçmek için filtreye
+sağ tıklayın; filtrenin etiketi bu durumda <span class="ui">Pro Favorites + Team</span> olur. Her Content Browser kendi seçimini korur.</p>
+
+<h2 id="groups">Gruplarım</h2>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Favorite Group...</span></span> komutunu seçin ya da varlıklar
+seçiliyken varlık menüsünde <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Group...</span></span> komutunu seçin (bu, varlıkları da ekler).</li>
+<li>En fazla 64 karakterlik bir ad yazın. Adlar motorun koleksiyon kurallarına uyar: harfler, rakamlar, <code>_</code>
+ve <code>-</code>; boşluk ve <code>. , / : ( )</code> gibi karakterler yok.</li>
+<li>Grup, Sources panelinin <span class="ui">Favorite Groups</span> bölümünde görünür.</li>
+</ol>
+<ul>
+<li>Gruplarınız motor koleksiyonlarıdır: bölümün <strong>+</strong> düğmesi, yeniden adlandırma, renk, alt gruplar, varlıkların sürükleyip
+bırakılması ve <span class="ui">Manage Collections</span> hepsi onlarla çalışır.</li>
+<li>Gruplarınızdan birine bir varlık eklemek ona yıldız verir.</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span>, her grup için bir alt menü içerir:
+<span class="ui">Select Group</span> grubu Sources panelinde seçer; grubun klasörleri onun altında listelenir.</li>
+</ul>
+
+<h2 id="team">Ekip grupları</h2>
+<p>Bir ekip grubu kaynak kontrolü üzerinden paylaşılır: her grup için
+<code>Config/ContentBrowserPro/Favorites/Groups/</code> içinde bir dosya. <span class="ui">Team Favorite
+Groups</span> bölümünde salt okunur görünür ve bir eşitlemeden (sync) sonra kendiliğinden güncellenir.</p>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Share Favorite Group</span></span> komutunu seçip gruplarınızdan birini belirleyin. Onaylayın: bir kopyası
+ekip grubu olur; kendi grubunuz kalır.</li>
+<li>Varlık veya klasör menüsünün Team Groups başlığı altındaki <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add to &lt;group&gt;</span></span> (veya
+<span class="ui">Remove from &lt;group&gt;</span>) ile varlık ekleyin veya çıkarın.</li>
+<li><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Team Favorite Groups</span></span> altında her grubun <span class="ui">Rename...</span>,
+<span class="ui">Set Color...</span>, <span class="ui">Copy to My Groups</span> ve <span class="ui">Delete...</span> komutları vardır.</li>
+</ol>
+<ul>
+<li>Kaynak kontrolü dosyayı check out etmesine izin veren herkes bir ekip grubunu düzenleyebilir. Başka biri tarafından kilitlenmiş bir dosya
+reddedilir ve hiçbir şey değişmez.</li>
+<li><span class="ui">Delete...</span> dosyayı silmeye işaretler; submit ettiğinizde grup tüm ekip için silinir (kaynak
+kontrolü geçmişi onu geri getirebilir).</li>
+<li>Git veya Subversion ile dosyaları <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Submit Content Browser Pro Data...</span></span> ile submit edin.</li>
+</ul>
+
+<h2 id="folders">Gruplardaki klasörler</h2>
+<p>Bir grup (sizin veya ekibin) içerik klasörlerini yer imi olarak tutabilir.</p>
+<ol class="steps">
+<li>Bir veya daha fazla klasöre sağ tıklayın ve <span class="ui">Favorite Groups</span> menüsünü açın.</li>
+<li>Gruplarınızdan birini, <span class="ui">New Group...</span> komutunu ya da bir ekip grubunun <span class="ui">Add to &lt;group&gt;</span> komutunu (Team Groups başlığı altında) seçin.</li>
+<li>Bir klasörü çıkarmak için <span class="menu"><span class="ui">Favorite Groups</span><span class="sep" aria-hidden="true">›</span><span class="ui">Remove Folder from &lt;group&gt;</span></span> komutunu (Remove başlığı altında) kullanın.</li>
+</ol>
+<ul>
+<li>Klasör ağacında, klasör kutucuklarında ve satırlarında klasör adından sonraki bir yıldız onu işaretler; araç ipucu grupların adlarını verir.</li>
+<li>Grubu Sources panelinde seçmek, klasörlerini varlıklarının yanında gösterir. Bunlar gerçek klasörlerdir:
+<strong>orada Delete, gerçek klasörü ve varlıklarını siler</strong> (motor önce sorar). Orada yeniden adlandırma devre dışıdır.</li>
+<li>Sources paneli, grubun varlık sayısının yanında bir klasör sayısı gösterir.</li>
+<li><span class="ui">Favorite Group Folders</span> için Sources panelinde bir gruba sağ tıklayın: klasör içeren her grup,
+klasörleri ve <span class="ui">Open in Favorite Groups Panel</span> ile birlikte.</li>
+<li>Bir gruptaki klasör hiçbir şeye yıldız vermez. Klasörün varlıkları Pro Favorites filtresinden yalnızca
+<span class="ui">Folders in Groups Pass the Filter</span> açıkken geçer.</li>
+<li>External Libraries klasörleri, sınıf klasörleri ve sanal klasörler eklenemez.</li>
+</ul>
+
+<h2 id="panel">Favorite Groups paneli</h2>
+<p>Paneli <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorite Groups...</span></span> ile açın. Yerleştirebileceğiniz (dock) bir sekmedir.</p>
+<figure class="shot">
+<img src="../images/favorites_panel.png" width="906" height="357" alt="İki kişisel grup, bir ekip grubu ve seçili grubun klasörleri ile varlıklarını içeren Favorite Groups paneli" loading="lazy" decoding="async">
+<figcaption><span class="ui">Favorite Groups</span> paneli.</figcaption>
+</figure>
+<ul>
+<li>Solda: <span class="ui">My Groups</span> ve <span class="ui">Team Groups</span>; her biri rengi ve sayılarıyla, örneğin
+<span class="ui">2 folders, 10 assets, 1 missing</span>.</li>
+<li>Sağda: seçili grubun klasörleri, ardından varlıkları; <span class="ui">Name</span>,
+<span class="ui">Path</span> ve <span class="ui">State</span> sütunlarıyla (örneğin <span class="ui">Missing (kept)</span>,
+<span class="ui">Folder not found (kept)</span>) ve bir arama kutusuyla. <span class="ui">Missing (kept)</span>, grup yüklendiğinde
+varlığı artık bulunmayan bir üyeyi veya bir ekip grubunun üyesini gösterir.</li>
+<li>Bir klasöre çift tıklamak onu Content Browser'da gösterir; bir varlığa çift tıklamak onu orada seçer.</li>
+<li>Satırlara sağ tıklayın: <span class="ui">Browse to Folder</span> / <span class="ui">Browse to Asset</span>,
+<span class="ui">Remove from Group</span>, <span class="ui">Copy Path</span>. Bir gruba sağ tıklayın:
+<span class="ui">Select in Sources Panel</span>, <span class="ui">Rename...</span>, <span class="ui">Set Color...</span>,
+<span class="ui">Delete...</span>.</li>
+<li>Bir Content Browser'dan varlıkları veya klasörleri bir grubun üzerine bırakarak ekleyin.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> <span class="ui">Select Group</span> (<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Favorite Group</span></span>) veya <span class="ui">Select in Sources Panel</span> bir grubu bir Content Browser'da gösterdiğinde, açık her Content Browser kendi <span class="ui">Favorite Groups</span> bölümünü bir kez yeniden oluşturur (ekip grubu için <span class="ui">Team Favorite Groups</span>); bu, o bölümün arama metnini ve ona işaret eden Geri/İleri girdilerini temizler. Sources panelinde bir grubu kendiniz seçtiğinizde bu olmaz.</div>
+<p><a href="asset_zoo.html">Asset Zoo</a> gibi diğer özellikler bir grubu varlık listesi olarak kullanabilir (kaynak
+<span class="ui">Favorites group</span>).</p>
+
+<h2 id="add_new">Add New menüsündeki favoriler</h2>
+<p>Content Browser'ın Add New menüsü (boş alana sağ tıklama, <span class="ui">Add</span> düğmesi, bir klasörün
+<span class="ui">Add/Import Content</span> girdisi) iki satırla başlar:</p>
+<figure class="shot">
+<img src="../images/favorites_add_new.png" width="419" height="480" alt="En üstte Favorites ve Recent bulunan, Favorites alt menüsü açık Content Browser Add New menüsü" loading="lazy" decoding="async">
+<figcaption><span class="ui">Add New</span> menüsündeki favoriler.</figcaption>
+</figure>
+<ul>
+<li><span class="ui">Favorites</span>: varlık türü klasörleriniz, ardından diğer favori türler, ardından
+<span class="ui">Edit Favorites...</span>. Buradan oluşturmak, motorun kendi oluşturma işlemidir.</li>
+<li><span class="ui">Recent</span> (Add New menüsüyle bir şey oluşturduğunuzda): bu menüyle oluşturduğunuz son 5 tür,
+en yenisi en üstte, ve <span class="ui">Clear Recent</span>. İçe aktarmalar ve betiklerle oluşturulan varlıklar
+sayılmaz.</li>
+</ul>
+<ol class="steps">
+<li><span class="menu"><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Edit Favorites...</span></span> komutunu seçin.</li>
+<li><span class="ui">All Types</span> içinde arayın ve eklemek için bir türün yıldızına tıklayın.</li>
+<li><span class="ui">My Favorites</span> içinde <span class="ui">New Folder</span> düğmesine tıklayın, klasörü yeniden adlandırın (<kbd>F2</kbd>) ve
+türleri içine sürükleyin. Bir klasörü silmek, türlerini <span class="ui">Not in a Folder</span> altında tutar.</li>
+</ol>
+<p>Her değişiklik hemen kaydedilir. Liste kullanıcıya ve projeye özeldir.</p>
+
+<h2 id="moves">Taşımalar, yeniden adlandırmalar ve silmeler</h2>
+<ul>
+<li>Yıldızlar, grup üyeleri ve grup klasörleri; editördeki taşıma ve yeniden adlandırmaları, <a href="safe_move.html">Safe Move</a>'u,
+redirector düzeltmelerini ve taşımaların Operation Journal ile geri alınıp yinelenmesini izler.</li>
+<li>Bir gruptaki varlık, editörün Move Here, sürükleyip bırakma veya <kbd>F2</kbd> ile taşındığında bir redirector bırakır (motorun
+koleksiyon üyeleri için kuralı). Redirector düzeltmeli Safe Move ve Fix Up Redirectors onu kaldırır.</li>
+<li>Silinen varlıklar yıldızlarını korur; ekip grupları ve gruplardaki klasörler de onları eksik olarak tutar. Kendi gruplarınız ise
+silinen bir varlığı, her koleksiyonda olduğu gibi hemen kaybeder: panel ve Clean Up onu artık listelemez, grubun dosyası da grup bir
+dahaki sefere kaydedildiğinde onu çıkarır. Editör kapalıyken (örneğin bir eşitlemeyle) silinen bir varlık, gruplarınızda eksik olarak kalır.
+<span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span><span class="sep" aria-hidden="true">›</span><span class="ui">Clean Up Missing Favorites...</span></span>, eksik
+favorileri, üyeleri ve klasörleri listeler ve siz onayladıktan sonra kaldırır. Ekip grubu üyeleri ve klasörleri yalnızca
+<span class="ui">Also remove them from the team groups: ...</span> kutusunu işaretlerseniz kaldırılır; submit ettiğinizde bu, tüm ekip için geçerli olur.
+Bir eklenti burada etkin değilse veya çalışma alanınız eşitlenmemişse bu kutuyu kapalı bırakın.</li>
+<li>Özellik kapalıyken yapılan taşımalar kaydedilir ve özelliği yeniden açtığınızda uygulanır.</li>
+</ul>
+
+<h2 id="engine_favorites">Motorun kendi favorileri</h2>
+<p>Motorun klasör favorileri (Sources panelinin kendi <span class="ui">Favorites</span> bölümü) ayrı bir listedir.
+Asset Favorites onları ne okur ne de değiştirir; <span class="ui">Pro Favorites</span> de motorun filtresinden farklı bir
+filtredir.</p>
+<p>Betik yazımı: bkz. <a href="scripting.html#favorites">Betikler ve CI</a>.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show My Groups Section</span></td><td>Açık</td><td><span class="ui">Favorite Groups</span> bölümünü gösterir. Gruplar, rozet ve filtre her iki durumda da çalışır.</td></tr>
+<tr><td><span class="ui">Show Team Groups Section</span></td><td>Açık</td><td><span class="ui">Team Favorite Groups</span> bölümünü gösterir.</td></tr>
+<tr><td><span class="ui">Show Folder Count in Favorite Groups</span></td><td>Açık</td><td>Sources panelinde bir grubun yanındaki klasör sayısı.</td></tr>
+<tr><td><span class="ui">Star Color</span></td><td>Altın</td><td>Hiçbir grubunuzda olmayan bir favorinin rozet rengi; renksiz oluşturulan yeni bir grubun rengi.</td></tr>
+<tr><td><span class="ui">Show Team Members Badge</span></td><td>Açık</td><td>Yalnızca ekip gruplarının tuttuğu varlık ve klasörlerdeki çerçeve yıldız.</td></tr>
+<tr><td><span class="ui">Folders in Groups Pass the Filter</span></td><td>Kapalı</td><td>Pro Favorites, gruplarınızın klasörlerindeki ve onların altındaki varlıkları da gösterir.</td></tr>
+<tr><td><span class="ui">Favorites in the Add New Menu</span></td><td>Açık</td><td>Add New menüsünün <span class="ui">Favorites</span> satırı.</td></tr>
+<tr><td><span class="ui">Recently Created Types in the Add New Menu</span></td><td>Açık</td><td><span class="ui">Recent</span> satırı. Kapalı: hiçbir şey kaydedilmez.</td></tr>
+</tbody>
+</table></div>
+<p>Ekip kuralı: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Favorites</span></span>,
+<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allow Team Groups</span></td><td>Açık</td><td>Kapalıysa ekip bölümü, menüleri ve paylaşım olmaz; dosyalara dokunulmaz.</td></tr>
+</tbody>
+</table></div>
+<p>Özelliği <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset
+Favorites</span></span> içinde kapatın. Dosyalar olduğu gibi kalır.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Yalnızca varlıklar: External Libraries öğelerinde, C++ sınıflarında veya redirector'larda yıldız yoktur.</li>
+<li>Favori değişiklikleri için Operation Journal girdisi ve geri alma yoktur.</li>
+<li>Column görünümünde veya External Libraries satırlarında yıldız rozeti yoktur.</li>
+<li>Gruplarınız adlarıyla tanımlanır: birini yeniden adlandırmak, betiklerin ve diğer özelliklerin ona nasıl başvurduğunu değiştirir.</li>
+<li>Bir favoriler bölümü gösterilirken motorun <span class="ui">Save Search</span> menüsünün koleksiyon kısmı,
+<span class="ui">Collection Containers</span> başlığı altında her bölüm için bir alt menüye bölünür.</li>
+<li>Özellik kapalıyken açılmış bir Content Browser kısayolu ancak yeniden açıldıktan sonra alır.</li>
+<li>Varlık seçiciler grup göstermez.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="redirectors.html"><span>Önceki</span>Redirector Dashboard</a><a class="next" href="validator.html"><span>Sonraki</span>Naming Validator</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#stars">Varlıklara yıldız verme</a></li><li><a href="#groups">Gruplarım</a></li><li><a href="#team">Ekip grupları</a></li><li><a href="#folders">Gruplardaki klasörler</a></li><li><a href="#panel">Favorite Groups paneli</a></li><li><a href="#add_new">Add New menüsündeki favoriler</a></li><li><a href="#moves">Taşımalar, yeniden adlandırmalar ve silmeler</a></li><li><a href="#engine_favorites">Motorun kendi favorileri</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

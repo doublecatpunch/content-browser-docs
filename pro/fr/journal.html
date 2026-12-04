@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Journal et annulation · Content Browser Pro</title>
+<meta name="description" content="Consultez chaque opération de Content Browser Pro et chaque renommage ou déplacement fait dans l’éditeur, et annulez-les ou rétablissez-les, même après un redémarrage.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../journal.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/journal.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/journal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/journal.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/journal.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/journal.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/journal.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/journal.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/journal.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/journal.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/journal.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html" aria-current="page">Operation Journal</a></li><li><a href="tabs.html">Onglets et Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="general.html">Interrupteurs et badges</a></li><li><a href="scripting.html">Scripts et CI</a></li><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Operation Journal et annulation</h1>
+        <p class="lead">Consultez chaque opération de Content Browser Pro et chaque renommage ou déplacement fait dans l’éditeur, et annulez-les ou rétablissez-les, même après un redémarrage.</p>
+      </header>
+      <h2 id="where">Où le trouver</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li>La barre d’outils du Navigateur de contenu : <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span></li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show All in Operation Journal</span></span></li>
+  <li>Clic droit sur des assets dans le Navigateur de contenu : <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Operation Journal</span></span>. L’onglet ne liste alors que les opérations qui ont modifié ces assets, y compris sous les noms qu’ils portaient auparavant. Cliquez sur la pastille sous la barre d’outils (<span class="ui">Asset: SM_Chair  ✕</span>) pour lister de nouveau toutes les opérations.</li>
+</ul>
+<p>Si l’onglet indique que le journal est désactivé, activez <span class="ui">Operation Journal</span> dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (voir <a href="general.html#features">Interrupteurs de fonctionnalités</a>).</p>
+
+<h2 id="list">La liste</h2>
+<p>Une ligne par opération, la plus récente en premier. Cliquez sur un en-tête de colonne pour trier.</p>
+<figure class="shot">
+<img src="../images/journal_list.png" width="1006" height="616" alt="L’onglet Operation Journal avec une liste d’opérations et les détails de celle qui est sélectionnée" loading="lazy" decoding="async">
+<figcaption>L’onglet <span class="ui">Operation Journal</span>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Colonne</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td>(icône)</td><td>Icône d’annulation : peut être annulée maintenant. Icône de rétablissement : peut être refaite. Icône d’enregistrement : <span class="ui">Undo</span> demande d’abord d’enregistrer. Icône d’avertissement : bloquée pour l’instant. Icône de lien : refaite par un rétablissement ultérieur. Cadenas : ni l’un ni l’autre. L’info-bulle en donne la raison. Les opérations de plus de 500 éléments ne sont vérifiées que lorsqu’elles sont sélectionnées.</td></tr>
+    <tr><td><span class="ui">Time</span></td><td>Son heure de début, en heure locale.</td></tr>
+    <tr><td><span class="ui">User</span></td><td>L’utilisateur du système d’exploitation de l’éditeur qui l’a enregistrée.</td></tr>
+    <tr><td><span class="ui">Feature</span></td><td>La fonctionnalité qui l’a enregistrée ; <span class="ui">Editor</span> pour les renommages et déplacements faits par l’éditeur lui-même.</td></tr>
+    <tr><td><span class="ui">Operation</span></td><td>Ce qu’elle a fait, par exemple <span class="ui">Rename SM_Chair to SM_Seat</span> ou <span class="ui">Move 3 assets to /Game/Env</span>.</td></tr>
+    <tr><td><span class="ui">Items</span></td><td>Le nombre d’éléments modifiés ; l’info-bulle donne le détail.</td></tr>
+    <tr><td><span class="ui">Status</span></td><td><span class="ui">Done</span>, <span class="ui">Undone</span>, <span class="ui">Redone</span>, <span class="ui">Failed</span>, <span class="ui">Cancelled</span> ou <span class="ui">Interrupted</span> (l’éditeur s’est arrêté pendant l’opération ; elle n’est pas annulée automatiquement).</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Le champ de recherche (<span class="ui">Search operations, users and item paths</span>) porte sur l’opération, l’utilisateur, la fonctionnalité et les chemins des éléments modifiés.</li>
+  <li>Filtres de la barre d’outils : <span class="ui">Feature: All</span>, <span class="ui">Status: All</span> et <span class="ui">Show Undo Operations</span> (désactivé par défaut : les opérations qui en ont annulé une autre, <span class="ui">Undo: ...</span>, sont masquées).</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> copie les lignes sélectionnées sous forme de texte séparé par des tabulations, pour un tableur. <kbd>F5</kbd> ou <span class="ui">Refresh</span> relit le journal : les opérations de cet éditeur apparaissent d’elles-mêmes, celles d’un autre éditeur du projet après une actualisation.</li>
+  <li>Faites un clic droit sur une ligne pour <span class="ui">Undo</span>, <span class="ui">Redo</span>, <span class="ui">Undo with Plan...</span>, <span class="ui">Redo with Plan...</span>, <span class="ui">Copy Rows</span>, <span class="ui">Copy Id</span>, <span class="ui">Export Selected...</span>, <span class="ui">Browse to Assets</span> (sélectionne les assets modifiés là où ils se trouvent maintenant) et <span class="ui">Open Backup Folder</span>.</li>
+  </ul>
+
+<h2 id="details">Détails</h2>
+<p>Le volet inférieur affiche l’opération sélectionnée : type, heures de début et de fin, utilisateur, état et raison de l’échec, liens vers les opérations qui l’ont annulée ou refaite (<span class="ui">Undone by:</span>, <span class="ui">Undo of:</span>, <span class="ui">Redo of:</span>, <span class="ui">Redone by:</span> ; cliquez pour la sélectionner), la sauvegarde des packages, les éléments (<span class="ui">Action</span>, <span class="ui">Item</span>, <span class="ui">From</span>, <span class="ui">To</span> ; les 2000 premiers), ses parties, et les étapes brutes pour l’assistance.</p>
+<p>Une ligne indique si elle peut être annulée (ou refaite) maintenant, et sinon pourquoi ; <span class="ui">Check Again</span> relance la vérification.</p>
+
+<h2 id="undo">Annuler une opération</h2>
+<ol class="steps">
+  <li>Sélectionnez l’opération dans la liste.</li>
+  <li>Cliquez sur <span class="ui">Undo</span> dans la barre d’outils (ou dans le menu contextuel de la ligne).</li>
+  <li>Confirmez. Le journal revérifie d’abord l’opération : si elle ne peut pas être annulée, rien ne change et la raison est affichée.</li>
+</ol>
+<p>Toute l’opération est remise en place, parties comprises. L’annulation est enregistrée comme une opération à part entière (<span class="ui">Undo: ...</span>). L’annulation fonctionne aussi après un redémarrage de l’éditeur, tant que l’opération est encore dans le journal.</p>
+<p>L’annulation est refusée, avec la raison, par exemple quand :</p>
+<ul>
+  <li>un package laissé par l’opération a été modifié, déplacé ou supprimé depuis (annuler pourrait perdre cette modification) ;</li>
+  <li>l’opération a déjà été annulée, n’a pas réussi, ou la fonctionnalité qui l’a faite est désactivée ;</li>
+  <li>quelque chose la bloque pour l’instant (un fichier verrouillé par un autre utilisateur, l’éditeur qui découvre encore les assets) : la ligne affiche l’icône d’avertissement et est revérifiée après une modification susceptible de lever le blocage, ou immédiatement avec <span class="ui">Check Again</span> ;</li>
+  <li>l’opération est elle-même une annulation. Pour refaire une modification annulée, sélectionnez l’opération annulée et utilisez <span class="ui">Redo</span>.</li>
+</ul>
+
+<h3 id="save-and-undo">Save and Undo</h3>
+<p>Quand le seul obstacle est la présence de modifications non enregistrées dans des packages que l’annulation écrirait, <span class="ui">Undo</span> reste disponible et pose une seule question : <span class="ui">Save and Undo</span> ou <span class="ui">Cancel</span>. Le rétablissement demande de la même façon, avec <span class="ui">Save and Redo</span>.</p>
+<div class="warn"><span class="ui">Save and Undo</span> enregistre TOUTES les modifications non enregistrées de ces packages, y compris vos propres modifications, pas seulement ce que change l’annulation. <span class="ui">Cancel</span> ne modifie rien.</div>
+
+<h3 id="undo-with-plan">Undo with Plan...</h3>
+<p>Pour un Safe Move ou un renommage ou déplacement fait dans l’éditeur, la flèche à côté de <span class="ui">Undo</span> (ou le menu contextuel) propose <span class="ui">Undo with Plan...</span>. Cela ouvre la boîte de dialogue de plan de Safe Move avec le déplacement retour, par exemple <span class="ui">Move back to /Game/Props (undo of: Move 3 assets to /Game/Env)</span>. Les éléments sont verrouillés. <span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> et <span class="ui">Delete Empty Source Folders</span> peuvent être modifiés ; <span class="ui">Move Localized Variants</span> et <span class="ui">Rewrite Config References</span> restent tels que l’opération les avait. Les modifications non enregistrées se décident à cet endroit : <span class="ui">Save</span>, ou <span class="ui">Skip</span> là où cela ne laisse rien de l’opération derrière. Le bouton <span class="ui">Undo</span> de la boîte de dialogue l’exécute, <span class="ui">Cancel</span> ne modifie rien. Cette commande n’est pas disponible pour les renommages de dossiers vides. Voir <a href="safe_move.html">Safe Move &amp; Rename</a>.</p>
+<figure class="shot">
+<img src="../images/journal_undo_plan.png" width="1006" height="500" alt="La boîte de dialogue Undo with Plan listant ce que l’annulation d’une opération va modifier" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo with Plan...</span></figcaption>
+</figure>
+
+<h3 id="ctrl-z">Ctrl+Z quand l’éditeur n’a rien à annuler</h3>
+<p>Ces opérations ne figurent pas dans l’historique d’annulation de l’éditeur lui-même. Quand vous appuyez sur <kbd>Ctrl</kbd>+<kbd>Z</kbd> dans un Navigateur de contenu ou dans l’onglet Operation Journal et que l’éditeur n’a rien à annuler, une notification propose d’annuler la dernière opération faite par cet éditeur pendant cette session (datant de 30 minutes au plus), avec <span class="ui">Undo</span> et <span class="ui">Open Operation Journal</span>. Rien n’est annulé sans un clic, et la touche parvient toujours à l’éditeur. Tant qu’une telle opération existe, <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span> liste aussi <span class="ui">Undo Move 3 assets to /Game/Env (Operation Journal)</span>.</p>
+
+<h2 id="redo">Rétablir une opération annulée</h2>
+<ol class="steps">
+  <li>Sélectionnez une opération dont l’état est <span class="ui">Undone</span>.</li>
+  <li>Cliquez sur <span class="ui">Redo</span> et confirmez.</li>
+</ol>
+<p>L’opération s’exécute de nouveau avec les mêmes paramètres, planifiée et vérifiée comme la première fois, et elle est enregistrée comme une nouvelle opération (<span class="ui">Redo: ...</span>) que vous pouvez annuler ; l’onglet la sélectionne. Quand un Safe Move déplacerait désormais d’autres assets que lors de la première exécution, la confirmation l’indique. <span class="ui">Redo with Plan...</span> affiche d’abord le déplacement dans la boîte de dialogue de plan de Safe Move.</p>
+<p>Une ligne annulée puis refaite affiche l’icône de lien : son <span class="ui">Undo</span> annule ce rétablissement.</p>
+
+<h2 id="editor-moves">Renommages et déplacements faits dans l’éditeur</h2>
+<p>Avec <span class="ui">Record Editor Renames and Moves</span> activé (par défaut), le journal enregistre aussi ce que vous renommez ou déplacez avec les outils de l’éditeur lui-même :</p>
+<ul>
+  <li><span class="ui">Rename</span> (<kbd>F2</kbd>) d’assets et de dossiers dans le Navigateur de contenu, dossiers vides compris ;</li>
+  <li>Batch Rename (<kbd>Shift</kbd>+<kbd>F2</kbd>) ;</li>
+  <li><span class="ui">Move Here</span> par glisser-déposer d’assets et de dossiers (une entrée par dépôt) ;</li>
+  <li>les scripts qui renomment via les outils d’assets de l’éditeur.</li>
+</ul>
+<p>L’annulation d’une telle entrée remet les assets en place avec Safe Move et toutes ses vérifications (packages non enregistrés, fichiers verrouillés, référenceurs, redirecteurs) ; elle exige donc que Safe Move &amp; Rename soit activé. Le rétablissement les déplace de nouveau avec Safe Move. Un dossier vide est renommé dans l’autre sens avec le renommage de dossier de l’éditeur ; c’est refusé tant que le dossier contient des assets ou d’autres fichiers.</p>
+<ul>
+  <li>Un dossier déposé sur un dossier existant du même nom est fusionné ; l’annulation laisse le dossier existant en place.</li>
+  <li>Avec <span class="ui">Keep Empty Subfolders When Moving Folders</span> activé, un dossier déplacé conserve ses sous-dossiers vides, avec leurs couleurs. Les couleurs de dossier suivent, et l’annulation les remet en place.</li>
+  <li>Avec <span class="ui">Show Undo Notification After Editor Renames</span> activé, une notification avec <span class="ui">Undo</span> suit chaque renommage ou déplacement enregistré. Quand l’éditeur a laissé des redirecteurs et que le Redirector Dashboard peut les corriger, elle propose aussi <span class="ui">Fix Redirectors (2)...</span> (<span class="ui">Fix Redirector...</span> pour un seul) ; voir <a href="redirectors.html">Redirector Dashboard</a>.</li>
+</ul>
+<div class="note"><strong>UE 5.7 :</strong> l’éditeur n’indique pas la destination d’un déplacement de dossiers avant de le commencer ; une couleur donnée au dossier de destination pendant cette session de l’éditeur et pas encore sauvegardée dans les paramètres du projet n’est donc pas consignée, et l’annulation ne la rétablit pas.</div>
+<p>Les renommages que fait Content Browser Pro lui-même sont enregistrés une seule fois, dans le cadre de leur propre opération.</p>
+
+<h2 id="export">Exporter en JSON</h2>
+<ol class="steps">
+  <li>Cliquez sur <span class="ui">Export JSON...</span> dans la barre d’outils.</li>
+  <li>Choisissez <span class="ui">Export All Operations...</span>, <span class="ui">Export Shown Operations...</span> (après la recherche et les filtres) ou <span class="ui">Export Selected Operations...</span>.</li>
+  <li>Choisissez un nom de fichier.</li>
+</ol>
+<p>Le fichier contient votre nom d’utilisateur du système d’exploitation et les dossiers de sauvegarde des opérations.</p>
+
+<h2 id="backups">Sauvegardes et rétention</h2>
+<ul>
+  <li>Avec <span class="ui">Back Up Packages Before Operations</span> activé, les fichiers de package qu’une opération modifie sont copiés avant la modification dans <code>Saved/ContentBrowserPro/_Core/Backups/&lt;operation&gt;/</code>. <span class="ui">Open Backup Folder</span> ouvre ce dossier. Les renommages faits dans l’éditeur n’ont pas de sauvegarde.</li>
+  <li>Les anciens fichiers du journal et les anciennes sauvegardes sont supprimés au démarrage de l’éditeur, selon les paramètres ci-dessous.</li>
+  <li>Une sauvegarde qui est la seule copie d’assets supprimés par une opération (une purge Unused Assets) est conservée avec son opération, afin que son annulation puisse restaurer les assets. Une fois qu’elle est plus ancienne que <span class="ui">Keep Backups of Deleted Assets (Days)</span>, une notification au démarrage de l’éditeur vous demande quoi faire : <span class="ui">Review...</span> les liste avec <span class="ui">Delete Selected Backups...</span> et <span class="ui">Keep for 90 More Days</span> (le nombre suit le paramètre) ; <span class="ui">Later</span> repose la question la fois suivante. Rien n’est supprimé sans votre clic. Voir <a href="unused_assets.html">Unused Assets et quarantaine</a>.</li>
+</ul>
+<p>Le journal lui-même est propre à chaque utilisateur : <code>Saved/ContentBrowserPro/_Core/Journal/</code> dans le projet. Il n’est pas destiné au contrôle de source.</p>
+<p>Les scripts peuvent lister, annuler, rétablir et exporter des opérations : voir <a href="scripting.html#journal">Scripts</a>.</p>
+
+<h2 id="settings">Paramètres</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span> (par utilisateur) :</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Back Up Packages Before Operations</span></td><td>Désactivé</td><td>Copie les fichiers de package qu’une opération modifie avant de les modifier.</td></tr>
+    <tr><td><span class="ui">Keep Backups (Days)</span></td><td>7 jours</td><td>Les sauvegardes de packages plus anciennes sont supprimées au démarrage de l’éditeur.</td></tr>
+    <tr><td><span class="ui">Keep Backups of Deleted Assets (Days)</span></td><td>90 jours</td><td>Passé ce délai, votre avis est demandé sur les sauvegardes qui sont la seule copie d’assets supprimés. Elles ne sont jamais supprimées sans votre confirmation.</td></tr>
+    <tr><td><span class="ui">Keep Journal (Days)</span></td><td>30 jours</td><td>Les fichiers du journal plus anciens sont supprimés au démarrage de l’éditeur.</td></tr>
+    <tr><td><span class="ui">Keep At Most (Operations)</span></td><td>1000</td><td>Au-delà, les fichiers du journal les plus anciens sont supprimés.</td></tr>
+    <tr><td><span class="ui">Record Editor Renames and Moves</span></td><td>Activé</td><td>Enregistre les renommages et déplacements faits avec les outils de l’éditeur, pour qu’ils puissent être annulés et rétablis ici.</td></tr>
+    <tr><td><span class="ui">Show Undo Notification After Editor Renames</span></td><td>Désactivé</td><td>Affiche une notification avec <span class="ui">Undo</span> après chaque renommage ou déplacement enregistré fait dans l’éditeur (exige Record Editor Renames and Moves).</td></tr>
+    <tr><td><span class="ui">Keep Empty Subfolders When Moving Folders</span></td><td>Activé</td><td>Recrée les sous-dossiers vides d’un dossier déplacé à son nouvel emplacement, avec leurs couleurs. S’applique tant que les renommages faits dans l’éditeur sont enregistrés.</td></tr>
+    <tr><td><span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span></td><td>Activé</td><td>Propose dans une notification l’annulation de la dernière opération de cette session, et la liste dans <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">History</span></span>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Le journal est propre à chaque utilisateur et à chaque projet : il n’y a pas d’historique partagé par l’équipe.</li>
+  <li>L’annulation et le rétablissement des renommages et déplacements faits dans l’éditeur exigent que Safe Move &amp; Rename soit activé (pas les renommages de dossiers vides).</li>
+  <li>Non enregistrés : les copies (<span class="ui">Copy Here</span>), la suppression d’assets, et les renommages par des outils qui contournent les outils d’assets de l’éditeur.</li>
+  <li>Il n’y a pas de commande pour restaurer une sauvegarde : la restauration de fichiers depuis un dossier de sauvegarde se fait à la main. Pour Safe Move et les purges, l’annulation de l’opération est le moyen de revenir en arrière.</li>
+  <li>Les opérations enregistrées par un autre éditeur du projet apparaissent après <span class="ui">Refresh</span>.</li>
+  <li>Un rétablissement effectué asset par asset (un dossier fusionné dans un dossier existant, un dossier déplacé qui contient désormais d’autres assets) laisse l’ancien dossier vidé là où il est.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="asset_zoo.html"><span>Précédent</span>Asset Zoo</a><a class="next" href="tabs.html"><span>Suivant</span>Onglets et Drag Selection</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#where">Où le trouver</a></li><li><a href="#list">La liste</a></li><li><a href="#details">Détails</a></li><li><a href="#undo">Annuler une opération</a></li><li><a href="#redo">Rétablir une opération annulée</a></li><li><a href="#editor-moves">Renommages et déplacements faits dans l’éditeur</a></li><li><a href="#export">Exporter en JSON</a></li><li><a href="#backups">Sauvegardes et rétention</a></li><li><a href="#settings">Paramètres</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

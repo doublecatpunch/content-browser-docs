@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" data-page="rich_hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich Hover y Quick Look · Content Browser Pro</title>
+<meta name="description" content="Pasa el cursor sobre un recurso para ver una tarjeta con vista previa 3D en vivo, estadísticas por tipo y detalles; pulsa Shift+Space para Quick Look.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../rich_hover.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/rich_hover.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/rich_hover.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/rich_hover.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/rich_hover.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/rich_hover.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/rich_hover.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/rich_hover.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/rich_hover.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/rich_hover.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/rich_hover.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html" aria-current="page">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Rich Hover y Quick Look</h1>
+        <p class="lead">Pasa el cursor sobre un recurso para ver una tarjeta con vista previa 3D en vivo, estadísticas por tipo y detalles; pulsa Shift+Space para Quick Look.</p>
+      </header>
+      <p>Rich Hover sustituye la descripción emergente de un recurso por una tarjeta: una barra con el nombre, una gran vista previa
+cuadrada y un panel de información. La vista previa empieza siendo la miniatura guardada y, tras un breve retardo, pasa a ser
+una vista previa en vivo. Las carpetas conservan sus descripciones emergentes.</p>
+
+<h2 id="where">Dónde encontrarlo</h2>
+<ul>
+<li>Pasa el cursor sobre un recurso en una pestaña del Explorador de contenido o en el Content Drawer, en las vistas Tile, List
+o Column.</li>
+<li>Selectores de recursos: las listas desplegables de recursos del panel Detalles (Static Mesh, una ranura de material, un
+Niagara System), la pestaña Open Asset y los diálogos Open y Save Asset (ajuste <span class="ui">In Asset Pickers</span>).</li>
+<li>Recursos de External Libraries (ajuste <span class="ui">In External Libraries</span>; consulta
+<a href="#libraries">Recursos de External Libraries</a>).</li>
+<li>Quick Look: selecciona un recurso y pulsa <kbd>Shift</kbd>+<kbd>Space</kbd>.</li>
+<li>Opciones: el menú de configuración del Explorador de contenido (el engranaje) ›
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>, también en el Content Drawer y en los selectores de recursos.</li>
+</ul>
+
+<h2 id="card">Qué muestra la tarjeta</h2>
+<ul>
+<li><strong>Barra del nombre</strong>: el icono de la clase, el nombre y el tipo.</li>
+<li><strong>Vista previa</strong>: la miniatura guardada al instante y luego la vista previa en vivo (Large, 384, de forma predeterminada).</li>
+<li><strong>Panel de información</strong> a la derecha: las estadísticas del tipo (leídas sin cargar el recurso) y
+<span class="ui">Disk Size</span>, las <span class="ui">Textures</span> de un material y, después, bloques plegables, cerrados de
+forma predeterminada: <span class="ui">Details</span> (ruta, archivos fuente, <span class="ui">Unsaved Changes</span>), las
+secciones de otras funciones y <span class="ui">All Properties (24)</span> (recuento de ejemplo: todas las etiquetas del Asset
+Registry que las estadísticas no muestran ya).</li>
+</ul>
+<figure class="shot">
+<img src="../images/hover_card.png" width="980" height="727" alt="Una tarjeta emergente sobre el mosaico de una malla, con una vista previa 3D en vivo y secciones de datos" loading="lazy" decoding="async">
+<figcaption>Una tarjeta de Rich Hover. <span class="ui">Max Auto Load Size MB</span> se aumentó para que esta malla grande cargue su vista previa en vivo sin la <span class="ui">Interactive Key</span> (<a href="#settings">Configuración</a>).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Tipo</th><th>Estadísticas</th><th>Vista previa en vivo</th></tr></thead>
+<tbody>
+<tr><td>Malla estática</td><td>Triangles, Vertices, LODs, Nanite, Materials, UV Channels, Approx Size, Collision Prims</td><td>3D; disposición UV</td></tr>
+<tr><td>Malla esquelética</td><td>Triangles, Vertices, LODs, Bones, Morph Targets, Nanite</td><td>3D; disposición UV</td></tr>
+<tr><td>Animación</td><td>Length, Frames, Frame Rate, Skeleton, Root Motion, Additive, Compressed Size</td><td>se reproduce en bucle en su malla de vista previa</td></tr>
+<tr><td>Sistema Niagara</td><td>Emitters, GPU Emitters, Effect Type, Warmup</td><td>se reproduce en bucle una vez compilado</td></tr>
+<tr><td>Textura</td><td>Dimensions, Format, Alpha Channel, Compression, sRGB, LOD Group, Virtual Texture</td><td>texturas 2D a tamaño completo; canales R, G, B, A</td></tr>
+<tr><td>Material, instancia de material</td><td>Parent (instancias), Domain, Blend Mode, Shading Model; una franja con hasta 8 texturas que usa</td><td>materiales de superficie en una esfera, un cubo, un plano o un cilindro; materiales de UI en 2D</td></tr>
+<tr><td>Sonido</td><td>Duration, Channels, Sample Rate, Loudness, Sample Peak, Looping</td><td>ninguna; Play y Stop</td></tr>
+<tr><td>Blueprint</td><td>Parent Class, Native Parent, Type, Data Only, Interfaces, Components</td><td>ninguna</td></tr>
+<tr><td>Mapa</td><td>World Partition, One File Per Actor, Actors, Bounds</td><td>ninguna (un mapa nunca se carga al pasar el cursor)</td></tr>
+<tr><td>Cualquier otro</td><td>Disk Size</td><td>ninguna</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Un sound wave muestra <span class="ui">not analyzed</span> en Loudness hasta que el motor ejecuta sobre él su análisis de
+sonoridad; los sound cues lo muestran siempre.</li>
+<li>Los materiales de decal, de función de luz, de volumen y de postproceso conservan su miniatura.</li>
+<li>Las texturas cube, las de matriz, las de volumen y los render targets solo muestran su miniatura guardada.</li>
+</ul>
+
+<h2 id="live_preview">Vistas previas en vivo</h2>
+<ul>
+<li>Tras <span class="ui">Preview Delay</span> (0,4 s) con la tarjeta todavía abierta, el recurso se carga en segundo plano:
+<span class="ui">Loading...</span>, <span class="ui">Compiling...</span> y luego la vista previa en vivo. Pasar el ratón
+rápidamente por muchas filas no carga nada.</li>
+<li>Las cargas nunca bloquean el editor. Un material cuyos shaders aún se están compilando muestra el material predeterminado
+del motor y <span class="ui">Compiling shaders...</span> hasta que están listos.</li>
+<li>Los recursos más grandes que <span class="ui">Max Auto Load Size MB</span> (64 MB) solo se cargan en una tarjeta interactiva:
+<span class="ui">Large asset (210.37 MiB): hold Shift to load the preview</span> (tamaño de ejemplo). En una animación también
+cuenta su malla de vista previa, y en un material, las texturas que muestra.</li>
+<li>Cada tipo puede configurarse para cargar en modo <span class="ui">Auto</span>, <span class="ui">With Interactive Key</span> o
+<span class="ui">Never</span>.</li>
+<li>Los 4 últimos recursos con vista previa permanecen cargados, así que al volver a pasar el cursor sobre ellos se muestran al
+instante. Se liberan antes de una eliminación, para que Rich Hover nunca haga que una eliminación pida Force Delete.</li>
+</ul>
+
+<div class="note"><strong>UE 5.7:</strong> un material que comparte su material base con un material del actor seleccionado se muestra como su miniatura, con la línea <span class="ui">Shown as a thumbnail on UE 5.7: it shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>. Lo mismo ocurre con una malla que usa un material así: <span class="ui">Shown as a thumbnail on UE 5.7: a material of this mesh shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>. Una vista previa en vivo haría que el editor reconstruyera el panel Details de ese actor, lo que cierra un desplegable abierto allí y le quita el foco. Se aplica dondequiera que se abra la tarjeta. Deselecciona el actor para ver la vista previa en vivo.</div>
+
+<h2 id="interactive">Modo interactivo</h2>
+<p>Mantén pulsado <kbd>Shift</kbd> (la <span class="ui">Interactive Key</span> predeterminada) mientras una tarjeta está abierta. La
+tarjeta deja de seguir al cursor y puedes entrar en ella. Con una tecla que se pulsa en lugar de mantenerse (por ejemplo,
+<span class="ui">Middle Mouse Button</span>), púlsala una vez; vuelve a pulsarla, pulsa <kbd>Esc</kbd> o sal de la tarjeta para
+liberarla.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Recurso</th><th>Controles</th></tr></thead>
+<tbody>
+<tr><td>Mallas</td><td>Arrastra para orbitar, rueda del ratón para hacer zoom, doble clic para restablecer; <span class="ui">UV0</span>,
+<span class="ui">UV1</span>... muestran la disposición de ese canal UV, <span class="ui">3D</span> vuelve atrás</td></tr>
+<tr><td>Materiales</td><td>Orbitar y zoom; <span class="ui">Sphere</span>, <span class="ui">Cube</span>, <span class="ui">Plane</span>,
+<span class="ui">Cylinder</span> (se recuerda)</td></tr>
+<tr><td>Animaciones, Niagara</td><td><span class="ui">Pause</span> / <span class="ui">Play</span>, orbitar y zoom</td></tr>
+<tr><td>Texturas</td><td><span class="ui">R</span>, <span class="ui">G</span>, <span class="ui">B</span>, <span class="ui">A</span> cambian de canal</td></tr>
+<tr><td>Sonidos</td><td><span class="ui">Play</span> / <span class="ui">Stop</span> (los sonidos nunca se reproducen solos)</td></tr>
+<tr><td>Cualquier vista previa 3D</td><td>Mantén <kbd>L</kbd> y arrastra para girar las luces (no en Neutral Environment, que no
+tiene luces; el siguiente recurso vuelve a partir del ajuste Lighting)</td></tr>
+<tr><td>La tarjeta</td><td><kbd>Ctrl</kbd>+rueda del ratón cambia el tamaño de la vista previa (de 128 a 1024, guardado como
+tamaño personalizado; no en Quick Look, cuya tarjeta sigue el tamaño de su ventana); haz clic en el encabezado de un bloque para
+abrirlo o cerrarlo; la rueda del ratón desplaza el panel de información; el botón de información al final de la barra del nombre
+oculta o muestra el panel de información</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">All Properties</span> enumera todas las etiquetas del Asset Registry que no muestran las estadísticas, con
+los nombres visibles del motor;
+<span class="ui">Copy All</span> las copia, un «Name: Value» por línea.</li>
+<li>Clic derecho dentro de la tarjeta: <span class="ui">Copy Name</span>, <span class="ui">Copy Path</span>,
+<span class="ui">Copy Value of ...</span>, <span class="ui">Copy Name and Value</span>, <span class="ui">Copy All Properties</span>,
+<span class="ui">Hide Info Panel</span> / <span class="ui">Show Info Panel</span>, <span class="ui">Hide ...</span> para el bloque
+bajo el cursor y <span class="ui">Show Hidden Information</span>.</li>
+<li>Filas en la parte superior: haz clic derecho en una fila de Details, de una sección o de All Properties y elige
+<span class="ui">Show "..." at the Top</span> (o <span class="ui">Show at the Top</span> para una sección). La fila se muestra
+entonces en las estadísticas de todas las tarjetas que tengan un valor para ella, también en las tarjetas pasivas.
+<span class="ui">Remove "..." from the Top</span> la quita.</li>
+<li>La tarjeta se cierra con <kbd>Esc</kbd>, con un clic fuera de ella o al soltar una tecla mantenida con el cursor fuera de ella.</li>
+</ul>
+
+<h2 id="quick_look">Quick Look</h2>
+<ol class="steps">
+<li>Selecciona un recurso en un Explorador de contenido o en el Content Drawer (también un recurso de External Libraries).</li>
+<li>Pulsa <kbd>Shift</kbd>+<kbd>Space</kbd>. Se abre una ventana <span class="ui">Quick Look</span> con la tarjeta del recurso,
+siempre interactiva, y su vista previa se carga al instante, sea cual sea su tamaño (salvo que el Show Preview de ese tipo esté
+desactivado o su Load sea Never).</li>
+<li>Cambia la selección con las teclas de flecha o con clics: la ventana la sigue.</li>
+<li>Vuelve a pulsar <kbd>Shift</kbd>+<kbd>Space</kbd> o <kbd>Esc</kbd>, o cierra la ventana.</li>
+</ol>
+<figure class="shot">
+<img src="../images/hover_quick_look.png" width="826" height="600" alt="La ventana Quick Look con una vista previa grande en vivo de una malla, sus estadísticas y las secciones Project Index y Dependencies abiertas" loading="lazy" decoding="async">
+<figcaption>Quick Look.</figcaption>
+</figure>
+<p>Se recuerdan la posición y el tamaño de la ventana. Mientras está abierta, las descripciones emergentes de Rich Hover
+permanecen cerradas. Cambia el atajo en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span></span>, categoría
+<span class="ui">Content Browser Pro: Rich Hover</span>, comando <span class="ui">Quick Look</span>.</p>
+
+<h2 id="sections">Secciones de otras funciones</h2>
+<p>Otras funciones añaden secciones plegables al panel de información mientras están activadas: las etiquetas de
+<a href="tags.html">Tag Manager</a>, los tamaños y referenciadores de <a href="project_index.html">Project Index</a> y las
+referencias de <a href="dependencies.html">Dependency Insights</a>. <span class="ui">Show Pro Sections</span> las oculta todas.
+Las tarjetas de External Libraries no tienen secciones.</p>
+
+<h2 id="libraries">Recursos de External Libraries</h2>
+<p>Un recurso de biblioteca muestra sus estadísticas leídas del archivo, la miniatura incrustada en él y los datos de External
+Libraries (si está en el proyecto, biblioteca, ruta, estado, versión con que se guardó, tamaño). Las mallas estáticas y
+esqueléticas, las texturas 2D y los materiales reciben una vista previa en vivo cargada desde una copia temporal
+(<span class="ui">Copying from the library...</span>); no se importa nada. Las animaciones y los sistemas Niagara de biblioteca
+dicen <span class="ui">Only meshes, 2D textures and materials of external libraries have a live preview:
+import it to preview it.</span> Una malla, textura o material que este editor no puede cargar desde la biblioteca (cocinado,
+guardado con un motor más reciente) dice <span class="ui">Import it to see its live preview: <i>reason</i>.</span> Consulta
+<a href="external_libraries.html">External Libraries</a>.</p>
+
+<h2 id="choose">Elegir qué se muestra</h2>
+<p>El menú del engranaje › <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> contiene <span class="ui">Enabled</span>,
+<span class="ui">Preview Size</span> (de <span class="ui">Small</span> a <span class="ui">Custom</span>, y
+<span class="ui">Custom Size</span>), <span class="ui">Lighting</span>, <span class="ui">Preview Delay</span>,
+<span class="ui">Auto-Load 3D</span>, <span class="ui">Interactive Key</span>, <span class="ui">In Asset Pickers</span>,
+<span class="ui">In External Libraries</span>, <span class="ui">Info Panel</span>, <span class="ui">Stats</span>,
+<span class="ui">Shown Information</span> y <span class="ui">Settings...</span>.</p>
+<ul>
+<li><span class="ui">Stats</span>: primero los campos de <span class="ui">Every Asset</span>, luego <span class="ui">At the Top</span>
+(las filas de la parte superior) y luego las estadísticas de cada tipo. Los campos de Every Asset están desactivados hasta que los
+actives: Saved With, Modified, File, Object Path, Source File, Dependencies, Referencers.</li>
+<li><span class="ui">Shown Information</span>: los bloques y secciones de la tarjeta, y <span class="ui">Show All</span>. Un bloque
+oculto no se construye en absoluto.</li>
+<li>Las mismas listas están en Editor Preferences, en <span class="ui">Shown Information</span>.</li>
+</ul>
+
+<h2 id="settings">Configuración</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> (por usuario; no hay ajustes del
+equipo):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preview Delay</span></td><td>0,4 s</td><td>Cuánto tiempo permanece abierta la tarjeta antes de que se cargue la vista previa en vivo (de 0 a 3).</td></tr>
+<tr><td><span class="ui">Preview Size</span></td><td>Large</td><td>Small 160, Medium 256, Large 384, Extra Large 512, Custom.</td></tr>
+<tr><td><span class="ui">Lighting</span></td><td>Studio</td><td><span class="ui">Studio</span> (cielo con luces principal, de relleno y de contorno),
+<span class="ui">Neutral Environment</span> (solo el cielo), <span class="ui">Single Light</span>.</td></tr>
+<tr><td><span class="ui">Custom Preview Size</span></td><td>512</td><td>El tamaño de la vista previa para Custom (de 128 a 1024).</td></tr>
+<tr><td><span class="ui">Max Auto Load Size MB</span></td><td>64 MB</td><td>Los recursos más grandes solo se cargan en una tarjeta interactiva (0: sin límite).</td></tr>
+<tr><td><span class="ui">Kept Loaded Previews</span></td><td>4</td><td>Vistas previas recientes que permanecen cargadas (de 0 a 16).</td></tr>
+<tr><td><span class="ui">Interactive Key</span></td><td>Left Shift</td><td>Shift, Ctrl o Alt se mantienen pulsadas; cualquier otra tecla o botón del ratón
+se pulsa una vez. No se permiten: los botones izquierdo y derecho del ratón, la rueda, Esc ni L (en su lugar se usa Shift).</td></tr>
+<tr><td><span class="ui">Static Meshes</span>, <span class="ui">Skeletal Meshes</span>, <span class="ui">Animations</span>,
+<span class="ui">Niagara Systems</span>, <span class="ui">Textures</span>, <span class="ui">Materials</span>,
+<span class="ui">Sounds</span></td><td>Show Preview activado, Load Auto</td><td>Por tipo: <span class="ui">Show Preview</span> y
+<span class="ui">Load</span> (<span class="ui">Auto</span>, <span class="ui">With Interactive Key</span>, <span class="ui">Never</span>).</td></tr>
+<tr><td><span class="ui">Material Preview Shape</span></td><td>Sphere</td><td>La forma sobre la que se dibujan los materiales.</td></tr>
+<tr><td><span class="ui">Show Material Textures</span></td><td>Activado</td><td>La franja de texturas de los materiales.</td></tr>
+<tr><td><span class="ui">Show Info Panel</span></td><td>Activado</td><td>El panel junto a la vista previa (desactivado: solo el nombre y la vista previa).</td></tr>
+<tr><td><span class="ui">Info Panel Width</span></td><td>300</td><td>La anchura del panel (de 200 a 600).</td></tr>
+<tr><td><span class="ui">Show Details</span></td><td>Activado</td><td>El bloque Details (desactivado: solo la ruta).</td></tr>
+<tr><td><span class="ui">Show Stats</span></td><td>Activado</td><td>El bloque de estadísticas, los campos de Every Asset y las filas de la parte superior.</td></tr>
+<tr><td><span class="ui">Show Pro Sections</span></td><td>Activado</td><td>Las secciones de otras funciones.</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>Activado</td><td>Rich Hover en los selectores de recursos (desactivado: la descripción emergente del motor).</td></tr>
+<tr><td><span class="ui">In External Libraries</span></td><td>Activado</td><td>Rich Hover para los recursos de biblioteca (desactivado: la descripción emergente propia de External Libraries).</td></tr>
+</tbody>
+</table></div>
+<p>Desactiva toda la función en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(<span class="ui">Rich Hover</span>) o con <span class="ui">Enabled</span> en el menú del engranaje; no hace falta reiniciar.
+Desactivada, vuelven las descripciones emergentes del motor y se liberan todas las vistas previas. Scripting:
+<a href="scripting.html#rich_hover">Scripting de Rich Hover</a>.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+<li>La miniatura guardada puede verse borrosa en una vista previa grande hasta que se carga la vista previa en vivo.</li>
+<li>Una tarjeta pasiva se cierra cuando el cursor cruza otra fila; hazla interactiva primero y luego entra en ella.</li>
+<li>Una tarjeta emergente ocupa como máximo aproximadamente la mitad de la pantalla; un tamaño de vista previa mayor solo se ve
+completo en una tarjeta interactiva.</li>
+<li>La vista previa no tiene suelo ni sombras.</li>
+<li>La primera vista previa de un recurso cuyos shaders nunca se han compilado en este equipo puede tardar un rato.</li>
+<li>Quick Look sigue al primer recurso seleccionado; las carpetas se omiten.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="fuzzy_search.html"><span>Anterior</span>Fuzzy Search</a><a class="next" href="actor_palette.html"><span>Siguiente</span>Actor Palette</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#card">Qué muestra la tarjeta</a></li><li><a href="#live_preview">Vistas previas en vivo</a></li><li><a href="#interactive">Modo interactivo</a></li><li><a href="#quick_look">Quick Look</a></li><li><a href="#sections">Secciones de otras funciones</a></li><li><a href="#libraries">Recursos de External Libraries</a></li><li><a href="#choose">Elegir qué se muestra</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="unused_assets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Assets 및 격리 · Content Browser Pro</title>
+<meta name="description" content="빌드에서 아무것도 사용하지 않는 에셋을 찾아 이유를 확인하고, 실행 취소 가능한 격리 후 백업하고 삭제합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../unused_assets.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/unused_assets.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/unused_assets.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/unused_assets.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/unused_assets.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/unused_assets.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/unused_assets.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/unused_assets.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/unused_assets.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/unused_assets.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/unused_assets.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html" aria-current="page">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Unused Assets 및 격리</h1>
+        <p class="lead">빌드에서 아무것도 사용하지 않는 에셋을 찾아 이유를 확인하고, 실행 취소 가능한 격리 후 백업하고 삭제합니다.</p>
+      </header>
+      <p>Unused Assets는 쿠킹 시 포함되지 않을 프로젝트 에셋을 <span class="ui">High</span>, <span class="ui">Medium</span>, <span class="ui">Low</span> 등급으로 나열합니다. 즉시 삭제되는 것은 없습니다. 먼저 격리하고 나중에 영구 삭제(purge)합니다.</p>
+
+<h2 id="where">위치</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets...</span></span>는 <span class="ui">Unused Assets</span> 탭을 엽니다. 같은 하위 메뉴의 <span class="ui">Quarantine...</span>는 격리 페이지를 엽니다.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>는 탭을 엽니다.</li>
+  <li>프로젝트 폴더 하나를 우클릭합니다. <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets in Folder</span></span>는 그 폴더와 하위 폴더에 대한 탭을 엽니다.</li>
+  <li>에셋을 우클릭합니다. <span class="ui">Unused Assets</span> 하위 메뉴에 <span class="ui">Why Is This Used?</span>, <span class="ui">Quarantine...</span>, <span class="ui">Treat as Used</span>, <span class="ui">Restore from Quarantine...</span>가 있습니다.</li>
+</ul>
+<p>이 기능에는 Safe Move &amp; Rename이 필요합니다. 그 기능을 끄면 Unused Assets도 꺼집니다(<a href="general.html">기능 스위치</a>). 탭을 여는 것만으로는 스캔하지 않습니다.</p>
+
+<h2 id="how-it-decides">판정 방식</h2>
+<p>스캔은 쿠킹이 자체적으로 포함하는 <em>쿠킹 루트</em>에서 시작합니다. 맵 목록, 항상 쿠킹하는 폴더(프로젝트 및 활성화된 플러그인), 게임 기본값, 에셋 매니저 규칙, 컨피그의 소프트 경로, C++ 클래스 기본값, Game Feature 데이터, 그리고 <span class="ui">Always Used Folders</span> 및 <span class="ui">Always Used Assets</span>가 해당됩니다. 쿠킹이 따라가는 것(하드 및 소프트 레퍼런스, 맵의 액터, 현지화된 배리언트, 번들)을 따라가며, Directories to never cook에서 멈춥니다. 에셋 이름을 언급하는 텍스트는 더 약한 증거입니다. <a href="project_index.html">Project Index</a>가 찾은 컨피그 및 코드 줄, CSV/JSON 소스 파일이 있는 DataTable과 StringTable, 쿠킹하지 않는 Primary Asset Label이 이에 해당합니다.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>규칙</th><th>신뢰도</th><th>의미</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Unreferenced</span></td><td>High</td><td>쿠킹에 포함되는 어떤 것도 사용하지 않고, 이름을 언급하는 것도 없으며, 모든 증거를 확인할 수 있었습니다. 안전하게 격리할 수 있습니다.</td></tr>
+    <tr><td><span class="ui">Unreferenced</span></td><td>Medium</td><td>위와 같지만 일부 증거가 없었습니다(아래 참고). 맵은 이름으로 열 수 있으므로 항상 Medium입니다.</td></tr>
+    <tr><td><span class="ui">Weakly used</span></td><td>Medium</td><td>컨피그, 코드, 테이블 또는 레이블이 이름을 언급하거나, 쿠킹에 포함되지 않는 맵만 사용합니다. 이유에 나온 파일과 줄을 확인하세요.</td></tr>
+    <tr><td><span class="ui">Orphan localized variant</span></td><td>Medium</td><td>소스 에셋이 더 이상 존재하지 않는 현지화된 배리언트입니다.</td></tr>
+    <tr><td><span class="ui">Editor only</span></td><td>Low</td><td>에디터만 사용합니다(에디터 툴, 에디터 설정, 또는 쿠킹되는 에셋의 에디터 전용 레퍼런스). 쿠킹되지 않습니다.</td></tr>
+  </tbody>
+</table></div>
+<p>에디터 툴은 <span class="ui">Editor tool</span>로 표시되며 유지됩니다. 쿠킹되지 않는 콘텐츠를 참조하는 쿠킹 대상 에셋은 <span class="ui">References never-cooked content</span>로 표시됩니다(하드 레퍼런스라면 빌드에서 누락되므로 오류입니다).</p>
+<p><strong>High가 없는 이유.</strong> High에는 완전한 증거가 필요합니다. 그렇지 않으면 <span class="ui">Why nothing is High</span> 배너가 각 문제와 해결 방법을 알려 줍니다. Project Index가 꺼져 있거나 최신 상태가 아님, 스크립트 파일(<code>.py</code>, <code>.json</code>, <code>.csv</code>, <code>.lua</code>, <code>.js</code>, <code>.ts</code>)이 검색하지 않는 위치에 있음(<span class="ui">Search .py files too</span> 클릭), <span class="ui">Read DataTables</span>가 꺼져 있음, 탐색이 아직 진행 중, 에셋 이름을 언급할 수 있는 파일이 <span class="ui">Max File Size KB</span>보다 크거나 읽을 수 없음, 일부 쿠킹 규칙을 읽을 수 없음(<span class="ui">Roots</span> 페이지에 표시), 활성화된 Game Feature 플러그인이 마운트되지 않음, 프로젝트가 모든 것을 쿠킹함(Cook everything이 켜져 있거나 나열된 맵이 없음) 또는 그 여부를 알 수 없음, 코드가 ModifyCook 델리게이트를 바인딩함 등입니다.</p>
+<p><strong>크기</strong>는 디스크의 패키지 크기이며, 맵은 빌드 데이터와 액터를 포함합니다. 가상화된 페이로드는 계산하지 않습니다. <strong>나열되지 않는 항목:</strong> 리디렉터, 맵의 액터 패키지와 빌드 데이터, Primary Asset Label, 격리된 콘텐츠와 쿠킹되지 않는 콘텐츠, <span class="ui">Ignored Folders</span>, 프로젝트 밖의 모든 것.</p>
+
+<h2 id="scan">스캔과 결과 확인</h2>
+<ol class="steps">
+  <li>탭을 열고 <span class="ui">Scan</span>을 클릭합니다. 스캔은 진행 표시줄과 함께 백그라운드에서 실행됩니다. <span class="ui">Cancel</span>하면 이전 결과가 유지됩니다. Play In Editor 중에는 거부됩니다.</li>
+  <li>상태 줄에 Project Index 상태와 마지막 스캔이 표시됩니다. 변경 후에는 <span class="ui">Content changed since the scan: scan again to rate it anew.</span>가 나타납니다.</li>
+  <li><span class="ui">Candidates</span>, <span class="ui">Quarantine</span>, <span class="ui">Roots</span> 페이지를 사용합니다(각각 개수가 표시됩니다. 예: <span class="ui">Candidates (34)</span>).</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_results.png" width="966" height="626" alt="스캔 후 사용되지 않는 에셋을 크기 및 이유와 함께 나열하는 Unused Assets 탭" loading="lazy" decoding="async">
+<figcaption><span class="ui">Unused Assets</span> 탭의 스캔 결과.</figcaption>
+</figure>
+<p>각 페이지에는 검색, 심각도 필터, 정렬 가능한 열, <kbd>Ctrl</kbd>+<kbd>C</kbd>, <span class="ui">Export...</span>(JSON, JUnit XML, CSV), <kbd>F5</kbd>(Candidates와 Roots: 다시 스캔, Quarantine: 목록 다시 불러오기)가 있습니다. 서로 참조하는 후보는 그룹으로 묶입니다. 함께 격리하세요. 행을 더블클릭하면 에셋이 선택됩니다. <span class="ui">Roots</span>는 각 쿠킹 루트를 <span class="ui">Source</span>, <span class="ui">Setting</span>, <span class="ui">File</span>, <span class="ui">Keeps</span>(그 루트를 통해 도달하는 패키지)와 함께 나열합니다.</p>
+
+<h2 id="why-used">Why Is This Used?</h2>
+<p>에셋 하나를 우클릭하고 <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Why Is This Used?</span></span>를 선택하거나 Candidates 행 메뉴를 사용합니다. 창에 상태(예: <span class="ui">Used: the cook takes it</span>), <span class="ui">Root</span>(쿠킹 루트, 프로젝트 규칙 또는 이름을 언급하는 텍스트), 그리고 루트에서 에셋까지의 각 단계가 표시됩니다. 패키지를 클릭하면 선택됩니다. 스캔 결과가 없으면 먼저 백그라운드에서 스캔을 실행합니다.</p>
+<figure class="shot">
+<img src="../images/unused_why_used.png" width="756" height="340" alt="에셋을 사용 중으로 유지하는 레퍼런스 체인을 보여 주는 Why Is This Used? 창" loading="lazy" decoding="async">
+<figcaption>사용 중인 에셋에 대한 <span class="ui">Why Is This Used?</span>.</figcaption>
+</figure>
+
+<h2 id="treat-as-used">Treat as Used</h2>
+<p>어떤 검사로도 찾을 수 없는 이름으로 코드가 로드하는 콘텐츠에 사용합니다. 후보를 선택하고 <span class="ui">Treat Selected as Used</span>(또는 메뉴의 <span class="ui">Treat as Used</span>)를 클릭합니다. 에셋이 팀 규칙 <span class="ui">Always Used Assets</span>(<code>Config/DefaultEditor.ini</code>, 체크아웃 또는 추가 표시)에 추가되며, 그 에셋이 사용하는 것과 함께 후보에서 빠집니다. 알림에 <span class="ui">Undo</span>와 <span class="ui">Open Rules</span>가 표시됩니다.</p>
+
+<h2 id="quarantine">격리</h2>
+<ol class="steps">
+  <li>후보를 선택하고 <span class="ui">Quarantine Selected...</span>를 클릭하거나, <span class="ui">Quarantine All High...</span>(필터 표시와 관계없이 모든 High 후보)를 클릭하거나, 에셋을 우클릭하고 <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine...</span></span>를 선택합니다.</li>
+  <li>격리할 수 없는 에셋은 이유와 함께 표시됩니다(리디렉터, 엔진 콘텐츠, 너무 긴 경로). 마지막 스캔에서 사용 중으로 판정된 에셋이 있거나 스캔 후 콘텐츠가 변경되었으면 먼저 확인을 요청합니다.</li>
+  <li>Safe Move의 검토 화면(예: <span class="ui">Quarantine 12 Assets</span>)에 무엇이 어디로 이동하는지 표시됩니다. <span class="ui">Quarantine</span> 또는 <span class="ui">Cancel</span>을 클릭합니다.</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_quarantine.png" width="1016" height="386" alt="격리된 에셋을 Restore 및 Purge 작업과 함께 나열하는 격리 페이지" loading="lazy" decoding="async">
+<figcaption>격리 페이지.</figcaption>
+</figure>
+<p>에셋은 폴더 구조를 유지한 채 해당 콘텐츠 루트의 격리 폴더로 이동합니다. <code>/Game/Props/SM_Chair</code>는 <code>/Game/_Quarantine/2026-11-23/Props/SM_Chair</code>로 갑니다(오늘 날짜이며, 그곳의 대상이 이미 사용 중이면 그 배치는 <code>2026-11-23_2</code>, <code>_3</code>... 으로 갑니다). 플러그인의 에셋은 플러그인 안에 남습니다. 설정을 격리 폴더를 가리키도록 다시 쓰지는 않습니다. 격리할 때마다 각 에셋의 원래 위치 기록을 <code>Config/ContentBrowserPro/Unused/Quarantine/</code>에 씁니다. 소스 컨트롤용 팀 데이터이므로 이동과 함께 제출하세요. 리비전 컨트롤이 남긴 리디렉터는 참조하는 것이 없으면 제거됩니다(그 밖의 리디렉터: <a href="redirectors.html">Redirector Dashboard</a>).</p>
+
+<h2 id="restore">복원</h2>
+<p><span class="ui">Quarantine</span> 페이지에서 에셋을 선택하고 <span class="ui">Restore Selected...</span>를 클릭합니다(또는 행 메뉴의 <span class="ui">Restore...</span>, 또는 우클릭 후 <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Restore from Quarantine...</span></span>). 검토 후 에셋이 기록에 적힌 위치로 돌아갑니다. 직접 격리 폴더로 옮긴 에셋에는 기록이 없으므로 영구 삭제할 수는 있지만 복원할 수는 없습니다. <span class="ui">Forget</span>은 더 이상 존재하지 않는 에셋의 기록을 제거합니다.</p>
+
+<h2 id="purge">영구 삭제</h2>
+<ul>
+  <li><span class="ui">Purge Due Assets (5)...</span>는 <span class="ui">Purge After (Days)</span>보다 오래된 기록된 에셋을 모두 제안합니다.</li>
+  <li><span class="ui">Purge Selected Now...</span> 및 <span class="ui">Purge Now...</span>는 기간과 관계없이 선택한 에셋을 대상으로 합니다.</li>
+</ul>
+<ol class="steps">
+  <li><span class="ui">Purge Quarantined Assets</span> 대화 상자는 모든 에셋을 크기, 기간, 이유와 함께 나열하고, 삭제할 수 없는 이유도 표시합니다(그런 행은 체크할 수 없습니다).</li>
+  <li><span class="ui">Delete 5 Assets</span>를 클릭합니다. 모든 파일을 백업한 다음 에디터의 삭제 기능으로 삭제합니다(리비전 컨트롤에서는 삭제 표시). 하나라도 실패하면 모든 것을 되돌립니다.</li>
+</ol>
+<p>영구 삭제되지 않는 항목: 영구 삭제 대상 밖의 무언가가 참조하는 에셋, 열려 있거나 저장하지 않은 에셋, 다른 사람이 잠그거나 체크아웃한 파일, 최신 리비전이 아닌 파일, 내가 체크아웃한 파일(Git: 수정됨) 또는 추가했지만 제출하지 않은 파일, 월드 파티션 맵.</p>
+<p>백업은 삭제할 때까지 <code>Saved/ContentBrowserPro/_Core/Backups/</code>에 남습니다. <span class="ui">Backups of Purged Assets...</span>는 <span class="ui">Backups of Deleted Assets</span>(<span class="ui">Delete Selected Backups...</span>, <span class="ui">Keep for 90 More Days</span>)를 엽니다. 오래된 백업은 에디터를 시작할 때 <span class="ui">Review...</span>로 제안됩니다.</p>
+
+<h2 id="exclude-from-builds">격리 폴더를 빌드에서 제외</h2>
+<p>쿠킹되는 무언가가 사용하는 격리된 에셋은 여전히 쿠킹에 포함됩니다. <span class="ui">Exclude Quarantine from Builds...</span>(Quarantine 페이지)는 <code>Config/DefaultGame.ini</code>의 Directories to never cook에 추가할 정확한 줄을 보여 주고, 아직 격리된 에셋을 사용하는 쿠킹 대상 에셋에 대해 경고합니다. <span class="ui">Add to Directories To Never Cook</span>이 그 줄을 씁니다.</p>
+
+<h2 id="undo">실행 취소</h2>
+<p>Quarantine, Restore, Purge, Treat as Used, Exclude from Builds는 각각 <span class="ui">Undo</span>가 있는 하나의 <a href="journal.html">Operation Journal</a> 작업이며, 재시작 후에도 실행 취소할 수 있습니다. 영구 삭제를 실행 취소하면 백업에서 파일과 기록을 복원합니다. 영구 삭제와 제외는 저널에서 다시 실행되지 않습니다.</p>
+<p>스크립팅: <a href="scripting.html#unused_assets">Python 및 블루프린트에서 Unused Assets 사용</a>. CI 보고서: <a href="scripting.html#cmd-unused">커맨드렛</a>.</p>
+
+<h2 id="settings">설정</h2>
+<p>사용자별: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Read DataTables</span></td><td>On</td><td>DataTable, StringTable과 그 소스 파일을 읽습니다. Off: 더 빠르지만 High가 나오지 않습니다.</td></tr>
+    <tr><td><span class="ui">Include Plugin Content</span></td><td>On</td><td>프로젝트 자체 플러그인의 미사용 에셋도 나열합니다.</td></tr>
+  </tbody>
+</table></div>
+<p>팀 규칙: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>(<code>Config/DefaultEditor.ini</code>에 저장).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Always Used Folders</span></td><td>없음</td><td>이 폴더의 에셋과 그 에셋이 사용하는 것은 사용 중으로 간주합니다.</td></tr>
+    <tr><td><span class="ui">Always Used Assets</span></td><td>없음</td><td>개별 에셋에 대해 위와 같습니다. <span class="ui">Treat as Used</span>가 여기에 추가합니다.</td></tr>
+    <tr><td><span class="ui">Ignored Folders</span></td><td>없음</td><td>나열되지 않으며(샌드박스, 작업 중인 콘텐츠) 루트도 아닙니다.</td></tr>
+  </tbody>
+</table></div>
+<p>팀 규칙: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>격리된 에셋이 가는 곳으로, 날짜마다 하위 폴더가 하나씩 생깁니다. 변경해도 이미 그곳에 있는 에셋은 이동하지 않습니다.</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td><span class="ui">Purge Due Assets</span>가 에셋을 제안하기 전까지 머무는 기간입니다(0: 즉시).</td></tr>
+  </tbody>
+</table></div>
+<p>사용자별: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span>: <span class="ui">Keep Backups of Deleted Assets (Days)</span>, 기본값 90.</p>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+  <li>쿠킹 루트는 쿠킹 없이 산출합니다. 명령줄의 맵, 시작 시 코드가 로드하는 패키지, ModifyCook 추가 항목은 알 수 없습니다. Always Used에 나열하세요.</li>
+  <li>런타임에 만들어지는 이름, 데이터 에셋과 블루프린트 안의 문자열은 보이지 않습니다.</li>
+  <li>맵은 High가 되지 않습니다.</li>
+  <li>마지막 스캔은 메모리에만 보관됩니다. 재시작 후에는 다시 스캔하세요.</li>
+  <li>Directories to never cook은 cook by the book에만 적용됩니다.</li>
+  <li>커맨드렛은 보고만 합니다. 격리와 영구 삭제는 에디터나 스크립트에서 실행합니다.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tags.html"><span>이전</span>Tag Manager</a><a class="next" href="project_index.html"><span>다음</span>Project Index</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#where">위치</a></li><li><a href="#how-it-decides">판정 방식</a></li><li><a href="#scan">스캔과 결과 확인</a></li><li><a href="#why-used">Why Is This Used?</a></li><li><a href="#treat-as-used">Treat as Used</a></li><li><a href="#quarantine">격리</a></li><li><a href="#restore">복원</a></li><li><a href="#purge">영구 삭제</a></li><li><a href="#exclude-from-builds">격리 폴더를 빌드에서 제외</a></li><li><a href="#undo">실행 취소</a></li><li><a href="#settings">설정</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Move and rename assets and folders with a plan first, verification, automatic rollback and undo.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="safe_move.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Move and rename assets and folders with a plan first, verification, automatic rollback and undo.</p>
+      </header>
+      <h2 id="where">Where to find it</h2>
+<ul>
+  <li>Right-click assets or folders in the Content Browser (asset view or folder tree):
+    <span class="ui">Safe Move / Rename...</span> in the <span class="ui">Content Browser Pro</span> section. Assets and
+    folders can be selected together. The entry is hidden when nothing in the selection can move.</li>
+  <li>Drag assets or folders onto a folder: <span class="ui">Safe Move Here</span>, next to the engine's Move Here and
+    Copy Here. It opens the plan with that folder as the destination and leaves out the items already in it.</li>
+  <li>Content Browser toolbar: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> with
+    <span class="ui">Undo Last Safe Move...</span> and <span class="ui">Recent Safe Moves</span>.</li>
+</ul>
+<p>Only project content and project plugins can move. While the editor is still discovering assets, the entries show a
+notification instead of the dialog: try again when discovery has finished.</p>
+
+<h2 id="plan">Plan a move or rename</h2>
+<ol class="steps">
+  <li>Open <span class="ui">Safe Move / Rename...</span>. The dialog changes nothing until
+    <span class="ui">Execute</span>.</li>
+  <li>Pick the destination on the left (see <a href="#destination">Destination</a>). For a single asset or folder you
+    can also type a new name in the <span class="ui">Name:</span> box (<span class="ui">Folder name:</span> for a
+    folder); a rename is a move inside the same folder.</li>
+  <li>Review the tabs and the <span class="ui">Blockers</span> and <span class="ui">Warnings</span> lists. The plan is
+    made again after every change; the status line says
+    <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (example counts) or why it cannot run.</li>
+  <li>Choose <span class="ui">Save</span> or <span class="ui">Skip</span> for every package with unsaved changes (see
+    <a href="#save-or-skip">Save or Skip</a>).</li>
+  <li>Press <span class="ui">Execute</span>. It stays disabled while any blocker remains. <span class="ui">Cancel</span> or
+    <kbd>Esc</kbd> closes the dialog without changing anything.</li>
+</ol>
+<figure class="shot">
+<img src="images/safe_move_plan.png" width="1006" height="500" alt="The Safe Move plan window: the destination folder tree, the options and the Moves tab listing eight props that move to /Game/Archive, with tabs for folders, referencers, maps, skipped and related assets" loading="lazy" decoding="async">
+<figcaption>A Safe Move plan before it runs.</figcaption>
+</figure>
+
+<h3 id="destination">Destination</h3>
+<ul>
+  <li><strong>Path box</strong>: type or paste a folder (<code>/Game/Env/Props</code>), a Content Browser path
+    (<code>/All/Game/Env/Props</code>), or an asset's path or copied reference, which stands for that asset's folder.
+    Press <kbd>Enter</kbd> to apply it (Execute applies it too). A folder that does not exist yet is created by the move.
+    What the box cannot use is explained under it while you type.</li>
+  <li><span class="ui">Recent</span>: the last 10 folders you moved assets into that still exist.
+    <span class="ui">Clear Recent Destinations</span> forgets the list. The list is per user and per project.</li>
+  <li><span class="ui">New Folder</span>: creates a folder in the destination folder, named in the tree as with the
+    tree's own New Folder. The new folder becomes the destination.</li>
+  <li><strong>Folder tree</strong>: click a folder to make it the destination.</li>
+</ul>
+
+<h3 id="tabs">What the plan lists</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tab or list</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Every asset that moves, with From, To, Class and Notes. Folder
+      contents, subfolders, a map's <code>_BuiltData</code> and localized variants are included.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Every folder that moves: the requested ones and their
+      subfolders.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Every package outside the move that references a moved asset,
+      with its kind, state and who saves it: <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> or <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Every map the move touches: World Partition, open, unsaved changes,
+      and its actors that reference moved assets.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>What the moved assets use, which you can move along (see
+      <a href="#related">Related assets</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Only when the plan has some: project settings that name a moved
+      asset (see <a href="#config">Config files</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>Everything of the request that stays where it is, with where it
+      would have gone and why.</td></tr>
+  </tbody>
+</table></div>
+<p>Click a column header to sort. The search box and <span class="ui">Needs attention only</span> (unsaved changes,
+redirectors, read-only files, revision control trouble, items that stay) filter the rows; filters never change the plan.
+Selecting moves filters Referencers to their referencers. <span class="ui">Copy Plan</span> copies the plan as
+Markdown. <span class="ui">Refresh</span> plans again, for example after you saved or checked out files or closed a
+map.</p>
+
+<h3 id="choose">Choose what moves</h3>
+<ul>
+  <li>Every row of <span class="ui">Moves</span> and <span class="ui">Folders</span> has a checkbox, ticked at first.
+    Untick an asset to leave it where it is; untick a folder to leave it with everything in it. Unticked items stay
+    listed, greyed, with the reason.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> and <span class="ui">Invert</span> act on
+    the rows shown. <kbd>Space</kbd> toggles the selected rows.</li>
+  <li>A map and its build data are one unit. Localized variants have no checkbox: they follow their source asset.</li>
+</ul>
+
+<h3 id="related">Related assets</h3>
+<p>The <span class="ui">Related</span> tab lists what the moved assets use (textures, materials, meshes, data), up to
+three steps away and at most 300 assets. Nothing in it moves unless you tick it.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: nothing else uses these, so moving them leaves no reference
+    behind. <span class="ui">Select All Exclusive</span> ticks this group.</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> counts the other referencers,
+    <span class="ui">Also used by</span> names the first.</li>
+  <li><span class="ui">Stays where it is</span>: everything else they use, with <span class="ui">Why</span>, for example
+    <span class="ui">Engine content</span> or <span class="ui">Already in the destination</span>. Engine content is shown
+    with <span class="ui">Show engine content</span>.</li>
+</ul>
+<p>A ticked asset goes to its <span class="ui">Suggested destination</span>, placed relative to the asset in
+<span class="ui">Used by</span>: a texture next to its material goes next to it again. Maps, redirectors, engine content
+and assets in another content root are never offered. Only what the saved files reference is found: save new assets,
+then open Safe Move again. A row that cannot move along is greyed and says why.</p>
+
+<h3 id="config">Config files</h3>
+<p>Assets named by project settings (Game Default Map, Editor Startup Map, Default GameMode, Game Instance Class, Maps
+To Cook, settings of your own C++ classes) can move when the value is in one of the project's
+<code>Config/Default*.ini</code> files. With <span class="ui">Rewrite Config References</span> on, the move checks the
+file out, backs it up, rewrites the value and reads it back; the status column says <span class="ui">Will
+rewrite</span> or why not. A value Safe Move cannot rewrite (set in C++ code, in engine, plugin or platform
+<code>.ini</code> files, inside a struct, in a read-only file) blocks the move. A text setting such as Maps To Cook that
+cannot be rewritten only gets a warning: fix it by hand. Undo rewrites the values back.</p>
+
+<h3 id="options">Options</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> and
+<span class="ui">Delete Empty Source Folders</span> start from your <a href="#settings">settings</a>.
+<span class="ui">Move Localized Variants</span> starts from
+<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span>; off,
+the variants stay where they are and a warning names each one. Fix Up Redirectors also turns Resave Referencers
+on.</p>
+
+<h3 id="save-or-skip">Save or Skip</h3>
+<p>The <span class="ui">Unsaved changes</span> list shows every package with unsaved changes that the move would write.
+Nothing is saved without your choice, and a package without a choice blocks the move. <span class="ui">Save All</span>
+and <span class="ui">Skip All</span> set every row.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>The package is</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>An asset that moves</td><td>Saved at its new path with all its unsaved changes.</td><td>It does not
+      move.</td></tr>
+    <tr><td>A referencer the engine's rename saves</td><td>Saved with all its unsaved changes.</td><td>The assets it
+      references do not move.</td></tr>
+    <tr><td>A referencer only Safe Move resaves</td><td>Resaved after the rename.</td><td>Not resaved; it keeps pointing
+      at the redirector, which stays.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Row actions</h3>
+<p>Right-click rows (Shift and Ctrl select several) for <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>,
+tab-separated with a header line), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>,
+<span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span>
+(<span class="ui">Browse to Folder</span> for folders),
+<span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>,
+<span class="ui">Exclude</span> and <span class="ui">Include</span>, and in Related <span class="ui">Move Along</span>
+and <span class="ui">Leave Where It Is</span>. The dialog is modal, so Browse to Asset asks first:
+<span class="ui">Close and Browse</span> closes the dialog (the plan is not kept) and selects the items. It is not
+offered in the plan of an undo or redo.</p>
+
+<h2 id="execute">Execute and the result</h2>
+<ol class="steps">
+  <li>Execute plans again. If the project changed since you looked at the plan, it refuses: look at the new plan and
+    run it again.</li>
+  <li>A progress window with <span class="ui">Cancel</span> covers the checks and loading; Cancel there changes
+    nothing. Once the move starts changing the project, the window has no Cancel.</li>
+  <li>Everything moves in one rename. Every asset is checked at its new path. When a check fails, everything is moved
+    back and the notification says what could not be restored and where it is.</li>
+  <li>Depending on the options, referencers the engine does not save (maps, World Partition actors) are resaved,
+    redirectors nothing uses any more are deleted and source folders that became empty are removed. Folder colors follow
+    moved folders.</li>
+</ol>
+<figure class="shot">
+<img src="images/safe_move_result.png" width="358" height="100" alt="The notification after a Safe Move: 8 assets moved to /Game/Archive and 1 referencer saved, with Undo, Show Moved and Copy Result buttons" loading="lazy" decoding="async">
+<figcaption>The result of a Safe Move, with <span class="ui">Undo</span>.</figcaption>
+</figure>
+<p>The notification after the move has <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (selects what
+moved in the Content Browser) and <span class="ui">Copy Result</span> (the result as Markdown, also written to the
+Output Log). When the move kept redirectors and the <a href="redirectors.html">Redirector Dashboard</a> is on,
+<span class="ui">Fix Redirectors (2)...</span> (example count) opens its plan for them. Right after the move the Content
+Browser selects what moved (more than 200 assets: it opens the folder most of them went to).</p>
+<div class="note">With package backups on in the <a href="journal.html#settings">Operation Journal settings</a>, the
+files of moved assets and resaved referencers are backed up before the move.</div>
+
+<h2 id="undo">Undo and redo</h2>
+<ul>
+  <li><span class="ui">Undo</span> on the notification (it stays 30 s by default).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: your newest move that
+    is not undone, also after a restart.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: your last 5 moves that are
+    not undone, with name and local time. <span class="ui">Show All in Operation Journal</span> ends the list while the
+    Operation Journal is switched on.</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo, and Redo of an undone move.</li>
+</ul>
+<p>The <span class="ui">Undo Safe Move</span> dialog lists what moves back (<span class="ui">Asset</span>,
+<span class="ui">Now at</span>, <span class="ui">Moves back to</span>) and says why when it cannot be undone now. When
+only unsaved changes block the undo, its button is <span class="ui">Save and Undo</span>, which saves those packages
+with all their unsaved changes.</p>
+<p>Undo is an inverse Safe Move, planned and checked like any move. It recreates the source folders, removes the
+folders the move created when they are empty and rewrites config values back. Undo is refused when:</p>
+<ul>
+  <li>a moved asset changed since the move (an edit saved outside a Safe Move, a deletion);</li>
+  <li>a moved asset was renamed or moved again with the editor's Rename (<kbd>F2</kbd>) or drag and drop: the message
+    says how to put it back, for example with <span class="ui">Safe Move / Rename...</span>, then undo from
+    <span class="ui">Recent Safe Moves</span>;</li>
+  <li>something new is at an old path, or the inverse plan has a blocker (an open map, Play In Editor...).</li>
+</ul>
+<p>Undo newer moves first when they moved the same assets. A redo plans the move's request again with every check and
+runs it as a new move, <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (example name).</p>
+
+<h2 id="blocked">What is blocked and why</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Blocked</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Engine content, plugins installed with the engine, External Libraries items, folders the project's write
+      policy makes read-only</td><td>Only project content and project plugins can move.</td></tr>
+    <tr><td>A map that is open in the editor</td><td>Open another map first. Assets the open map references can
+      move.</td></tr>
+    <tr><td>A World Partition map loaded without all its actors</td><td>Restart the editor, then move it.</td></tr>
+    <tr><td>A map with actors in another content folder (External Data Layers, Content Bundles), or whose actor files
+      are locked, out of date or read-only</td><td>Not supported, or fix the revision control state first.</td></tr>
+    <tr><td>An asset the defaults of a C++ class reference, except values Safe Move rewrites</td><td>Change the
+      reference by hand, then move the asset.</td></tr>
+    <tr><td>Play In Editor or Simulate running</td><td>Stop it first.</td></tr>
+    <tr><td>Asset discovery still running</td><td>Wait until it has finished.</td></tr>
+    <tr><td>Revision control not connected; a source checked out by someone else, not at the latest revision, in
+      conflict, marked for delete or read-only</td><td>Connect, get the latest revision, resolve or revert first.</td></tr>
+    <tr><td>A case-only rename under revision control, or of a map that stores its actors in separate files</td>
+      <td>Rename to another name, then rename again.</td></tr>
+    <tr><td>Something already at the destination; two items with the same destination</td><td>Pick another name or
+      folder, or move in two steps.</td></tr>
+    <tr><td>A content root, <code>Collections</code> or <code>Developers</code> folders, a folder that holds the actor
+      files of maps, a redirector, a C++ class, a cooked package</td><td>They cannot move. Fix up a redirector instead; a
+      map's actor folder moves with its map.</td></tr>
+    <tr><td>A new path longer than 1023 characters, or a new file path on disk longer than the system allows (260
+      characters on Windows without long paths)</td><td>Use a shorter name or folder.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Settings</h2>
+<p>Per user: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. The first four are
+the defaults of the dialog's options.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>On</td><td>Delete the redirectors a move leaves once
+      nothing references them (referencers are resaved first).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>On</td><td>Resave the referencers the engine's rename does
+      not save (maps, World Partition actors), so they point at the new paths.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>On</td><td>Delete moved folders that are empty
+      afterwards. A folder that still holds any file is kept.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Off</td><td>Tick the
+      related assets only the moved assets use when the dialog first lists them. Shared ones are never ticked for
+      you.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>On</td><td>After a move and after its undo, select
+      what moved in the Content Browser. Off: the Content Browser stays where it is; Show Moved still works.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 s</td><td>How long the notification with Undo
+      stays (0: until you close it; at most 600 s).</td></tr>
+  </tbody>
+</table></div>
+<p>Team rule: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>, saved in
+<code>Config/DefaultEditor.ini</code> and shared through source control.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>On</td><td>Off: moves keep every redirector and every
+      plan says so. For teams that work in several branches or streams that may still reference the old
+      paths.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move can be switched off in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(see <a href="general.html">Feature switches</a>). Blueprint and Python: see
+<a href="scripting.html#safe_move">Scripting</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>No pattern or regular-expression renaming: one name per rename.</li>
+  <li>Open maps cannot move. Actors of the open World Partition map that are not loaded are not resaved and keep the
+    redirector.</li>
+  <li>Moving an asset you edited in this session can clear the editor's undo history (<kbd>Ctrl</kbd>+<kbd>Z</kbd>); the
+    plan warns about it.</li>
+  <li>Related assets: at most 300, three steps deep; dependencies behind a redirector are not followed.</li>
+  <li>Config files: only the project's <code>Config/Default*.ini</code> files are rewritten, never engine, plugin,
+    platform or <code>Saved/Config</code> files.</li>
+  <li>Undo from the notification or the undo dialog cannot ask Skip: save the packages it names, or use the Operation
+    Journal's <span class="ui">Undo with Plan...</span>.</li>
+  <li>A move the journal no longer keeps (see its retention settings) cannot be undone.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Previous</span>External Libraries</a><a class="next" href="tags.html"><span>Next</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#plan">Plan a move or rename</a></li><li><a href="#execute">Execute and the result</a></li><li><a href="#undo">Undo and redo</a></li><li><a href="#blocked">What is blocked and why</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

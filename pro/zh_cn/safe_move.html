@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="先规划再执行地移动和重命名资产与文件夹，附带验证、自动回滚和撤销。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="菜单"><span></span><span></span><span></span><b class="sr">菜单</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>简体中文</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自动" data-light="浅色" data-dark="深色" title="主题"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自动</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="没有匹配项"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">入门</p><ul><li><a href="index.html">概述</a></li><li><a href="menus.html">功能位置</a></li></ul><p class="nav-group">功能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">选项卡与框选</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">参考</p><ul><li><a href="general.html">开关与徽标</a></li><li><a href="scripting.html">脚本与 CI</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">先规划再执行地移动和重命名资产与文件夹，附带验证、自动回滚和撤销。</p>
+      </header>
+      <h2 id="where">位置</h2>
+<ul>
+  <li>在内容浏览器（资产视图或文件夹树）中右键点击资产或文件夹：<span class="ui">Content Browser Pro</span>分段中的<span class="ui">Safe Move / Rename...</span>。可以同时选择资产和文件夹。如果所选内容中没有任何可移动的项，该菜单项会被隐藏。</li>
+  <li>将资产或文件夹拖到某个文件夹上：<span class="ui">Safe Move Here</span>，位于引擎的 Move Here 和 Copy Here 旁边。它会以该文件夹为目标打开计划，并排除已在其中的项。</li>
+  <li>内容浏览器工具栏：<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>，其中有<span class="ui">Undo Last Safe Move...</span>和<span class="ui">Recent Safe Moves</span>。</li>
+</ul>
+<p>只有项目内容和项目插件可以移动。在编辑器仍在发现资产期间，这些菜单项会显示一条通知而不是对话框：请在发现完成后重试。</p>
+
+<h2 id="plan">规划移动或重命名</h2>
+<ol class="steps">
+  <li>打开<span class="ui">Safe Move / Rename...</span>。在点击<span class="ui">Execute</span>之前，该对话框不会更改任何内容。</li>
+  <li>在左侧选择目标位置（请参阅<a href="#destination">目标位置</a>）。对于单个资产或文件夹，也可以在<span class="ui">Name:</span>框（文件夹为<span class="ui">Folder name:</span>）中输入新名称；重命名就是在同一文件夹内的移动。</li>
+  <li>查看各选项卡以及<span class="ui">Blockers</span>和<span class="ui">Warnings</span>列表。每次更改后都会重新生成计划；状态行会显示<span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span>（示例数量）或无法执行的原因。</li>
+  <li>为每个有未保存更改的包选择<span class="ui">Save</span>或<span class="ui">Skip</span>（请参阅<a href="#save-or-skip">Save 或 Skip</a>）。</li>
+  <li>按<span class="ui">Execute</span>。只要还有阻止项，它就保持禁用。<span class="ui">Cancel</span>或<kbd>Esc</kbd>会关闭对话框，不做任何更改。</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="Safe Move 计划窗口：目标文件夹树、选项，以及列出 8 个将移动到 /Game/Archive 的道具的 Moves 选项卡，另有文件夹、引用者、地图、已跳过资产和相关资产的选项卡" loading="lazy" decoding="async">
+<figcaption>运行前的 Safe Move 计划。</figcaption>
+</figure>
+
+<h3 id="destination">目标位置</h3>
+<ul>
+  <li><strong>路径框</strong>：输入或粘贴一个文件夹（<code>/Game/Env/Props</code>）、一个内容浏览器路径（<code>/All/Game/Env/Props</code>），或者一个资产的路径或复制的引用，后者代表该资产所在的文件夹。按<kbd>Enter</kbd>应用（Execute 也会应用它）。尚不存在的文件夹会在移动时创建。输入时，框下方会说明哪些内容无法使用。</li>
+  <li><span class="ui">Recent</span>：你最近移入过资产且仍然存在的 10 个文件夹。<span class="ui">Clear Recent Destinations</span>会清空该列表。该列表对每个用户、每个项目分别保存。</li>
+  <li><span class="ui">New Folder</span>：在目标文件夹中创建一个文件夹，像文件夹树自带的 New Folder 一样在树中命名。新文件夹会成为目标位置。</li>
+  <li><strong>文件夹树</strong>：点击一个文件夹使其成为目标位置。</li>
+</ul>
+
+<h3 id="tabs">计划中列出的内容</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>选项卡或列表</th><th>显示内容</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>每个要移动的资产，附带 From、To、Class 和 Notes。包括文件夹内容、子文件夹、地图的 <code>_BuiltData</code> 以及本地化变体。</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>每个要移动的文件夹：请求移动的文件夹及其子文件夹。</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>移动范围之外、引用了被移动资产的每个包，附带其类型、状态以及由谁保存：<span class="ui">The rename</span>、<span class="ui">Safe Move's
+      resave</span>或<span class="ui">Not saved: keeps the redirector</span>。</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>移动涉及的每个地图：是否为世界分区、是否已打开、是否有未保存更改，以及其中引用了被移动资产的 Actor。</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>被移动资产所使用的内容，你可以将它们一起移动（请参阅<a href="#related">相关资产</a>）。</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>仅在计划中有此类内容时：指向被移动资产的项目设置（请参阅<a href="#config">配置文件</a>）。</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>请求中保持原位的所有内容，附带其本应移动到的位置及原因。</td></tr>
+  </tbody>
+</table></div>
+<p>点击列标题可排序。搜索框和<span class="ui">Needs attention only</span>（未保存更改、重定向器、只读文件、版本控制问题、保持原位的项）用于筛选行；筛选永远不会改变计划。选中移动项后，Referencers 会筛选为它们的引用者。<span class="ui">Copy Plan</span>会将计划复制为 Markdown。<span class="ui">Refresh</span>会重新规划，例如在你保存或签出了文件、关闭了地图之后。</p>
+
+<h3 id="choose">选择要移动的内容</h3>
+<ul>
+  <li><span class="ui">Moves</span>和<span class="ui">Folders</span>中的每一行都有一个复选框，初始为勾选。取消勾选资产会使其保持原位；取消勾选文件夹会使它连同其中的所有内容保持原位。取消勾选的项仍会列出，显示为灰色并附带原因。</li>
+  <li><span class="ui">Check All</span>、<span class="ui">Check None</span>和<span class="ui">Invert</span>作用于当前显示的行。<kbd>Space</kbd>切换所选行的勾选状态。</li>
+  <li>地图及其构建数据是一个整体。本地化变体没有复选框：它们跟随其源资产。</li>
+</ul>
+
+<h3 id="related">相关资产</h3>
+<p><span class="ui">Related</span>选项卡列出被移动资产所使用的内容（纹理、材质、网格体、数据），最多向外追溯三层，最多 300 个资产。除非你勾选，否则其中的内容都不会移动。</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>：没有其他内容使用这些资产，因此移动它们不会留下任何引用。<span class="ui">Select All Exclusive</span>会勾选这一组。</li>
+  <li><span class="ui">Also used by other assets</span>：<span class="ui">Others</span>统计其他引用者的数量，<span class="ui">Also used by</span>列出第一个。</li>
+  <li><span class="ui">Stays where it is</span>：它们使用的其他所有内容，附带<span class="ui">Why</span>，例如<span class="ui">Engine content</span>或<span class="ui">Already in the destination</span>。开启<span class="ui">Show engine content</span>后会显示引擎内容。</li>
+</ul>
+<p>勾选的资产会移到其<span class="ui">Suggested destination</span>，该位置相对于<span class="ui">Used by</span>中的资产确定：原本位于其材质旁边的纹理，移动后仍会位于该材质旁边。地图、重定向器、引擎内容以及位于其他内容根目录中的资产永远不会被列为可一起移动的项。只能找到已保存文件中引用的内容：请保存新资产，然后重新打开 Safe Move。无法一起移动的行会显示为灰色并说明原因。</p>
+
+<h3 id="config">配置文件</h3>
+<p>当值位于项目的某个 <code>Config/Default*.ini</code> 文件中时，项目设置所指向的资产（Game Default Map、Editor Startup Map、Default GameMode、Game Instance Class、Maps To Cook、你自己的 C++ 类的设置）可以移动。开启<span class="ui">Rewrite Config References</span>后，移动会签出该文件、备份它、重写该值并读回校验；状态列会显示<span class="ui">Will
+rewrite</span>或无法重写的原因。Safe Move 无法重写的值（在 C++ 代码中设置的、位于引擎、插件或平台 <code>.ini</code> 文件中的、位于结构体内的、位于只读文件中的）会阻止移动。像 Maps To Cook 这样无法重写的文本设置只会给出警告：请手动修复。撤销会把这些值改写回去。</p>
+
+<h3 id="options">选项</h3>
+<p><span class="ui">Fix Up Redirectors</span>、<span class="ui">Resave Referencers</span>和<span class="ui">Delete Empty Source Folders</span>的初始值来自你的<a href="#settings">设置</a>。<span class="ui">Move Localized Variants</span>的初始值来自<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span>；关闭时，变体保持原位，并会对每个变体给出警告。开启 Fix Up Redirectors 也会同时开启 Resave Referencers。</p>
+
+<h3 id="save-or-skip">Save 或 Skip</h3>
+<p><span class="ui">Unsaved changes</span>列表显示移动将要写入的、有未保存更改的每个包。未经你选择，不会保存任何内容；没有做出选择的包会阻止移动。<span class="ui">Save All</span>和<span class="ui">Skip All</span>会为所有行设置选择。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>该包是</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>要移动的资产</td><td>连同所有未保存更改一起保存到新路径。</td><td>它不会移动。</td></tr>
+    <tr><td>由引擎重命名保存的引用者</td><td>连同所有未保存更改一起保存。</td><td>它所引用的资产不会移动。</td></tr>
+    <tr><td>仅由 Safe Move 重新保存的引用者</td><td>在重命名后重新保存。</td><td>不重新保存；它继续指向重定向器，重定向器会保留。</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">行操作</h3>
+<p>右键点击行（按住 Shift 和 Ctrl 可多选），可使用<span class="ui">Copy Rows</span>（<kbd>Ctrl</kbd>+<kbd>C</kbd>，制表符分隔并带标题行）、<span class="ui">Copy Path</span>、<span class="ui">Copy Old -&gt; New</span>、<span class="ui">Copy Message</span>（Blockers、Warnings）、<span class="ui">Browse to Asset</span>（文件夹为<span class="ui">Browse to Folder</span>）、<span class="ui">Show Referencers of Selection</span>、<span class="ui">Show Moves of Selection</span>、<span class="ui">Exclude</span>和<span class="ui">Include</span>，在 Related 中还有<span class="ui">Move Along</span>和<span class="ui">Leave Where It Is</span>。该对话框是模态的，因此 Browse to Asset 会先询问：<span class="ui">Close and Browse</span>会关闭对话框（计划不会保留）并选中这些项。撤销或重做的计划中不提供此操作。</p>
+
+<h2 id="execute">执行与结果</h2>
+<ol class="steps">
+  <li>Execute 会重新规划。如果项目在你查看计划后发生了变化，它会拒绝执行：请查看新计划并再次执行。</li>
+  <li>检查和加载期间会显示一个带<span class="ui">Cancel</span>的进度窗口；在此时取消不会更改任何内容。一旦移动开始更改项目，该窗口就不再提供 Cancel。</li>
+  <li>所有内容在一次重命名中移动。每个资产都会在新路径上接受检查。如果检查失败，所有内容都会被移回，通知会说明哪些内容无法恢复以及它们所在的位置。</li>
+  <li>根据选项，引擎不保存的引用者（地图、世界分区 Actor）会被重新保存，不再被任何内容使用的重定向器会被删除，变空的源文件夹会被移除。文件夹颜色会跟随被移动的文件夹。</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="Safe Move 之后的通知：8 个资产已移动到 /Game/Archive，1 个引用者已保存，并带有 Undo、Show Moved 和 Copy Result 按钮" loading="lazy" decoding="async">
+<figcaption>Safe Move 的结果，带有<span class="ui">Undo</span>。</figcaption>
+</figure>
+<p>移动后的通知中有<span class="ui">Undo</span>、<span class="ui">Show Moved</span>（在内容浏览器中选中被移动的内容）和<span class="ui">Copy Result</span>（以 Markdown 格式复制结果，同时写入输出日志）。如果移动保留了重定向器且 <a href="redirectors.html">Redirector Dashboard</a> 已开启，<span class="ui">Fix Redirectors (2)...</span>（示例数量）会为它们打开修复计划。移动完成后，内容浏览器会立即选中被移动的内容（超过 200 个资产时，会打开其中大多数资产所移入的文件夹）。</p>
+<div class="note">如果在 <a href="journal.html#settings">Operation Journal 设置</a>中开启了包备份，则在移动前会备份被移动资产和被重新保存的引用者的文件。</div>
+
+<h2 id="undo">撤销与重做</h2>
+<ul>
+  <li>通知中的<span class="ui">Undo</span>（默认停留 30 秒）。</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>：你最近一次尚未撤销的移动，重启后也可用。</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>：你最近 5 次尚未撤销的移动，附带名称和本地时间。当 Operation Journal 开启时，列表末尾是<span class="ui">Show All in Operation Journal</span>。</li>
+  <li><a href="journal.html">Operation Journal</a>：撤销，以及对已撤销移动的重做。</li>
+</ul>
+<p><span class="ui">Undo Safe Move</span>对话框列出将被移回的内容（<span class="ui">Asset</span>、<span class="ui">Now at</span>、<span class="ui">Moves back to</span>），并在当前无法撤销时说明原因。当仅有未保存的更改阻止撤销时，其按钮为<span class="ui">Save and Undo</span>，它会连同所有未保存更改一起保存这些包。</p>
+<p>撤销是一次反向的 Safe Move，会像任何移动一样进行规划和检查。它会重新创建源文件夹，移除移动时创建且现已为空的文件夹，并把配置值改写回去。以下情况会拒绝撤销：</p>
+<ul>
+  <li>某个被移动的资产在移动后发生了变化（在 Safe Move 之外保存的编辑、删除）；</li>
+  <li>某个被移动的资产又被编辑器的 Rename（<kbd>F2</kbd>）或拖放重命名或移动过：消息会说明如何将其放回，例如使用<span class="ui">Safe Move / Rename...</span>，然后从<span class="ui">Recent Safe Moves</span>中撤销；</li>
+  <li>某个旧路径上出现了新内容，或者反向计划存在阻止项（已打开的地图、在编辑器中运行……）。</li>
+</ul>
+<p>如果较新的移动移动过相同的资产，请先撤销较新的移动。重做会带着全部检查重新规划该移动的请求，并将其作为一次新的移动执行，例如<span class="ui">Redo: Move SM_Chair to /Game/Env</span>（示例名称）。</p>
+
+<h2 id="blocked">哪些内容会被阻止及原因</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>被阻止的内容</th><th>处理方法</th></tr></thead>
+  <tbody>
+    <tr><td>引擎内容、随引擎安装的插件、External Libraries 项、被项目写入策略设为只读的文件夹</td><td>只有项目内容和项目插件可以移动。</td></tr>
+    <tr><td>在编辑器中已打开的地图</td><td>先打开另一个地图。已打开地图所引用的资产可以移动。</td></tr>
+    <tr><td>未加载全部 Actor 的世界分区地图</td><td>重启编辑器，然后再移动它。</td></tr>
+    <tr><td>Actor 位于其他内容文件夹中的地图（External Data Layers、Content Bundles），或者其 Actor 文件被锁定、不是最新或为只读的地图</td><td>不受支持，或先修复版本控制状态。</td></tr>
+    <tr><td>被 C++ 类默认值引用的资产，Safe Move 能重写的值除外</td><td>手动更改该引用，然后再移动资产。</td></tr>
+    <tr><td>Play In Editor（在编辑器中运行）或 Simulate（模拟）正在运行</td><td>先停止它。</td></tr>
+    <tr><td>资产发现仍在运行</td><td>等待其完成。</td></tr>
+    <tr><td>未连接版本控制；源文件被他人签出、不是最新版本、存在冲突、被标记为删除或为只读</td><td>先连接、获取最新版本、解决冲突或还原。</td></tr>
+    <tr><td>在版本控制下仅更改大小写的重命名，或对将 Actor 存储在单独文件中的地图仅更改大小写的重命名</td>
+      <td>先重命名为另一个名称，然后再重命名一次。</td></tr>
+    <tr><td>目标位置已有内容；两个项的目标位置相同</td><td>选择其他名称或文件夹，或分两步移动。</td></tr>
+    <tr><td>内容根目录、<code>Collections</code> 或 <code>Developers</code> 文件夹、存放地图 Actor 文件的文件夹、重定向器、C++ 类、已烘焙的包</td><td>它们无法移动。对于重定向器，请改为修复它；地图的 Actor 文件夹会随其地图一起移动。</td></tr>
+    <tr><td>新路径超过 1023 个字符，或磁盘上的新文件路径超过系统允许的长度（未启用长路径的 Windows 上为 260 个字符）</td><td>使用更短的名称或文件夹。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">设置</h2>
+<p>个人设置：<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>。前四项是对话框中各选项的默认值。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>开</td><td>当移动留下的重定向器不再被任何内容引用时将其删除（引用者会先被重新保存）。</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>开</td><td>重新保存引擎重命名不会保存的引用者（地图、世界分区 Actor），使其指向新路径。</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>开</td><td>删除移动后变空的被移动文件夹。仍包含任何文件的文件夹会被保留。</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>关</td><td>对话框首次列出相关资产时，勾选仅被移动资产使用的那些。共享的资产永远不会被自动勾选。</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>开</td><td>在移动及其撤销之后，在内容浏览器中选中被移动的内容。关：内容浏览器保持原样；Show Moved 仍然可用。</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 秒</td><td>带 Undo 的通知停留多长时间（0：直到你关闭它；最多 600 秒）。</td></tr>
+  </tbody>
+</table></div>
+<p>团队规则：<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>，保存在 <code>Config/DefaultEditor.ini</code> 中，并通过版本控制共享。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>开</td><td>关：移动会保留所有重定向器，每个计划都会注明这一点。适用于在多个分支或流中工作、而这些分支或流可能仍引用旧路径的团队。</td></tr>
+  </tbody>
+</table></div>
+<p>可以在<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>中关闭 Safe Move（请参阅<a href="general.html">功能开关</a>）。蓝图和 Python：请参阅<a href="scripting.html#safe_move">脚本</a>。</p>
+
+<h2 id="limits">限制</h2>
+<ul>
+  <li>不支持按模式或正则表达式重命名：每次重命名只能指定一个名称。</li>
+  <li>已打开的地图无法移动。已打开的世界分区地图中未加载的 Actor 不会被重新保存，会保留重定向器。</li>
+  <li>移动你在本次会话中编辑过的资产可能会清除编辑器的撤销历史（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）；计划会对此给出警告。</li>
+  <li>相关资产：最多 300 个，最多三层；不会追踪重定向器后面的依赖项。</li>
+  <li>配置文件：只重写项目的 <code>Config/Default*.ini</code> 文件，从不重写引擎、插件、平台或 <code>Saved/Config</code> 文件。</li>
+  <li>从通知或撤销对话框发起的撤销无法询问 Skip：请保存它列出的包，或使用 Operation Journal 的<span class="ui">Undo with Plan...</span>。</li>
+  <li>操作日志已不再保留的移动（请参阅其保留设置）无法撤销。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>上一页</span>External Libraries</a><a class="next" href="tags.html"><span>下一页</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro，Double Cat Punch 出品的 Unreal Editor 插件。仅限编辑器：它的任何部分都不会在打包后的游戏或服务器上运行。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p>本页内容</p>
+    <ul><li><a href="#where">位置</a></li><li><a href="#plan">规划移动或重命名</a></li><li><a href="#execute">执行与结果</a></li><li><a href="#undo">撤销与重做</a></li><li><a href="#blocked">哪些内容会被阻止及原因</a></li><li><a href="#settings">设置</a></li><li><a href="#limits">限制</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_zh_cn.js"></script>
+<script src="../site/site.js" data-copy="复制" data-copied="已复制" data-close="关闭"></script>
+</body>
+</html>

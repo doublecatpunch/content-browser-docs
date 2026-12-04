@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="asset_zoo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Zoo · Content Browser Pro</title>
+<meta name="description" content="폴더, 컬렉션, 태그 또는 선택 항목으로 레이블과 라이팅을 갖춘 전시용 레벨을 한 번에 만들고, 다시 실행 취소합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../asset_zoo.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/asset_zoo.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/asset_zoo.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/asset_zoo.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/asset_zoo.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/asset_zoo.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/asset_zoo.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/asset_zoo.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/asset_zoo.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/asset_zoo.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/asset_zoo.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html" aria-current="page">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Zoo</h1>
+        <p class="lead">폴더, 컬렉션, 태그 또는 선택 항목으로 레이블과 라이팅을 갖춘 전시용 레벨을 한 번에 만들고, 다시 실행 취소합니다.</p>
+      </header>
+      <p>Asset Zoo는 에셋마다 액터를 하나씩 배치한 새 레벨로, 레이블이 붙은 그리드에 그룹별 라이트와 카메라가 있습니다. 팩을 살펴보거나, 정리하기 전에 폴더를 확인하거나, 머티리얼을 비교할 때 사용합니다.</p>
+
+<h2 id="where">위치</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>위치</th><th>사용하는 항목</th></tr></thead>
+<tbody>
+<tr><td>에셋 우클릭 메뉴, <span class="ui">Content Browser Pro</span> 섹션 › <span class="ui">Create Asset Zoo...</span></td><td>선택한 에셋</td></tr>
+<tr><td>폴더 우클릭 메뉴, <span class="ui">Content Browser Pro</span> 섹션 › <span class="ui">Create Asset Zoo...</span></td><td>선택한 폴더와 그 아래의 모든 항목</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Create Asset Zoo...</span></span>(콘텐츠 브라우저 툴바)</td><td>브라우저에서 선택한 에셋과 폴더. 선택 항목이 없으면 대화 상자에서 컬렉션, 태그 또는 그룹을 고릅니다</td></tr>
+</tbody>
+</table></div>
+<p>폴더와 에셋을 함께 우클릭하면 엔진의 폴더 메뉴가 열리며, 이 메뉴는 폴더만 인식합니다. 둘 다 포함한 Zoo를 만들려면 툴바 항목을 사용하세요.</p>
+
+<h2 id="create">Zoo 만들기</h2>
+<ol class="steps">
+<li><span class="ui">Create Asset Zoo...</span>를 엽니다. 시작 직후 에디터가 아직 에셋을 탐색하는 중이면 나중에 다시 시도하라는 메시지가 표시됩니다.</li>
+<li><span class="ui">Source</span>에서 <span class="ui">Assets from</span>과 그 파라미터를 확인합니다. 대화 상자가 에셋 수와 배치할 수 있는 개수를 표시합니다.</li>
+<li><span class="ui">Level</span>, <span class="ui">Layout</span>, <span class="ui">Environment</span>를 설정합니다(아래 참고).</li>
+<li><span class="ui">Details</span>를 열면 <span class="ui">Create</span>가 할 작업을 볼 수 있습니다. 이유가 함께 표시된 <span class="ui">Not supported</span> 에셋, <span class="ui">Left out by the source</span> 항목, 그룹별로 <span class="ui">Can be placed</span> 항목이 나옵니다. 소스나 옵션을 바꾸면 갱신됩니다.</li>
+<li><span class="ui">Create</span>를 클릭합니다. 열려 있는 레벨에 저장하지 않은 변경 사항이 있으면 에디터가 먼저 저장하라고 요청합니다. 여기서 <span class="ui">Cancel</span>을 누르면 아무것도 바뀌지 않습니다.</li>
+<li>진행 창에서 에셋을 배치합니다. 완료되면 Zoo 레벨이 카메라 0에서 열리고, 알림에 <span class="ui">Undo</span>, <span class="ui">Show Report</span>, <span class="ui">Open Folder</span>가 표시됩니다.</li>
+</ol>
+<figure class="shot">
+<img src="../images/zoo_dialog.png" width="626" height="820" alt="Source, Level, Layout, Environment 옵션이 있는 Create Asset Zoo 대화 상자" loading="lazy" decoding="async">
+<figcaption><span class="ui">Create Asset Zoo...</span> 대화 상자.</figcaption>
+</figure>
+<p><span class="ui">Create</span>를 클릭하면 대화 상자가 다음 Zoo를 위해 옵션을 기억합니다(소스와 레벨 이름은 제외).</p>
+
+<h3 id="sources">소스</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>소스</th><th>에셋</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Picked assets and folders</span></td><td>대화 상자를 열 때의 선택 항목. 폴더는 하위 폴더도 포함합니다(<span class="ui">Include Subfolders</span>)</td></tr>
+<tr><td><span class="ui">Collection</span></td><td>프로젝트의 정적 컬렉션. 선택적으로 <span class="ui">Include Child Collections</span> 사용</td></tr>
+<tr><td><span class="ui">Asset Registry tag</span></td><td><span class="ui">Folder</span>(기본값 <code>/Game</code>) 아래에서 <span class="ui">Tag</span>(임의의 값 또는 특정 <span class="ui">Value</span>)가 있는 에셋. 선택적으로 한 <span class="ui">Class</span>로 제한</td></tr>
+<tr><td><span class="ui">Pro tag query</span></td><td><code>Biome.* AND NOT Status.WIP</code> 같은 <a href="tags.html">Tag Manager</a> 쿼리. 입력하는 동안 필드가 태그를 추천하며, 태그 버튼은 모든 태그를 개수와 함께 나열합니다</td></tr>
+<tr><td><span class="ui">Favorites group</span></td><td><a href="favorites.html">Asset Favorites</a>의 그룹(해당 기능이 켜져 있을 때)</td></tr>
+<tr><td><span class="ui">Smart Search</span>, <span class="ui">Smart Folder</span></td><td>검색 텍스트 또는 Smart Folder 중 하나(<a href="smart_search.html">Smart Search</a>가 켜져 있을 때)</td></tr>
+<tr><td><span class="ui">Asset Zoo level</span></td><td>기존 Zoo 레벨이 보여 주는 에셋(<a href="#zoo_source">아래</a> 참고)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="options">옵션</h3>
+<ul>
+<li><span class="ui">Level</span>: <span class="ui">Folder</span>(기본값 <code>/Game/AssetZoo</code>, 없으면 생성), <span class="ui">Name</span>(비어 있으면 <code>L_Zoo_</code>에 소스 이름을 붙임. 이미 있는 이름에는 <code>_2</code>, <code>_3</code>... 이 붙음), <span class="ui">World Partition</span>(끄면 일반 레벨, 켜면 액터당 파일 하나, 스트리밍 끔, 모든 액터가 항상 로드됨).</li>
+<li><span class="ui">Layout</span>: <span class="ui">Group by</span> <span class="ui">None</span>, <span class="ui">Type</span>(기본값), <span class="ui">Folder</span> 또는 <span class="ui">Pro tag</span>(<code>Biome.</code> 같은 <span class="ui">Tag prefix</span> 사용. 일치하는 태그가 없는 에셋은 "Other"로 감), <span class="ui">Sort by</span> <span class="ui">Name</span>, <span class="ui">Size</span> 또는 <span class="ui">Triangles</span>, <span class="ui">Spacing (cm)</span>(기본값 100, 10~1000), <span class="ui">Text color</span>(프리셋 또는 <span class="ui">Custom...</span>)와 <span class="ui">Backing plate</span>가 있는 <span class="ui">Labels</span>, <span class="ui">Materials on</span> <span class="ui">Sphere</span>, <span class="ui">Cube</span> 또는 <span class="ui">Plane</span>, <span class="ui">Floor grid</span>, <span class="ui">Scale figure</span>(180cm), <span class="ui">Play animations</span>, <span class="ui">Place Blueprints</span>.</li>
+<li><span class="ui">Environment</span>: <span class="ui">Lighting</span> <span class="ui">Neutral studio</span>(태양, 스카이 라이트, 대기, 포그), <span class="ui">HDRI sky</span> 또는 <span class="ui">None</span>, <span class="ui">Camera bookmark per group</span>, <span class="ui">Wait until shaders and textures are compiled</span>(기본값 끔. 켜면 컴파일이 끝난 뒤 Zoo를 저장하며, 진행 창의 <span class="ui">Cancel</span>은 대기만 중지함).</li>
+</ul>
+
+<h2 id="placed">배치되는 항목</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>에셋</th><th>Zoo에서</th></tr></thead>
+<tbody>
+<tr><td>스태틱 메시</td><td>스태틱 메시 액터</td></tr>
+<tr><td>스켈레탈 메시</td><td>스켈레톤의 첫 번째 애니메이션 시퀀스(에셋 경로 순)를 루프 재생하며, <span class="ui">Play animations</span>를 끄면 레퍼런스 포즈를 취함</td></tr>
+<tr><td>애니메이션 시퀀스, 컴포지트, 몽타주, 블렌드 스페이스</td><td>스켈레톤의 프리뷰 메시에서 루프 재생</td></tr>
+<tr><td>애니메이션 블루프린트</td><td>프리뷰 메시(없으면 타깃 스켈레톤의 프리뷰 메시)에서 실행</td></tr>
+<tr><td>블루프린트(액터 클래스)</td><td>해당 클래스의 액터. 컨스트럭션 스크립트가 실행됨</td></tr>
+<tr><td>서피스 머티리얼 또는 머티리얼 인스턴스</td><td><span class="ui">Materials on</span> 도형에 적용</td></tr>
+<tr><td>디퍼드 데칼 머티리얼</td><td>작은 타일에 투영</td></tr>
+<tr><td>텍스처 2D, 큐브, 볼륨</td><td>세워진 평면, 구체, 큐브</td></tr>
+<tr><td>나이아가라 및 캐스케이드 시스템</td><td>이펙트 액터(엔진의 액터 팩토리가 배치)</td></tr>
+<tr><td>사운드 웨이브, 큐, 메타사운드 소스</td><td>저절로 재생되지 않는 앰비언트 사운드</td></tr>
+</tbody>
+</table></div>
+<p>그 밖의 항목(커브, 데이터 에셋, 피직스 에셋, 포스트 프로세스 또는 UI 머티리얼 등)은 배치되지 않으며 보고서에 이유와 함께 나열됩니다. 스켈레톤에 프리뷰 메시가 없는 애니메이션은 실패로 나열됩니다. 스켈레톤 에디터에서 프리뷰 메시를 설정하세요. 애니메이션은 Zoo 레벨을 열 때마다 다시 재생됩니다.</p>
+<div class="warn">블루프린트를 배치하면 레벨로 드래그할 때처럼 컨스트럭션 스크립트가 실행됩니다. 액터를 스폰하거나 다른 에셋을 바꿀 수 있습니다. 신뢰할 수 없는 세트에는 <span class="ui">Place Blueprints</span>를 끄세요.</div>
+
+<h2 id="layout">레이아웃과 레이블</h2>
+<p>각 그룹은 제목과 자체 카메라가 있는 블록입니다. 블록 안에서 에셋은 행으로 정렬되며, 각 에셋은 바운드에 간격을 더한 크기의 셀을 차지하므로 겹치지 않습니다. 블록들은 읽는 순서대로 촘촘한 그리드를 이룹니다. 레이블에는 이름, 트라이앵글 수, 크기가 표시되고, 카메라를 향하며 언릿이므로 텍스트 색(기본값 흰색)은 어떤 라이트 프리셋에서도 똑같이 보입니다.</p>
+<figure class="shot">
+<img src="../images/zoo_level.jpg" width="1000" height="582" alt="생성된 Asset Zoo 레벨: 메시 한 줄 앞의 Static Meshes 그룹 제목, 이름·삼각형 수·크기 레이블이 붙은 각 메시, 그리고 뒤쪽의 다른 줄과 Materials 그룹" loading="lazy" decoding="async">
+<figcaption>생성된 Asset Zoo 레벨.</figcaption>
+</figure>
+
+<h2 id="cameras">카메라</h2>
+<ul>
+<li>카메라 <kbd>0</kbd>은 Zoo 전체를 정면 50도 위에서 보여 줍니다. 각 그룹에는 레이블을 읽을 수 있을 만큼 가까운 카메라 1~99가 할당되며, 그 번호가 그룹 제목 앞에 붙습니다(예: <code>11 · Materials</code>).</li>
+<li>레벨 뷰포트를 클릭하고 숫자 키를 누르면 해당 카메라로 이동합니다. 10~99는 두 자리를 빠르게 입력합니다. <kbd>1</kbd> 다음에 <kbd>5</kbd>를 누르면 카메라 15로 이동합니다(먼저 카메라 1이 잠깐 표시됨). <kbd>Ctrl</kbd>+숫자는 여전히 엔진 북마크를 설정합니다.</li>
+<li>Zoo 레벨에서는 레벨 뷰포트의 <span class="ui">Camera</span> 메뉴에 <span class="ui">Zoo Cameras</span>가 있습니다. Zoo 전체와 모든 그룹 카메라가 이름으로 나열되며, 클릭하면 이동합니다.</li>
+</ul>
+
+<h2 id="outliner">아웃라이너와 액터 태그</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>액터</th><th>아웃라이너 폴더</th><th>태그</th></tr></thead>
+<tbody>
+<tr><td>배치된 에셋</td><td><code>Asset Zoo/&lt;group&gt;</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Item</code></td></tr>
+<tr><td>레이블과 그룹 제목</td><td><code>Asset Zoo/Labels</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Label</code></td></tr>
+<tr><td>바닥, 타일, 스케일 피규어와 그 레이블, 라이트, 하늘</td><td><code>Asset Zoo/Environment</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Helper</code></td></tr>
+</tbody>
+</table></div>
+<p>레벨에는 플러그인 클래스가 저장되지 않으므로 플러그인이 없는 프로젝트에서도 열립니다.</p>
+
+<h2 id="zoo_source">Zoo 레벨을 소스로 사용</h2>
+<p><span class="ui">Asset Zoo level</span> 소스는 기존 Zoo가 보여 주는 에셋을 나열합니다. 레벨을 로드하지 않고 에셋 레지스트리에서 읽으며, 표시용 헬퍼는 제외합니다. 다른 옵션으로 Zoo를 다시 만들 때 사용합니다. Asset Zoo가 꺼진 상태에서 저장한 Zoo 레벨은 기능을 켠 상태로 열어 다시 저장할 때까지 이 목록에서 빠집니다. Zoo 레벨은 <a href="actor_palette.html">Actor Palette</a>로도 사용할 수 있습니다.</p>
+
+<h2 id="large">큰 세트</h2>
+<ul>
+<li>에셋은 배치 단위(<span class="ui">Batch Size</span>)로 로드되고 배치됩니다. 진행 창의 <span class="ui">Cancel</span>은 두 에셋 사이에서 멈추고, 그때까지 배치된 항목으로 레벨을 저장합니다.</li>
+<li>레벨이 열려 있는 동안 배치된 모든 에셋이 로드된 상태로 유지되므로 세트가 클수록 메모리 사용량이 늘어납니다. 대화 상자는 300개부터 경고하며, 배치 가능한 에셋이 <span class="ui">Max Assets Per Zoo</span>(1000)보다 많은 소스는 거부합니다. 소스를 좁히거나 한도를 높이세요.</li>
+</ul>
+
+<h2 id="undo">실행 취소와 보고서</h2>
+<ul>
+<li>알림이나 <a href="journal.html">Operation Journal</a>의 <span class="ui">Undo</span>는 레벨과 레벨이 만든 모든 파일을 삭제합니다. Zoo가 열려 있으면 이전에 열려 있던 레벨(또는 새 빈 레벨)로 돌아갑니다.</li>
+<li>Zoo에 저장하지 않은 변경 사항이 있을 때, 에디터에서 플레이가 실행 중일 때, 다른 에셋이 레벨을 레퍼런스할 때, 파일을 다른 사람이 체크아웃했거나 다른 브랜치에서 변경했거나 최신 리비전이 아닐 때는 실행 취소가 거부되며, 나중에 다시 시도할 수 있습니다.</li>
+<li>Zoo 레벨을 변경하고 저장한 뒤에는(액터 추가, 이동, 삭제) 실행 취소가 영구히 거부됩니다. 콘텐츠 브라우저에서 레벨을 직접 삭제하세요.</li>
+<li>다시 실행은 없습니다. Zoo를 다시 만드세요.</li>
+<li><span class="ui">Show Report</span>는 모든 에셋을 <span class="ui">Placed</span>, <span class="ui">Placed with warnings</span>, <span class="ui">Not supported</span>, <span class="ui">Failed</span>(이유 포함), <span class="ui">Not placed (cancelled)</span>, <span class="ui">Left out by the source</span>로 나열합니다. <span class="ui">Export...</span>는 JSON, JUnit XML 또는 CSV로 저장합니다.</li>
+</ul>
+<p>스크립팅: <a href="scripting.html#asset_zoo">스크립팅 및 빌드 머신</a>을 참고하세요.</p>
+
+<h2 id="settings">설정</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>(사용자별):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Max Assets Per Zoo</span></td><td>1000</td><td>Zoo 하나가 받는 배치 가능한 에셋의 최대 수(1~10000).</td></tr>
+<tr><td><span class="ui">Warn From (Assets)</span></td><td>300</td><td>에셋이 이 개수 이상이면 대화 상자가 시간과 메모리에 대해 경고합니다.</td></tr>
+<tr><td><span class="ui">Batch Size</span></td><td>50</td><td>두 번의 메모리 정리 사이에 배치하는 에셋 수(1~500). 배치가 작을수록 Cancel에 빨리 반응합니다.</td></tr>
+<tr><td><span class="ui">Defaults</span>(옵션 그룹)</td><td><a href="#options">옵션</a> 참고</td><td>대화 상자의 시작 값입니다. <span class="ui">Create</span>가 선택 내용을 여기에 저장합니다(레벨 이름 제외). 여기의 <span class="ui">Batch Size</span>가 0이면 위의 Batch Size를 사용합니다.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers Above 9</span></td><td>On</td><td>Zoo 레벨의 뷰포트에서 두 자리를 빠르게 입력하면 카메라 10~99로 이동합니다.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0.6초</td><td>숫자를 입력한 뒤 다음 숫자가 두 자리 숫자로 이어지는 시간(0.2~1.5초).</td></tr>
+</tbody>
+</table></div>
+<p>기능을 끄려면 <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>를 사용합니다. 기존 Zoo 레벨은 일반 레벨로 남습니다.</p>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+<li>Zoo 하나당 레벨 하나, 최대 <span class="ui">Max Assets Per Zoo</span>개의 에셋.</li>
+<li>External Libraries 에셋은 먼저 임포트해야 합니다. 대화 상자에 제외한 개수가 표시됩니다.</li>
+<li>정적 컬렉션만 사용할 수 있으며, 동적 컬렉션은 거부됩니다.</li>
+<li>스켈레탈 메시당 애니메이션 하나(스켈레톤의 첫 번째 애니메이션 시퀀스, 에셋 경로 순). 애니메이션은 스켈레톤의 프리뷰 메시에서만 재생됩니다.</li>
+<li>그룹 카메라는 최대 99개이며, 99개를 넘는 그룹에는 카메라가 없습니다.</li>
+<li>Zoo 레벨은 게임 레벨이 아닌 툴입니다. 쿠킹하는 맵에 포함하지 마세요.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="validator.html"><span>이전</span>Naming Validator</a><a class="next" href="journal.html"><span>다음</span>Operation Journal</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#where">위치</a></li><li><a href="#create">Zoo 만들기</a></li><li><a href="#placed">배치되는 항목</a></li><li><a href="#layout">레이아웃과 레이블</a></li><li><a href="#cameras">카메라</a></li><li><a href="#outliner">아웃라이너와 액터 태그</a></li><li><a href="#zoo_source">Zoo 레벨을 소스로 사용</a></li><li><a href="#large">큰 세트</a></li><li><a href="#undo">실행 취소와 보고서</a></li><li><a href="#settings">설정</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

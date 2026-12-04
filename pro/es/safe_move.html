@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Mueve y renombra recursos y carpetas con un plan previo, verificación, reversión automática y deshacer.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Mueve y renombra recursos y carpetas con un plan previo, verificación, reversión automática y deshacer.</p>
+      </header>
+      <h2 id="where">Dónde encontrarlo</h2>
+<ul>
+  <li>Haz clic derecho en recursos o carpetas del Explorador de contenido (vista de recursos o árbol de carpetas):
+    <span class="ui">Safe Move / Rename...</span> en la sección <span class="ui">Content Browser Pro</span>. Se pueden
+    seleccionar recursos y carpetas a la vez. La entrada se oculta si nada de la selección se puede mover.</li>
+  <li>Arrastra recursos o carpetas sobre una carpeta: <span class="ui">Safe Move Here</span>, junto a Move Here y
+    Copy Here del motor. Abre el plan con esa carpeta como destino y deja fuera los elementos que ya están en ella.</li>
+  <li>Barra de herramientas del Explorador de contenido: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> con
+    <span class="ui">Undo Last Safe Move...</span> y <span class="ui">Recent Safe Moves</span>.</li>
+</ul>
+<p>Solo se pueden mover el contenido del proyecto y los plugins del proyecto. Mientras el editor sigue descubriendo
+recursos, las entradas muestran una notificación en lugar del diálogo: vuelve a intentarlo cuando termine el descubrimiento.</p>
+
+<h2 id="plan">Planificar un movimiento o un cambio de nombre</h2>
+<ol class="steps">
+  <li>Abre <span class="ui">Safe Move / Rename...</span>. El diálogo no cambia nada hasta que pulsas
+    <span class="ui">Execute</span>.</li>
+  <li>Elige el destino a la izquierda (consulta <a href="#destination">Destino</a>). Para un único recurso o una única
+    carpeta también puedes escribir un nombre nuevo en el cuadro <span class="ui">Name:</span> (<span class="ui">Folder name:</span>
+    para una carpeta); un cambio de nombre es un movimiento dentro de la misma carpeta.</li>
+  <li>Revisa las pestañas y las listas <span class="ui">Blockers</span> y <span class="ui">Warnings</span>. El plan se
+    vuelve a crear tras cada cambio; la línea de estado dice
+    <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (recuentos de ejemplo) o por qué no se puede ejecutar.</li>
+  <li>Elige <span class="ui">Save</span> o <span class="ui">Skip</span> para cada paquete con cambios sin guardar (consulta
+    <a href="#save-or-skip">Save o Skip</a>).</li>
+  <li>Pulsa <span class="ui">Execute</span>. Sigue desactivado mientras quede algún bloqueo. <span class="ui">Cancel</span> o
+    <kbd>Esc</kbd> cierra el diálogo sin cambiar nada.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="La ventana del plan de Safe Move: el árbol de la carpeta de destino, las opciones y la pestaña Moves con ocho props que se mueven a /Game/Archive, y pestañas de carpetas, referenciadores, mapas, recursos omitidos y recursos relacionados" loading="lazy" decoding="async">
+<figcaption>Un plan de Safe Move antes de ejecutarse.</figcaption>
+</figure>
+
+<h3 id="destination">Destino</h3>
+<ul>
+  <li><strong>Cuadro de ruta</strong>: escribe o pega una carpeta (<code>/Game/Env/Props</code>), una ruta del Explorador
+    de contenido (<code>/All/Game/Env/Props</code>), o la ruta o la referencia copiada de un recurso, que equivale a la
+    carpeta de ese recurso. Pulsa <kbd>Enter</kbd> para aplicarla (Execute también la aplica). El movimiento crea una
+    carpeta que aún no existe. Lo que el cuadro no puede usar se explica debajo mientras escribes.</li>
+  <li><span class="ui">Recent</span>: las 10 últimas carpetas a las que moviste recursos y que aún existen.
+    <span class="ui">Clear Recent Destinations</span> olvida la lista. La lista es por usuario y por proyecto.</li>
+  <li><span class="ui">New Folder</span>: crea una carpeta en la carpeta de destino, a la que pones nombre en el árbol
+    como con la opción New Folder del propio árbol. La carpeta nueva pasa a ser el destino.</li>
+  <li><strong>Árbol de carpetas</strong>: haz clic en una carpeta para convertirla en el destino.</li>
+</ul>
+
+<h3 id="tabs">Qué enumera el plan</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Pestaña o lista</th><th>Qué muestra</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Todos los recursos que se mueven, con From, To, Class y Notes. Se incluyen
+      el contenido de las carpetas, las subcarpetas, el <code>_BuiltData</code> de un mapa y las variantes localizadas.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Todas las carpetas que se mueven: las solicitadas y sus
+      subcarpetas.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Todos los paquetes fuera del movimiento que referencian un recurso
+      movido, con su tipo, su estado y quién los guarda: <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> o <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Todos los mapas que afecta el movimiento: World Partition, abierto, cambios
+      sin guardar, y sus actores que referencian recursos movidos.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>Lo que usan los recursos movidos, que puedes mover junto con ellos
+      (consulta <a href="#related">Recursos relacionados</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Solo si el plan tiene alguno: ajustes del proyecto que nombran un
+      recurso movido (consulta <a href="#config">Archivos de configuración</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>Todo lo solicitado que se queda donde está, con adónde habría ido y
+      por qué.</td></tr>
+  </tbody>
+</table></div>
+<p>Haz clic en el encabezado de una columna para ordenar. El cuadro de búsqueda y <span class="ui">Needs attention only</span>
+(cambios sin guardar, redireccionadores, archivos de solo lectura, problemas de control de revisiones, elementos que se
+quedan) filtran las filas; los filtros nunca cambian el plan. Al seleccionar movimientos, la pestaña Referencers muestra solo sus referenciadores. <span class="ui">Copy Plan</span> copia el plan en Markdown. <span class="ui">Refresh</span> vuelve a
+planificar, por ejemplo después de guardar o desproteger archivos o de cerrar un mapa.</p>
+
+<h3 id="choose">Elegir qué se mueve</h3>
+<ul>
+  <li>Cada fila de <span class="ui">Moves</span> y <span class="ui">Folders</span> tiene una casilla, marcada al principio.
+    Desmarca un recurso para dejarlo donde está; desmarca una carpeta para dejarla con todo su contenido. Los elementos
+    desmarcados siguen en la lista, en gris, con el motivo.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> e <span class="ui">Invert</span> actúan sobre
+    las filas visibles. <kbd>Space</kbd> alterna las filas seleccionadas.</li>
+  <li>Un mapa y sus datos de compilación son una unidad. Las variantes localizadas no tienen casilla: siguen a su recurso
+    de origen.</li>
+</ul>
+
+<h3 id="related">Recursos relacionados</h3>
+<p>La pestaña <span class="ui">Related</span> enumera lo que usan los recursos movidos (texturas, materiales, mallas,
+datos), hasta tres pasos de distancia y como máximo 300 recursos. Nada de ella se mueve a menos que lo marques.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: nada más los usa, así que moverlos no deja ninguna referencia
+    atrás. <span class="ui">Select All Exclusive</span> marca este grupo.</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> cuenta los demás referenciadores y
+    <span class="ui">Also used by</span> nombra el primero.</li>
+  <li><span class="ui">Stays where it is</span>: todo lo demás que usan, con <span class="ui">Why</span>, por ejemplo
+    <span class="ui">Engine content</span> o <span class="ui">Already in the destination</span>. El contenido del motor se
+    muestra con <span class="ui">Show engine content</span>.</li>
+</ul>
+<p>Un recurso marcado va a su <span class="ui">Suggested destination</span>, situado en relación con el recurso de
+<span class="ui">Used by</span>: una textura que está junto a su material vuelve a quedar junto a él. Nunca se ofrecen
+mapas, redireccionadores, contenido del motor ni recursos de otra raíz de contenido. Solo se encuentra lo que referencian
+los archivos guardados: guarda los recursos nuevos y vuelve a abrir Safe Move. Una fila que no se puede mover junto con
+los demás aparece en gris e indica el motivo.</p>
+
+<h3 id="config">Archivos de configuración</h3>
+<p>Los recursos nombrados en ajustes del proyecto (Game Default Map, Editor Startup Map, Default GameMode, Game Instance
+Class, Maps To Cook, ajustes de tus propias clases C++) se pueden mover cuando el valor está en uno de los archivos
+<code>Config/Default*.ini</code> del proyecto. Con <span class="ui">Rewrite Config References</span> activado, el
+movimiento desprotege el archivo, hace una copia de seguridad, reescribe el valor y lo vuelve a leer; la columna de
+estado dice <span class="ui">Will
+rewrite</span> o por qué no. Un valor que Safe Move no puede reescribir (definido en código C++, en archivos
+<code>.ini</code> del motor, de plugins o de plataforma, dentro de una estructura, en un archivo de solo lectura) bloquea
+el movimiento. Un ajuste de texto como Maps To Cook que no se puede reescribir solo recibe una advertencia: corrígelo a
+mano. Undo vuelve a escribir los valores anteriores.</p>
+
+<h3 id="options">Opciones</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> y
+<span class="ui">Delete Empty Source Folders</span> parten de tu <a href="#settings">configuración</a>.
+<span class="ui">Move Localized Variants</span> parte de
+<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span>; si está
+desactivado, las variantes se quedan donde están y una advertencia nombra cada una. Fix Up Redirectors también activa
+Resave Referencers.</p>
+
+<h3 id="save-or-skip">Save o Skip</h3>
+<p>La lista <span class="ui">Unsaved changes</span> muestra todos los paquetes con cambios sin guardar que el movimiento
+escribiría. No se guarda nada sin tu elección, y un paquete sin elección bloquea el movimiento. <span class="ui">Save All</span>
+y <span class="ui">Skip All</span> fijan todas las filas.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>El paquete es</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>Un recurso que se mueve</td><td>Se guarda en su nueva ruta con todos sus cambios sin guardar.</td><td>No se
+      mueve.</td></tr>
+    <tr><td>Un referenciador que guarda el cambio de nombre del motor</td><td>Se guarda con todos sus cambios sin guardar.</td><td>Los
+      recursos que referencia no se mueven.</td></tr>
+    <tr><td>Un referenciador que solo vuelve a guardar Safe Move</td><td>Se vuelve a guardar tras el cambio de nombre.</td><td>No se
+      vuelve a guardar; sigue apuntando al redireccionador, que se mantiene.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Acciones de fila</h3>
+<p>Haz clic derecho en las filas (Shift y Ctrl seleccionan varias) para <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>,
+separadas por tabulaciones con una línea de encabezado), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>,
+<span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span>
+(<span class="ui">Browse to Folder</span> para carpetas),
+<span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>,
+<span class="ui">Exclude</span> e <span class="ui">Include</span>, y en Related, <span class="ui">Move Along</span>
+y <span class="ui">Leave Where It Is</span>. El diálogo es modal, así que Browse to Asset pregunta antes:
+<span class="ui">Close and Browse</span> cierra el diálogo (el plan no se conserva) y selecciona los elementos. No se
+ofrece en el plan de un deshacer o rehacer.</p>
+
+<h2 id="execute">Ejecutar y el resultado</h2>
+<ol class="steps">
+  <li>Execute vuelve a planificar. Si el proyecto ha cambiado desde que miraste el plan, se niega: revisa el plan nuevo y
+    vuelve a ejecutarlo.</li>
+  <li>Una ventana de progreso con <span class="ui">Cancel</span> cubre las comprobaciones y la carga; Cancel ahí no cambia
+    nada. Cuando el movimiento empieza a cambiar el proyecto, la ventana ya no tiene Cancel.</li>
+  <li>Todo se mueve en un solo cambio de nombre. Cada recurso se comprueba en su nueva ruta. Si una comprobación falla,
+    todo se vuelve a mover a su sitio y la notificación indica qué no se pudo restaurar y dónde está.</li>
+  <li>Según las opciones, se vuelven a guardar los referenciadores que el motor no guarda (mapas, actores de World
+    Partition), se eliminan los redireccionadores que ya nada usa y se quitan las carpetas de origen que quedaron vacías.
+    Los colores de carpeta siguen a las carpetas movidas.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="La notificación tras un Safe Move: 8 recursos movidos a /Game/Archive y 1 referenciador guardado, con los botones Undo, Show Moved y Copy Result" loading="lazy" decoding="async">
+<figcaption>El resultado de un Safe Move, con <span class="ui">Undo</span>.</figcaption>
+</figure>
+<p>La notificación posterior al movimiento tiene <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (selecciona
+en el Explorador de contenido lo que se movió) y <span class="ui">Copy Result</span> (el resultado en Markdown, que
+también se escribe en el Output Log). Si el movimiento conservó redireccionadores y el
+<a href="redirectors.html">Redirector Dashboard</a> está activado, <span class="ui">Fix Redirectors (2)...</span>
+(recuento de ejemplo) abre su plan para ellos. Justo después del movimiento, el Explorador de contenido selecciona lo que
+se movió (con más de 200 recursos, abre la carpeta a la que fue la mayoría).</p>
+<div class="note">Con las copias de seguridad de paquetes activadas en la <a href="journal.html#settings">configuración de
+Operation Journal</a>, se hace una copia de seguridad de los archivos de los recursos movidos y de los referenciadores
+que se vuelven a guardar antes del movimiento.</div>
+
+<h2 id="undo">Deshacer y rehacer</h2>
+<ul>
+  <li><span class="ui">Undo</span> en la notificación (permanece 30 s de forma predeterminada).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: tu movimiento más
+    reciente que no se ha deshecho, también tras un reinicio.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: tus 5 últimos movimientos
+    no deshechos, con nombre y hora local. <span class="ui">Show All in Operation Journal</span> cierra la lista mientras
+    Operation Journal esté activado.</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo y Redo de un movimiento deshecho.</li>
+</ul>
+<p>El diálogo <span class="ui">Undo Safe Move</span> enumera lo que vuelve atrás (<span class="ui">Asset</span>,
+<span class="ui">Now at</span>, <span class="ui">Moves back to</span>) e indica el motivo cuando no se puede deshacer en
+ese momento. Si solo los cambios sin guardar bloquean el deshacer, su botón es <span class="ui">Save and Undo</span>, que
+guarda esos paquetes con todos sus cambios sin guardar.</p>
+<p>Deshacer es un Safe Move inverso, planificado y comprobado como cualquier movimiento. Vuelve a crear las carpetas de
+origen, quita las carpetas que creó el movimiento si están vacías y vuelve a escribir los valores de configuración
+anteriores. Deshacer se rechaza cuando:</p>
+<ul>
+  <li>un recurso movido ha cambiado desde el movimiento (una edición guardada fuera de un Safe Move, una eliminación);</li>
+  <li>un recurso movido se renombró o se volvió a mover con Rename del editor (<kbd>F2</kbd>) o arrastrando y soltando: el
+    mensaje explica cómo devolverlo, por ejemplo con <span class="ui">Safe Move / Rename...</span>, y luego deshacer desde
+    <span class="ui">Recent Safe Moves</span>;</li>
+  <li>hay algo nuevo en una ruta antigua, o el plan inverso tiene un bloqueo (un mapa abierto, Play In Editor...).</li>
+</ul>
+<p>Deshaz primero los movimientos más recientes si movieron los mismos recursos. Rehacer vuelve a planificar la solicitud
+del movimiento con todas las comprobaciones y lo ejecuta como un movimiento nuevo,
+<span class="ui">Redo: Move SM_Chair to /Game/Env</span> (nombre de ejemplo).</p>
+
+<h2 id="blocked">Qué se bloquea y por qué</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Bloqueado</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td>Contenido del motor, plugins instalados con el motor, elementos de External Libraries, carpetas que la
+      política de escritura del proyecto hace de solo lectura</td><td>Solo se pueden mover el contenido del proyecto y los
+      plugins del proyecto.</td></tr>
+    <tr><td>Un mapa abierto en el editor</td><td>Abre antes otro mapa. Los recursos que referencia el mapa abierto sí se
+      pueden mover.</td></tr>
+    <tr><td>Un mapa World Partition cargado sin todos sus actores</td><td>Reinicia el editor y luego muévelo.</td></tr>
+    <tr><td>Un mapa con actores en otra carpeta de contenido (External Data Layers, Content Bundles), o cuyos archivos de
+      actores están bloqueados, desactualizados o son de solo lectura</td><td>No es compatible, o corrige antes el estado
+      del control de revisiones.</td></tr>
+    <tr><td>Un recurso referenciado por los valores predeterminados de una clase C++, salvo los valores que reescribe Safe
+      Move</td><td>Cambia la referencia a mano y luego mueve el recurso.</td></tr>
+    <tr><td>Play In Editor o Simulate en marcha</td><td>Detenlo primero.</td></tr>
+    <tr><td>El descubrimiento de recursos sigue en marcha</td><td>Espera a que termine.</td></tr>
+    <tr><td>Control de revisiones sin conectar; un origen desprotegido por otra persona, que no está en la última
+      revisión, en conflicto, marcado para eliminar o de solo lectura</td><td>Conéctate, obtén la última revisión, resuelve
+      o revierte antes.</td></tr>
+    <tr><td>Un cambio de nombre que solo cambia mayúsculas y minúsculas bajo control de revisiones, o de un mapa que guarda
+      sus actores en archivos separados</td>
+      <td>Renombra a otro nombre y luego vuelve a renombrar.</td></tr>
+    <tr><td>Ya hay algo en el destino; dos elementos con el mismo destino</td><td>Elige otro nombre u otra carpeta, o
+      muévelo en dos pasos.</td></tr>
+    <tr><td>Una raíz de contenido, las carpetas <code>Collections</code> o <code>Developers</code>, una carpeta que
+      contiene los archivos de actores de mapas, un redireccionador, una clase C++, un paquete cocinado</td><td>No se
+      pueden mover. En su lugar, corrige el redireccionador; la carpeta de actores de un mapa se mueve con su mapa.</td></tr>
+    <tr><td>Una ruta nueva de más de 1023 caracteres, o una ruta de archivo nueva en el disco más larga de lo que permite
+      el sistema (260 caracteres en Windows sin rutas largas)</td><td>Usa un nombre o una carpeta más cortos.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Configuración</h2>
+<p>Por usuario: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. Los cuatro
+primeros son los valores predeterminados de las opciones del diálogo.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>Activado</td><td>Elimina los redireccionadores que deja un
+      movimiento en cuanto nada los referencia (antes se vuelven a guardar los referenciadores).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>Activado</td><td>Vuelve a guardar los referenciadores que
+      no guarda el cambio de nombre del motor (mapas, actores de World Partition), para que apunten a las rutas nuevas.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>Activado</td><td>Elimina las carpetas movidas que
+      quedan vacías. Se conserva una carpeta que aún contenga algún archivo.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Desactivado</td><td>Marca los
+      recursos relacionados que solo usan los recursos movidos cuando el diálogo los enumera por primera vez. Los
+      compartidos nunca se marcan por ti.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>Activado</td><td>Tras un movimiento y tras deshacerlo,
+      selecciona en el Explorador de contenido lo que se movió. Desactivado: el Explorador de contenido se queda donde está;
+      Show Moved sigue funcionando.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 s</td><td>Cuánto tiempo permanece la notificación
+      con Undo (0: hasta que la cierres; como máximo 600 s).</td></tr>
+  </tbody>
+</table></div>
+<p>Regla del equipo: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>, guardada en
+<code>Config/DefaultEditor.ini</code> y compartida mediante el control de código fuente.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>Activado</td><td>Desactivado: los movimientos conservan
+      todos los redireccionadores y cada plan lo indica. Para equipos que trabajan en varias ramas o streams que aún pueden
+      referenciar las rutas antiguas.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move se puede desactivar en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(consulta <a href="general.html">Interruptores de funciones</a>). Blueprint y Python: consulta
+<a href="scripting.html#safe_move">Scripting</a>.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+  <li>No hay cambio de nombre por patrón ni por expresión regular: un nombre por cada cambio de nombre.</li>
+  <li>Los mapas abiertos no se pueden mover. Los actores no cargados del mapa World Partition abierto no se vuelven a
+    guardar y conservan el redireccionador.</li>
+  <li>Mover un recurso que has editado en esta sesión puede borrar el historial de deshacer del editor
+    (<kbd>Ctrl</kbd>+<kbd>Z</kbd>); el plan avisa de ello.</li>
+  <li>Recursos relacionados: como máximo 300, a tres pasos de profundidad; no se siguen las dependencias que hay tras un
+    redireccionador.</li>
+  <li>Archivos de configuración: solo se reescriben los archivos <code>Config/Default*.ini</code> del proyecto, nunca los
+    del motor, de plugins, de plataforma ni de <code>Saved/Config</code>.</li>
+  <li>Deshacer desde la notificación o desde el diálogo de deshacer no puede ofrecer Skip: guarda los paquetes que nombra,
+    o usa <span class="ui">Undo with Plan...</span> de Operation Journal.</li>
+  <li>No se puede deshacer un movimiento que el diario ya no conserva (consulta su configuración de retención).</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Anterior</span>External Libraries</a><a class="next" href="tags.html"><span>Siguiente</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarlo</a></li><li><a href="#plan">Planificar un movimiento o un cambio de nombre</a></li><li><a href="#execute">Ejecutar y el resultado</a></li><li><a href="#undo">Deshacer y rehacer</a></li><li><a href="#blocked">Qué se bloquea y por qué</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

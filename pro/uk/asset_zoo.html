@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="asset_zoo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Zoo · Content Browser Pro</title>
+<meta name="description" content="Одним кроком створюйте освітлений рівень-вітрину з підписами для папки, колекції, тегу чи виділення — і так само скасовуйте його.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../asset_zoo.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/asset_zoo.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/asset_zoo.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/asset_zoo.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/asset_zoo.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/asset_zoo.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/asset_zoo.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/asset_zoo.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/asset_zoo.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/asset_zoo.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/asset_zoo.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html" aria-current="page">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Zoo</h1>
+        <p class="lead">Одним кроком створюйте освітлений рівень-вітрину з підписами для папки, колекції, тегу чи виділення — і так само скасовуйте його.</p>
+      </header>
+      <p>Asset Zoo — це новий рівень, де кожен асет представлений одним актором; актори розставлені в сітку з підписами, освітленням і окремою камерою для кожної групи. Використовуйте його, щоб роздивитися набір асетів, перевірити папку перед прибиранням або порівняти матеріали.</p>
+
+<h2 id="where">Де це знайти</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Де</th><th>Що використовується</th></tr></thead>
+<tbody>
+<tr><td>Контекстне меню асета, розділ <span class="ui">Content Browser Pro</span> › <span class="ui">Create Asset Zoo...</span></td><td>виділені асети</td></tr>
+<tr><td>Контекстне меню папки, розділ <span class="ui">Content Browser Pro</span> › <span class="ui">Create Asset Zoo...</span></td><td>виділені папки й усе під ними</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Create Asset Zoo...</span></span> (панель інструментів Content Browser)</td><td>виділені в браузері асети й папки; якщо нічого не виділено, у діалозі ви вибираєте колекцію, тег або групу</td></tr>
+</tbody>
+</table></div>
+<p>Клацання правою кнопкою на папках і асетах разом відкриває меню папок рушія, яке знає лише про папки. Щоб створити Zoo з папок і асетів одночасно, скористайтеся пунктом на панелі інструментів.</p>
+
+<h2 id="create">Створення Zoo</h2>
+<ol class="steps">
+<li>Відкрийте <span class="ui">Create Asset Zoo...</span>. Одразу після запуску, поки редактор ще шукає асети, діалог попросить спробувати пізніше.</li>
+<li>У розділі <span class="ui">Source</span> перевірте значення <span class="ui">Assets from</span> і його параметри. Діалог підраховує асети й показує, скільки з них можна розмістити.</li>
+<li>Задайте <span class="ui">Level</span>, <span class="ui">Layout</span> і <span class="ui">Environment</span> (див. нижче).</li>
+<li>Відкрийте розділ <span class="ui">Details</span>, щоб побачити, що зробить <span class="ui">Create</span>: асети з позначкою <span class="ui">Not supported</span> із причиною, елементи з позначкою <span class="ui">Left out by the source</span> і те, що можна розмістити (<span class="ui">Can be placed</span>), за групами. Дані оновлюються, коли ви змінюєте джерело чи параметри.</li>
+<li>Натисніть <span class="ui">Create</span>. Якщо відкриті рівні мають незбережені зміни, редактор спершу попросить їх зберегти; кнопка <span class="ui">Cancel</span> у цьому запиті нічого не змінює.</li>
+<li>Асети розміщуються, а вікно поступу показує хід роботи. Після завершення рівень Zoo відкривається на камері 0, а сповіщення пропонує <span class="ui">Undo</span>, <span class="ui">Show Report</span> і <span class="ui">Open Folder</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/zoo_dialog.png" width="626" height="820" alt="Діалог Create Asset Zoo з параметрами Source, Level, Layout і Environment" loading="lazy" decoding="async">
+<figcaption>Діалог <span class="ui">Create Asset Zoo...</span>.</figcaption>
+</figure>
+<p>Коли ви натискаєте <span class="ui">Create</span>, діалог запам’ятовує ваші параметри для наступного Zoo (крім джерела й назви рівня).</p>
+
+<h3 id="sources">Джерела</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Джерело</th><th>Асети</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Picked assets and folders</span></td><td>виділення, з яким відкрито діалог; папки враховуються разом із підпапками (<span class="ui">Include Subfolders</span>)</td></tr>
+<tr><td><span class="ui">Collection</span></td><td>статична колекція проєкту, за потреби з опцією <span class="ui">Include Child Collections</span></td></tr>
+<tr><td><span class="ui">Asset Registry tag</span></td><td>асети з тегом <span class="ui">Tag</span> (будь-яке значення або одне <span class="ui">Value</span>) під папкою <span class="ui">Folder</span> (типово <code>/Game</code>), за бажанням лише одного класу <span class="ui">Class</span></td></tr>
+<tr><td><span class="ui">Pro tag query</span></td><td>запит <a href="tags.html">Tag Manager</a> на кшталт <code>Biome.* AND NOT Status.WIP</code>; поле пропонує теги під час введення, а кнопка тегів показує всі теги, кожен із лічильником</td></tr>
+<tr><td><span class="ui">Favorites group</span></td><td>група <a href="favorites.html">Asset Favorites</a> (коли цю функцію ввімкнено)</td></tr>
+<tr><td><span class="ui">Smart Search</span>, <span class="ui">Smart Folder</span></td><td>текст пошуку або одна з ваших Smart Folders (коли ввімкнено <a href="smart_search.html">Smart Search</a>)</td></tr>
+<tr><td><span class="ui">Asset Zoo level</span></td><td>асети, які показує наявний рівень Zoo (див. <a href="#zoo_source">нижче</a>)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="options">Параметри</h3>
+<ul>
+<li><span class="ui">Level</span>: <span class="ui">Folder</span> (типово <code>/Game/AssetZoo</code>, створюється, якщо її немає), <span class="ui">Name</span> (якщо порожньо — <code>L_Zoo_</code> плюс назва джерела; зайнята назва отримує <code>_2</code>, <code>_3</code>...), <span class="ui">World Partition</span> (вимкнено — звичайний рівень; увімкнено — один файл на актора, стримінг вимкнено, усі актори завжди завантажені).</li>
+<li><span class="ui">Layout</span>: <span class="ui">Group by</span> <span class="ui">None</span>, <span class="ui">Type</span> (типово), <span class="ui">Folder</span> або <span class="ui">Pro tag</span> (із префіксом <span class="ui">Tag prefix</span> на кшталт <code>Biome.</code>; асети без відповідного тегу потрапляють в «Other»); <span class="ui">Sort by</span> <span class="ui">Name</span>, <span class="ui">Size</span> або <span class="ui">Triangles</span>; <span class="ui">Spacing (cm)</span> (типово 100, від 10 до 1000); <span class="ui">Labels</span> з <span class="ui">Text color</span> (готові варіанти або <span class="ui">Custom...</span>) і <span class="ui">Backing plate</span>; <span class="ui">Materials on</span> <span class="ui">Sphere</span>, <span class="ui">Cube</span> або <span class="ui">Plane</span>; <span class="ui">Floor grid</span>; <span class="ui">Scale figure</span> (180 см); <span class="ui">Play animations</span>; <span class="ui">Place Blueprints</span>.</li>
+<li><span class="ui">Environment</span>: <span class="ui">Lighting</span> <span class="ui">Neutral studio</span> (сонце, небесне освітлення, атмосфера, туман), <span class="ui">HDRI sky</span> або <span class="ui">None</span>; <span class="ui">Camera bookmark per group</span>; <span class="ui">Wait until shaders and textures are compiled</span> (типово вимкнено; якщо ввімкнено, Zoo зберігається після завершення компіляції, а <span class="ui">Cancel</span> у вікні поступу зупиняє лише очікування).</li>
+</ul>
+
+<h2 id="placed">Що розміщується</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Асет</th><th>У Zoo</th></tr></thead>
+<tbody>
+<tr><td>Static Mesh</td><td>актор Static Mesh</td></tr>
+<tr><td>Skeletal Mesh</td><td>циклічно відтворює першу послідовність анімації свого скелета (за шляхом асета) або показує референсну позу, якщо <span class="ui">Play animations</span> вимкнено</td></tr>
+<tr><td>Послідовність анімації, composite, montage, blend space</td><td>циклічно відтворюється на меші попереднього перегляду свого скелета</td></tr>
+<tr><td>Animation Blueprint</td><td>працює на своєму меші попереднього перегляду (інакше — на меші попереднього перегляду цільового скелета)</td></tr>
+<tr><td>Blueprint (клас Actor)</td><td>актор цього класу; виконується його construction script</td></tr>
+<tr><td>Поверхневий матеріал або екземпляр матеріалу</td><td>на формі, вибраній у <span class="ui">Materials on</span></td></tr>
+<tr><td>Матеріал deferred decal</td><td>проєктується на невелику плитку</td></tr>
+<tr><td>Texture 2D, cube, volume</td><td>вертикальна площина; сфера; куб</td></tr>
+<tr><td>Системи Niagara і Cascade</td><td>актор ефекту (розміщується фабрикою акторів рушія)</td></tr>
+<tr><td>Sound wave, cue, джерело MetaSound</td><td>актор Ambient Sound, який не відтворюється автоматично</td></tr>
+</tbody>
+</table></div>
+<p>Усе інше (криві, data asset, physics asset, матеріали постобробки чи UI, ...) не розміщується й потрапляє у звіт із зазначенням причини. Анімація, скелет якої не має меша попереднього перегляду, позначається як невдала: задайте його в редакторі скелета. Анімації знову відтворюються щоразу, коли відкривається рівень Zoo.</p>
+<div class="warn">Розміщення Blueprint виконує його construction script, так само як і перетягування в рівень: він може створювати акторів або змінювати інші асети. Для набору, якому ви не довіряєте, вимкніть <span class="ui">Place Blueprints</span>.</div>
+
+<h2 id="layout">Розкладка й підписи</h2>
+<p>Кожна група — це блок із заголовком і власною камерою. Усередині блоку асети стоять рядами, кожен у комірці завбільшки з його габарити плюс проміжок, тож ніщо не перекривається; блоки утворюють компактну сітку в порядку читання. Підписи показують назву, кількість трикутників і розмір; вони повернуті до камери й не освітлюються, тож колір тексту (типово білий) однаково читається за будь-якого варіанта освітлення.</p>
+<figure class="shot">
+<img src="../images/zoo_level.jpg" width="1000" height="582" alt="Згенерований рівень Asset Zoo: заголовок групи Static Meshes перед рядом мешів, кожен підписаний назвою, кількістю трикутників і розміром, а позаду — інші ряди й група Materials" loading="lazy" decoding="async">
+<figcaption>Згенерований рівень Asset Zoo.</figcaption>
+</figure>
+
+<h2 id="cameras">Камери</h2>
+<ul>
+<li>Камера <kbd>0</kbd> показує весь Zoo спереду, під кутом 50 градусів згори. Кожна група отримує камеру від 1 до 99, достатньо близьку, щоб можна було прочитати підписи групи; її номер стоїть на початку заголовка групи (наприклад, <code>11 · Materials</code>).</li>
+<li>Клацніть у вікні перегляду рівня й натисніть цифрову клавішу, щоб перейти до камери. Для 10–99 швидко введіть обидві цифри: <kbd>1</kbd>, потім <kbd>5</kbd> — це камера 15 (спершу на мить показується камера 1). <kbd>Ctrl</kbd>+цифра, як і раніше, задає закладку рушія.</li>
+<li>У рівні Zoo меню <span class="ui">Camera</span> вікна перегляду має пункт <span class="ui">Zoo Cameras</span>: увесь Zoo і камеру кожної групи за назвою. Клацніть пункт, щоб перейти до цієї камери.</li>
+</ul>
+
+<h2 id="outliner">Outliner і теги акторів</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Актори</th><th>Папка в Outliner</th><th>Теги</th></tr></thead>
+<tbody>
+<tr><td>Розміщені асети</td><td><code>Asset Zoo/&lt;group&gt;</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Item</code></td></tr>
+<tr><td>Підписи й заголовки груп</td><td><code>Asset Zoo/Labels</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Label</code></td></tr>
+<tr><td>Підлога, плитки, фігура для масштабу та її підпис, джерела світла, небо</td><td><code>Asset Zoo/Environment</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Helper</code></td></tr>
+</tbody>
+</table></div>
+<p>У рівні не зберігається жоден клас плагіна, тож він відкривається і в проєкті без плагіна.</p>
+
+<h2 id="zoo_source">Рівень Zoo як джерело</h2>
+<p>Джерело <span class="ui">Asset Zoo level</span> містить перелік асетів, які показує наявний Zoo; вони читаються з Asset Registry без завантаження рівня й без його допоміжних об’єктів відображення. Використовуйте його, щоб перебудувати Zoo з іншими параметрами. Рівень Zoo, збережений, поки Asset Zoo було вимкнено, зникає з цього списку, доки його не відкриють і не збережуть знову з увімкненою функцією. Рівень Zoo також працює як <a href="actor_palette.html">Actor Palette</a>.</p>
+
+<h2 id="large">Великі набори</h2>
+<ul>
+<li>Асети завантажуються й розміщуються партіями (<span class="ui">Batch Size</span>). <span class="ui">Cancel</span> у вікні поступу зупиняє процес між двома асетами й зберігає рівень із тим, що вже розміщено.</li>
+<li>Кожен розміщений асет залишається завантаженим, поки рівень відкрито, тож споживання пам’яті зростає разом із набором. Діалог попереджає, починаючи з 300 асетів; джерела, що мають понад <span class="ui">Max Assets Per Zoo</span> (1000) асетів, які можна розмістити, відхиляються: звузьте джерело або збільште ліміт.</li>
+</ul>
+
+<h2 id="undo">Скасування і звіт</h2>
+<ul>
+<li><span class="ui">Undo</span> у сповіщенні або в <a href="journal.html">Operation Journal</a> видаляє рівень і всі створені ним файли. Якщо Zoo відкрито, повертається рівень, який був відкритий раніше (або новий порожній рівень).</li>
+<li>Скасування буде відхилено (його можна спробувати знову пізніше), поки Zoo має незбережені зміни, поки запущено Play In Editor, поки на рівень посилається інший асет або поки файл узято на редагування кимось іншим, змінено в іншій гілці чи у вас не остання його ревізія.</li>
+<li>Якщо рівень Zoo змінили й зберегли (додали, перемістили чи видалили акторів), скасування стає неможливим назавжди: видаліть рівень самостійно в Content Browser.</li>
+<li>Повторити скасовану дію (Redo) не можна: створіть Zoo знову.</li>
+<li><span class="ui">Show Report</span> показує всі асети: <span class="ui">Placed</span>, <span class="ui">Placed with warnings</span>, <span class="ui">Not supported</span>, <span class="ui">Failed</span> (із причиною), <span class="ui">Not placed (cancelled)</span> і <span class="ui">Left out by the source</span>. <span class="ui">Export...</span> записує звіт у форматі JSON, JUnit XML або CSV.</li>
+</ul>
+<p>Скриптинг: див. <a href="scripting.html#asset_zoo">Скриптинг і збіркові машини</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span> (для кожного користувача окремо):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Max Assets Per Zoo</span></td><td>1000</td><td>Найбільша кількість асетів, які можна розмістити в одному Zoo (від 1 до 10000).</td></tr>
+<tr><td><span class="ui">Warn From (Assets)</span></td><td>300</td><td>Починаючи з цієї кількості асетів, діалог попереджає про час і пам’ять.</td></tr>
+<tr><td><span class="ui">Batch Size</span></td><td>50</td><td>Скільки асетів розміщується між двома очищеннями пам’яті (від 1 до 500); менші партії швидше реагують на Cancel.</td></tr>
+<tr><td><span class="ui">Defaults</span> (група параметрів)</td><td>див. <a href="#options">Параметри</a></td><td>З чого починає діалог; <span class="ui">Create</span> зберігає сюди ваш вибір (крім назви рівня). Значення 0 у його <span class="ui">Batch Size</span> означає, що використовується описаний вище Batch Size.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers Above 9</span></td><td>Увімкнено</td><td>Дві цифри, швидко введені у вікні перегляду рівня Zoo, перемикають на камери 10–99.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 с</td><td>Протягом якого часу після введення цифри наступна ще утворює з нею двоцифрове число (від 0,2 до 1,5 с).</td></tr>
+</tbody>
+</table></div>
+<p>Щоб вимкнути функцію: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>. Наявні рівні Zoo залишаються звичайними рівнями.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>Один рівень на Zoo, не більше <span class="ui">Max Assets Per Zoo</span> асетів.</li>
+<li>Асети External Libraries треба спершу імпортувати; діалог повідомляє, скільки з них пропущено.</li>
+<li>Лише статичні колекції; динамічну колекцію буде відхилено.</li>
+<li>Одна анімація на skeletal mesh (перша послідовність анімації його скелета за шляхом асета); анімація відтворюється лише на меші попереднього перегляду свого скелета.</li>
+<li>Не більше 99 камер груп; групи після 99-ї камери не отримують.</li>
+<li>Рівні Zoo — це інструменти, а не ігрові рівні: не додавайте їх до мап, що потрапляють у кукінг (cook).</li>
+</ul>
+      <nav class="pager"><a class="prev" href="validator.html"><span>Назад</span>Naming Validator</a><a class="next" href="journal.html"><span>Далі</span>Operation Journal</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#create">Створення Zoo</a></li><li><a href="#placed">Що розміщується</a></li><li><a href="#layout">Розкладка й підписи</a></li><li><a href="#cameras">Камери</a></li><li><a href="#outliner">Outliner і теги акторів</a></li><li><a href="#zoo_source">Рівень Zoo як джерело</a></li><li><a href="#large">Великі набори</a></li><li><a href="#undo">Скасування і звіт</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="rich_hover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich Hover と Quick Look · Content Browser Pro</title>
+<meta name="description" content="アセットにカーソルを合わせると、ライブ 3D プレビュー、タイプ別の統計、詳細を含むカードが表示されます。Shift+Space で Quick Look を開きます。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../rich_hover.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/rich_hover.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/rich_hover.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/rich_hover.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/rich_hover.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/rich_hover.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/rich_hover.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/rich_hover.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/rich_hover.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/rich_hover.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/rich_hover.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html" aria-current="page">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Rich Hover と Quick Look</h1>
+        <p class="lead">アセットにカーソルを合わせると、ライブ 3D プレビュー、タイプ別の統計、詳細を含むカードが表示されます。Shift+Space で Quick Look を開きます。</p>
+      </header>
+      <p>Rich Hover は、アセットのツールチップをカードに置き換えます。カードは名前バー、大きな正方形のプレビュー、情報パネルで構成されます。プレビューは保存済みのサムネイルで始まり、少し経つとライブ プレビューになります。フォルダのツールチップは変わりません。</p>
+
+<h2 id="where">場所</h2>
+<ul>
+<li>コンテンツ ブラウザのタブまたはコンテンツ ドロワーで、タイル ビュー、リスト ビュー、カラム ビューのアセットにカーソルを合わせます。</li>
+<li>アセット ピッカー: 詳細パネルのアセット ドロップダウン (スタティック メッシュ、マテリアル スロット、Niagara システム)、Open Asset タブ、アセットを開く/保存するダイアログ (設定 <span class="ui">In Asset Pickers</span>)。</li>
+<li>External Libraries のアセット (設定 <span class="ui">In External Libraries</span>。<a href="#libraries">External Libraries のアセット</a> を参照)。</li>
+<li>Quick Look: アセットを選択して <kbd>Shift</kbd>+<kbd>Space</kbd> を押します。</li>
+<li>オプション: コンテンツ ブラウザの設定メニュー (歯車) › <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>。コンテンツ ドロワーとアセット ピッカーにもあります。</li>
+</ul>
+
+<h2 id="card">カードの内容</h2>
+<ul>
+<li><strong>名前バー</strong>: クラス アイコン、名前、タイプ。</li>
+<li><strong>プレビュー</strong>: まず保存済みのサムネイル、次にライブ プレビュー (既定は Large、384)。</li>
+<li>右側の<strong>情報パネル</strong>: タイプの統計 (アセットを読み込まずに取得) と <span class="ui">Disk Size</span>、マテリアルの <span class="ui">Textures</span>、続いて既定で閉じている折りたたみブロック: <span class="ui">Details</span> (パス、ソース ファイル、<span class="ui">Unsaved Changes</span>)、ほかの機能のセクション、<span class="ui">All Properties (24)</span> (件数は例。統計にまだ表示されていないすべてのアセット レジストリ タグ)。</li>
+</ul>
+<figure class="shot">
+<img src="../images/hover_card.png" width="980" height="727" alt="ライブ 3D プレビューと情報のセクションがある、メッシュ タイル上のホバー カード" loading="lazy" decoding="async">
+<figcaption>Rich Hover のカード。この大きなメッシュが <span class="ui">Interactive Key</span> なしでライブ プレビューを読み込むように <span class="ui">Max Auto Load Size MB</span> を上げています (<a href="#settings">設定</a>)。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>タイプ</th><th>統計</th><th>ライブ プレビュー</th></tr></thead>
+<tbody>
+<tr><td>スタティック メッシュ</td><td>Triangles、Vertices、LODs、Nanite、Materials、UV Channels、Approx Size、Collision Prims</td><td>3D、UV レイアウト</td></tr>
+<tr><td>スケルタル メッシュ</td><td>Triangles、Vertices、LODs、Bones、Morph Targets、Nanite</td><td>3D、UV レイアウト</td></tr>
+<tr><td>アニメーション</td><td>Length、Frames、Frame Rate、Skeleton、Root Motion、Additive、Compressed Size</td><td>プレビュー メッシュ上でループ再生</td></tr>
+<tr><td>Niagara システム</td><td>Emitters、GPU Emitters、Effect Type、Warmup</td><td>コンパイル後にループ再生</td></tr>
+<tr><td>テクスチャ</td><td>Dimensions、Format、Alpha Channel、Compression、sRGB、LOD Group、Virtual Texture</td><td>2D テクスチャをフル サイズで表示、R、G、B、A チャンネル</td></tr>
+<tr><td>マテリアル、マテリアル インスタンス</td><td>Parent (インスタンス)、Domain、Blend Mode、Shading Model。使用しているテクスチャを最大 8 個並べたストリップ</td><td>サーフェス マテリアルは球、立方体、平面、円柱上に、UI マテリアルは 2D で表示</td></tr>
+<tr><td>サウンド</td><td>Duration、Channels、Sample Rate、Loudness、Sample Peak、Looping</td><td>なし。Play と Stop</td></tr>
+<tr><td>ブループリント</td><td>Parent Class、Native Parent、Type、Data Only、Interfaces、Components</td><td>なし</td></tr>
+<tr><td>マップ</td><td>World Partition、One File Per Actor、Actors、Bounds</td><td>なし (カーソルを合わせてもマップが読み込まれることはありません)</td></tr>
+<tr><td>その他すべて</td><td>Disk Size</td><td>なし</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>サウンド ウェーブでは、エンジンのラウドネス分析が実行されるまで Loudness に <span class="ui">not analyzed</span> と表示されます。サウンド キューでは常にそう表示されます。</li>
+<li>デカール、ライト関数、ボリューム、ポスト プロセスのマテリアルは、サムネイルのままです。</li>
+<li>テクスチャ キューブ、配列、ボリューム テクスチャ、レンダー ターゲットは、保存済みのサムネイルだけを表示します。</li>
+</ul>
+
+<h2 id="live_preview">ライブ プレビュー</h2>
+<ul>
+<li>カードが開いたまま <span class="ui">Preview Delay</span> (0.4 秒) が経過すると、アセットがバックグラウンドで読み込まれます。<span class="ui">Loading...</span>、<span class="ui">Compiling...</span> を経てライブ プレビューになります。多くの行の上をマウスでさっと動かしても、何も読み込まれません。</li>
+<li>読み込みがエディタをブロックすることはありません。シェーダーのコンパイル中のマテリアルは、準備ができるまでエンジンの既定のマテリアルと <span class="ui">Compiling shaders...</span> を表示します。</li>
+<li><span class="ui">Max Auto Load Size MB</span> (64 MB) より大きいアセットは、インタラクティブなカードでのみ読み込まれます: <span class="ui">Large asset (210.37 MiB): hold Shift to load the preview</span> (サイズは例)。アニメーションではプレビュー メッシュも、マテリアルでは表示するテクスチャもサイズに含まれます。</li>
+<li>タイプごとに、読み込みを <span class="ui">Auto</span>、<span class="ui">With Interactive Key</span>、<span class="ui">Never</span> に設定できます。</li>
+<li>最後にプレビューした 4 つのアセットは読み込まれたままになるため、再びカーソルを合わせるとすぐに表示されます。これらは削除の前に解放されるため、Rich Hover が原因で削除時に Force Delete を求められることはありません。</li>
+</ul>
+
+<div class="note"><strong>UE 5.7:</strong> 選択中のアクタのマテリアルとベース マテリアルを共有するマテリアルは、<span class="ui">Shown as a thumbnail on UE 5.7: it shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span> という行とともにサムネイルで表示されます。そのようなマテリアルを使うメッシュも同様です: <span class="ui">Shown as a thumbnail on UE 5.7: a material of this mesh shares its base material with a material of the selected actor (a live preview would refresh its Details panel)</span>。ライブ プレビューを表示すると、エディタがそのアクタの Details パネルを作り直し、そこで開いているドロップダウンが閉じてフォーカスも外れるためです。カードが開くすべての場所で同じです。ライブ プレビューを見るには、アクタの選択を解除してください。</div>
+
+<h2 id="interactive">インタラクティブ モード</h2>
+<p>カードが開いている間に <kbd>Shift</kbd> (既定の <span class="ui">Interactive Key</span>) を押したままにします。カードはカーソルへの追従を止め、カーソルをカードの中に移動できるようになります。押したままではなく押して使うキー (例: <span class="ui">Middle Mouse Button</span>) の場合は、1 回押します。もう一度押すか、<kbd>Esc</kbd> を押すか、カードの外に移動すると解除されます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>アセット</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>メッシュ</td><td>ドラッグで周回、マウス ホイールでズーム、ダブルクリックでリセット。<span class="ui">UV0</span>、<span class="ui">UV1</span>... でその UV チャンネルのレイアウトを表示し、<span class="ui">3D</span> で戻ります</td></tr>
+<tr><td>マテリアル</td><td>周回とズーム。<span class="ui">Sphere</span>、<span class="ui">Cube</span>、<span class="ui">Plane</span>、<span class="ui">Cylinder</span> (記憶されます)</td></tr>
+<tr><td>アニメーション、Niagara</td><td><span class="ui">Pause</span> / <span class="ui">Play</span>、周回とズーム</td></tr>
+<tr><td>テクスチャ</td><td><span class="ui">R</span>、<span class="ui">G</span>、<span class="ui">B</span>、<span class="ui">A</span> でチャンネルを切り替えます</td></tr>
+<tr><td>サウンド</td><td><span class="ui">Play</span> / <span class="ui">Stop</span> (サウンドが自動で再生されることはありません)</td></tr>
+<tr><td>すべての 3D プレビュー</td><td><kbd>L</kbd> を押したままドラッグするとライトを回転します (ライトのない Neutral Environment では不可。次のアセットでは再び Lighting の設定から始まります)</td></tr>
+<tr><td>カード</td><td><kbd>Ctrl</kbd>+マウス ホイールでプレビューのサイズを変更します (128 ～ 1024。カスタム サイズとして保存されます。カードがウィンドウのサイズに従う Quick Look では不可)。ブロックのヘッダーをクリックすると開閉し、マウス ホイールで情報パネルをスクロールします。名前バーの末尾にある情報ボタンで、情報パネルの表示/非表示を切り替えます</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="ui">All Properties</span> は、統計に表示されないすべてのアセット レジストリ タグを、エンジンの表示名で一覧表示します。<span class="ui">Copy All</span> はそれらを 1 行に 1 つの「Name: Value」形式でコピーします。</li>
+<li>カード内を右クリック: <span class="ui">Copy Name</span>、<span class="ui">Copy Path</span>、<span class="ui">Copy Value of ...</span>、<span class="ui">Copy Name and Value</span>、<span class="ui">Copy All Properties</span>、<span class="ui">Hide Info Panel</span> / <span class="ui">Show Info Panel</span>、カーソル下のブロックの <span class="ui">Hide ...</span>、<span class="ui">Show Hidden Information</span>。</li>
+<li>上部に表示する行: Details、セクション、All Properties の行を右クリックし、<span class="ui">Show "..." at the Top</span> (セクションの場合は <span class="ui">Show at the Top</span>) を選択します。その行は、値を持つすべてのカードの統計に、パッシブなカードでも表示されるようになります。<span class="ui">Remove "..." from the Top</span> で元に戻します。</li>
+<li>カードは、<kbd>Esc</kbd>、カード外のクリック、またはカーソルがカード外にある状態で押していたキーを離すと閉じます。</li>
+</ul>
+
+<h2 id="quick_look">Quick Look</h2>
+<ol class="steps">
+<li>コンテンツ ブラウザまたはコンテンツ ドロワーでアセット (External Libraries のアセットも可) を選択します。</li>
+<li><kbd>Shift</kbd>+<kbd>Space</kbd> を押します。<span class="ui">Quick Look</span> ウィンドウが、常にインタラクティブなアセットのカードとともに開き、サイズに関係なくプレビューがすぐに読み込まれます (そのタイプの Show Preview がオフ、または Load が Never の場合を除く)。</li>
+<li>矢印キーやクリックで選択を変更すると、ウィンドウがそれに追従します。</li>
+<li>もう一度 <kbd>Shift</kbd>+<kbd>Space</kbd> を押すか、<kbd>Esc</kbd> を押すか、ウィンドウを閉じます。</li>
+</ol>
+<figure class="shot">
+<img src="../images/hover_quick_look.png" width="826" height="600" alt="メッシュの大きなライブ プレビュー、その統計、開いている Project Index セクションと Dependencies セクションがある Quick Look ウィンドウ" loading="lazy" decoding="async">
+<figcaption>Quick Look。</figcaption>
+</figure>
+<p>ウィンドウの位置とサイズは記憶されます。ウィンドウが開いている間、Rich Hover のツールチップは表示されません。ショートカットは、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Keyboard Shortcuts</span></span> のカテゴリ <span class="ui">Content Browser Pro: Rich Hover</span>、コマンド <span class="ui">Quick Look</span> で変更します。</p>
+
+<h2 id="sections">ほかの機能のセクション</h2>
+<p>ほかの機能は、オンの間、情報パネルに折りたたみセクションを追加します。<a href="tags.html">Tag Manager</a> のタグ、<a href="project_index.html">Project Index</a> のサイズとリファレンサ、<a href="dependencies.html">Dependency Insights</a> の参照です。<span class="ui">Show Pro Sections</span> でそれらをすべて非表示にできます。External Libraries のカードにはセクションはありません。</p>
+
+<h2 id="libraries">External Libraries のアセット</h2>
+<p>ライブラリのアセットには、ファイルから取得した統計、そこに埋め込まれたサムネイル、External Libraries の情報 (プロジェクト内にあるかどうか、ライブラリ、パス、ステータス、保存したエンジン、サイズ) が表示されます。スタティック メッシュ、スケルタル メッシュ、2D テクスチャ、マテリアルは、一時コピーから読み込んだライブ プレビューを表示します (<span class="ui">Copying from the library...</span>)。何もインポートされません。ライブラリのアニメーションと Niagara システムには <span class="ui">Only meshes, 2D textures and materials of external libraries have a live preview:
+import it to preview it.</span> と表示されます。このエディタがライブラリから読み込めないメッシュ、テクスチャ、マテリアル (クック済み、新しいエンジンで保存されたもの) には <span class="ui">Import it to see its live preview: <i>reason</i>.</span> と表示されます。<a href="external_libraries.html">External Libraries</a> を参照してください。</p>
+
+<h2 id="choose">表示内容を選ぶ</h2>
+<p>歯車メニュー › <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> には、<span class="ui">Enabled</span>、<span class="ui">Preview Size</span> (<span class="ui">Small</span> ～ <span class="ui">Custom</span>、および <span class="ui">Custom Size</span>)、<span class="ui">Lighting</span>、<span class="ui">Preview Delay</span>、<span class="ui">Auto-Load 3D</span>、<span class="ui">Interactive Key</span>、<span class="ui">In Asset Pickers</span>、<span class="ui">In External Libraries</span>、<span class="ui">Info Panel</span>、<span class="ui">Stats</span>、<span class="ui">Shown Information</span>、<span class="ui">Settings...</span> があります。</p>
+<ul>
+<li><span class="ui">Stats</span>: 最初に <span class="ui">Every Asset</span> のフィールド、次に <span class="ui">At the Top</span> (上部に表示する行)、続いて各タイプの統計です。Every Asset のフィールド (Saved With、Modified、File、Object Path、Source File、Dependencies、Referencers) は、オンにするまでオフです。</li>
+<li><span class="ui">Shown Information</span>: カードのブロックとセクション、および <span class="ui">Show All</span>。非表示のブロックはまったく作成されません。</li>
+<li>同じリストが、エディタの環境設定の <span class="ui">Shown Information</span> にもあります。</li>
+</ul>
+
+<h2 id="settings">設定</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span> (ユーザーごと。チームの設定はありません):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preview Delay</span></td><td>0.4 秒</td><td>ライブ プレビューが読み込まれるまでカードが開いている時間 (0 ～ 3)。</td></tr>
+<tr><td><span class="ui">Preview Size</span></td><td>Large</td><td>Small 160、Medium 256、Large 384、Extra Large 512、Custom。</td></tr>
+<tr><td><span class="ui">Lighting</span></td><td>Studio</td><td><span class="ui">Studio</span> (空とキー、フィル、リムの各ライト)、<span class="ui">Neutral Environment</span> (空のみ)、<span class="ui">Single Light</span>。</td></tr>
+<tr><td><span class="ui">Custom Preview Size</span></td><td>512</td><td>Custom のプレビュー サイズ (128 ～ 1024)。</td></tr>
+<tr><td><span class="ui">Max Auto Load Size MB</span></td><td>64 MB</td><td>これより大きいアセットは、インタラクティブなカードでのみ読み込まれます (0: 制限なし)。</td></tr>
+<tr><td><span class="ui">Kept Loaded Previews</span></td><td>4</td><td>読み込まれたままにする最近のプレビューの数 (0 ～ 16)。</td></tr>
+<tr><td><span class="ui">Interactive Key</span></td><td>Left Shift</td><td>Shift、Ctrl、Alt は押したままにします。ほかのキーやマウス ボタンは 1 回押します。マウスの左右のボタン、ホイール、Esc、L は使用できません (代わりに Shift が使われます)。</td></tr>
+<tr><td><span class="ui">Static Meshes</span>、<span class="ui">Skeletal Meshes</span>、<span class="ui">Animations</span>、<span class="ui">Niagara Systems</span>、<span class="ui">Textures</span>、<span class="ui">Materials</span>、<span class="ui">Sounds</span></td><td>Show Preview はオン、Load は Auto</td><td>タイプごと: <span class="ui">Show Preview</span> と <span class="ui">Load</span> (<span class="ui">Auto</span>、<span class="ui">With Interactive Key</span>、<span class="ui">Never</span>)。</td></tr>
+<tr><td><span class="ui">Material Preview Shape</span></td><td>Sphere</td><td>マテリアルを描画する形状。</td></tr>
+<tr><td><span class="ui">Show Material Textures</span></td><td>オン</td><td>マテリアルのテクスチャ ストリップ。</td></tr>
+<tr><td><span class="ui">Show Info Panel</span></td><td>オン</td><td>プレビューの横のパネル (オフ: 名前とプレビューのみ)。</td></tr>
+<tr><td><span class="ui">Info Panel Width</span></td><td>300</td><td>パネルの幅 (200 ～ 600)。</td></tr>
+<tr><td><span class="ui">Show Details</span></td><td>オン</td><td>Details ブロック (オフ: パスのみ)。</td></tr>
+<tr><td><span class="ui">Show Stats</span></td><td>オン</td><td>統計ブロック、Every Asset のフィールド、上部に表示する行。</td></tr>
+<tr><td><span class="ui">Show Pro Sections</span></td><td>オン</td><td>ほかの機能のセクション。</td></tr>
+<tr><td><span class="ui">In Asset Pickers</span></td><td>オン</td><td>アセット ピッカーでの Rich Hover (オフ: エンジンのツールチップ)。</td></tr>
+<tr><td><span class="ui">In External Libraries</span></td><td>オン</td><td>ライブラリのアセットでの Rich Hover (オフ: External Libraries 独自のツールチップ)。</td></tr>
+</tbody>
+</table></div>
+<p>機能全体をオフにするには、<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> (<span class="ui">Rich Hover</span>) を使用するか、歯車メニューの <span class="ui">Enabled</span> を使用します。再起動は不要です。オフにすると、エンジンのツールチップが戻り、すべてのプレビューが解放されます。スクリプト: <a href="scripting.html#rich_hover">Rich Hover のスクリプト</a>。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+<li>ライブ プレビューが読み込まれるまで、大きなプレビューでは保存済みのサムネイルがぼやけて見えることがあります。</li>
+<li>パッシブなカードは、カーソルが別の行を横切ると閉じます。先にインタラクティブにしてから、カードの中に移動してください。</li>
+<li>ホバー カードが使うのは画面の約半分までです。それより大きいプレビュー サイズは、インタラクティブなカードでのみ全体が表示されます。</li>
+<li>プレビューには床も影もありません。</li>
+<li>このコンピュータでシェーダーを一度もコンパイルしていないアセットの最初のプレビューには、時間がかかることがあります。</li>
+<li>Quick Look は、最初に選択したアセットに追従します。フォルダはスキップされます。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="fuzzy_search.html"><span>前へ</span>Fuzzy Search</a><a class="next" href="actor_palette.html"><span>次へ</span>Actor Palette</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#card">カードの内容</a></li><li><a href="#live_preview">ライブ プレビュー</a></li><li><a href="#interactive">インタラクティブ モード</a></li><li><a href="#quick_look">Quick Look</a></li><li><a href="#sections">ほかの機能のセクション</a></li><li><a href="#libraries">External Libraries のアセット</a></li><li><a href="#choose">表示内容を選ぶ</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

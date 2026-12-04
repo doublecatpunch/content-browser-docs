@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-page="fuzzy_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Search · Content Browser Pro</title>
+<meta name="description" content="Find assets by initials, typos, CamelCase words and team synonyms in the Content Browser&#x27;s own search box.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="fuzzy_search.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/fuzzy_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/fuzzy_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/fuzzy_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/fuzzy_search.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/fuzzy_search.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/fuzzy_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/fuzzy_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/fuzzy_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/fuzzy_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/fuzzy_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html" aria-current="page">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Fuzzy Search</h1>
+        <p class="lead">Find assets by initials, typos, CamelCase words and team synonyms in the Content Browser&#x27;s own search box.</p>
+      </header>
+      <p>Fuzzy Search only adds matches: everything the Content Browser finds by itself is still found. There is no new search
+field.</p>
+
+<h2 id="where">Where to find it</h2>
+<ul>
+<li>Type in any Content Browser search box: Content Browser tabs, the Content Drawer and asset pickers (the Details panel's
+asset dropdowns, for example). Plain words, words without a key such as <code>Type=</code>, match fuzzily.</li>
+<li>The search box's suggestion list shows <span class="ui">Best Matches</span> and, when nothing matches,
+<span class="ui">Did You Mean</span>.</li>
+<li>It is on by default. Switch it in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(<span class="ui">Fuzzy Search</span>).</li>
+</ul>
+
+<h2 id="matching">How plain words match</h2>
+<p>Each plain word is compared with each asset's name. A name matches when one of these
+holds, best first:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kind</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>The name is the word</td><td><code>sm_prop_chest</code> finds <code>SM_Prop_Chest</code></td></tr>
+<tr><td>The name starts with the word, also after a type prefix</td><td><code>prop</code> finds <code>SM_Prop_Chest</code></td></tr>
+<tr><td>A word of the name starts with it</td><td><code>che</code> finds <code>SM_Prop_Chest</code></td></tr>
+<tr><td>The name contains it</td><td><code>hes</code> finds <code>SM_Prop_Chest</code></td></tr>
+<tr><td>A synonym starts a word of the name</td><td><code>stone</code> finds <code>SM_Env_Rock</code> (group <code>rock, stone</code>)</td></tr>
+<tr><td>Initials</td><td><code>smpc</code> finds <code>SM_Prop_Chest</code>; <code>rcklrg</code> finds <code>SM_RockLarge</code></td></tr>
+<tr><td>A typo</td><td><code>chset</code> finds <code>SM_Prop_Chest</code>; <code>rokc</code> finds the Rock assets</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Words of a name</strong>: underscores, CamelCase and digits split a name into words:
+<code>SM_RockLarge</code> is SM, Rock, Large.</li>
+<li><strong>Initials</strong>: the first letters of words that follow each other in the name, starting at any word, each
+optionally followed by more letters of that word (<code>smpc</code>: <strong>S</strong>M <strong>P</strong>rop
+<strong>C</strong>hest; <code>rcklrg</code> starts at Rock). A word cannot be skipped: <code>smc</code> does not find
+SM_Prop_Chest. Inside a word, vowels and
+doubled letters may be skipped (<code>chst</code> finds Chest).</li>
+<li><strong>Typos</strong> need the right first letter and a word of 4 or more letters: at 4 letters two neighbouring letters
+swapped; from 5 letters also one letter missing or extra; from 6 letters also one wrong letter; from 9 letters two of
+these.</li>
+<li>Words of 1 or 2 letters, words of digits only and words with other characters (<code>/</code>, <code>*</code>) keep the
+Content Browser's own meaning.</li>
+<li>Several words must all match, in any order: <code>chest sm</code> finds <code>SM_Prop_Chest</code>.</li>
+<li>Only the name is matched fuzzily. Paths, classes and collections keep the Content Browser's contains match.</li>
+</ul>
+
+<h2 id="syntax">The search syntax stays</h2>
+<ul>
+<li><code>+word</code> is exact: <code>+chset</code> finds nothing.</li>
+<li><code>-word</code> hides fuzzy matches too: <code>-chst</code> hides the Chest assets.</li>
+<li><code>word...</code>, <code>...word</code> and a quoted phrase with a space (<code>"big rock"</code>) keep their
+meaning.</li>
+<li>A quoted single word (<code>"chest"</code>) is fuzzy like an unquoted one, because the search box removes the quotes
+first. Use <code>+chest</code> for an exact word.</li>
+<li>Keys (<code>Type=</code>, <code>tag=</code>, <code>disksize&gt;</code>) are not changed.</li>
+<li>With <span class="ui">Search Box Mode</span> set to <span class="ui">Only Words Starting With ~</span>, only words
+written as <code>~smpc</code> are fuzzy.</li>
+</ul>
+
+<h2 id="best_matches">Best Matches and Did You Mean</h2>
+<ol class="steps">
+<li>Type a plain word of 3 or more letters in a Content Browser tab or the Content Drawer.</li>
+<li>The suggestion list shows <span class="ui">Best Matches</span>: the project's best-matching asset names, best first.
+A name that several assets share shows their number, for example <span class="ui">SM_Rock (3 assets)</span>.</li>
+<li>Choose a row: that name replaces your word, and the browser lists the assets with that name (and any whose name or
+path contains it).</li>
+</ol>
+<figure class="shot">
+<img src="images/fuzzy_best_matches.png" width="726" height="357" alt="The search box's suggestion list with Best Matches for a misspelled word" loading="lazy" decoding="async">
+<figcaption><span class="ui">Best Matches</span> for a typo.</figcaption>
+</figure>
+<ul>
+<li>Best Matches looks at the whole project, not only the open folder: project and project-plugin assets, not engine
+content or redirectors.</li>
+<li>When no asset name matches the word, the list offers the nearest name when one is close enough (up to 2 letters
+different, 3 for words of 9 or more letters), for example
+<span class="ui">Did you mean SM_Prop_Chest?</span>. One click puts it in the search box. Words under 4 or over 16 letters
+get no such row.</li>
+<li>Asset pickers have no suggestion list, so they show neither.</li>
+<li>The list is empty until the editor has finished discovering assets.</li>
+</ul>
+
+<h2 id="elsewhere">Where else it applies</h2>
+<ul>
+<li><strong>Asset pickers</strong> use the same text filter, so their search is fuzzy too.</li>
+<li><a href="smart_search.html">Smart Search</a>: the builder's count, Smart Folders and the Smart Search asset sources
+follow Fuzzy Search and its <span class="ui">Search Box Mode</span>, like the search box. The builder lists its matches best first, and its field list and value suggestions are ranked
+(<code>trgl</code> finds Triangles).</li>
+<li><a href="actor_palette.html">Actor Palette</a>: the level menu's search ranks fuzzy matches first
+(<code>lstrt</code> finds <code>L_Start</code>), and the actor search matches fuzzily too.</li>
+</ul>
+
+<h2 id="synonyms">Team synonyms</h2>
+<ol class="steps">
+<li>Open <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span>.</li>
+<li>Under <span class="ui">Synonym Groups</span>, add one entry per group, members separated by commas:
+<code>rock, stone, boulder</code>.</li>
+<li>Searching for one member now also lists names with a word starting with another member.</li>
+</ol>
+<p>Members are single words of letters and digits; others are ignored with a warning in the Output Log. The word you
+type must be a whole member of 3 or more letters (<code>ston</code> does not use the group), and a group needs two valid
+members. Synonym groups
+and type prefixes are team rules, saved in <code>Config/DefaultEditor.ini</code>, so commit that file to share them.</p>
+
+<h2 id="settings">Settings</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (per user):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Search Box Mode</span></td><td><span class="ui">Every Plain Word</span></td><td><span class="ui">Every Plain Word</span>;
+<span class="ui">Only Words Starting With ~</span> (<code>~smpc</code>); <span class="ui">Off</span> (the search box keeps its
+own meaning and Best Matches is hidden; the Smart Search builder's count, Smart Folders and Smart Search asset sources
+lose their fuzzy matches too, while the order of the Smart Search lists and the Actor Palette's searches still use Fuzzy
+Search).</td></tr>
+<tr><td><span class="ui">Forgive Typos</span></td><td>On</td><td>The typo rule.</td></tr>
+<tr><td><span class="ui">Match Initials</span></td><td>On</td><td>The initials rule.</td></tr>
+<tr><td><span class="ui">Num Best Matches</span></td><td>8</td><td>Rows under Best Matches (0 to 20; 0 hides them).</td></tr>
+</tbody>
+</table></div>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Fuzzy Search</span></span> (team rules, saved in
+<code>Config/DefaultEditor.ini</code>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Type Prefixes</span></td><td>SM, SK, SKEL, T, M, MI, MF, BP, WBP, ABP, A, S, SC, C, L, DA, DT, NS,
+NE, PHYS, BS, AM, RT, TC, CR, BT, BB, IMC, IA, SB, LS, FX</td><td>A name's first word that is one of these is skipped for
+"the name starts with the word": <code>prop</code> ranks <code>SM_Prop_Chair</code> like <code>Prop_Chair</code>. Case does
+not matter.</td></tr>
+<tr><td><span class="ui">Synonym Groups</span></td><td>Empty</td><td>Groups of words that mean the same (see
+<a href="#synonyms">Team synonyms</a>).</td></tr>
+</tbody>
+</table></div>
+<p>Changes apply at once: open searches filter again. Switched off on the Features page, the search box, the builder and the
+palette go back to their plain contains match. Scripting: <a href="scripting.html#fuzzy_search">Fuzzy Search
+scripting</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The Content Browser's list keeps its column sort: it has no relevance order. Ranking shows in Best Matches, the Smart
+Search builder and the Actor Palette.</li>
+<li>Only asset names match fuzzily; folders, paths, classes and collections do not.</li>
+<li>A quoted single word is fuzzy; use <code>+word</code> for an exact match.</li>
+<li>Best Matches does not list engine content, engine plugins or redirectors.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="smart_search.html"><span>Previous</span>Smart Search</a><a class="next" href="rich_hover.html"><span>Next</span>Rich Hover</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#matching">How plain words match</a></li><li><a href="#syntax">The search syntax stays</a></li><li><a href="#best_matches">Best Matches and Did You Mean</a></li><li><a href="#elsewhere">Where else it applies</a></li><li><a href="#synonyms">Team synonyms</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="Переміщуйте й перейменовуйте асети та папки з попереднім планом, перевіркою, автоматичним відкатом і скасуванням.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">Переміщуйте й перейменовуйте асети та папки з попереднім планом, перевіркою, автоматичним відкатом і скасуванням.</p>
+      </header>
+      <h2 id="where">Де це знайти</h2>
+<ul>
+  <li>Клацніть правою кнопкою асети чи папки в Content Browser (в області асетів або в дереві папок):
+    пункт <span class="ui">Safe Move / Rename...</span> у розділі <span class="ui">Content Browser Pro</span>. Асети й
+    папки можна виділяти разом. Пункт приховано, якщо у виділенні немає нічого, що можна перемістити.</li>
+  <li>Перетягніть асети чи папки на папку: пункт <span class="ui">Safe Move Here</span> поруч із Move Here і
+    Copy Here рушія. Він відкриває план, у якому місцем призначення є ця папка, і пропускає елементи, що вже в ній.</li>
+  <li>Панель інструментів Content Browser: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> з
+    пунктами <span class="ui">Undo Last Safe Move...</span> і <span class="ui">Recent Safe Moves</span>.</li>
+</ul>
+<p>Переміщувати можна лише вміст проєкту й плагіни проєкту. Поки редактор ще виявляє асети, ці пункти замість діалогу показують
+сповіщення: спробуйте знову, коли виявлення завершиться.</p>
+
+<h2 id="plan">Планування переміщення чи перейменування</h2>
+<ol class="steps">
+  <li>Відкрийте <span class="ui">Safe Move / Rename...</span>. Діалог нічого не змінює до натискання
+    <span class="ui">Execute</span>.</li>
+  <li>Виберіть місце призначення ліворуч (див. <a href="#destination">Місце призначення</a>). Для одного асета чи папки
+    можна також ввести нову назву в полі <span class="ui">Name:</span> (<span class="ui">Folder name:</span> для
+    папки); перейменування — це переміщення в межах тієї самої папки.</li>
+  <li>Перегляньте вкладки та списки <span class="ui">Blockers</span> і <span class="ui">Warnings</span>. План
+    складається наново після кожної зміни; рядок стану показує
+    <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (числа для прикладу) або пояснює, чому план не можна виконати.</li>
+  <li>Виберіть <span class="ui">Save</span> або <span class="ui">Skip</span> для кожного пакета з незбереженими змінами (див.
+    <a href="#save-or-skip">Save чи Skip</a>).</li>
+  <li>Натисніть <span class="ui">Execute</span>. Кнопка недоступна, поки лишається хоч одна перешкода. <span class="ui">Cancel</span> або
+    <kbd>Esc</kbd> закриває діалог, нічого не змінюючи.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="Вікно плану Safe Move: дерево папки призначення, параметри й вкладка Moves зі списком восьми пропів, що переміщуються до /Game/Archive, а також вкладки папок, пакетів, що посилаються, мап, пропущених і пов’язаних асетів" loading="lazy" decoding="async">
+<figcaption>План Safe Move перед запуском.</figcaption>
+</figure>
+
+<h3 id="destination">Місце призначення</h3>
+<ul>
+  <li><strong>Поле шляху</strong>: введіть або вставте папку (<code>/Game/Env/Props</code>), шлях Content Browser
+    (<code>/All/Game/Env/Props</code>) або шлях асета чи скопійоване посилання на нього — тоді використовується папка цього асета.
+    Натисніть <kbd>Enter</kbd>, щоб застосувати (Execute теж застосовує). Папку, якої ще немає, переміщення створить.
+    Якщо поле не може використати введене, під ним під час введення з’являється пояснення.</li>
+  <li><span class="ui">Recent</span>: останні 10 папок, у які ви переміщували асети і які досі існують.
+    <span class="ui">Clear Recent Destinations</span> очищує список. Список окремий для кожного користувача й проєкту.</li>
+  <li><span class="ui">New Folder</span>: створює папку в папці призначення; назву вводять у дереві, як і у звичайній команді
+    New Folder дерева. Нова папка стає місцем призначення.</li>
+  <li><strong>Дерево папок</strong>: клацніть папку, щоб зробити її місцем призначення.</li>
+</ul>
+
+<h3 id="tabs">Що показує план</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Вкладка чи список</th><th>Що показує</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>Усі асети, що переміщуються, зі стовпцями From, To, Class і Notes. Сюди входять
+      вміст папок, підпапки, <code>_BuiltData</code> мапи і локалізовані варіанти.</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>Усі папки, що переміщуються: запитані та їхні
+      підпапки.</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>Усі пакети поза переміщенням, що посилаються на переміщуваний асет,
+      з їхнім видом, станом і тим, хто їх зберігає: <span class="ui">The rename</span>, <span class="ui">Safe Move's
+      resave</span> або <span class="ui">Not saved: keeps the redirector</span>.</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>Усі мапи, яких стосується переміщення: чи це World Partition, чи вона відкрита, чи має незбережені зміни,
+      а також її актори, що посилаються на переміщувані асети.</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>Те, що використовують переміщувані асети і що можна перемістити разом із ними (див.
+      <a href="#related">Пов’язані асети</a>).</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>Лише коли вони є в плані: налаштування проєкту, у яких указано переміщуваний
+      асет (див. <a href="#config">Файли конфігурації</a>).</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>Усе із запиту, що залишається на місці, із зазначенням, куди воно
+      мало б переміститися і чому не переміщується.</td></tr>
+  </tbody>
+</table></div>
+<p>Клацніть заголовок стовпця, щоб відсортувати. Поле пошуку і <span class="ui">Needs attention only</span> (незбережені зміни,
+редиректори, файли лише для читання, проблеми контролю версій, елементи, що залишаються) фільтрують рядки; фільтри ніколи не змінюють план.
+Якщо виділити переміщення, вкладка Referencers показує лише пакети, що посилаються на ці асети. <span class="ui">Copy Plan</span> копіює план у форматі
+Markdown. <span class="ui">Refresh</span> складає план наново, наприклад після того, як ви зберегли чи взяли на редагування файли або закрили
+мапу.</p>
+
+<h3 id="choose">Вибір того, що переміщується</h3>
+<ul>
+  <li>Кожен рядок <span class="ui">Moves</span> і <span class="ui">Folders</span> має прапорець, спочатку позначений.
+    Зніміть позначку з асета, щоб залишити його на місці; зніміть її з папки, щоб залишити папку з усім її вмістом. Непозначені елементи залишаються
+    в списку, позначені сірим, із зазначенням причини.</li>
+  <li><span class="ui">Check All</span>, <span class="ui">Check None</span> і <span class="ui">Invert</span> діють на
+    показані рядки. <kbd>Space</kbd> перемикає виділені рядки.</li>
+  <li>Мапа та її дані побудови — одне ціле. Локалізовані варіанти не мають прапорця: вони йдуть за своїм вихідним асетом.</li>
+</ul>
+
+<h3 id="related">Пов’язані асети</h3>
+<p>Вкладка <span class="ui">Related</span> показує те, що використовують переміщувані асети (текстури, матеріали, меші, дані), на глибину до
+трьох кроків і не більше 300 асетів. Нічого з цього не переміщується, доки ви це не позначите.</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: їх ніщо інше не використовує, тож їхнє переміщення не залишає
+    посилань. <span class="ui">Select All Exclusive</span> позначає цю групу.</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> показує кількість інших пакетів, що на них посилаються,
+    <span class="ui">Also used by</span> називає перший.</li>
+  <li><span class="ui">Stays where it is</span>: усе інше, що вони використовують, зі стовпцем <span class="ui">Why</span>, наприклад
+    <span class="ui">Engine content</span> або <span class="ui">Already in the destination</span>. Вміст рушія показується,
+    коли ввімкнено <span class="ui">Show engine content</span>.</li>
+</ul>
+<p>Позначений асет переміщується в місце зі стовпця <span class="ui">Suggested destination</span>, яке визначається відносно асета зі стовпця
+<span class="ui">Used by</span>: текстура, що лежала поруч зі своїм матеріалом, знову опиниться поруч із ним. Мапи, редиректори, вміст рушія
+й асети з іншого кореня вмісту ніколи не пропонуються. Знаходиться лише те, на що посилаються збережені файли: збережіть нові асети,
+а потім знову відкрийте Safe Move. Рядок асета, який не можна перемістити разом із ними, позначено сірим, і в ньому пояснено чому.</p>
+
+<h3 id="config">Файли конфігурації</h3>
+<p>Асети, указані в налаштуваннях проєкту (Game Default Map, Editor Startup Map, Default GameMode, Game Instance Class, Maps
+To Cook, налаштування ваших власних класів C++), можна переміщувати, якщо значення записано в одному з файлів проєкту
+<code>Config/Default*.ini</code>. Коли ввімкнено <span class="ui">Rewrite Config References</span>, переміщення бере
+файл на редагування, створює його резервну копію, переписує значення і зчитує його знову для перевірки; стовпець стану показує <span class="ui">Will
+rewrite</span> або причину, чому ні. Значення, яке Safe Move не може переписати (задане в коді C++, у файлах <code>.ini</code> рушія, плагіна чи
+платформи, усередині структури, у файлі лише для читання), блокує переміщення. Текстовий параметр на кшталт Maps To Cook, який
+не вдається переписати, отримує лише попередження: виправте його вручну. Скасування повертає попередні значення.</p>
+
+<h3 id="options">Параметри</h3>
+<p><span class="ui">Fix Up Redirectors</span>, <span class="ui">Resave Referencers</span> і
+<span class="ui">Delete Empty Source Folders</span> беруть початкові значення з ваших <a href="#settings">налаштувань</a>.
+<span class="ui">Move Localized Variants</span> бере початкове значення з
+<span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span>; якщо його вимкнено,
+варіанти залишаються на місці, а попередження називає кожен із них. Fix Up Redirectors також вмикає Resave Referencers.</p>
+
+<h3 id="save-or-skip">Save чи Skip</h3>
+<p>Список <span class="ui">Unsaved changes</span> показує всі пакети з незбереженими змінами, які записало б переміщення.
+Без вашого вибору нічого не зберігається, а пакет без вибору блокує переміщення. <span class="ui">Save All</span>
+і <span class="ui">Skip All</span> задають вибір для всіх рядків.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Пакет — це</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>Асет, що переміщується</td><td>Зберігається за новим шляхом з усіма незбереженими змінами.</td><td>Він не
+      переміщується.</td></tr>
+    <tr><td>Пакет, що посилається на асет і зберігається самим перейменуванням рушія</td><td>Зберігається з усіма незбереженими змінами.</td><td>Асети, на які він
+      посилається, не переміщуються.</td></tr>
+    <tr><td>Пакет, що посилається на асет і перезберігається лише Safe Move</td><td>Перезберігається після перейменування.</td><td>Не перезберігається; він і далі вказує
+      на редиректор, який залишається.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">Дії з рядками</h3>
+<p>Клацніть рядки правою кнопкою (Shift і Ctrl виділяють кілька), щоб скористатися пунктами <span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>,
+значення через табуляцію з рядком заголовка), <span class="ui">Copy Path</span>, <span class="ui">Copy Old -&gt; New</span>,
+<span class="ui">Copy Message</span> (Blockers, Warnings), <span class="ui">Browse to Asset</span>
+(<span class="ui">Browse to Folder</span> для папок),
+<span class="ui">Show Referencers of Selection</span>, <span class="ui">Show Moves of Selection</span>,
+<span class="ui">Exclude</span> і <span class="ui">Include</span>, а у вкладці Related — <span class="ui">Move Along</span>
+і <span class="ui">Leave Where It Is</span>. Діалог модальний, тому Browse to Asset спершу запитує підтвердження:
+<span class="ui">Close and Browse</span> закриває діалог (план не зберігається) і виділяє елементи. У плані скасування чи повтору цей пункт
+не пропонується.</p>
+
+<h2 id="execute">Виконання і результат</h2>
+<ol class="steps">
+  <li>Execute складає план наново. Якщо проєкт змінився відтоді, як ви переглядали план, виконання буде відхилено: перегляньте новий план і
+    запустіть його знову.</li>
+  <li>Вікно перебігу виконання з кнопкою <span class="ui">Cancel</span> охоплює перевірки й завантаження; Cancel на цьому етапі нічого
+    не змінює. Щойно переміщення починає змінювати проєкт, кнопки Cancel у вікні вже немає.</li>
+  <li>Усе переміщується одним перейменуванням. Кожен асет перевіряється за новим шляхом. Якщо перевірка не вдається, усе переміщується
+    назад, а сповіщення повідомляє, що не вдалося відновити і де воно тепер.</li>
+  <li>Залежно від параметрів пакети, що посилаються на асети і яких рушій не зберігає (мапи, актори World Partition), перезберігаються,
+    редиректори, які більше ніщо не використовує, видаляються, а вихідні папки, що стали порожніми, вилучаються. Кольори папок переходять разом із
+    переміщеними папками.</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="Сповіщення після Safe Move: 8 асетів переміщено до /Game/Archive і збережено 1 пакет, що на них посилається, з кнопками Undo, Show Moved і Copy Result" loading="lazy" decoding="async">
+<figcaption>Результат Safe Move з <span class="ui">Undo</span>.</figcaption>
+</figure>
+<p>Сповіщення після переміщення має кнопки <span class="ui">Undo</span>, <span class="ui">Show Moved</span> (виділяє в Content Browser те, що
+перемістилося) і <span class="ui">Copy Result</span> (результат у форматі Markdown, який також записується в
+Output Log). Якщо переміщення залишило редиректори і <a href="redirectors.html">Redirector Dashboard</a> ввімкнено,
+кнопка <span class="ui">Fix Redirectors (2)...</span> (число для прикладу) відкриває план для них. Одразу після переміщення Content
+Browser виділяє те, що перемістилося (якщо асетів понад 200, він відкриває папку, куди потрапила більшість із них).</p>
+<div class="note">Якщо в <a href="journal.html#settings">налаштуваннях Operation Journal</a> ввімкнено резервні копії пакетів,
+файли переміщуваних асетів і перезбережених пакетів, що на них посилаються, резервно копіюються перед переміщенням.</div>
+
+<h2 id="undo">Скасування і повтор</h2>
+<ul>
+  <li><span class="ui">Undo</span> у сповіщенні (типово воно залишається 30 с).</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: ваше найновіше нескасоване
+    переміщення, навіть після перезапуску.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: ваші останні 5 нескасованих
+    переміщень із назвою та місцевим часом. Поки Operation Journal ввімкнено, список завершується пунктом <span class="ui">Show All in Operation Journal</span>.</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo, а також Redo для скасованого переміщення.</li>
+</ul>
+<p>Діалог <span class="ui">Undo Safe Move</span> показує, що повертається назад (<span class="ui">Asset</span>,
+<span class="ui">Now at</span>, <span class="ui">Moves back to</span>), а якщо скасування зараз неможливе, пояснює чому. Коли
+скасуванню заважають лише незбережені зміни, його кнопка називається <span class="ui">Save and Undo</span>: вона зберігає ці пакети
+з усіма їхніми незбереженими змінами.</p>
+<p>Скасування — це зворотний Safe Move, який планується й перевіряється, як будь-яке переміщення. Воно відтворює вихідні папки, вилучає
+папки, створені переміщенням, якщо вони порожні, і повертає попередні значення конфігурації. Скасування відхиляється, якщо:</p>
+<ul>
+  <li>переміщений асет змінився після переміщення (зміну збережено поза Safe Move, асет видалено);</li>
+  <li>переміщений асет знову перейменували чи перемістили командою Rename редактора (<kbd>F2</kbd>) або перетягуванням: повідомлення
+    пояснює, як повернути його на місце, наприклад через <span class="ui">Safe Move / Rename...</span>, а потім скасувати з
+    <span class="ui">Recent Safe Moves</span>;</li>
+  <li>за старим шляхом з’явилося щось нове або зворотний план має перешкоду (відкрита мапа, Play In Editor...).</li>
+</ul>
+<p>Якщо новіші переміщення зачіпали ті самі асети, спершу скасуйте їх. Повтор наново планує запит переміщення з усіма перевірками
+і виконує його як нове переміщення з назвою <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (приклад назви).</p>
+
+<h2 id="blocked">Що блокується і чому</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Блокується</th><th>Що робити</th></tr></thead>
+  <tbody>
+    <tr><td>Вміст рушія, плагіни, встановлені разом із рушієм, елементи External Libraries, папки, які політика запису проєкту
+      робить доступними лише для читання</td><td>Переміщувати можна лише вміст проєкту й плагіни проєкту.</td></tr>
+    <tr><td>Мапа, відкрита в редакторі</td><td>Спершу відкрийте іншу мапу. Асети, на які посилається відкрита мапа, переміщувати
+      можна.</td></tr>
+    <tr><td>Мапа World Partition, завантажена не з усіма акторами</td><td>Перезапустіть редактор, а потім перемістіть її.</td></tr>
+    <tr><td>Мапа з акторами в іншій папці вмісту (External Data Layers, Content Bundles) або з файлами акторів, які
+      заблоковані, застарілі чи доступні лише для читання</td><td>Не підтримується; або спершу виправте стан контролю версій.</td></tr>
+    <tr><td>Асет, на який посилаються типові значення класу C++, окрім значень, які переписує Safe Move</td><td>Змініть
+      посилання вручну, а потім перемістіть асет.</td></tr>
+    <tr><td>Запущено Play In Editor або Simulate</td><td>Спершу зупиніть їх.</td></tr>
+    <tr><td>Виявлення асетів ще триває</td><td>Зачекайте, доки воно завершиться.</td></tr>
+    <tr><td>Контроль версій не під’єднано; вихідний файл узяв на редагування хтось інший, він не в останній ревізії, у
+      конфлікті, позначений для видалення чи доступний лише для читання</td><td>Спершу під’єднайтеся, отримайте останню ревізію, розв’яжіть конфлікт або відкотіть зміни.</td></tr>
+    <tr><td>Перейменування, що змінює лише регістр, під контролем версій або для мапи, яка зберігає акторів в окремих файлах</td>
+      <td>Перейменуйте на іншу назву, а потім перейменуйте ще раз.</td></tr>
+    <tr><td>У місці призначення вже щось є; два елементи мають однакове місце призначення</td><td>Виберіть іншу назву чи
+      папку або перемістіть у два кроки.</td></tr>
+    <tr><td>Корінь вмісту, папки <code>Collections</code> чи <code>Developers</code>, папка, що містить файли акторів
+      мап, редиректор, клас C++, пакет після кукінгу (cook)</td><td>Їх не можна перемістити. Натомість виправте редиректор; папка акторів
+      мапи переміщується разом із мапою.</td></tr>
+    <tr><td>Новий шлях, довший за 1023 символи, або новий шлях файлу на диску, довший, ніж дозволяє система (260
+      символів у Windows без довгих шляхів)</td><td>Використайте коротшу назву чи папку.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>. Перші чотири —
+початкові значення параметрів діалогу.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>Увімкнено</td><td>Видаляти редиректори, що залишаються після переміщення, щойно
+      на них ніщо не посилається (пакети, що посилаються, спершу перезберігаються).</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>Увімкнено</td><td>Перезберігати пакети, що посилаються на асети і яких не зберігає
+      перейменування рушія (мапи, актори World Partition), щоб вони вказували на нові шляхи.</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>Увімкнено</td><td>Видаляти переміщені папки, що після цього стали
+      порожніми. Папка, у якій лишився хоч один файл, зберігається.</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>Вимкнено</td><td>Позначати
+      пов’язані асети, які використовують лише переміщувані асети, коли діалог уперше їх показує. Спільні асети ніколи не позначаються
+      автоматично.</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>Увімкнено</td><td>Після переміщення і після його скасування виділяти
+      в Content Browser те, що перемістилося. Якщо вимкнено, Content Browser залишається на місці; Show Moved однаково працює.</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 с</td><td>Скільки залишається сповіщення з Undo
+      (0 — доки ви його не закриєте; не більше 600 с).</td></tr>
+  </tbody>
+</table></div>
+<p>Правило команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>, зберігається в
+<code>Config/DefaultEditor.ini</code> і поширюється через систему контролю версій.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>Увімкнено</td><td>Якщо вимкнено, переміщення залишають усі редиректори, і кожен
+      план про це повідомляє. Для команд, що працюють у кількох гілках чи стрімах, які ще можуть посилатися на старі
+      шляхи.</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move можна вимкнути в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>
+(див. <a href="general.html">Перемикачі функцій</a>). Blueprint і Python: див.
+<a href="scripting.html#safe_move">Скриптинг</a>.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+  <li>Немає перейменування за шаблоном чи регулярним виразом: одне перейменування — одна назва.</li>
+  <li>Відкриті мапи переміщувати не можна. Незавантажені актори відкритої мапи World Partition не перезберігаються й залишаються
+    прив’язаними до редиректора.</li>
+  <li>Переміщення асета, який ви редагували в цьому сеансі, може очистити історію скасування редактора (<kbd>Ctrl</kbd>+<kbd>Z</kbd>); план
+    про це попереджає.</li>
+  <li>Пов’язані асети: не більше 300, на глибину трьох кроків; залежності за редиректором не відстежуються.</li>
+  <li>Файли конфігурації: переписуються лише файли проєкту <code>Config/Default*.ini</code>, ніколи — файли рушія, плагінів,
+    платформ чи <code>Saved/Config</code>.</li>
+  <li>Скасування зі сповіщення чи діалогу скасування не може запропонувати Skip: збережіть названі пакети або скористайтеся
+    пунктом <span class="ui">Undo with Plan...</span> в Operation Journal.</li>
+  <li>Переміщення, якого журнал уже не зберігає (див. його налаштування зберігання), скасувати не можна.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Назад</span>External Libraries</a><a class="next" href="tags.html"><span>Далі</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#plan">Планування переміщення чи перейменування</a></li><li><a href="#execute">Виконання і результат</a></li><li><a href="#undo">Скасування і повтор</a></li><li><a href="#blocked">Що блокується і чому</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

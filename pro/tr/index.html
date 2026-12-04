@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Browser Pro</title>
+<meta name="description" content="Content Browser&#x27;ı genişleten bir Unreal Editor eklentisi: harici varlık kütüphanelerine göz atın ve proje içeriğini güvenle yönetin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html" aria-current="page">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Content Browser Pro</h1>
+        <p class="lead">Content Browser&#x27;ı genişleten bir Unreal Editor eklentisi: harici varlık kütüphanelerine göz atın ve proje içeriğini güvenle yönetin.</p>
+      </header>
+      <p>Content Browser Pro, Unreal Editor'ün kendi Content Browser'ına (İçerik Tarayıcısı) araçlar ekler. İlk özelliği External Libraries, proje dışındaki varlık (asset) klasörlerini Content Browser'da gösterir ve siz istediğinizde varlıklarını projeye kopyalar. Pro sürümü, proje içeriğini taşımak, etiketlemek, denetlemek ve temizlemek için araçlar ekler.</p>
+
+<h2 id="requirements">Gereksinimler</h2>
+<ul>
+  <li>Unreal Engine 5.7, 5.8 veya 5.9.</li>
+  <li>Windows (Win64).</li>
+  <li>Yalnızca editör için: eklentinin hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz. Çok oyunculu kullanım veya çalışma zamanı için tasarlanmamıştır.</li>
+  <li>Ağ erişimi yok: eklenti hiçbir ağ çağrısı yapmaz ve veri toplamaz. Bu belgeler eklentinin bir parçasıdır: <span class="ui">Documentation</span>, belgeleri eklentinin kendi klasöründen bir editör sekmesinde veya web tarayıcınızda açar.</li>
+</ul>
+
+<h2 id="install">Kurulum</h2>
+<ol class="steps">
+  <li>Eklentiyi Fab'den motorunuz için kurun. Launcher, eklentiyi bir motor eklentisi olarak kurar.</li>
+  <li>Projenizi açın ve <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> yolunu seçin. "Content Browser Pro" diye arayın ve eklentiyi etkinleştirin.</li>
+  <li>Editörü yeniden başlatın.</li>
+  <li>Content Browser araç çubuğunda artık bir <span class="ui">Content Browser Pro</span> düğmesi var. Menüsü, eklentinin özelliklerini, ayarlarını ve bu belgeleri açar. Diğer tüm yerler <a href="menus.html">Her şey nerede</a> sayfasında listelenir.</li>
+</ol>
+
+<h2 id="quick_start">Hızlı başlangıç</h2>
+<ol class="steps">
+  <li>Content Browser araç çubuğunda <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> yolunu açın ve Unreal varlıkları içeren bir klasör seçin (başka bir proje, indirilmiş bir paket, <code>.uasset</code> dosyalarından oluşan bir klasör).</li>
+  <li>Klasör, Content Browser'da <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span></span> altında görünür. Proje içeriğinde olduğu gibi göz atın: küçük resimler, araç ipuçları ve içe aktarmadan çalınan sesler.</li>
+  <li>Bir kütüphane varlığına sağ tıklayıp <span class="ui">Add to Project...</span> komutunu seçin ya da varlığı bir proje klasörüne veya bir seviye viewport'una sürükleyin. İçe aktarma iletişim kutusu, herhangi bir şey kopyalanmadan önce paketleri, bağımlılıklarını ve çakışmaları listeler.</li>
+  <li data-edition="pro">Proje varlıklarına sağ tıklayın. Menünün <span class="ui">Content Browser Pro</span> bölümünde örneğin <span class="ui">Safe Move / Rename...</span>, <span class="ui">Assign Tags...</span> ve <span class="ui">Add to Favorites</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>) bulunur.</li>
+  <li data-edition="pro">Rich Hover kartını görmek için imleci bir varlığın üzerinde bekletin ya da varlığı seçip Quick Look için <kbd>Shift</kbd>+<kbd>Space</kbd> tuşlarına basın.</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Settings...</span></span>, eklentinin tüm ayar sayfalarını açar.</li>
+</ol>
+
+
+<h2 id="features">Özellikler</h2>
+<ul class="cards"><li><a href="external_libraries.html"><strong>External Libraries</strong><span>Proje dışındaki varlık klasörlerine Content Browser&#x27;da göz atın ve varlıkları istediğinizde bağımlılıklarıyla birlikte ekleyin.</span></a></li><li><a href="safe_move.html"><strong>Safe Move &amp; Rename</strong><span>Varlıkları ve klasörleri önce bir planla, doğrulamayla, otomatik geri dönüşle ve geri alma desteğiyle taşıyın ve yeniden adlandırın.</span></a></li><li><a href="tags.html"><strong>Tag Manager</strong><span>Varlıklara anahtar/değer etiketleri koyun, onları tag= ve filtrelerle bulun ve tüm ekip için yönetin.</span></a></li><li><a href="unused_assets.html"><strong>Unused Assets</strong><span>Derlemenizde hiçbir şeyin kullanmadığı varlıkları bulun, nedenini görün, geri alınabilir şekilde karantinaya alın ve yedekledikten sonra silin.</span></a></li><li><a href="project_index.html"><strong>Project Index</strong><span>Her varlık ve klasör için disk boyutlarını, sabit referanslarla birlikte boyutları, referans sayılarını ve config ya da kod dosyalarında adlarının geçtiği yerleri görün.</span></a></li><li><a href="redirectors.html"><strong>Redirector Dashboard</strong><span>Her redirector&#x27;ı zinciri, hedefi ve referans verenleriyle listeleyin; önce bir planla ve geri alma desteğiyle toplu olarak düzeltin.</span></a></li><li><a href="favorites.html"><strong>Asset Favorites</strong><span>Varlıklara yıldız verin, onlara göre filtreleyin ve varlıkları ve klasörleri size özel ya da ekiple paylaşılan renkli gruplara ayırın.</span></a></li><li><a href="validator.html"><strong>Naming Validator</strong><span>Varlık ve klasör adlarını ekibinizin adlandırma kurallarına göre denetleyin, uyarılar alın ve adları bir plan ve Undo ile düzeltin.</span></a></li><li><a href="asset_zoo.html"><strong>Asset Zoo</strong><span>Bir klasör, koleksiyon, etiket veya seçim için etiketli ve aydınlatılmış bir vitrin seviyesini tek adımda oluşturun ve gerekirse geri alın.</span></a></li><li><a href="journal.html"><strong>Operation Journal</strong><span>Her Content Browser Pro işlemini ve editördeki her yeniden adlandırma veya taşımayı görün; yeniden başlatmadan sonra bile geri alın veya yineleyin.</span></a></li><li><a href="tabs.html"><strong>Sekmeler ve sürükleyerek seçim</strong><span>Birçok Content Browser&#x27;ı tarayıcıdaki gibi sekmelerde tutun, Content Drawer&#x27;a konum sekmeleri ekleyin ve öğeleri bir dikdörtgenle seçin.</span></a></li><li><a href="dependencies.html"><strong>Dependency Insights</strong><span>Bir varlığı neyin kullandığını ve varlığın beraberinde ne kadar veri yüklediğini varlık satırlarında görün, ağır Blueprint&#x27;leri fark edin ve referansları bir panelde inceleyin.</span></a></li><li><a href="smart_search.html"><strong>Smart Search</strong><span>Content Browser arama kutusunda boyuta ve referanslara göre arayın, aramaları satırlardan oluşturun ve Smart Folders olarak kaydedin.</span></a></li><li><a href="fuzzy_search.html"><strong>Fuzzy Search</strong><span>Content Browser&#x27;ın kendi arama kutusunda varlıkları baş harflere, yazım hatalarına, CamelCase sözcüklere ve ekip eş anlamlılarına göre bulun.</span></a></li><li><a href="rich_hover.html"><strong>Rich Hover</strong><span>Canlı 3B önizleme, türe özel istatistikler ve ayrıntılar içeren bir kart için imleci bir varlığın üzerine getirin; Quick Look için Shift+Space tuşlarına basın.</span></a></li><li><a href="actor_palette.html"><strong>Actor Palette</strong><span>Diğer seviyeleri seviyenizin yanındaki palet sekmelerinde gösterin ve aktörlerini tam kopyalar olarak sürükleyip getirin.</span></a></li></ul>
+<p>Eklentinin her menü girdisi, paneli, ayar sayfası ve kısayolu <a href="menus.html">Her şey nerede</a> sayfasında listelenir.</p>
+<figure class="shot" data-edition="pro">
+<img src="../images/overview_pro.png" width="986" height="503" alt="Üç sekmesi, renkli etiket çipleri, favori yıldızları, bağımlılık rozetleri ve klasör ağacında klasör boyutu işaretleri olan bir Content Browser" loading="lazy" decoding="async">
+<figcaption>Birkaç Pro özelliğinin birlikte çalıştığı tek bir Content Browser.</figcaption>
+</figure>
+
+<h2 id="editions">Sürümler</h2>
+<div class="table-wrap"><table data-edition="pro">
+  <thead><tr><th>Sürüm</th><th>İçeriği</th></tr></thead>
+  <tbody>
+    <tr><td>Content Browser Plus (ücretsiz)</td><td>Ayar ve belge girdileriyle birlikte <span class="ui">Content Browser Plus</span> araç çubuğu düğmesi ve External Libraries.</td></tr>
+    <tr><td>Content Browser Pro (ücretli)</td><td>Plus'taki her şey ve bu sitedeki diğer tüm özellikler.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">İkisi aynı projede etkinleştirildiğinde Plus pasif kalır ve bir bildirim gösterir: Content Browser Pro, onun yaptığı her şeyi zaten içerir.</p>
+
+
+<section data-edition="pro">
+<h3 id="upgrade">Content Browser Plus'tan yükseltme</h3>
+<ol class="steps">
+  <li>Content Browser Pro'yu kurun ve <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> içinde etkinleştirin.</li>
+  <li>Aynı pencerede Content Browser Plus'ı devre dışı bırakın.</li>
+  <li>Editörü yeniden başlatın.</li>
+</ol>
+<p>Pro, projedeki ilk açılışında Plus'ın yerel kütüphanelerini, içe aktarma geçmişini ve tarama önbelleklerini, Pro'nun henüz kendi ayarları yoksa External Libraries ayarlarını da içe aktarır. Bu işlem her proje ve kullanıcı için bir kez çalışır. Plus'ın verileri yalnızca okunur, asla değiştirilmez. Genel kütüphaneler iki sürüm arasında zaten ortaktır.</p>
+<p>Daha sonra yeniden içe aktarmak için <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> sayfasını açın ve <span class="ui">Import from Content Browser Plus...</span> komutunu kullanın. Bu komut, Pro'da henüz bulunmayan kütüphaneleri ve içe aktarma geçmişi girdilerini ekler, Pro ayarlarınızı korur.</p>
+</section>
+
+<h2 id="data">Verileriniz nerede tutulur</h2>
+<p>Eklenti kendi klasörüne asla yazmaz. Verileri projenizde ve kullanıcı klasörünüzde tutulur:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ne</th><th>Nerede</th></tr></thead>
+  <tbody>
+    <tr><td>Ayarlarınız</td><td>Projenin kullanıcıya özel editör ayarları (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>).</td></tr>
+    <tr><td>Yerel kütüphaneler</td><td>Projenin kullanıcıya özel editör ayarları.</td></tr>
+    <tr><td>Genel kütüphaneler (tarama önbellekleriyle birlikte)</td><td>Kullanıcı ayarları klasörünüzdeki (<code>%LOCALAPPDATA%</code>) <code>UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/</code>; bu bilgisayardaki tüm projeler tarafından ortak kullanılır.</td></tr>
+    <tr><td>Yerel kütüphanelerin tarama önbelleği, içe aktarma geçmişi, içe aktarma yedekleri</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/ExternalLibraries/</code> ve <code>&lt;Project&gt;/Saved/ContentBrowserPro/ImportBackups/</code>.</td></tr>
+    <tr data-edition="pro"><td>Pro özelliklerinin size ait verileri (günlük, yedekler, önbellekler)</td><td><code>&lt;Project&gt;/Saved/ContentBrowserPro/&lt;Feature&gt;/</code>. Kaynak kontrolüne eklenmesi amaçlanmamıştır.</td></tr>
+    <tr data-edition="pro"><td>Pro özelliklerinin ekip verileri</td><td><code>&lt;Project&gt;/Config/ContentBrowserPro/&lt;Feature&gt;/</code>. Kaynak kontrolüne eklenmesi amaçlanmıştır; oyunlara cook edilmez.</td></tr>
+    <tr data-edition="pro"><td>Ekip kuralları</td><td><code>Config/DefaultEditor.ini</code> (<span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span>). Kaynak kontrolüne eklenmesi amaçlanmıştır.</td></tr>
+  </tbody>
+</table></div>
+<p data-edition="pro">Ekip dosyalarının nasıl check out ve submit edildiği: <a href="general.html#team_data">Ekip verileri ve kaynak kontrolü</a>.</p>
+
+<h2 id="reference">Başvuru</h2>
+<ul class="cards"><li><a href="general.html"><strong>Anahtarlar ve rozetler</strong><span>Pro özelliklerini açıp kapatın; rozetleri ve klasör işaretlerini, yedekleri, karantinayı ve ekip verilerini ayarlayın; tanılama bilgisi toplayın.</span></a></li><li><a href="scripting.html"><strong>Betikler ve CI</strong><span>Her Pro özelliğini editör Blueprint&#x27;leri ve Python ile yönetin; derleme makinelerinde commandlet&#x27;lerle raporlar ve düzeltmeler çalıştırın.</span></a></li><li><a href="troubleshooting.html"><strong>Sorun giderme</strong><span>Sık sorulan sorular ve yaygın sorunlar için yanıtlar; bir destek talebiyle neler gönderilmesi gerektiği.</span></a></li></ul>
+      <nav class="pager"><a class="next" href="menus.html"><span>Sonraki</span>Her şey nerede</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#requirements">Gereksinimler</a></li><li><a href="#install">Kurulum</a></li><li><a href="#quick_start">Hızlı başlangıç</a></li><li><a href="#features">Özellikler</a></li><li><a href="#editions">Sürümler</a></li><li><a href="#data">Verileriniz nerede tutulur</a></li><li><a href="#reference">Başvuru</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="Voyez sur les lignes d’assets ce qui utilise un asset et ce qu’il entraîne avec lui, repérez les Blueprints lourds, et examinez les références dans un panneau.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Onglets et Drag Selection</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="general.html">Interrupteurs et badges</a></li><li><a href="scripting.html">Scripts et CI</a></li><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">Voyez sur les lignes d’assets ce qui utilise un asset et ce qu’il entraîne avec lui, repérez les Blueprints lourds, et examinez les références dans un panneau.</p>
+      </header>
+      <p>Tous les chiffres viennent du <a href="project_index.html">Project Index</a>.</p>
+
+<h2 id="where">Où le trouver</h2>
+<ul>
+  <li>Badges : sur les lignes d’assets des vues Tile et List de chaque Navigateur de contenu et du Content Drawer.</li>
+  <li>Marques de taille de dossier : après le nom du dossier dans l’arborescence des dossiers, sur les tuiles et sur les lignes de dossier.</li>
+  <li>Le panneau <span class="ui">Dependencies</span> : <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>, <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span>, ou clic droit sur des assets › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>.</li>
+</ul>
+<p>Le panneau est un onglet que vous pouvez ancrer n’importe où, sauf dans la pile d’onglets d’un Navigateur de contenu (il se cacherait derrière le navigateur) ; placé à cet endroit, il s’ouvre dans sa propre fenêtre.</p>
+
+<h2 id="badges">Les badges</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Badge</th><th>Affiché quand (valeurs par défaut)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span> (gris)</td><td>Aucun package ne référence l’asset et aucune ligne de configuration ou de code source ne le nomme. Pas sur les maps, sauf si <span class="ui">Zero Refs On Maps</span> est activé.</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>L’asset a au moins <span class="ui">Min Referencers</span> (5) référenceurs. À partir de 1000, il s’affiche sous la forme <span class="ui">Used by 1.2k</span>.</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> avec une icône Size Map</td><td>La taille de l’asset avec les références fortes (tout ce qui se charge avec lui) atteint <span class="ui">Pulls Threshold MB</span> (100).</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> en orange avec une icône d’avertissement</td><td>Un Blueprint lourd : sa taille avec les références fortes atteint le <span class="ui">Heavy Blueprint Threshold MB</span> (256) de l’équipe.</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="Des tuiles du Navigateur de contenu avec des badges de dépendances (une taille orange de Blueprint lourd sur BP_Door, des nombres Used by, des badges de taille) et des marques de taille de dossier dans l’arborescence des dossiers" loading="lazy" decoding="async">
+<figcaption>Les badges de dépendances et les marques de taille de dossier.</figcaption>
+</figure>
+<p>« Used by » compte ce qui utilise l’asset. Quand une ligne n’a pas la place pour les mots, comme dans la vue List, le badge des référenceurs n’affiche que le nombre (par exemple <span class="ui">37</span>). Les badges utilisent des unités binaires courtes (1 GB = 1024 MB) ; les info-bulles et le panneau écrivent les mêmes unités sous la forme MiB et GiB, avec jusqu’à trois décimales (par exemple <span class="ui">1.172 GiB</span>).</p>
+<p>Survolez les badges pour les détails, par exemple <span class="ui">Used by 3 hard, 1 soft</span>, <span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span> et <span class="ui">Uses 12 hard, 4 soft (1 missing)</span>.</p>
+<div class="note"><strong>« Used by 0 » ne signifie pas « inutilisé ».</strong> Un asset que rien ne référence peut quand même être cooké : via une liste de maps, un dossier cooké, une règle de l’Asset Manager ou une ligne de configuration. C’est <a href="unused_assets.html">Unused Assets</a> qui en décide ; le bouton <span class="ui">Why is this used?</span> du panneau lui pose la question.</div>
+<p>Vous pouvez réordonner ou désactiver les deux fournisseurs de badges, <span class="ui">Referencers</span> et <span class="ui">Hard Reference Size</span>, dans les paramètres des badges (<a href="general.html">Interrupteurs et badges</a>).</p>
+
+<h3 id="when-silent">Quand les badges n’affichent rien</h3>
+<p>Les badges, les marques de dossier et les lignes d’info-bulle n’apparaissent que lorsque le Project Index est <span class="ui">Up to date</span> ou <span class="ui">Updating</span> avec des chiffres vérifiés et complets. Pendant la découverte des assets ou une analyse, après une analyse annulée, avant sa construction, ou tant qu’il est désactivé, ils sont masqués plutôt que d’afficher des valeurs fausses.</p>
+<p>La vue Column n’affiche pas de badges (le moteur ne leur laisse pas de place). Les éléments External Libraries n’en ont pas.</p>
+
+<h2 id="folder-sizes">Marques de taille de dossier</h2>
+<p>Un dossier dont la Disk Size (le dossier et ses sous-dossiers) atteint <span class="ui">Folder Size Threshold MB</span> (100) affiche sa taille après son nom, par exemple <span class="ui">1.2 GB</span>. L’info-bulle donne la taille et le nombre de packages, avec ce qui se trouve directement dans le dossier. Il s’agit uniquement du contenu propre du dossier : ce que ses assets entraînent depuis d’autres dossiers n’est pas compté (la vue <a href="project_index.html">Project Index</a> l’affiche). Les payloads virtualisés ne sont pas comptés.</p>
+
+<h2 id="heavy-blueprints">Blueprints lourds et leurs chaînes</h2>
+<p>Un Blueprint (y compris les Widget, Anim et Editor Utility Blueprints) est lourd quand sa taille avec les références fortes atteint le seuil de l’équipe. Son badge devient orange, et son info-bulle liste jusqu’à trois des plus grosses chaînes de références fortes, sous un titre comme <span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span>, par exemple <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>.</p>
+<ul>
+  <li>Une chaîne suit, étape par étape, la référence qui porte au moins la moitié du poids, sur 8 étapes au plus.</li>
+  <li>La taille d’une chaîne est ce qu’entraîne sa première référence. Les chaînes peuvent partager des packages ; leurs tailles ne s’additionnent donc pas pour donner la taille du Blueprint.</li>
+</ul>
+
+<h2 id="panel">Le panneau Dependencies</h2>
+<ol class="steps">
+  <li>Ouvrez le panneau et sélectionnez des assets dans n’importe quel Navigateur de contenu ou dans le Content Drawer. Avec <span class="ui">Follow Selection</span> activé (par défaut), le panneau les affiche ; <span class="ui">Lock</span> conserve l’affichage quelle que soit votre sélection.</li>
+  <li>Lisez l’en-tête : nom, package, classe, <span class="ui">Disk Size</span> et <span class="ui">With Hard References</span>, les nombres (par exemple <span class="ui">Used by 3 · Uses 12</span>) et, pour un Blueprint lourd, ses chaînes.</li>
+  <li>Utilisez les deux listes, <span class="ui">Used by</span> et <span class="ui">Uses</span>. Chacune a un champ de recherche et des colonnes triables <span class="ui">Name</span>, <span class="ui">Reference</span> (<span class="ui">Hard</span>, <span class="ui">Soft</span>, <span class="ui">Hard + Soft</span>, marquée <span class="ui">(editor only)</span> le cas échéant), <span class="ui">Type</span>, <span class="ui">Disk Size</span> et <span class="ui">With Hard References</span>. Une dépendance vers un package qui n’existe pas est marquée <span class="ui">Missing</span>. Les packages de classes C++ sont omis et comptés dans le titre de la liste.</li>
+  <li>Double-cliquez sur une ligne pour sélectionner les assets de ce package dans le Navigateur de contenu. Faites un clic droit sur une ligne pour <span class="ui">Browse to Asset</span>, <span class="ui">Show Dependencies of This</span>, <span class="ui">Copy Package Path</span>, <span class="ui">Open Size Map</span> et <span class="ui">Open Reference Viewer</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="Le panneau Dependencies d’un Blueprint montrant sa lourde chaîne de dépendances et les références fortes qui pourraient être soft" loading="lazy" decoding="async">
+<figcaption>Le panneau <span class="ui">Dependencies</span>.</figcaption>
+</figure>
+<ul>
+  <li>Avec plusieurs assets sélectionnés (jusqu’à 100), les listes sont leur union et les assets sélectionnés eux-mêmes ne sont pas listés.</li>
+  <li>Les listes viennent de l’Asset Registry et sont justes même pendant la construction de l’index ; seules les colonnes de taille l’attendent (<span class="ui">-</span> en attendant).</li>
+  <li>Pour un asset que rien ne référence, <span class="ui">Why is this used?</span> affiche la réponse d’Unused Assets issue de sa dernière analyse. Sans analyse qui connaisse l’asset, <span class="ui">Open Unused Assets</span> l’ouvre sur le dossier de l’asset.</li>
+</ul>
+
+<h3 id="make-soft">Références fortes à rendre soft</h3>
+<p>Pour un seul Blueprint sélectionné, le panneau liste ses références fortes directes, classées selon la mémoire que vous économiseriez si seule celle-ci devenait soft, par exemple :</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> est exact, chaque package étant compté une fois. <strong>Loaded through other references too</strong> signifie que la modification n’économiserait rien, car un autre élément référencé de manière forte par le Blueprint le charge de toute façon.</li>
+  <li>Le conseil du panneau : utilisez une référence soft (<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>) et chargez-la au besoin ; le type d’une variable de Blueprint peut être changé en sa Soft Object Reference.</li>
+  <li>Seules les 8 plus grandes références fortes directes sont évaluées ; le panneau l’indique quand il y en a davantage. Il s’agit uniquement d’un conseil : rien n’est modifié.</li>
+</ul>
+
+<h2 id="tooltip">Section d’info-bulle</h2>
+<p>Avec <a href="rich_hover.html">Rich Hover</a> activé, les info-bulles des assets reçoivent une section avec <span class="ui">Used by</span> (les premiers référenceurs par nom, par exemple <span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span>, ou <span class="ui">Used by: no package</span>), <span class="ui">Uses</span>, les chaînes lourdes et la remarque « Used by 0 ». Avec Rich Hover désactivé, les info-bulles des badges eux-mêmes donnent les nombres, les tailles et les chaînes (pas les noms des référenceurs), sur les assets qui affichent un badge.</p>
+<p>Scripts : <a href="scripting.html#dependencies">Dependency Insights depuis Python et Blueprint</a>.</p>
+
+<h2 id="settings">Paramètres</h2>
+<p>Par utilisateur : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>Activé</td><td>Affiche le badge <span class="ui">Used by 0</span>.</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>Désactivé</td><td>Affiche aussi <span class="ui">Used by 0</span> sur les maps.</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>Activé</td><td>Affiche le badge « Used by N ».</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>« Used by N » à partir de ce nombre de référenceurs (1 : sur chaque asset référencé).</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>Activé</td><td>Les référenceurs soft comptent pour les deux badges de référenceurs. Désactivé : seulement les référenceurs forts.</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>Activé</td><td>Affiche le badge de taille.</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>Le badge de taille à partir de cette taille avec les références fortes.</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>Activé</td><td>L’avertissement orange et les chaînes sur les Blueprints lourds.</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>Activé</td><td>Affiche les marques de taille de dossier.</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Les marques de taille de dossier à partir de cette Disk Size (0 : chaque dossier contenant des packages).</td></tr>
+  </tbody>
+</table></div>
+<p>Règle d’équipe : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span> (enregistrée dans <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>Un Blueprint qui entraîne au moins cette quantité avec les références fortes est lourd pour tout le monde.</td></tr>
+  </tbody>
+</table></div>
+<p>Les seuils acceptent des fractions (0,5 = 512 KB). La fonctionnalité peut être désactivée sans redémarrage : <a href="general.html">Interrupteurs de fonctionnalités</a>.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Pas de badges dans la vue Column, ni tant que le Project Index n’est pas fiable.</li>
+  <li>« Used by » compte les références de packages et les lignes de configuration ou de code source, pas les règles de cook : utilisez Unused Assets pour décider si un asset est nécessaire.</li>
+  <li>Un type de Blueprint dont le plugin ou le module n’est pas chargé n’est pas reconnu comme Blueprint dans les badges.</li>
+  <li>Les chaînes indiquent où va l’essentiel du poids, pas chaque chemin ; leurs tailles se recoupent.</li>
+  <li>Les marques de taille de dossier affichent la Disk Size propre du dossier, pas sa taille avec les références fortes.</li>
+  <li>Les suggestions de références soft évaluent une référence à la fois ; en rendre deux soft ensemble peut économiser davantage que ce qu’indique la liste.</li>
+  <li>Les tailles comptent ce qui est enregistré sur le disque, références fortes réservées à l’éditeur comprises, comme le fait le Size Map par défaut.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>Précédent</span>Onglets et Drag Selection</a><a class="next" href="smart_search.html"><span>Suivant</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#where">Où le trouver</a></li><li><a href="#badges">Les badges</a></li><li><a href="#folder-sizes">Marques de taille de dossier</a></li><li><a href="#heavy-blueprints">Blueprints lourds et leurs chaînes</a></li><li><a href="#panel">Le panneau Dependencies</a></li><li><a href="#tooltip">Section d’info-bulle</a></li><li><a href="#settings">Paramètres</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

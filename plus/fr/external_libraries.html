@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="external_libraries">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Libraries · Content Browser Plus</title>
+<meta name="description" content="Parcourez dans le Navigateur de contenu des dossiers d’assets situés hors du projet, et ajoutez des assets avec leurs dépendances à la demande.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Français</span></summary>
+      <ul><li><a href="../external_libraries.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/external_libraries.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/external_libraries.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/external_libraries.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/external_libraries.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/external_libraries.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/external_libraries.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/external_libraries.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/external_libraries.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../pl/external_libraries.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/external_libraries.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Clair" data-dark="Sombre" title="Thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="Rechercher dans la documentation" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Aucun résultat"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Prise en main</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="menus.html">Où trouver quoi</a></li></ul><p class="nav-group">Fonctionnalités</p><ul><li><a href="external_libraries.html" aria-current="page">External Libraries</a></li></ul><p class="nav-group">Référence</p><ul><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge">UE 5.7–5.9</span></div>
+        <h1>External Libraries</h1>
+        <p class="lead">Parcourez dans le Navigateur de contenu des dossiers d’assets situés hors du projet, et ajoutez des assets avec leurs dépendances à la demande.</p>
+      </header>
+      <p>Une bibliothèque est un dossier sur le disque, hors du projet : un autre projet, un pack du Vault, un plugin ou un simple dossier de fichiers <code>.uasset</code>. Ses assets apparaissent sous le dossier racine <span class="ui">External Libraries</span> du Navigateur de contenu. Rien n’est copié dans le projet tant que vous ne l’ajoutez pas.</p>
+
+<h2 id="where">Où la trouver</h2>
+<ul>
+  <li>La barre d’outils du Navigateur de contenu : <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> (<span class="ui">Add Local Library...</span>, <span class="ui">Add Global Library...</span>, <span class="ui">Rescan All Libraries</span>, et <span class="ui">Cancel Indexing</span> pendant l’indexation d’une bibliothèque).</li>
+  <li>L’arborescence des dossiers : <span class="ui">External Libraries</span>, avec les sous-dossiers <span class="ui">Local</span> et <span class="ui">Global</span>, puis un dossier par bibliothèque.</li>
+  <li>Clic droit sur un asset ou un dossier de bibliothèque : la section <span class="ui">External Libraries</span> en haut du menu.</li>
+  <li>Paramètres : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+</ul>
+
+<h2 id="libraries">Bibliothèques locales et globales</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Type</th><th>Disponible dans</th><th>Stockée dans</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local</span></td><td>Ce projet uniquement</td><td>Les paramètres d’éditeur par utilisateur du projet (non partagés avec l’équipe)</td></tr>
+    <tr><td><span class="ui">Global</span></td><td>Tous les projets de cet ordinateur où le plugin est activé</td><td><code>%LOCALAPPDATA%/UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/GlobalLibraries.json</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="add-library">Ajouter une bibliothèque</h3>
+<ol class="steps">
+  <li>Cliquez sur <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> (ou <span class="ui">Add Global Library...</span>). Les mêmes entrées se trouvent dans le menu contextuel de <span class="ui">External Libraries</span>, <span class="ui">Local</span> et <span class="ui">Global</span>.</li>
+  <li>Choisissez le dossier. Une notification affiche <span class="ui">Indexing External Libraries... (120/480 files)</span> pendant que la bibliothèque est lue en arrière-plan ; son bouton <span class="ui">Cancel</span> l’arrête.</li>
+  <li>Ouvrez <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span><span class="sep" aria-hidden="true">›</span><span class="ui"><i>library name</i></span></span> pour la parcourir.</li>
+</ol>
+<p>Vous pouvez aussi faire glisser un dossier depuis l’Explorateur Windows sur <span class="ui">External Libraries</span>, <span class="ui">Local</span> ou <span class="ui">Global</span> (le déposer sur <span class="ui">External Libraries</span> crée une bibliothèque locale). Un dossier situé dans le dossier Content, Saved ou Intermediate de ce projet est refusé, de même qu’un dossier qui est déjà une bibliothèque.</p>
+<p>Pour renommer, désactiver ou réactiver une bibliothèque, modifiez son <span class="ui">Name</span> ou <span class="ui">Enabled</span> dans les listes <span class="ui">Local Libraries (this project)</span> et <span class="ui">Global Libraries (all projects on this computer)</span> de la page de paramètres.</p>
+<div class="note"><strong>UE 5.7 :</strong> quand une bibliothèque est désactivée ou que son dossier est inaccessible, ses dossiers sont retirés de la section <span class="ui">Favorites</span> du Content Browser. Ajoutez-les de nouveau quand la bibliothèque est de retour.</div>
+
+<h3 id="remove-library">Retirer, réanalyser, afficher sur le disque</h3>
+<p>Faites un clic droit sur le dossier de la bibliothèque :</p>
+<ul>
+  <li><span class="ui">Remove Library...</span> la désenregistre après confirmation. Les fichiers sur le disque ne sont pas supprimés. Une bibliothèque globale est retirée de tous les projets de cet ordinateur.</li>
+  <li><span class="ui">Rescan Library</span> la relit. Les fichiers qui n’ont pas changé sont lus depuis le cache ; les réanalyses sont donc rapides.</li>
+  <li><span class="ui">Show in Explorer</span> ouvre le dossier sur le disque (fonctionne aussi sur n’importe quel dossier d’une bibliothèque).</li>
+</ul>
+<p><span class="ui">Rescan All Libraries</span> relit toutes les bibliothèques activées. <span class="ui">Cancel Indexing</span> arrête toutes les analyses en cours ; les bibliothèques gardent ce qu’elles affichent jusqu’à la prochaine réanalyse.</p>
+
+<h2 id="browse">Parcourir les assets de bibliothèque</h2>
+<ul>
+  <li><strong>Miniatures</strong> : la miniature enregistrée dans le fichier de l’asset. Un asset enregistré sans miniature (par exemple par un script) affiche l’icône du moteur pour sa classe.</li>
+  <li><strong>Info-bulle</strong> : survolez un asset pour voir son type, sa bibliothèque, son chemin de package, si le projet le possède, son état et ses problèmes, la version du moteur qui l’a enregistré et la taille de son fichier. L’état est <span class="ui">Valid</span>, <span class="ui">Warning</span> ou <span class="ui">Invalid</span>, avec les raisons (par exemple une dépendance manquante).</li>
+  
+  <li><strong>Indicateur In Project</strong> : un petit dossier vert marque les assets que le projet possède déjà, à leur chemin d’origine ou importés dans un autre dossier (en haut à droite d’une tuile, après le nom dans les vues List et Column). Son info-bulle indique où.</li>
+  <li><strong>Sons</strong> : les assets Sound Wave et Sound Cue se lisent directement depuis la bibliothèque. Cliquez sur le bouton de la miniature, appuyez sur <kbd>Space</kbd>, ou faites un clic droit › <span class="ui">Play</span> / <span class="ui">Stop</span>.</li>
+  <li><strong>Find in Project</strong> : clic droit › <span class="ui">Find in Project</span> sélectionne les copies des assets sélectionnés dans le projet.</li>
+  <li><strong>Filtres</strong> : dans le menu des filtres du Navigateur de contenu, la catégorie <span class="ui">External Libraries</span> propose <span class="ui">In Project</span> et <span class="ui">Not in Project</span>. Les assets du projet ne sont pas filtrés par ces filtres.</li>
+</ul>
+<figure class="shot">
+<img src="../images/libraries_tree.png" width="820" height="345" alt="L’arborescence des dossiers affiche External Libraries avec une bibliothèque locale et une bibliothèque globale ; la vue des assets affiche les instances de matériau et les meshes d’une bibliothèque" loading="lazy" decoding="async">
+<figcaption>Des assets de bibliothèque dans le Navigateur de contenu, sous <span class="ui">External Libraries</span>.</figcaption>
+</figure>
+<p>Le menu des paramètres (roue dentée) du Navigateur de contenu contient une section <span class="ui">Content Browser Plus</span> avec <span class="ui">Show In Project Indicator</span> et, pour l’info-bulle, <span class="ui">Show Information</span> (choix des lignes), <span class="ui">Show Thumbnail</span> et <span class="ui">Thumbnail Size</span>.</p>
+
+<h2 id="add-to-project">Ajouter des assets au projet</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Comment</th><th>Où vont les assets</th></tr></thead>
+  <tbody>
+    <tr><td>Clic droit › <span class="ui">Add to Project...</span>, double-clic ou <kbd>Enter</kbd></td><td>Leurs chemins d’origine (<code>/Game/Pack/Meshes/SM_Chair</code> reste <code>/Game/Pack/Meshes/SM_Chair</code>)</td></tr>
+    <tr><td>Glisser sur une fenêtre d’affichage de niveau</td><td>Leurs chemins d’origine ; ils sont ensuite placés dans le niveau au point de dépôt</td></tr>
+    <tr><td>Clic droit › <span class="ui">Add to Folder...</span>, ou glisser sur un dossier du projet</td><td>Ce dossier. Les références entre les assets copiés sont réécrites pour leurs nouveaux chemins.</td></tr>
+    <tr><td>Clic droit sur un dossier de bibliothèque › <span class="ui">Add Folder to Project...</span> ou <span class="ui">Add to Folder...</span></td><td>Tout le contenu du dossier et de ses sous-dossiers, comme ci-dessus</td></tr>
+  </tbody>
+</table></div>
+<p>Les dépendances (matériaux, textures, squelettes...) sont copiées avec les assets. Une dépendance que le projet possède déjà, identique, à son chemin d’origine est utilisée depuis cet emplacement.</p>
+
+<h3 id="import-dialog">La boîte de dialogue d’import</h3>
+<p>Avec <span class="ui">Show Import Dialog</span> activé (par défaut), <span class="ui">Add to Project — External Libraries</span> s’ouvre d’abord :</p>
+<figure class="shot">
+<img src="../images/libraries_import.png" width="986" height="600" alt="La boîte de dialogue Add to Project listant un mesh ainsi que les fonctions de matériau, les matériaux et les textures dont il a besoin, avec la destination et les options" loading="lazy" decoding="async">
+<figcaption>La boîte de dialogue d’importation de <span class="ui">Add to Project...</span></figcaption>
+</figure>
+<ul>
+  <li><span class="ui">Destination:</span> <span class="ui">Original location</span> ou <span class="ui">Project folder</span>, avec <span class="ui">Choose Folder...</span>.</li>
+  <li><span class="ui">Include dependencies</span> (activé) : désactivé, seuls les assets sélectionnés sont copiés ; leurs références continuent de pointer vers les chemins d’origine.</li>
+  <li><span class="ui">Include soft references</span> : copie aussi les assets qui ne sont chargés qu’à la demande.</li>
+  <li><span class="ui">Files that differ:</span> <span class="ui">Skip existing files</span> (par défaut) conserve le fichier du projet ; <span class="ui">Overwrite (back up old files)</span> le remplace.</li>
+  <li>La liste des packages (<span class="ui">State</span>, <span class="ui">Package</span>, <span class="ui">Target</span>, <span class="ui">Size</span>, <span class="ui">Note</span>). États : <span class="ui">New</span>, <span class="ui">Identical</span> (ignoré), <span class="ui">Reload</span>, <span class="ui">Conflict</span> (le projet a un fichier différent), <span class="ui">Update</span>, <span class="ui">Blocked</span> (la colonne <span class="ui">Note</span> en donne la raison).</li>
+  <li><span class="ui">External dependencies</span> : les packages référencés mais non copiés (<span class="ui">Engine content</span>, <span class="ui">Plugin content</span>, <span class="ui">Project content</span>, <span class="ui">Native type</span>, <span class="ui">Not found</span>, <span class="ui">Left out</span>), chacun <span class="ui">Hard</span> ou <span class="ui">Soft</span>, <span class="ui">Available</span> ou <span class="ui">Missing</span>.</li>
+  <li>Quand un plugin installé qui fournit des dépendances n’est pas activé, <span class="ui">Enable Plugins...</span> l’active. L’éditeur doit redémarrer, et vous relancez l’import ensuite.</li>
+</ul>
+<p>Cliquez sur <span class="ui">Add to Project</span> pour copier, ou sur <span class="ui">Cancel</span> (<kbd>Esc</kbd>).</p>
+<p>Avec <span class="ui">Show Import Dialog</span> désactivé, les imports démarrent immédiatement avec toutes les dépendances, et les fichiers du projet qui diffèrent sont conservés. Les entrées de menu s’appellent alors <span class="ui">Add to Project</span> et <span class="ui">Add Folder to Project</span>, sans <code>...</code>.</p>
+
+<h3 id="missing-dependencies">Dépendances manquantes</h3>
+<p>Une dépendance forte que ni la bibliothèque ni le projet ne possède (un fichier manquant, du contenu du moteur absent de cette version, le contenu d’un plugin non activé) bloque l’import sous <span class="ui">The import cannot start:</span>, avec l’indication « Turn off Include dependencies to add these assets without ... ».</p>
+<p>Avec <span class="ui">Include dependencies</span> désactivé, les assets sont ajoutés malgré tout et le package est listé sous <span class="ui">Imported with missing references:</span>. Ils s’affichent sans lui (le matériau par défaut, un emplacement vide) jusqu’à ce qu’il soit ajouté.</p>
+<div class="warn">N’enregistrez pas ces assets avant que le package manquant soit dans le projet, sinon la référence est perdue.</div>
+<p>Restent bloqués même avec <span class="ui">Include dependencies</span> désactivé : les maps et leurs acteurs, les Blueprints dont la classe ou la classe parente se trouve dans le package manquant, les assets dont la classe y est définie, les modules de code manquants, et les packages enregistrés avant UE 5.1 qui vont dans un dossier. Les imports sans boîte de dialogue incluent toujours les dépendances : activez <span class="ui">Show Import Dialog</span> pour laisser de côté un package manquant.</p>
+
+<h3 id="after-import">Après un import</h3>
+<ul>
+  <li>Une notification indique combien de packages ont été importés. Les fichiers du projet remplacés par <span class="ui">Overwrite</span> sont d’abord déplacés dans <code>Saved/ContentBrowserPlus/ImportBackups/<i>date_time</i>/</code> ; le bouton <span class="ui">Open backup folder</span> de la notification ouvre ce dossier.</li>
+  <li>Annuler pendant la copie restaure le projet.</li>
+  <li>Les nouveaux fichiers sont marqués pour ajout quand le contrôle de source est connecté et que le paramètre de l’éditeur qui ajoute automatiquement les nouveaux fichiers est activé.</li>
+  <li>L’import est mémorisé (<code>Saved/ContentBrowserPlus/ExternalLibraries/ImportHistory.json</code>, par projet et par utilisateur) ; les assets importés dans un autre dossier apparaissent donc toujours comme présents dans le projet.</li>
+  <li>Avec <span class="ui">Browse to Imported Assets</span> activé, le Navigateur de contenu sélectionne les assets importés.</li>
+</ul>
+
+
+
+
+<h2 id="settings">Paramètres</h2>
+<p>Par utilisateur : <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>. Clic droit sur <span class="ui">External Libraries</span> › <span class="ui">Open Content Browser Plus Settings...</span> ouvre cette page.</p>
+<figure class="shot">
+<img src="../images/libraries_settings.png" width="846" height="622" alt="Les paramètres d’External Libraries avec les listes des bibliothèques locales et globales et les options d’importation" loading="lazy" decoding="async">
+<figcaption>Les paramètres d’External Libraries dans les Editor Preferences.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Paramètre</th><th>Par défaut</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local Libraries (this project)</span></td><td>Vide</td><td>Les bibliothèques de ce projet : <span class="ui">Name</span>, <span class="ui">Path</span>, <span class="ui">Enabled</span>.</td></tr>
+    <tr><td><span class="ui">Global Libraries (all projects on this computer)</span></td><td>Vide</td><td>Les bibliothèques de tous les projets de cet ordinateur.</td></tr>
+    <tr><td><span class="ui">Ignored Folder Names</span></td><td><code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>Config</code>, <code>Source</code>, <code>Build</code></td><td>Dossiers ignorés lors de la recherche de contenu dans une bibliothèque (sans distinction de casse). Dans les dossiers Content, seuls les dossiers commençant par <code>.</code> sont ignorés.</td></tr>
+    <tr><td><span class="ui">Show Import Dialog</span></td><td>Activé</td><td>Affiche la boîte de dialogue d’import avant d’ajouter des assets.</td></tr>
+    <tr><td><span class="ui">Browse to Imported Assets</span></td><td>Désactivé</td><td>Sélectionne les assets importés dans le Navigateur de contenu après un import.</td></tr>
+    <tr><td><span class="ui">Include Soft References by Default</span></td><td>Activé</td><td>État initial de <span class="ui">Include soft references</span>.</td></tr>
+    <tr><td><span class="ui">Show In Project Indicator</span></td><td>Activé</td><td>Affiche le dossier vert sur les assets que le projet possède déjà.</td></tr>
+    <tr><td><span class="ui">Show Thumbnail in Tooltip</span></td><td>Activé</td><td>Affiche la miniature dans l’info-bulle des assets de bibliothèque.</td></tr>
+    <tr><td><span class="ui">Tooltip Thumbnail Size</span></td><td>128</td><td>Côté de cette miniature, de 64 à 512.</td></tr>
+    <tr><td><span class="ui">Tooltip Information</span></td><td>Toutes les lignes sauf <span class="ui">Disk Path</span> (<span class="ui">File Path</span> dans le menu de la roue dentée)</td><td>Les lignes de l’info-bulle.</td></tr>
+    <tr><td><span class="ui">Max Cached Thumbnails</span></td><td>1024</td><td>Nombre de miniatures de bibliothèque gardées en mémoire (64 à 16384).</td></tr>
+  </tbody>
+</table></div>
+<p>Caches des bibliothèques : <code>Saved/ContentBrowserPlus/ExternalLibraries/Cache</code> dans le projet pour les bibliothèques locales, un dossier <code>Cache</code> à côté de <code>GlobalLibraries.json</code> pour les globales.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+  <li>Les assets de bibliothèque sont en lecture seule : renommer, dupliquer, enregistrer et supprimer ne sont pas proposés pour eux.</li>
+  <li>Les assets enregistrés par une version plus récente du moteur, les packages cookés et les assets qui ont besoin du code d’un plugin ou d’un projet absent de cet éditeur ne peuvent pas être ajoutés. L’info-bulle en donne la raison.</li>
+  <li>Les maps enregistrées avant UE 5.1, et les maps qui gardent leurs acteurs dans des fichiers séparés (One File Per Actor), ne peuvent être ajoutées qu’à leur emplacement d’origine.</li>
+  <li>Les packages enregistrés avant UE 5.1 ajoutés dans un dossier sont chargés puis réenregistrés par cet éditeur, ce qui est plus lent.</li>
+  <li>Les sources MetaSound sont affichées mais ne se lisent qu’une fois ajoutées au projet.</li>
+  <li>Un asset ouvert ou comportant des modifications non enregistrées dans l’éditeur, ou un niveau ouvert, peut empêcher son remplacement ; la colonne <span class="ui">Note</span> indique quoi faire. Arrêtez le Play In Editor avant un import.</li>
+  <li>Un pack dont les fichiers ont été déplacés dans son dossier Content après l’enregistrement affiche des noms manquants. La ligne Status de l’info-bulle de l’asset indique alors le dossier à utiliser comme dossier de la bibliothèque : modifiez le <span class="ui">Path</span> de la bibliothèque dans la page de paramètres, ou retirez la bibliothèque et ajoutez ce dossier.</li>
+  <li>Éditeur uniquement. Rien ne s’exécute dans un jeu packagé, et la fonctionnalité n’effectue aucun appel réseau.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="menus.html"><span>Précédent</span>Où trouver quoi</a><a class="next" href="troubleshooting.html"><span>Suivant</span>Dépannage</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus, un plugin pour l’Unreal Editor par Double Cat Punch. Éditeur uniquement : aucune partie du plugin ne s’exécute dans un jeu packagé ni sur un serveur.</footer>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p>Sur cette page</p>
+    <ul><li><a href="#where">Où la trouver</a></li><li><a href="#libraries">Bibliothèques locales et globales</a></li><li><a href="#browse">Parcourir les assets de bibliothèque</a></li><li><a href="#add-to-project">Ajouter des assets au projet</a></li><li><a href="#settings">Paramètres</a></li><li><a href="#limits">Limites</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_fr.js"></script>
+<script src="../site/site.js" data-copy="Copier" data-copied="Copié" data-close="Fermer"></script>
+</body>
+</html>

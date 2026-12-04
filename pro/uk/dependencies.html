@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="dependencies">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Dependency Insights · Content Browser Pro</title>
+<meta name="description" content="Дивіться просто в рядках асетів, де використовується асет і скільки він тягне за собою, помічайте важкі Blueprint і досліджуйте посилання на панелі.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../dependencies.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/dependencies.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/dependencies.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/dependencies.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/dependencies.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/dependencies.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/dependencies.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/dependencies.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/dependencies.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/dependencies.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/dependencies.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Вкладки й Drag Selection</a></li><li><a href="dependencies.html" aria-current="page">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="general.html">Перемикачі й значки</a></li><li><a href="scripting.html">Скриптинг і CI</a></li><li><a href="troubleshooting.html">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Inline Dependency Insights</h1>
+        <p class="lead">Дивіться просто в рядках асетів, де використовується асет і скільки він тягне за собою, помічайте важкі Blueprint і досліджуйте посилання на панелі.</p>
+      </header>
+      <p>Усі числа беруться з <a href="project_index.html">Project Index</a>.</p>
+
+<h2 id="where">Де це знайти</h2>
+<ul>
+  <li>Значки: на рядках асетів у режимах Tile і List кожного Content Browser і Content Drawer.</li>
+  <li>Позначки розміру папок: після назви папки в дереві папок, на плитках папок і в рядках папок.</li>
+  <li>Панель <span class="ui">Dependencies</span>: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights...</span></span>, <span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependencies</span></span> або клацніть асети правою кнопкою › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show Dependencies</span></span>.</li>
+</ul>
+<p>Панель — це вкладка, яку можна закріпити будь-де, окрім власного стосу вкладок Content Browser (там вона ховалася б за браузером); якщо розмістити її там, вона відкриється в окремому вікні.</p>
+
+<h2 id="badges">Значки</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Значок</th><th>Коли показується (типові значення)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Used by 0</span> (сірий)</td><td>Жоден пакет не посилається на асет, і жоден рядок конфігурації чи коду його не називає. На мапах не показується, якщо не ввімкнено <span class="ui">Zero Refs On Maps</span>.</td></tr>
+    <tr><td><span class="ui">Used by 37</span></td><td>Асет має щонайменше <span class="ui">Min Referencers</span> (5) пакетів, що на нього посилаються. Починаючи з 1000, значок має вигляд <span class="ui">Used by 1.2k</span>.</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> зі значком Size Map</td><td>Розмір асета з жорсткими посиланнями (усе, що завантажується разом із ним) досягає <span class="ui">Pulls Threshold MB</span> (100).</td></tr>
+    <tr><td><span class="ui">1.2 GB</span> помаранчевим зі значком попередження</td><td>Важкий Blueprint: його розмір із жорсткими посиланнями досягає командного <span class="ui">Heavy Blueprint Threshold MB</span> (256).</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/deps_badges.png" width="960" height="507" alt="Плитки в Content Browser зі значками залежностей (помаранчевий розмір важкого Blueprint на BP_Door, лічильники Used by, значки розміру) і позначками розміру папок у дереві папок" loading="lazy" decoding="async">
+<figcaption>Значки залежностей і позначки розміру папок.</figcaption>
+</figure>
+<p>«Used by» рахує місця, де використовується асет. Коли в рядку немає місця для слів, як у режимі List, значок кількості посилань показує лише число (наприклад, <span class="ui">37</span>). Значки використовують короткі двійкові одиниці (1 GB = 1024 MB); у підказках і на панелі ті самі одиниці записано як MiB і GiB, з точністю до трьох знаків після коми (наприклад, <span class="ui">1.172 GiB</span>).</p>
+<p>Наведіть курсор на значки, щоб побачити подробиці, наприклад <span class="ui">Used by 3 hard, 1 soft</span>, <span class="ui">Pulls 1.2 GiB with hard references (120 packages)</span> і <span class="ui">Uses 12 hard, 4 soft (1 missing)</span>.</p>
+<div class="note"><strong>«Used by 0» не означає «не використовується».</strong> Асет, на який ніщо не посилається, однаково може потрапити в кукінг (cook): через список мап, папку, яка потрапляє в кукінг, правило Asset Manager або рядок конфігурації. Це визначає <a href="unused_assets.html">Unused Assets</a>; пункт панелі <span class="ui">Why is this used?</span> звертається до нього.</div>
+<p>Два постачальники значків, <span class="ui">Referencers</span> і <span class="ui">Hard Reference Size</span>, можна переставити чи вимкнути в налаштуваннях значків (<a href="general.html">Перемикачі й значки</a>).</p>
+
+<h3 id="when-silent">Коли значки нічого не показують</h3>
+<p>Значки, позначки папок і рядки підказок з’являються, лише поки Project Index має стан <span class="ui">Up to date</span> або <span class="ui">Updating</span> з перевіреними, повними даними. Під час виявлення асетів чи сканування, після скасованого сканування, до побудови індексу або поки він вимкнений, їх не показано зовсім, щоб не показувати неправильних даних.</p>
+<p>У режимі Column значків немає (рушій не дає їм там місця). Елементи External Libraries значків не отримують.</p>
+
+<h2 id="folder-sizes">Позначки розміру папок</h2>
+<p>Папка, Disk Size якої (папка разом із підпапками) досягає <span class="ui">Folder Size Threshold MB</span> (100), показує свій розмір після назви, наприклад <span class="ui">1.2 GB</span>. Підказка показує розмір і кількість пакетів, а також те, що лежить безпосередньо в папці. Це лише власний вміст папки: те, що її асети тягнуть з інших папок, не враховується (це показує подання <a href="project_index.html">Project Index</a>). Віртуалізовані дані не враховуються.</p>
+
+<h2 id="heavy-blueprints">Важкі Blueprint та їхні ланцюжки</h2>
+<p>Blueprint (зокрема Widget, Anim і Editor Utility Blueprint) вважається важким, коли його розмір із жорсткими посиланнями досягає командного порогу. Його значок стає помаранчевим, а підказка показує до трьох найбільших ланцюжків жорстких посилань під заголовком на кшталт <span class="ui">Heavy hard references (the team's limit is 256 MiB): biggest chains:</span>, наприклад <code>BP_Hero → BP_Weapon → M_Gun → T_Gun_8K: 1.4 GiB</code>.</p>
+<ul>
+  <li>Ланцюжок крок за кроком іде за посиланням, яке тримає щонайменше половину ваги, не більше ніж 8 кроків.</li>
+  <li>Розмір ланцюжка — це те, що тягне за собою його перше посилання. Ланцюжки можуть мати спільні пакети, тож у сумі їхні розміри не дають розміру Blueprint.</li>
+</ul>
+
+<h2 id="panel">Панель Dependencies</h2>
+<ol class="steps">
+  <li>Відкрийте панель і виділіть асети в будь-якому Content Browser чи в Content Drawer. Коли ввімкнено <span class="ui">Follow Selection</span> (типово), панель показує їх; кнопка <span class="ui">Lock</span> зберігає поточний вміст панелі, хоч би що ви виділяли.</li>
+  <li>Прочитайте заголовок: назва, пакет, клас, <span class="ui">Disk Size</span> і <span class="ui">With Hard References</span>, лічильники (наприклад, <span class="ui">Used by 3 · Uses 12</span>), а для важкого Blueprint — його ланцюжки.</li>
+  <li>Користуйтеся двома списками, <span class="ui">Used by</span> і <span class="ui">Uses</span>. Кожен має поле пошуку й стовпці з сортуванням <span class="ui">Name</span>, <span class="ui">Reference</span> (<span class="ui">Hard</span>, <span class="ui">Soft</span>, <span class="ui">Hard + Soft</span>, за потреби з позначкою <span class="ui">(editor only)</span>), <span class="ui">Type</span>, <span class="ui">Disk Size</span> і <span class="ui">With Hard References</span>. Залежність від пакета, якого не існує, позначено <span class="ui">Missing</span>. Пакети класів C++ пропускаються, а їхню кількість указано в заголовку списку.</li>
+  <li>Подвійне клацання рядка виділяє асети цього пакета в Content Browser. Контекстне меню рядка містить <span class="ui">Browse to Asset</span>, <span class="ui">Show Dependencies of This</span>, <span class="ui">Copy Package Path</span>, <span class="ui">Open Size Map</span> і <span class="ui">Open Reference Viewer</span>.</li>
+</ol>
+<figure class="shot">
+<img src="../images/deps_panel.png" width="986" height="526" alt="Панель Dependencies для Blueprint з його важким ланцюжком залежностей і жорсткими посиланнями, які можна зробити м’якими" loading="lazy" decoding="async">
+<figcaption>Панель <span class="ui">Dependencies</span>.</figcaption>
+</figure>
+<ul>
+  <li>Коли виділено кілька асетів (до 100), списки є їхнім об’єднанням, а самі виділені асети в них не показуються.</li>
+  <li>Списки беруться з Asset Registry і точні навіть під час побудови індексу; на нього чекають лише стовпці розмірів (доти в них <span class="ui">-</span>).</li>
+  <li>Для асета, на який ніщо не посилається, <span class="ui">Why is this used?</span> показує відповідь Unused Assets з його останнього сканування. Якщо жодне сканування ще не охопило цей асет, кнопка <span class="ui">Open Unused Assets</span> відкриває Unused Assets для папки асета.</li>
+</ul>
+
+<h3 id="make-soft">Жорсткі посилання, які варто зробити м’якими</h3>
+<p>Для одного виділеного Blueprint панель показує його прямі жорсткі посилання, упорядковані за тим, скільки пам’яті ви заощадили б, якби м’яким стало лише воно, наприклад:</p>
+<pre><code>OL_Props (World): saves 1.2 GiB (85%) · with hard references 1.3 GiB
+M_Shared (Material): with hard references 40 MiB · loaded through other references too</code></pre>
+<ul>
+  <li><strong>Saves</strong> — точне значення, кожен пакет рахується один раз. <strong>Loaded through other references too</strong> означає, що зміна нічого не заощадить, бо пакет однаково завантажує щось інше, на що Blueprint жорстко посилається.</li>
+  <li>Порада панелі: використовуйте м’яке посилання (<code>TSoftObjectPtr</code> / <code>TSoftClassPtr</code>) і завантажуйте його, коли потрібно; тип змінної Blueprint можна змінити на відповідний Soft Object Reference.</li>
+  <li>Оцінюються лише 8 найбільших прямих жорстких посилань; якщо їх більше, панель про це повідомляє. Це лише порада: нічого не змінюється.</li>
+</ul>
+
+<h2 id="tooltip">Розділ підказки</h2>
+<p>Коли ввімкнено <a href="rich_hover.html">Rich Hover</a>, підказки асетів отримують розділ із <span class="ui">Used by</span> (перші пакети, що посилаються, за назвою, наприклад <span class="ui">Used by: BP_Hero, L_Main, BP_Door (+4 more)</span> або <span class="ui">Used by: no package</span>), <span class="ui">Uses</span>, важкими ланцюжками й приміткою про «Used by 0». Коли Rich Hover вимкнено, власні підказки значків показують кількості, розміри й ланцюжки (але не назви пакетів, що посилаються) на асетах, які мають значок.</p>
+<p>Скриптинг: <a href="scripting.html#dependencies">Dependency Insights з Python і Blueprint</a>.</p>
+
+<h2 id="settings">Налаштування</h2>
+<p>Для кожного користувача окремо: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Show Zero Refs Badge</span></td><td>Увімкнено</td><td>Показує значок <span class="ui">Used by 0</span>.</td></tr>
+    <tr><td><span class="ui">Zero Refs On Maps</span></td><td>Вимкнено</td><td>Показує <span class="ui">Used by 0</span> також на мапах.</td></tr>
+    <tr><td><span class="ui">Show Referencers Badge</span></td><td>Увімкнено</td><td>Показує значок «Used by N».</td></tr>
+    <tr><td><span class="ui">Min Referencers</span></td><td>5</td><td>«Used by N» показується, починаючи з такої кількості пакетів, що посилаються (1 — на кожному асеті, на який є посилання).</td></tr>
+    <tr><td><span class="ui">Count Soft Referencers</span></td><td>Увімкнено</td><td>М’які посилання враховуються для обох значків посилань. Якщо вимкнено, враховуються лише жорсткі.</td></tr>
+    <tr><td><span class="ui">Show Pulls Badge</span></td><td>Увімкнено</td><td>Показує значок розміру.</td></tr>
+    <tr><td><span class="ui">Pulls Threshold MB</span></td><td>100</td><td>Значок розміру показується, починаючи з цього розміру з жорсткими посиланнями.</td></tr>
+    <tr><td><span class="ui">Show Heavy Blueprint Warning</span></td><td>Увімкнено</td><td>Помаранчеве попередження й ланцюжки на важких Blueprint.</td></tr>
+    <tr><td><span class="ui">Show Folder Sizes</span></td><td>Увімкнено</td><td>Показує позначки розміру папок.</td></tr>
+    <tr><td><span class="ui">Folder Size Threshold MB</span></td><td>100</td><td>Позначки розміру папок показуються, починаючи з цього Disk Size (0 — на кожній папці з пакетами).</td></tr>
+  </tbody>
+</table></div>
+<p>Правило команди: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Dependency Insights</span></span> (зберігається в <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Параметр</th><th>Типово</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Heavy Blueprint Threshold MB</span></td><td>256</td><td>Blueprint, що тягне за собою стільки або більше з жорсткими посиланнями, вважається важким для всіх.</td></tr>
+  </tbody>
+</table></div>
+<p>Пороги приймають дробові значення (0,5 = 512 KB). Функцію можна вимкнути без перезапуску: <a href="general.html">Перемикачі функцій</a>.</p>
+
+<h2 id="limits">Обмеження</h2>
+<ul>
+  <li>Значків немає в режимі Column, а також тоді, коли даним Project Index не можна довіряти.</li>
+  <li>«Used by» рахує посилання пакетів і рядки конфігурації чи коду, а не правила кукінгу: щоб визначити, чи потрібен асет, використовуйте Unused Assets.</li>
+  <li>Тип Blueprint, плагін чи модуль якого не завантажено, значки не розпізнають як Blueprint.</li>
+  <li>Ланцюжки підказують, куди йде більша частина ваги, але не показують усіх шляхів; їхні розміри перекриваються.</li>
+  <li>Позначки розміру папок показують власний Disk Size папки, а не її розмір із жорсткими посиланнями.</li>
+  <li>Пропозиції м’яких посилань оцінюють по одному посиланню; якщо зробити м’якими два разом, можна заощадити більше, ніж показує список.</li>
+  <li>Розміри враховують те, що збережено на диску, зокрема жорсткі посилання лише для редактора, як це типово робить Size Map.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tabs.html"><span>Назад</span>Вкладки й Drag Selection</a><a class="next" href="smart_search.html"><span>Далі</span>Smart Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#where">Де це знайти</a></li><li><a href="#badges">Значки</a></li><li><a href="#folder-sizes">Позначки розміру папок</a></li><li><a href="#heavy-blueprints">Важкі Blueprint та їхні ланцюжки</a></li><li><a href="#panel">Панель Dependencies</a></li><li><a href="#tooltip">Розділ підказки</a></li><li><a href="#settings">Налаштування</a></li><li><a href="#limits">Обмеження</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

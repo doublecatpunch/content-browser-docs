@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es" data-page="external_libraries">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Libraries · Content Browser Pro</title>
+<meta name="description" content="Explora en el Explorador de contenido carpetas de recursos que están fuera del proyecto y añade recursos con sus dependencias cuando los necesites.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../external_libraries.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/external_libraries.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/external_libraries.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/external_libraries.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/external_libraries.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/external_libraries.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/external_libraries.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/external_libraries.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/external_libraries.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/external_libraries.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/external_libraries.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html" aria-current="page">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge">UE 5.7–5.9</span></div>
+        <h1>External Libraries</h1>
+        <p class="lead">Explora en el Explorador de contenido carpetas de recursos que están fuera del proyecto y añade recursos con sus dependencias cuando los necesites.</p>
+      </header>
+      <p>Una biblioteca es una carpeta del disco fuera del proyecto: otro proyecto, un pack de Vault, un plugin o una simple carpeta de archivos <code>.uasset</code>. Sus recursos aparecen en el Explorador de contenido bajo la carpeta raíz <span class="ui">External Libraries</span>. No se copia nada al proyecto hasta que lo añades.</p>
+
+<h2 id="where">Dónde encontrarla</h2>
+<ul>
+  <li>En la barra de herramientas del Explorador de contenido: <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span> (<span class="ui">Add Local Library...</span>, <span class="ui">Add Global Library...</span>, <span class="ui">Rescan All Libraries</span> y, mientras se indexa una biblioteca, <span class="ui">Cancel Indexing</span>).</li>
+  <li>En el árbol de carpetas: <span class="ui">External Libraries</span>, con las subcarpetas <span class="ui">Local</span> y <span class="ui">Global</span> y, dentro, una carpeta por biblioteca.</li>
+  <li>Haz clic derecho en un recurso o una carpeta de biblioteca: la sección <span class="ui">External Libraries</span> está al principio del menú.</li>
+  <li>Configuración: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+</ul>
+
+<h2 id="libraries">Bibliotecas locales y globales</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tipo</th><th>Disponible en</th><th>Se guarda en</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local</span></td><td>Solo este proyecto</td><td>La configuración del editor de cada usuario en el proyecto (no se comparte con el equipo)</td></tr>
+    <tr><td><span class="ui">Global</span></td><td>Todos los proyectos de este equipo que tengan el plugin activado</td><td><code>%LOCALAPPDATA%/UnrealEngine/Common/ContentBrowserPro/ExternalLibraries/GlobalLibraries.json</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="add-library">Añadir una biblioteca</h3>
+<ol class="steps">
+  <li>Haz clic en <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Add Local Library...</span></span> (o en <span class="ui">Add Global Library...</span>). Las mismas entradas están en el menú contextual de <span class="ui">External Libraries</span>, <span class="ui">Local</span> y <span class="ui">Global</span>.</li>
+  <li>Elige la carpeta. Una notificación muestra <span class="ui">Indexing External Libraries... (120/480 files)</span> mientras la biblioteca se lee en segundo plano; su botón <span class="ui">Cancel</span> la detiene.</li>
+  <li>Abre <span class="menu"><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Local</span><span class="sep" aria-hidden="true">›</span><span class="ui"><i>library name</i></span></span> (el nombre de la biblioteca) para explorarla.</li>
+</ol>
+<p>También puedes arrastrar una carpeta desde el Explorador de archivos de Windows a <span class="ui">External Libraries</span>, <span class="ui">Local</span> o <span class="ui">Global</span> (al soltarla en <span class="ui">External Libraries</span> se crea una biblioteca local). Se rechaza una carpeta que esté dentro de las carpetas Content, Saved o Intermediate de este proyecto, y también una carpeta que ya sea una biblioteca.</p>
+<p>Para renombrar, desactivar o volver a activar una biblioteca, edita su <span class="ui">Name</span> o <span class="ui">Enabled</span> en las listas <span class="ui">Local Libraries (this project)</span> y <span class="ui">Global Libraries (all projects on this computer)</span> de la página de configuración.</p>
+<div class="note"><strong>UE 5.7:</strong> cuando una biblioteca se desactiva o no se puede acceder a su carpeta, sus carpetas se quitan de la sección <span class="ui">Favorites</span> del Content Browser. Vuelve a añadirlas cuando la biblioteca esté de nuevo disponible.</div>
+
+<h3 id="remove-library">Quitar, volver a escanear, mostrar en el disco</h3>
+<p>Haz clic derecho en la carpeta de la biblioteca:</p>
+<ul>
+  <li><span class="ui">Remove Library...</span> la da de baja tras una confirmación. Los archivos del disco no se eliminan. Una biblioteca global se quita de todos los proyectos de este equipo.</li>
+  <li><span class="ui">Rescan Library</span> la vuelve a leer. Los archivos que no han cambiado se leen de la caché, así que los reescaneos son rápidos.</li>
+  <li><span class="ui">Show in Explorer</span> abre la carpeta en el disco (también en cualquier carpeta dentro de una biblioteca).</li>
+</ul>
+<p><span class="ui">Rescan All Libraries</span> vuelve a leer todas las bibliotecas activadas. <span class="ui">Cancel Indexing</span> detiene todos los escaneos en curso; las bibliotecas conservan lo que muestran hasta el siguiente reescaneo.</p>
+
+<h2 id="browse">Explorar los recursos de una biblioteca</h2>
+<ul>
+  <li><strong>Miniaturas</strong>: la miniatura guardada en el archivo del recurso. Un recurso guardado sin miniatura (por ejemplo, por un script) muestra el icono del motor para su clase.</li>
+  <li><strong>Descripción emergente</strong>: pasa el cursor sobre un recurso para ver su tipo, su biblioteca, la ruta del paquete, si el proyecto ya lo tiene, su estado y sus problemas, la versión del motor con que se guardó y el tamaño del archivo. El estado es <span class="ui">Valid</span>, <span class="ui">Warning</span> o <span class="ui">Invalid</span>, con los motivos (por ejemplo, una dependencia que falta).</li>
+  <li data-edition="pro"><strong>Rich Hover</strong>: en Pro, la tarjeta Rich Hover, más grande, sustituye a esta descripción emergente en los recursos de biblioteca, con una vista previa en vivo de mallas, texturas 2D y materiales cargados desde una copia temporal (no se importa nada). Desactívala con <span class="ui">In External Libraries</span> en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rich Hover</span></span>. Consulta <a href="rich_hover.html">Rich Hover y Quick Look</a>.</li>
+  <li><strong>Indicador In Project</strong>: una pequeña carpeta verde marca los recursos que el proyecto ya tiene, en su ruta original o importados a otra carpeta (arriba a la derecha de un mosaico, tras el nombre en las vistas List y Column). Su descripción emergente indica dónde.</li>
+  <li><strong>Sonidos</strong>: los recursos Sound Wave y Sound Cue se reproducen directamente desde la biblioteca. Haz clic en el botón de la miniatura, pulsa <kbd>Space</kbd> o usa clic derecho › <span class="ui">Play</span> / <span class="ui">Stop</span>.</li>
+  <li><strong>Find in Project</strong>: clic derecho › <span class="ui">Find in Project</span> selecciona las copias del proyecto de los recursos seleccionados.</li>
+  <li><strong>Filtros</strong>: en el menú de filtros del Explorador de contenido, la categoría <span class="ui">External Libraries</span> tiene <span class="ui">In Project</span> y <span class="ui">Not in Project</span>. No filtran los recursos del proyecto.</li>
+</ul>
+<figure class="shot">
+<img src="../images/libraries_tree.png" width="820" height="345" alt="El árbol de carpetas muestra External Libraries con una biblioteca local y una global; la vista de recursos muestra las instancias de material y las mallas de una biblioteca" loading="lazy" decoding="async">
+<figcaption>Recursos de biblioteca en el Explorador de contenido, en <span class="ui">External Libraries</span>.</figcaption>
+</figure>
+<p>El menú de configuración (engranaje) del Explorador de contenido tiene una sección <span class="ui">Content Browser Pro</span> con <span class="ui">Show In Project Indicator</span> y, para la descripción emergente, <span class="ui">Show Information</span> (elige las filas), <span class="ui">Show Thumbnail</span> y <span class="ui">Thumbnail Size</span>.<span data-edition="pro"> Mientras Rich Hover sustituye a la descripción emergente, ahí solo se muestra <span class="ui">Show In Project Indicator</span>.</span></p>
+
+<h2 id="add-to-project">Añadir recursos al proyecto</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Cómo</th><th>Adónde van los recursos</th></tr></thead>
+  <tbody>
+    <tr><td>Clic derecho › <span class="ui">Add to Project...</span>, doble clic o <kbd>Enter</kbd></td><td>A sus rutas originales (<code>/Game/Pack/Meshes/SM_Chair</code> sigue siendo <code>/Game/Pack/Meshes/SM_Chair</code>)</td></tr>
+    <tr><td>Arrastrar a una ventana gráfica del nivel</td><td>A sus rutas originales; después se colocan en el nivel en el punto donde los sueltas</td></tr>
+    <tr><td>Clic derecho › <span class="ui">Add to Folder...</span>, o arrastrar a una carpeta del proyecto</td><td>A esa carpeta. Las referencias entre los recursos copiados se reescriben para sus nuevas rutas.</td></tr>
+    <tr><td>Clic derecho en una carpeta de biblioteca › <span class="ui">Add Folder to Project...</span> o <span class="ui">Add to Folder...</span></td><td>Todo lo que hay en la carpeta y sus subcarpetas, como arriba</td></tr>
+  </tbody>
+</table></div>
+<p>Las dependencias (materiales, texturas, esqueletos...) se copian con los recursos. Una dependencia que el proyecto ya tiene, idéntica, en su ruta original se usa desde allí.</p>
+
+<h3 id="import-dialog">El diálogo de importación</h3>
+<p>Con <span class="ui">Show Import Dialog</span> activado (valor predeterminado), primero se abre <span class="ui">Add to Project — External Libraries</span>:</p>
+<figure class="shot">
+<img src="../images/libraries_import.png" width="986" height="600" alt="El diálogo Add to Project con una malla y las funciones de material, los materiales y las texturas que necesita, con el destino y las opciones" loading="lazy" decoding="async">
+<figcaption>El diálogo de importación de <span class="ui">Add to Project...</span></figcaption>
+</figure>
+<ul>
+  <li><span class="ui">Destination:</span> <span class="ui">Original location</span> o <span class="ui">Project folder</span>, con <span class="ui">Choose Folder...</span>.</li>
+  <li><span class="ui">Include dependencies</span> (activado): si lo desactivas, solo se copian los recursos seleccionados; sus referencias siguen apuntando a las rutas originales.</li>
+  <li><span class="ui">Include soft references</span>: copia también los recursos que solo se cargan bajo demanda.</li>
+  <li><span class="ui">Files that differ:</span> <span class="ui">Skip existing files</span> (predeterminado) conserva el archivo del proyecto; <span class="ui">Overwrite (back up old files)</span> lo sustituye.</li>
+  <li>La lista de paquetes (<span class="ui">State</span>, <span class="ui">Package</span>, <span class="ui">Target</span>, <span class="ui">Size</span>, <span class="ui">Note</span>). Estados: <span class="ui">New</span>, <span class="ui">Identical</span> (se omite), <span class="ui">Reload</span>, <span class="ui">Conflict</span> (el proyecto tiene un archivo distinto), <span class="ui">Update</span>, <span class="ui">Blocked</span> (la columna <span class="ui">Note</span> explica el motivo).</li>
+  <li><span class="ui">External dependencies</span>: paquetes referenciados pero no copiados (<span class="ui">Engine content</span>, <span class="ui">Plugin content</span>, <span class="ui">Project content</span>, <span class="ui">Native type</span>, <span class="ui">Not found</span>, <span class="ui">Left out</span>), cada uno <span class="ui">Hard</span> o <span class="ui">Soft</span>, <span class="ui">Available</span> o <span class="ui">Missing</span>.</li>
+  <li>Si un plugin instalado que aporta dependencias no está activado, <span class="ui">Enable Plugins...</span> lo activa. El editor debe reiniciarse, y después vuelves a iniciar la importación.</li>
+</ul>
+<p>Haz clic en <span class="ui">Add to Project</span> para copiar, o en <span class="ui">Cancel</span> (<kbd>Esc</kbd>).</p>
+<p>Con <span class="ui">Show Import Dialog</span> desactivado, las importaciones empiezan al instante con todas las dependencias, y se conservan los archivos del proyecto que difieren. Las entradas de menú pasan a ser <span class="ui">Add to Project</span> y <span class="ui">Add Folder to Project</span>, sin <code>...</code>.</p>
+
+<h3 id="missing-dependencies">Dependencias que faltan</h3>
+<p>Una dependencia fuerte que no tienen ni la biblioteca ni el proyecto (un archivo que falta, contenido del motor que esta versión del motor no tiene, contenido de un plugin que no está activado) bloquea la importación bajo <span class="ui">The import cannot start:</span> con la indicación «Turn off Include dependencies to add these assets without ...».</p>
+<p>Con <span class="ui">Include dependencies</span> desactivado, los recursos se añaden de todos modos y el paquete aparece en <span class="ui">Imported with missing references:</span>. Se muestran sin él (el material predeterminado, una ranura vacía) hasta que se añada.</p>
+<div class="warn">No guardes estos recursos antes de que el paquete que falta esté en el proyecto, o la referencia se perderá.</div>
+<p>Estos casos siguen bloqueados incluso con <span class="ui">Include dependencies</span> desactivado: mapas y sus actores, Blueprints cuya clase o clase padre está en el paquete que falta, recursos cuya clase se define en él, módulos de código que faltan y paquetes guardados antes de UE 5.1 que van a una carpeta. Las importaciones sin el diálogo siempre incluyen las dependencias: activa <span class="ui">Show Import Dialog</span> para dejar fuera un paquete que falta.</p>
+
+<h3 id="after-import">Después de una importación</h3>
+<ul>
+  <li>Una notificación indica cuántos paquetes se importaron. Los archivos del proyecto sustituidos con <span class="ui">Overwrite</span> se mueven antes a <code>Saved/ContentBrowserPro/ImportBackups/<i>date_time</i>/</code>; el botón <span class="ui">Open backup folder</span> de la notificación abre esa carpeta.</li>
+  <li>Cancelar durante la copia restaura el proyecto.</li>
+  <li>Los archivos nuevos se marcan para añadir cuando el control de código fuente está conectado y el ajuste propio del editor para añadir automáticamente los archivos nuevos está activado.</li>
+  <li>La importación se recuerda (<code>Saved/ContentBrowserPro/ExternalLibraries/ImportHistory.json</code>, por proyecto y usuario), así que los recursos importados a otra carpeta siguen figurando como presentes en el proyecto.</li>
+  <li>Con <span class="ui">Browse to Imported Assets</span> activado, el Explorador de contenido selecciona los recursos importados.</li>
+</ul>
+
+<h2 id="from-plus" data-edition="pro">Si vienes de Content Browser Plus</h2>
+<p data-edition="pro">La primera vez que Pro se inicia en un proyecto con datos de Content Browser Plus, importa las bibliotecas locales, el historial de importación y (si Pro aún no tiene configuración) la configuración de External Libraries de Plus. Los datos de Plus no se modifican. Una notificación enumera lo importado. Para volver a importar, usa <span class="ui">Import from Content Browser Plus...</span> en la categoría <span class="ui">Import from Content Browser Plus</span> de la página de configuración. Desactiva Content Browser Plus en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>: permanece inactivo mientras Pro está activado.</p>
+
+<h2 id="settings">Configuración</h2>
+<p>Por usuario: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>. Clic derecho en <span class="ui">External Libraries</span> › <span class="ui">Open Content Browser Pro Settings...</span> abre esta página.</p>
+<figure class="shot">
+<img src="../images/libraries_settings.png" width="846" height="622" alt="La configuración de External Libraries con las listas de bibliotecas locales y globales y las opciones de importación" loading="lazy" decoding="async">
+<figcaption>La configuración de External Libraries en Editor Preferences.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ajuste</th><th>Valor predeterminado</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local Libraries (this project)</span></td><td>Vacío</td><td>Bibliotecas de este proyecto: <span class="ui">Name</span>, <span class="ui">Path</span>, <span class="ui">Enabled</span>.</td></tr>
+    <tr><td><span class="ui">Global Libraries (all projects on this computer)</span></td><td>Vacío</td><td>Bibliotecas de todos los proyectos de este equipo.</td></tr>
+    <tr><td><span class="ui">Ignored Folder Names</span></td><td><code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>Config</code>, <code>Source</code>, <code>Build</code></td><td>Carpetas que se omiten al buscar contenido en una biblioteca (sin distinguir mayúsculas y minúsculas). Dentro de las carpetas Content solo se omiten las carpetas que empiezan por <code>.</code>.</td></tr>
+    <tr><td><span class="ui">Show Import Dialog</span></td><td>Activado</td><td>Muestra el diálogo de importación antes de añadir recursos.</td></tr>
+    <tr><td><span class="ui">Browse to Imported Assets</span></td><td>Desactivado</td><td>Selecciona los recursos importados en el Explorador de contenido tras una importación.</td></tr>
+    <tr><td><span class="ui">Include Soft References by Default</span></td><td>Activado</td><td>Estado inicial de <span class="ui">Include soft references</span>.</td></tr>
+    <tr><td><span class="ui">Show In Project Indicator</span></td><td>Activado</td><td>Muestra la carpeta verde en los recursos que el proyecto ya tiene.</td></tr>
+    <tr><td><span class="ui">Show Thumbnail in Tooltip</span></td><td>Activado</td><td>Muestra la miniatura en la descripción emergente de los recursos de biblioteca.</td></tr>
+    <tr><td><span class="ui">Tooltip Thumbnail Size</span></td><td>128</td><td>Longitud del lado de esa miniatura, de 64 a 512.</td></tr>
+    <tr><td><span class="ui">Tooltip Information</span></td><td>Todas las filas excepto <span class="ui">Disk Path</span> (<span class="ui">File Path</span> en el menú del engranaje)</td><td>Filas de la descripción emergente.</td></tr>
+    <tr><td><span class="ui">Max Cached Thumbnails</span></td><td>1024</td><td>Cuántas miniaturas de biblioteca se guardan en memoria (de 64 a 16384).</td></tr>
+  </tbody>
+</table></div>
+<p>Cachés de las bibliotecas: <code>Saved/ContentBrowserPro/ExternalLibraries/Cache</code> en el proyecto para las bibliotecas locales, y una carpeta <code>Cache</code> junto a <code>GlobalLibraries.json</code> para las globales.</p>
+
+<h2 id="limits">Limitaciones</h2>
+<ul>
+  <li>Los recursos de las bibliotecas son de solo lectura: no se ofrecen las opciones de renombrar, duplicar, guardar ni eliminar.</li>
+  <li>No se pueden añadir recursos guardados con una versión más reciente del motor, paquetes cocinados ni recursos que necesitan código de un plugin o proyecto que este editor no tiene. La descripción emergente explica el motivo.</li>
+  <li>Los mapas guardados antes de UE 5.1 y los mapas que guardan sus actores en archivos separados (One File Per Actor) solo se pueden añadir en su ubicación original.</li>
+  <li>Este editor carga y vuelve a guardar los paquetes guardados antes de UE 5.1 que se añaden a una carpeta, lo que es más lento.</li>
+  <li>Las fuentes MetaSound se muestran, pero solo se reproducen una vez añadidas al proyecto.</li>
+  <li>Un recurso abierto o con cambios sin guardar en el editor, o un nivel abierto, puede impedir que se sustituya; la columna <span class="ui">Note</span> indica qué hacer. Detén Play In Editor antes de importar.</li>
+  <li>Un pack cuyos archivos se movieron dentro de su carpeta Content después de guardarse muestra nombres que faltan. La fila Status de la descripción emergente del recurso indica entonces qué carpeta usar como carpeta de la biblioteca: cambia el valor <span class="ui">Path</span> de la biblioteca en la página de configuración, o quita la biblioteca y añade esa carpeta.</li>
+  <li>Solo para el editor. Nada se ejecuta en un juego empaquetado y la función no realiza conexiones de red.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="menus.html"><span>Anterior</span>Dónde está cada cosa</a><a class="next" href="safe_move.html"><span>Siguiente</span>Safe Move &amp; Rename</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#where">Dónde encontrarla</a></li><li><a href="#libraries">Bibliotecas locales y globales</a></li><li><a href="#browse">Explorar los recursos de una biblioteca</a></li><li><a href="#add-to-project">Añadir recursos al proyecto</a></li><li><a href="#from-plus">Si vienes de Content Browser Plus</a></li><li><a href="#settings">Configuración</a></li><li><a href="#limits">Limitaciones</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

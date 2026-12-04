@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting &amp; FAQ · Content Browser Pro</title>
+<meta name="description" content="Answers to common questions and problems, and what to send with a support request.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="troubleshooting.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Troubleshooting &amp; FAQ</h1>
+        <p class="lead">Answers to common questions and problems, and what to send with a support request.</p>
+      </header>
+      <h2 id="install_menus">Install and menus</h2>
+
+<h3 id="no_button">I don't see the Content Browser Pro button.</h3>
+<p>Check that the plugin is enabled in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> and restart the editor. The button sits on the Content Browser toolbar. The plugin runs on Windows in the editor only.</p>
+
+<h3 id="missing_entry" data-edition="pro">A menu entry or a panel is missing.</h3>
+<p data-edition="pro">The feature is probably switched off. Open <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> and switch it on; its status tells you when it needs another feature, for example <span class="ui">Unused Assets</span> needs <span class="ui">Safe Move &amp; Rename</span>. Many right-click entries also appear only for a matching selection (one folder, maps only, project assets only): <a href="menus.html">Where things are</a> lists the conditions. Less used entries are in the <span class="ui">Inspect</span> submenu.</p>
+
+<h3 id="restart">When do I need to restart the editor?</h3>
+<p>After you enable or disable the plugin (either edition) in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</p>
+<p data-edition="pro">Feature switches apply at once; an entry that needs a restart says "(restart the editor to apply)".</p>
+
+<h3 id="plus_and_pro">Both editions are enabled.</h3>
+<p data-edition="pro">Plus then stays inactive and shows a notification with an <span class="ui">Open Plugins</span> link: Pro already includes everything Plus does. Disable Content Browser Plus in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> and restart. Your Plus libraries and import history are imported into Pro; see <a href="index.html#editions">Editions</a>.</p>
+
+
+<h3 id="reset_settings">How do I reset a feature's settings?</h3>
+<p>Open its page in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span> and click <span class="ui">Reset to Defaults</span>. <span class="ui">Export...</span> saves a page's values first if you want to keep them.</p>
+<p data-edition="pro">Team rules in Project Settings have no reset: revert <code>Config/DefaultEditor.ini</code> in source control.</p>
+
+<h3 id="docs_tab">The documentation does not open in the editor.</h3>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> shows these pages in an editor tab with the editor's built-in web browser. The entry is unavailable, and its tooltip says why, when the editor runs without rendering (<code>-NullRHI</code>), with <code>-nocef</code>, or with the built-in browser switched off (<code>[Browser] bEnabled=False</code> in the engine configuration). <span class="ui">In a Web Browser</span> opens the same pages from the plugin's folder in your default web browser instead.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">A library shows no assets.</h3>
+<ol class="steps">
+  <li>Check the folder in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+  <li>Right-click the library's folder under <span class="ui">External Libraries</span> and choose <span class="ui">Rescan Library</span>.</li>
+</ol>
+
+<h3 id="cannot_import">An asset cannot be added to the project.</h3>
+<p>Its tooltip says why. Assets saved by a newer engine than yours, or that need code of a plugin that is not enabled, cannot be added. A missing dependency blocks the import while <span class="ui">Include dependencies</span> is on; in the import dialog you can turn it off. Do not save such assets before the missing package is added.</p>
+
+<h3 id="library_readonly">Why can't I rename or delete a library asset?</h3>
+<p>Library assets are read-only until you add them to the project, so those menu entries are hidden. Add the asset first, then work on the project copy.</p>
+
+<h3 id="slow_scan">Indexing a large library takes long.</h3>
+<p>Libraries are indexed in the background; unchanged files come from a cache on later starts. <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> stops it (the entry shows only while indexing runs). Use <span class="ui">Rescan Library</span> later.</p>
+
+<section data-edition="pro">
+<h2 id="pro_features">Pro features</h2>
+
+<h3 id="locked_files">A team file is locked by someone else.</h3>
+<p>The plugin does not write a team file that another user has locked; the message names the file and the user, and nothing is changed. Ask them to submit or unlock it, then repeat the change. A read-only file that cannot be checked out (offline) is not written either. See <a href="general.html#team_data">Team data and source control</a>.</p>
+
+<h3 id="git_submit">My team data does not show in Submit Content (Git, Subversion).</h3>
+<p>Use <span class="ui">Submit Content Browser Pro Data...</span> in the status bar's revision control menu or the <span class="ui">Tools</span> menu. With Git, push the commit afterwards.</p>
+
+<h3 id="undo">How do I undo a Content Browser Pro operation?</h3>
+<p>Use the notification's Undo, the <a href="journal.html">Operation Journal</a>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> in a Content Browser or the Operation Journal tab when the editor itself has nothing to undo: the plugin then offers its last operation of this session (up to 30 minutes old) in a notification. The setting is <span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span> on the Operation Journal page.</p>
+
+<h3 id="no_badges">I don't see badges.</h3>
+<p>Badges show on project assets in the Tile and List views only, not in the Column view or on External Libraries assets. Check that the providers are on in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>. Some badges need the Project Index to be up to date first.</p>
+
+<h3 id="search_typing" data-edition="pro">The Content Browser search box ignores typing (UE 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.9:</strong> when a tab that gets its own status bar opens, the editor rebuilds its toolbars, and a Content Browser search box that had keyboard focus can still look focused while it ignores typing. An <a href="actor_palette.html">Actor Palette</a> tab is such a tab. Click somewhere else, then into the search box again.</p>
+
+<h3 id="details_dropdown" data-edition="pro">A dropdown in the Details panel closes when a Rich Hover card shows (UE 5.8, 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.8, 5.9:</strong> the editor refreshes a selected actor's Details panel when the base material of one of its materials with Custom Primitive Data parameters finishes compiling new shaders. A <a href="rich_hover.html">Rich Hover</a> card's live preview of a material that shares that base material, or of a mesh that uses one, can start such a compile, so an open dropdown in that Details panel can close about half a second after the card shows. Open the dropdown again, or deselect the actor first. On UE 5.7 such cards show as their thumbnails, so this does not happen there.</p>
+</section>
+
+<h2 id="performance">Performance</h2>
+
+<h3 id="slow_scroll">The Content Browser feels slow.</h3>
+<ol class="steps">
+  <li data-edition="pro">Open <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>, click <span class="ui">Reset Counters</span>, scroll, and look at the <span class="ui">Total (ms)</span> and <span class="ui">Max (ms)</span> columns. Close the tab again: it refreshes every second while shown.</li>
+  <li data-edition="pro">Switch off the badge or folder mark provider that costs most in <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>, or switch off the feature in <span class="ui">Features</span>.</li>
+  <li>To rule the plugin's row decorations out, type <code>ContentBrowserPro.RowDecorations.Enable 0</code> in the console. New rows are then left as the engine builds them; set it back to 1 afterwards.</li>
+</ol>
+
+<h2 id="support">Support</h2>
+
+<h3 id="copy_diagnostics" data-edition="pro">What should I send with a support request?</h3>
+<p data-edition="pro">Open <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span> and click <span class="ui">Copy Diagnostics</span>, then paste the report. It holds versions, features, changed settings and recent plugin log lines; login tokens and your user folder name are removed, and nothing is sent anywhere.</p>
+<p data-edition="pro">The report can also hold project, folder and asset names. GitHub Issues are public: read the report before you post it there and remove the names you cannot share.</p>
+
+<h3 id="logs">Which log lines help?</h3>
+<p>In <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span>, filter by the plugin's categories: <code>LogContentBrowserPro</code> and <code>LogExternalLibraries</code>. Do not post whole log files: they can contain launcher login codes.</p>
+<p data-edition="pro">Pro features log to <code>LogCBProCore</code>, <code>LogCBProSafeMove</code>, <code>LogCBProTags</code>, <code>LogCBProUnused</code>, <code>LogCBProIndex</code>, <code>LogCBProRedirects</code>, <code>LogCBProFavorites</code>, <code>LogCBProValidator</code>, <code>LogCBProAssetZoo</code>, <code>LogCBProJournal</code>, <code>LogCBProWorkspaces</code>, <code>LogCBProDeps</code>, <code>LogCBProSmartSearch</code>, <code>LogCBProPreview</code>, <code>LogCBProPalette</code> and <code>LogCBProNavigation</code>.</p>
+      <nav class="pager"><a class="prev" href="scripting.html"><span>Previous</span>Scripting &amp; CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install_menus">Install and menus</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#pro_features">Pro features</a></li><li><a href="#performance">Performance</a></li><li><a href="#support">Support</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

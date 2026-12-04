@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="smart_search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Search 및 Smart Folders · Content Browser Pro</title>
+<meta name="description" content="콘텐츠 브라우저 검색창에서 크기와 레퍼런스로 검색하고, 행으로 검색을 구성하며, Smart Folder로 저장합니다.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="메뉴"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>한국어</span></summary>
+      <ul><li><a href="../smart_search.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/smart_search.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/smart_search.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/smart_search.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/smart_search.html" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="../es/smart_search.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/smart_search.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/smart_search.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/smart_search.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/smart_search.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/smart_search.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="자동" data-light="라이트" data-dark="다크" title="테마"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">자동</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="일치하는 항목이 없습니다"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">시작하기</p><ul><li><a href="index.html">개요</a></li><li><a href="menus.html">기능 위치</a></li></ul><p class="nav-group">기능</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">탭 및 Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html" aria-current="page">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">참고 자료</p><ul><li><a href="general.html">스위치 및 배지</a></li><li><a href="scripting.html">스크립팅 및 CI</a></li><li><a href="troubleshooting.html">문제 해결</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Smart Search 및 Smart Folders</h1>
+        <p class="lead">콘텐츠 브라우저 검색창에서 크기와 레퍼런스로 검색하고, 행으로 검색을 구성하며, Smart Folder로 저장합니다.</p>
+      </header>
+      <h2 id="where">위치</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>위치</th><th>항목</th></tr></thead>
+<tbody>
+<tr><td>모든 콘텐츠 브라우저 검색창(콘텐츠 드로어 포함)</td><td><span class="ui">Pro Search Keys</span> 아래에 추천되는 Pro 키(<code>disksize</code>,
+<code>refs</code> 등)</td></tr>
+<tr><td>콘텐츠 브라우저 툴바 버튼 <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span>
+및 <span class="menu"><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span></td></tr>
+<tr><td>메인 메뉴</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span></td></tr>
+<tr><td>검색창의 <span class="ui">Save Search</span> 버튼</td><td><span class="ui">Save as Smart Folder...</span></td></tr>
+<tr><td>소스 패널에서 컬렉션 섹션 헤더의 <span class="ui">+</span></td><td><span class="ui">New Smart Folder from the Current Search...</span>(메뉴의 첫 번째 항목)</td></tr>
+<tr><td>에셋 뷰의 빈 공간 우클릭</td><td><span class="ui">Save Search as Smart Folder...</span></td></tr>
+<tr><td>소스 패널, <span class="ui">Smart Folders</span> 섹션</td><td>사용자의 Smart Folder. 하나를 우클릭하면
+<span class="ui">Edit in Smart Search Builder</span> 및 <span class="ui">Copy Query</span>가 있습니다</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="syntax">검색창 구문</h2>
+<p>Pro 키는 콘텐츠 브라우저 검색창이 이미 이해하는 모든 구문과 함께 사용할 수 있습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>텍스트</th><th>찾는 항목</th></tr></thead>
+<tbody>
+<tr><td><code>Rock</code></td><td>이름, 경로, 클래스 또는 컬렉션 이름에 "rock"이 포함된 항목(경로, 클래스, 컬렉션은
+콘텐츠 브라우저의 검색 설정이 허용하는 경우)</td></tr>
+<tr><td><code>Name=SM_</code>, <code>Path=/Game/Props</code>, <code>Type=StaticMesh</code></td><td>엔진의 키("포함"을 의미)</td></tr>
+<tr><td><code>Triangles&gt;500</code>, <code>TextureGroup=World</code></td><td>에셋 타입의 에셋 레지스트리 태그</td></tr>
+<tr><td><code>A AND B</code>, <code>A B</code>, <code>A OR B</code></td><td>둘 다, 둘 다(공백은 AND), 둘 중 하나</td></tr>
+<tr><td><code>NOT (Type=StaticMesh)</code></td><td>그 밖의 모든 항목. <code>NOT</code> 뒤의 조건은 괄호로 묶으세요</td></tr>
+<tr><td><code>+Rock</code>, <code>Rock...</code>, <code>...Rock</code>, <code>-Rock</code></td><td>정확히 일치, 시작 문자열, 끝 문자열, 포함하지 않음</td></tr>
+<tr><td><code>'Old Rock'</code></td><td>공백이나 연산자 문자가 있는 값</td></tr>
+</tbody>
+</table></div>
+<p>AND와 OR은 왼쪽에서 오른쪽으로 평가됩니다. 섞어 쓸 때는 <code>A AND (B OR C)</code>처럼 작성하세요.</p>
+
+<h2 id="keys">Pro 검색 키</h2>
+<p>크기 키와 개수 키는 <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>,
+<code>&gt;=</code>를 받으며, 숫자는 <a href="project_index.html">Project Index</a>에서 가져옵니다. <code>tag</code>는
+<code>=</code>와 <code>!=</code>만 받으며(<code>tag=*</code>: 태그가 있는 모든 에셋, <code>tag!=*</code>: 태그 없음),
+<span class="ui">Pro Tags</span> 아래에 추천됩니다.</p>
+<figure class="shot">
+<img src="../images/smart_keys.png" width="907" height="357" alt="Pro 검색 키를 보여 주는 추천 목록이 있는 콘텐츠 브라우저 검색창" loading="lazy" decoding="async">
+<figcaption>검색창 추천 목록의 Pro 검색 키.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>키</th><th>값</th><th>의미</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code>disksize</code></td><td>크기</td><td>디스크상의 패키지 크기</td><td><code>disksize&gt;'10MB'</code></td></tr>
+<tr><td><code>totalsize</code></td><td>크기</td><td>자체 크기에 하드 레퍼런스하는 모든 항목을 더한 크기(로드할 때 함께 로드되는 양)</td><td><code>totalsize&gt;'100MB'</code></td></tr>
+<tr><td><code>refs</code></td><td>개수</td><td>이 에셋을 레퍼런스하는 패키지(하드 및 소프트)</td><td><code>refs=0</code></td></tr>
+<tr><td><code>hardrefs</code></td><td>개수</td><td>이 에셋을 하드 레퍼런스하는 패키지</td><td><code>hardrefs&gt;10</code></td></tr>
+<tr><td><code>softrefs</code></td><td>개수</td><td>이 에셋을 소프트 레퍼런스하는 패키지</td><td><code>softrefs&gt;0</code></td></tr>
+<tr><td><code>deps</code></td><td>개수</td><td>이 에셋이 레퍼런스하는 패키지(하드 및 소프트)</td><td><code>deps=0</code></td></tr>
+<tr><td><code>missingdeps</code></td><td>개수</td><td>존재하지 않는 패키지에 대한 레퍼런스</td><td><code>missingdeps&gt;0</code></td></tr>
+<tr><td><code>stringrefs</code></td><td>개수</td><td>이 에셋에 대한 컨피그 및 문자열 레퍼런스</td><td><code>stringrefs&gt;0</code></td></tr>
+<tr><td><code>tag</code></td><td>태그</td><td><a href="tags.html">Tag Manager</a>의 태그(Tag Manager가 켜져 있을 때)</td><td><code>tag=Biome.Desert</code></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>크기</strong>: 단위 없는 숫자는 바이트입니다(<code>disksize&gt;1048576</code>). 단위는 따옴표 안에 씁니다.
+<code>disksize&gt;'10MB'</code>, <code>totalsize&gt;='1.5 GB'</code>. 단위: B, KB, MB, GB, TB 및 KiB, MiB, GiB, TiB이며, 모두
+1024 기반이고 대소문자 구분이 없으며 공백은 있어도 없어도 됩니다. 따옴표가 없으면 검색창이 <code>10MB</code>를 두 단어로 나눕니다.</li>
+<li><strong>크기에 <code>=</code>를 쓰면 입력한 정밀도로 일치합니다.</strong> 따라서 에디터에서 복사한 크기로 해당
+에셋을 찾을 수 있습니다. <code>disksize='16.708 KiB'</code>. <code>&lt;</code>와 <code>&gt;</code>는 입력한 숫자 자체와 비교합니다.</li>
+<li><code>refs=0</code>은 이 에셋을 레퍼런스하는 항목이 없다는 뜻입니다. 그것만으로 미사용 에셋이 되지는 않습니다(
+<a href="unused_assets.html">Unused Assets</a> 참고).</li>
+<li>Project Index에 아직 숫자가 없는 에셋은 어떤 크기 키나 개수 키에도 일치하지 않으며, Project Index가
+꺼져 있는 동안에는 어떤 에셋도 일치하지 않습니다. 따라서 <code>refs!=0</code>은 인덱스가 모르는 에셋을 절대
+나열하지 않습니다. 레퍼런스 키와 <code>totalsize</code>는 프로젝트 콘텐츠에만 적용됩니다.</li>
+<li><strong>추천</strong>: 키의 글자를 두 개 이상 입력하면 추천 목록에 그 글자가 이름에 포함된 모든 키가
+도움말 한 줄과 함께 표시됩니다(<code>ref</code>는 <code>refs=</code>, <code>hardrefs=</code>, <code>softrefs=</code>,
+<code>stringrefs=</code>를 나열). 연산자 뒤에서는 예시 값을 제안합니다.</li>
+</ul>
+
+<h2 id="builder">행으로 검색 구성하기</h2>
+<ol class="steps">
+<li>콘텐츠 브라우저에서 검색할 폴더를 선택한 다음(선택 사항),
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search Builder...</span></span>를 선택합니다. 해당 브라우저용
+<span class="ui">Smart Search</span> 탭이 열립니다.</li>
+<li><span class="ui">Where to search</span>에서 <span class="ui">Selected folders: <i>names</i></span>(해당
+폴더와 하위 폴더) 또는 <span class="ui">Whole project (all roots)</span>(콘텐츠 브라우저가 보여 주는 모든 항목.
+엔진 및 플러그인 콘텐츠도 표시 중이면 포함)를 선택합니다.</li>
+<li><span class="ui">Match</span>에서 <span class="ui">All (AND)</span> 또는 <span class="ui">Any (OR)</span>
+<span class="ui">of these conditions</span>를 선택합니다.</li>
+<li><span class="ui">Add Condition</span>을 클릭합니다. 행에서 필드, 연산자, 값을 고릅니다. 행이 일치하는 항목을 제외하려면
+<span class="ui">NOT</span>을 켭니다. 값 상자는 <code>+Rock</code>,
+<code>Rock...</code>, <code>...Rock</code>, <code>-Rock</code>을 받으며, 여기서는 공백에 따옴표가 필요 없습니다.</li>
+<li>괄호 한 단계를 사용하려면 <span class="ui">Add Group</span>을 클릭합니다. 각 그룹에는 자체 all / any가 있습니다.</li>
+<li>행 아래의 개수를 확인한 다음 <span class="ui">Apply</span>, <span class="ui">Save as Smart Folder...</span>,
+<span class="ui">Copy</span> 또는 <span class="ui">Clear</span>를 클릭합니다.</li>
+</ol>
+<figure class="shot">
+<img src="../images/smart_builder.png" width="986" height="546" alt="검색을 구성하는 행 세 개가 있는 Smart Search Builder" loading="lazy" decoding="async">
+<figcaption><span class="ui">Smart Search Builder</span>.</figcaption>
+</figure>
+<ul>
+<li><strong>필드</strong>: <span class="ui">Any text</span>, <span class="ui">Name</span>, <span class="ui">Path</span>,
+<span class="ui">Type</span>, <span class="ui">Collection</span>(콘텐츠 브라우저의 Search Collections 설정이
+필요), Pro 키(예: <span class="ui">Disk Size (disksize)</span>), <span class="ui">Tag (Tag Manager)</span>
+(Tag Manager가 켜져 있을 때), 그리고 행에
+<code>Type=&lt;class&gt;</code>가 있으면 Texture Group 같은 해당 클래스의 에셋 레지스트리 태그. 필드 목록에는
+<span class="ui">Search fields</span> 상자가 있습니다. 이름의 일부를 입력하고 <kbd>Up</kbd> / <kbd>Down</kbd>으로 이동하고,
+<kbd>Enter</kbd>로 선택하고, <kbd>Esc</kbd>로 닫습니다.</li>
+<li><strong>검색 텍스트</strong>: 위쪽 상자에는 검색창에 입력할 수 있는 것과 같은 텍스트가 들어 있습니다. 이 텍스트를 편집하면
+행이 갱신되고, 행을 바꾸면 텍스트가 갱신됩니다. 행으로 나타낼 수 없는 검색(예: 괄호 없이 AND와 OR을 섞거나,
+그룹이 한 단계보다 깊게 중첩된 경우)이면 행이 이유와 함께 비활성화되며, 텍스트는 계속 편집할 수 있습니다.</li>
+<li><strong>실시간 개수</strong>: <span class="ui">120 matches in 6,377 items searched</span>(예시 숫자)와 처음 몇 개의
+일치 항목이 표시되며, 변경할 때마다 잠시 후 백그라운드에서 다시 셉니다. 일치 항목을 더블클릭하면 콘텐츠
+브라우저에 표시됩니다. 아무것도 로드하지 않습니다.</li>
+<li><span class="ui">Apply</span>는 빌더를 연 콘텐츠 브라우저에, 그렇지 않으면 기본 브라우저에 검색을 넣습니다.</li>
+<li><span class="ui">Recent</span>에는 빌더에서 적용, 저장 또는 복사한 검색이 나열됩니다
+(<span class="ui">Clear Recent Searches</span>로 지울 수 있음). 메뉴에서 열면 빌더는 가장 최근 검색으로 시작하며,
+브라우저의 현재 검색을 가져오지 않습니다.</li>
+</ul>
+
+<h2 id="smart_folders">Smart Folders</h2>
+<p>Smart Folder는 저장된 검색으로, 선택할 때마다 새 에셋을 포함해 일치하는 항목을 나열합니다. 소스 패널의 자체
+<span class="ui">Smart Folders</span> 섹션에 있는 동적 컬렉션이며, 이 섹션은 Smart Folder가 하나 생기면
+나타납니다.</p>
+<figure class="shot">
+<img src="../images/smart_folders.png" width="980" height="652" alt="Smart Folders 섹션, 일치 수, 열린 Smart Folder 하나가 있는 소스 패널" loading="lazy" decoding="async">
+<figcaption>소스 패널의 Smart Folder.</figcaption>
+</figure>
+<h3 id="create">Smart Folder 만들기</h3>
+<ol class="steps">
+<li>콘텐츠 브라우저에 검색을 입력합니다(또는 빌더에서 구성합니다).</li>
+<li><a href="#where">위치</a>에 나열된 항목 중 하나를 선택합니다. 예:
+<span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span><span class="sep" aria-hidden="true">›</span><span class="ui">New Smart Folder...</span></span>.</li>
+<li><span class="ui">Name</span>을 입력하고(모든 컬렉션 이름과 마찬가지로 공백 없이), <span class="ui">Search</span>를
+확인하고, <span class="ui">Where to search</span>를 선택한 다음 <span class="ui">OK</span>를 클릭합니다.</li>
+</ol>
+<ul>
+<li>브라우저에 검색 텍스트가 없으면 <span class="ui">+</span>, <span class="ui">Save Search</span>, 우클릭 항목이
+비활성화되며, 툴팁에 이유가 표시됩니다. 툴바 메뉴의 <span class="ui">New Smart Folder...</span>는 항상
+대화 상자를 열며, 거기서 검색을 입력할 수 있습니다.</li>
+<li>필터 필은 Smart Folder에 포함되지 않습니다. 타입 필터가 켜져 있으면 대화 상자에 저장되지 않는다고 표시됩니다.</li>
+<li><span class="ui">Whole project (all roots)</span>는 콘텐츠 브라우저가 엔진 및 플러그인 콘텐츠를 보여 주는 동안 그 콘텐츠도
+나열합니다. Smart Folder를 프로젝트 폴더로 제한하려면 <span class="ui">Selected folders</span>를 선택하세요.</li>
+</ul>
+<div class="note"><strong>UE 5.7:</strong> 새 Smart Folder를 만든 뒤 Content Browser에 표시하면 열려 있는 모든 Content Browser가 <span class="ui">Smart Folders</span> 섹션을 한 번 다시 만듭니다. 이때 그 섹션의 검색 텍스트와 그 섹션을 가리키는 뒤로/앞으로 기록 항목이 지워집니다. 소스 패널에서 직접 Smart Folder를 선택할 때는 그렇지 않습니다.</div>
+<h3 id="edit">편집, 복사, 이름 변경, 삭제</h3>
+<ul>
+<li>Smart Folder 우클릭 › <span class="ui">Edit in Smart Search Builder</span>: 빌더가 해당 검색으로 열립니다.
+<span class="ui">Save</span>를 누르면 변경 사항이 다시 저장됩니다.</li>
+<li><span class="ui">Copy Query</span>는 검색 텍스트를 복사합니다.</li>
+<li>엔진 자체의 Rename, Set Color, Delete 및 중첩은 다른 컬렉션과 똑같이 동작합니다.</li>
+</ul>
+<h3 id="match_counts">일치 개수</h3>
+<p>각 Smart Folder의 행에는 엔진이 무한대 기호를 표시하는 자리에 찾은 항목 수가 표시됩니다. 개수는 에셋이 바뀌고
+몇 초 뒤 백그라운드에서 갱신되며, Smart Folders 섹션이 표시되는 동안에만 갱신되고, 에디터에서 플레이 중이거나
+대화 상자가 열려 있을 때는 갱신되지 않습니다. <code>-</code>는 아직 세지 않음, <code>...</code>는 세는 중, <code>!</code>는
+검색에 오류가 있음을 뜻합니다. 숫자에 커서를 올리면 무엇을 세는지와 최신 상태인지 표시됩니다.</p>
+<h3 id="storage">저장 위치</h3>
+<p>Smart Folder는 개인용입니다. 각각 프로젝트의
+<code>Saved/ContentBrowserPro/SmartSearch/Collections/</code>에 컬렉션 파일 하나로 저장되며, 소스 컨트롤용이 아닙니다.</p>
+
+<h2 id="fuzzy">Fuzzy Search와 함께 사용</h2>
+<p><a href="fuzzy_search.html">Fuzzy Search</a>가 켜져 있으면 빌더의 개수, Smart
+Folders, 에셋 소스에서 일반 단어가 검색창에서와 같이 일치합니다(<span class="ui">Search Box Mode</span>가 적용됨).
+빌더는 모드와 관계없이 일치 항목을 잘 일치하는 순으로 나열하고 필드 목록에 순위를 매깁니다(<code>colection</code>은 Collection을
+찾습니다).</p>
+
+<h2 id="sources">에셋 소스</h2>
+<p><a href="asset_zoo.html">Asset Zoo</a>는 <span class="ui">Smart Search</span>(검색 텍스트, 선택적으로
+<span class="ui">In Folder</span>) 또는 <span class="ui">Smart Folder</span>(사용자의 Smart Folder 중 하나를 지금
+검색)에서 에셋을 가져올 수 있습니다. 둘 다 에디터 전체 설정에 따라 콘텐츠 브라우저가 보여 주는 항목을 검색합니다(Show Engine Content와
+Show Plugin Content가 켜져 있으면 엔진 및 플러그인 콘텐츠도 포함). 프로젝트 에셋으로 제한하려면 <span class="ui">In Folder</span>에
+프로젝트 폴더를 지정하세요.</p>
+
+<h2 id="settings">설정</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Smart Search</span></span>(사용자별). 프로젝트
+세팅은 없습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>설정</th><th>기본값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Key Suggestions</span></td><td>On</td><td>검색창 추천의 <span class="ui">Pro Search Keys</span> 아래에 Pro 키를 표시합니다.</td></tr>
+<tr><td><span class="ui">Show Smart Folder Counts</span></td><td>On</td><td>Smart Folder 옆에 일치 개수를 표시합니다.</td></tr>
+<tr><td><span class="ui">Live Count Delay</span></td><td>0.3초</td><td>변경 후 빌더가 다시 세기 전에 기다리는 시간(0.05~2).</td></tr>
+<tr><td><span class="ui">Max Preview Results</span></td><td>50</td><td>빌더가 개수 아래에 나열하는 일치 항목 수(10~500).</td></tr>
+<tr><td><span class="ui">Max Per Class Samples</span></td><td>500</td><td>타입의 필드를 찾기 위해 읽는 해당 타입의 에셋 수.</td></tr>
+<tr><td><span class="ui">Max Recent Searches</span></td><td>20</td><td>빌더가 보관하는 최근 검색 수(0이면 없음).</td></tr>
+</tbody>
+</table></div>
+<p>기능 전체는 <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span>에서 끕니다
+(<span class="ui">Smart Search</span>, <a href="general.html">기능 스위치</a> 참고). 끄면 키, 빌더,
+메뉴, Smart Folders 섹션이 사라지며, Pro 키가 있는 검색은 아무것도 일치하지 않습니다. Smart Folder 파일은 남아 있다가
+다시 켜면 돌아옵니다. 스크립팅: <a href="scripting.html#smart_search">Smart Search 스크립팅</a>.</p>
+
+<h2 id="limits">제한 사항</h2>
+<ul>
+<li>Pro 키는 에셋에만 적용됩니다. 폴더, External Libraries 항목, C++ 클래스는 절대 일치하지 않습니다. 레퍼런스
+키와 <code>totalsize</code>는 프로젝트 콘텐츠에만 적용됩니다.</li>
+<li>Smart Folder는 개인용이며, 팀 Smart Folder는 없습니다.</li>
+<li>Smart Folder의 검색은 한 줄이며, 이름에는 공백을 쓸 수 없습니다.</li>
+<li>빌더는 그룹을 한 단계만 표시합니다.</li>
+<li>콘텐츠 브라우저 밖(빌더의 개수, 일치 개수, 에셋 소스)에서는 개별 브라우저의 설정이 아닌 에디터 전체의 콘텐츠 브라우저
+설정이 적용되므로, 자체 설정이 있는 브라우저는 다른 개수를 표시할 수 있습니다.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="dependencies.html"><span>이전</span>Dependency Insights</a><a class="next" href="fuzzy_search.html"><span>다음</span>Fuzzy Search</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro는 Double Cat Punch가 만든 언리얼 에디터 플러그인입니다. 에디터 전용이며 패키징된 게임이나 서버에서는 전혀 실행되지 않습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p>이 페이지의 내용</p>
+    <ul><li><a href="#where">위치</a></li><li><a href="#syntax">검색창 구문</a></li><li><a href="#keys">Pro 검색 키</a></li><li><a href="#builder">행으로 검색 구성하기</a></li><li><a href="#smart_folders">Smart Folders</a></li><li><a href="#fuzzy">Fuzzy Search와 함께 사용</a></li><li><a href="#sources">에셋 소스</a></li><li><a href="#settings">설정</a></li><li><a href="#limits">제한 사항</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ko.js"></script>
+<script src="../site/site.js" data-copy="복사" data-copied="복사됨" data-close="닫기"></script>
+</body>
+</html>

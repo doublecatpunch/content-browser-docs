@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de" data-page="asset_zoo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Zoo · Content Browser Pro</title>
+<meta name="description" content="In einem Schritt ein beschriftetes, beleuchtetes Präsentationslevel aus einem Ordner, einer Sammlung, einem Tag oder einer Auswahl erstellen und es wieder rückgängig machen.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Deutsch</span></summary>
+      <ul><li><a href="../asset_zoo.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/asset_zoo.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/asset_zoo.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/asset_zoo.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/asset_zoo.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/asset_zoo.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/asset_zoo.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/asset_zoo.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/asset_zoo.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/asset_zoo.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/asset_zoo.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automatisch" data-light="Hell" data-dark="Dunkel" title="Design"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automatisch</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Keine Treffer"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Erste Schritte</p><ul><li><a href="index.html">Übersicht</a></li><li><a href="menus.html">Wo Sie was finden</a></li></ul><p class="nav-group">Funktionen</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html" aria-current="page">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referenz</p><ul><li><a href="general.html">Schalter &amp; Badges</a></li><li><a href="scripting.html">Skripting &amp; CI</a></li><li><a href="troubleshooting.html">Fehlerbehebung</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Asset Zoo</h1>
+        <p class="lead">In einem Schritt ein beschriftetes, beleuchtetes Präsentationslevel aus einem Ordner, einer Sammlung, einem Tag oder einer Auswahl erstellen und es wieder rückgängig machen.</p>
+      </header>
+      <p>Ein Asset Zoo ist ein neues Level mit einem Actor pro Asset, in einem beschrifteten Raster mit Lichtern und einer Kamera pro Gruppe. Verwenden Sie ihn, um sich ein Asset-Pack anzusehen, einen Ordner vor einer Bereinigung zu prüfen oder Materialien zu vergleichen.</p>
+
+<h2 id="where">Wo Sie es finden</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Wo</th><th>Was verwendet wird</th></tr></thead>
+<tbody>
+<tr><td>Kontextmenü für Assets, Abschnitt <span class="ui">Content Browser Pro</span> › <span class="ui">Create Asset Zoo...</span></td><td>die ausgewählten Assets</td></tr>
+<tr><td>Kontextmenü für Ordner, Abschnitt <span class="ui">Content Browser Pro</span> › <span class="ui">Create Asset Zoo...</span></td><td>die ausgewählten Ordner und alles darunter</td></tr>
+<tr><td><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Create Asset Zoo...</span></span> (Symbolleiste des Content-Browsers)</td><td>die im Browser ausgewählten Assets und Ordner oder, wenn nichts ausgewählt ist: Sie wählen im Dialog eine Sammlung, einen Tag oder eine Gruppe</td></tr>
+</tbody>
+</table></div>
+<p>Ein Rechtsklick auf Ordner und Assets zugleich öffnet das Ordnermenü der Engine, das nur die Ordner kennt. Verwenden Sie den Eintrag in der Symbolleiste, um einen Zoo aus beidem zu erstellen.</p>
+
+<h2 id="create">Einen Zoo erstellen</h2>
+<ol class="steps">
+<li>Öffnen Sie <span class="ui">Create Asset Zoo...</span>. Direkt nach dem Start, solange der Editor noch Assets erkennt, werden Sie gebeten, es später erneut zu versuchen.</li>
+<li>Prüfen Sie unter <span class="ui">Source</span> die Option <span class="ui">Assets from</span> und ihre Parameter. Der Dialog zählt die Assets und zeigt, wie viele platziert werden können.</li>
+<li>Legen Sie <span class="ui">Level</span>, <span class="ui">Layout</span> und <span class="ui">Environment</span> fest (siehe unten).</li>
+<li>Öffnen Sie <span class="ui">Details</span>, um zu sehen, was <span class="ui">Create</span> tun würde: <span class="ui">Not supported</span>-Assets mit Grund, Elemente <span class="ui">Left out by the source</span> und was <span class="ui">Can be placed</span>, nach Gruppe. Die Anzeige aktualisiert sich, wenn Sie die Quelle oder die Optionen ändern.</li>
+<li>Klicken Sie auf <span class="ui">Create</span>. Haben geöffnete Level ungespeicherte Änderungen, bittet der Editor Sie, sie zuerst zu speichern; <span class="ui">Cancel</span> ändert dort nichts.</li>
+<li>Ein Fortschrittsfenster platziert die Assets. Danach öffnet sich das Zoo-Level bei Kamera 0, und eine Benachrichtigung bietet <span class="ui">Undo</span>, <span class="ui">Show Report</span> und <span class="ui">Open Folder</span> an.</li>
+</ol>
+<figure class="shot">
+<img src="../images/zoo_dialog.png" width="626" height="820" alt="Der Dialog Create Asset Zoo mit seinen Optionen Source, Level, Layout und Environment" loading="lazy" decoding="async">
+<figcaption>Der Dialog <span class="ui">Create Asset Zoo...</span>.</figcaption>
+</figure>
+<p>Wenn Sie auf <span class="ui">Create</span> klicken, merkt sich der Dialog Ihre Optionen für den nächsten Zoo (nicht die Quelle oder den Levelnamen).</p>
+
+<h3 id="sources">Quellen</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Quelle</th><th>Assets</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Picked assets and folders</span></td><td>die Auswahl, mit der der Dialog geöffnet wurde; Ordner bringen ihre Unterordner mit (<span class="ui">Include Subfolders</span>)</td></tr>
+<tr><td><span class="ui">Collection</span></td><td>eine statische Sammlung des Projekts, optional mit <span class="ui">Include Child Collections</span></td></tr>
+<tr><td><span class="ui">Asset Registry tag</span></td><td>Assets mit einem <span class="ui">Tag</span> (beliebiger Wert oder ein <span class="ui">Value</span>), unterhalb eines <span class="ui">Folder</span> (Standard <code>/Game</code>), optional von einer <span class="ui">Class</span></td></tr>
+<tr><td><span class="ui">Pro tag query</span></td><td>eine Abfrage des <a href="tags.html">Tag Manager</a> wie <code>Biome.* AND NOT Status.WIP</code>; das Feld schlägt bei der Eingabe Tags vor, und die Tag-Schaltfläche listet alle Tags mit ihrer Anzahl</td></tr>
+<tr><td><span class="ui">Favorites group</span></td><td>eine Gruppe von <a href="favorites.html">Asset Favorites</a> (wenn diese Funktion eingeschaltet ist)</td></tr>
+<tr><td><span class="ui">Smart Search</span>, <span class="ui">Smart Folder</span></td><td>ein Suchtext oder einer Ihrer Smart Folders (wenn <a href="smart_search.html">Smart Search</a> eingeschaltet ist)</td></tr>
+<tr><td><span class="ui">Asset Zoo level</span></td><td>die Assets, die ein vorhandenes Zoo-Level zeigt (siehe <a href="#zoo_source">unten</a>)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="options">Optionen</h3>
+<ul>
+<li><span class="ui">Level</span>: <span class="ui">Folder</span> (Standard <code>/Game/AssetZoo</code>, wird angelegt, falls er fehlt), <span class="ui">Name</span> (leer: <code>L_Zoo_</code> plus die Quelle; ein belegter Name erhält <code>_2</code>, <code>_3</code> ...), <span class="ui">World Partition</span> (aus: ein gewöhnliches Level; ein: eine Datei pro Actor, Streaming aus, jeder Actor immer geladen).</li>
+<li><span class="ui">Layout</span>: <span class="ui">Group by</span> <span class="ui">None</span>, <span class="ui">Type</span> (Standard), <span class="ui">Folder</span> oder <span class="ui">Pro tag</span> (mit einem <span class="ui">Tag prefix</span> wie <code>Biome.</code>; Assets ohne passenden Tag kommen nach „Other“); <span class="ui">Sort by</span> <span class="ui">Name</span>, <span class="ui">Size</span> oder <span class="ui">Triangles</span>; <span class="ui">Spacing (cm)</span> (standardmäßig 100, 10 bis 1000); <span class="ui">Labels</span> mit <span class="ui">Text color</span> (Voreinstellungen oder <span class="ui">Custom...</span>) und <span class="ui">Backing plate</span>; <span class="ui">Materials on</span> <span class="ui">Sphere</span>, <span class="ui">Cube</span> oder <span class="ui">Plane</span>; <span class="ui">Floor grid</span>; <span class="ui">Scale figure</span> (180 cm); <span class="ui">Play animations</span>; <span class="ui">Place Blueprints</span>.</li>
+<li><span class="ui">Environment</span>: <span class="ui">Lighting</span> <span class="ui">Neutral studio</span> (Sonne, Sky Light, Atmosphäre, Nebel), <span class="ui">HDRI sky</span> oder <span class="ui">None</span>; <span class="ui">Camera bookmark per group</span>; <span class="ui">Wait until shaders and textures are compiled</span> (standardmäßig aus; ein: Der Zoo wird gespeichert, sobald das Kompilieren abgeschlossen ist, und <span class="ui">Cancel</span> im Fortschrittsfenster beendet nur das Warten).</li>
+</ul>
+
+<h2 id="placed">Was platziert wird</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Asset</th><th>Im Zoo</th></tr></thead>
+<tbody>
+<tr><td>Static Mesh</td><td>ein Static-Mesh-Actor</td></tr>
+<tr><td>Skeletal Mesh</td><td>spielt die erste Animationssequenz seines Skeletts (nach Asset-Pfad) in einer Schleife ab, oder die Referenzpose, wenn <span class="ui">Play animations</span> aus ist</td></tr>
+<tr><td>Animationssequenz, Composite, Montage, Blend Space</td><td>wird in einer Schleife auf dem Vorschau-Mesh seines Skeletts abgespielt</td></tr>
+<tr><td>Animation Blueprint</td><td>läuft auf seinem Vorschau-Mesh (sonst auf dem Vorschau-Mesh seines Zielskeletts)</td></tr>
+<tr><td>Blueprint (Actor-Klasse)</td><td>ein Actor der Klasse; sein Construction Script wird ausgeführt</td></tr>
+<tr><td>Oberflächenmaterial oder Materialinstanz</td><td>auf der Form unter <span class="ui">Materials on</span></td></tr>
+<tr><td>Deferred-Decal-Material</td><td>auf eine kleine Kachel projiziert</td></tr>
+<tr><td>Texture 2D, Cube, Volume</td><td>eine aufrechte Ebene; eine Kugel; ein Würfel</td></tr>
+<tr><td>Niagara- und Cascade-Systeme</td><td>der Effekt-Actor (von der Actor Factory der Engine platziert)</td></tr>
+<tr><td>Sound Wave, Cue, MetaSound Source</td><td>ein Ambient Sound, der nicht von selbst abspielt</td></tr>
+</tbody>
+</table></div>
+<p>Alles andere (Kurven, Data Assets, Physics Assets, Post-Process- oder UI-Materialien ...) wird nicht platziert und mit Grund im Bericht aufgeführt. Eine Animation, deren Skelett kein Vorschau-Mesh hat, wird als fehlgeschlagen aufgeführt: Legen Sie eines im Skeleton-Editor fest. Animationen spielen jedes Mal erneut ab, wenn ein Zoo-Level geöffnet wird.</p>
+<div class="warn">Das Platzieren eines Blueprints führt sein Construction Script aus, genau wie das Ziehen in ein Level: Es kann Actors spawnen oder andere Assets ändern. Schalten Sie <span class="ui">Place Blueprints</span> für Assets aus, denen Sie nicht vertrauen.</div>
+
+<h2 id="layout">Layout und Beschriftungen</h2>
+<p>Jede Gruppe ist ein Block mit Titel und eigener Kamera. Innerhalb eines Blocks stehen die Assets in Reihen, jedes in einer Zelle so groß wie seine Bounds plus Abstand, sodass sich nichts überlappt; die Blöcke bilden ein kompaktes Raster in Leserichtung. Beschriftungen zeigen Name, Dreiecke und Größe, sind zur Kamera ausgerichtet und unbeleuchtet, sodass die Textfarbe (standardmäßig Weiß) unter jeder Lichtvoreinstellung gleich lesbar ist.</p>
+<figure class="shot">
+<img src="../images/zoo_level.jpg" width="1000" height="582" alt="Ein von Asset Zoo erzeugtes Level: der Gruppentitel Static Meshes vor einer Reihe von Meshes, jedes beschriftet mit Name, Dreiecksanzahl und Größe, dahinter weitere Reihen und die Gruppe Materials" loading="lazy" decoding="async">
+<figcaption>Ein von Asset Zoo erzeugtes Level.</figcaption>
+</figure>
+
+<h2 id="cameras">Kameras</h2>
+<ul>
+<li>Kamera <kbd>0</kbd> zeigt den ganzen Zoo von vorn, 50 Grad von oben. Jede Gruppe erhält eine Kamera 1 bis 99, nah genug, um die Beschriftungen zu lesen; ihre Nummer steht am Anfang des Gruppentitels (zum Beispiel <code>11 · Materials</code>).</li>
+<li>Klicken Sie in den Level-Viewport und drücken Sie eine Zifferntaste, um zu einer Kamera zu springen. Für 10 bis 99 tippen Sie beide Ziffern schnell hintereinander: <kbd>1</kbd> und dann <kbd>5</kbd> ist Kamera 15 (Kamera 1 erscheint zuvor kurz). <kbd>Ctrl</kbd>+Ziffer setzt weiterhin ein Lesezeichen der Engine.</li>
+<li>Das Menü <span class="ui">Camera</span> des Level-Viewports enthält in einem Zoo-Level <span class="ui">Zoo Cameras</span>: den ganzen Zoo und jede Gruppenkamera nach Name. Ein Klick springt dorthin.</li>
+</ul>
+
+<h2 id="outliner">Outliner und Actor-Tags</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Actors</th><th>Outliner-Ordner</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>Platzierte Assets</td><td><code>Asset Zoo/&lt;group&gt;</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Item</code></td></tr>
+<tr><td>Beschriftungen und Gruppentitel</td><td><code>Asset Zoo/Labels</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Label</code></td></tr>
+<tr><td>Boden, Kacheln, Größenfigur und ihre Beschriftung, Lichter, Himmel</td><td><code>Asset Zoo/Environment</code></td><td><code>CBProZoo</code>, <code>CBProZoo.Helper</code></td></tr>
+</tbody>
+</table></div>
+<p>Im Level wird keine Plugin-Klasse gespeichert, daher lässt es sich auch in einem Projekt ohne das Plugin öffnen.</p>
+
+<h2 id="zoo_source">Ein Zoo-Level als Quelle</h2>
+<p>Die Quelle <span class="ui">Asset Zoo level</span> listet die Assets, die ein vorhandener Zoo zeigt, gelesen aus der Asset Registry, ohne das Level zu laden und ohne seine Anzeigehilfen. Verwenden Sie sie, um einen Zoo mit anderen Optionen neu zu erstellen. Ein Zoo-Level, das bei ausgeschaltetem Asset Zoo gespeichert wurde, fällt aus dieser Liste heraus, bis es bei eingeschalteter Funktion geöffnet und erneut gespeichert wird. Ein Zoo-Level funktioniert auch als <a href="actor_palette.html">Actor Palette</a>.</p>
+
+<h2 id="large">Große Asset-Mengen</h2>
+<ul>
+<li>Assets werden in Stapeln geladen und platziert (<span class="ui">Batch Size</span>). <span class="ui">Cancel</span> im Fortschrittsfenster stoppt zwischen zwei Assets und speichert das Level mit dem, was platziert wurde.</li>
+<li>Jedes platzierte Asset bleibt geladen, solange das Level geöffnet ist; der Speicherbedarf wächst also mit der Zahl der Assets. Der Dialog warnt ab 300 Assets; Quellen mit mehr als <span class="ui">Max Assets Per Zoo</span> (1000) platzierbaren Assets werden abgelehnt: Grenzen Sie die Quelle ein oder erhöhen Sie das Limit.</li>
+</ul>
+
+<h2 id="undo">Undo und der Bericht</h2>
+<ul>
+<li><span class="ui">Undo</span> in der Benachrichtigung oder im <a href="journal.html">Operation Journal</a> löscht das Level und jede Datei, die es erzeugt hat. Ist der Zoo geöffnet, kehrt das zuvor geöffnete Level zurück (oder ein neues leeres Level).</li>
+<li>Undo wird verweigert und kann erneut versucht werden, solange der Zoo ungespeicherte Änderungen hat, Play In Editor läuft, ein anderes Asset das Level referenziert oder eine Datei von jemand anderem ausgecheckt, in einem anderen Branch geändert oder nicht auf der neuesten Revision ist.</li>
+<li>Wurde das Zoo-Level geändert und gespeichert (Actors hinzugefügt, verschoben oder gelöscht), wird Undo endgültig verweigert: Löschen Sie das Level selbst im Content-Browser.</li>
+<li>Es gibt kein Redo: Erstellen Sie den Zoo erneut.</li>
+<li><span class="ui">Show Report</span> listet jedes Asset: <span class="ui">Placed</span>, <span class="ui">Placed with warnings</span>, <span class="ui">Not supported</span>, <span class="ui">Failed</span> (mit Grund), <span class="ui">Not placed (cancelled)</span> und <span class="ui">Left out by the source</span>. <span class="ui">Export...</span> schreibt ihn als JSON, JUnit XML oder CSV.</li>
+</ul>
+<p>Skripting: siehe <a href="scripting.html#asset_zoo">Skripting &amp; Build-Maschinen</a>.</p>
+
+<h2 id="settings">Einstellungen</h2>
+<p><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span> (pro Benutzer):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Max Assets Per Zoo</span></td><td>1000</td><td>Höchstzahl platzierbarer Assets, die ein Zoo aufnimmt (1 bis 10000).</td></tr>
+<tr><td><span class="ui">Warn From (Assets)</span></td><td>300</td><td>Ab dieser Zahl von Assets warnt der Dialog vor Zeit- und Speicherbedarf.</td></tr>
+<tr><td><span class="ui">Batch Size</span></td><td>50</td><td>Assets, die zwischen zwei Speicherbereinigungen platziert werden (1 bis 500); kleinere Stapel reagieren schneller auf Cancel.</td></tr>
+<tr><td><span class="ui">Defaults</span> (eine Gruppe der Optionen)</td><td>siehe <a href="#options">Optionen</a></td><td>Womit der Dialog startet; <span class="ui">Create</span> speichert Ihre Wahl hier (nicht den Levelnamen). Steht dort <span class="ui">Batch Size</span> auf 0, gilt die Batch Size oben.</td></tr>
+<tr><td><span class="ui">Type Camera Numbers Above 9</span></td><td>Ein</td><td>Zwei schnell im Viewport eines Zoo-Levels getippte Ziffern springen zu den Kameras 10 bis 99.</td></tr>
+<tr><td><span class="ui">Camera Number Delay</span></td><td>0,6 s</td><td>Wie lange nach einer Ziffer die nächste noch eine zweistellige Zahl ergibt (0,2 bis 1,5 s).</td></tr>
+</tbody>
+</table></div>
+<p>Um die Funktion auszuschalten: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Asset Zoo</span></span>. Vorhandene Zoo-Level bleiben gewöhnliche Level.</p>
+
+<h2 id="limits">Grenzen</h2>
+<ul>
+<li>Ein Level pro Zoo, höchstens <span class="ui">Max Assets Per Zoo</span> Assets.</li>
+<li>Assets aus External Libraries müssen zuerst importiert werden; der Dialog nennt, wie viele er ausgelassen hat.</li>
+<li>Nur statische Sammlungen; eine dynamische Sammlung wird abgelehnt.</li>
+<li>Eine Animation pro Skeletal Mesh (die erste Animationssequenz seines Skeletts nach Asset-Pfad); eine Animation spielt nur auf dem Vorschau-Mesh ihres Skeletts.</li>
+<li>Höchstens 99 Gruppenkameras; Gruppen über 99 erhalten keine Kamera.</li>
+<li>Zoo-Level sind Werkzeuge, keine Spiellevel: Halten Sie sie aus den Maps heraus, die Sie cooken.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="validator.html"><span>Zurück</span>Naming Validator</a><a class="next" href="journal.html"><span>Weiter</span>Operation Journal</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, ein Unreal-Editor-Plugin von Double Cat Punch. Nur für den Editor: Nichts davon läuft in einem paketierten Spiel oder auf einem Server.</footer>
+  </main>
+  <aside class="toc" aria-label="Auf dieser Seite">
+    <p>Auf dieser Seite</p>
+    <ul><li><a href="#where">Wo Sie es finden</a></li><li><a href="#create">Einen Zoo erstellen</a></li><li><a href="#placed">Was platziert wird</a></li><li><a href="#layout">Layout und Beschriftungen</a></li><li><a href="#cameras">Kameras</a></li><li><a href="#outliner">Outliner und Actor-Tags</a></li><li><a href="#zoo_source">Ein Zoo-Level als Quelle</a></li><li><a href="#large">Große Asset-Mengen</a></li><li><a href="#undo">Undo und der Bericht</a></li><li><a href="#settings">Einstellungen</a></li><li><a href="#limits">Grenzen</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_de.js"></script>
+<script src="../site/site.js" data-copy="Kopieren" data-copied="Kopiert" data-close="Schließen"></script>
+</body>
+</html>

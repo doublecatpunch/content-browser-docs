@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Усунення проблем і поширені запитання · Content Browser Plus</title>
+<meta name="description" content="Відповіді на поширені запитання й рішення типових проблем, а також що надіслати разом із запитом до підтримки.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Меню"><span></span><span></span><span></span><b class="sr">Меню</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Plus</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Українська</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Авто" data-light="Світла" data-dark="Темна" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Авто</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Plus">
+    <div class="search">
+      <input type="search" id="q" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Нічого не знайдено"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Початок роботи</p><ul><li><a href="index.html">Огляд</a></li><li><a href="menus.html">Де що розташовано</a></li></ul><p class="nav-group">Функції</p><ul><li><a href="external_libraries.html">External Libraries</a></li></ul><p class="nav-group">Довідка</p><ul><li><a href="troubleshooting.html" aria-current="page">Усунення проблем</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Усунення проблем і поширені запитання</h1>
+        <p class="lead">Відповіді на поширені запитання й рішення типових проблем, а також що надіслати разом із запитом до підтримки.</p>
+      </header>
+      <h2 id="install_menus">Встановлення й меню</h2>
+
+<h3 id="no_button">Я не бачу кнопки Content Browser Plus.</h3>
+<p>Переконайтеся, що плагін увімкнено в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>, і перезапустіть редактор. Кнопка розташована на панелі інструментів Content Browser. Плагін працює лише в редакторі під Windows.</p>
+
+
+
+
+<h3 id="restart">Коли потрібно перезапускати редактор?</h3>
+<p>Після того як ви ввімкнете або вимкнете плагін (будь-яку з редакцій) у вікні <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</p>
+
+
+<h3 id="plus_and_pro">Увімкнено обидві редакції.</h3>
+
+<p data-edition="plus">Тоді ця редакція залишається неактивною й показує сповіщення з посиланням <span class="ui">Open Plugins</span>: <span class="edition-pro">Content Browser Pro</span> уже містить усе, що вона вміє. Вимкніть цю редакцію в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> і перезапустіть редактор; під час першого запуску редакція Pro імпортує ваші бібліотеки й історію імпорту.</p>
+
+<h3 id="reset_settings">Як скинути налаштування функції?</h3>
+<p>Відкрийте її сторінку в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span></span> і натисніть <span class="ui">Reset to Defaults</span>. Якщо хочете зберегти поточні значення сторінки, спершу експортуйте їх кнопкою <span class="ui">Export...</span>.</p>
+
+
+<h3 id="docs_tab">Документація не відкривається в редакторі.</h3>
+<p><span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> показує ці сторінки у вкладці редактора за допомогою вбудованого вебоглядача редактора. Пункт недоступний, а його підказка пояснює причину, коли редактор працює без рендерингу (<code>-NullRHI</code>), з <code>-nocef</code> або з вимкненим вбудованим вебоглядачем (<code>[Browser] bEnabled=False</code> у конфігурації рушія). Натомість <span class="ui">In a Web Browser</span> відкриває ті самі сторінки з папки плагіна у вебоглядачі за замовчуванням.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">Бібліотека не показує жодних асетів.</h3>
+<ol class="steps">
+  <li>Перевірте папку в <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+  <li>Клацніть правою кнопкою папку бібліотеки в розділі <span class="ui">External Libraries</span> і виберіть <span class="ui">Rescan Library</span>.</li>
+</ol>
+
+<h3 id="cannot_import">Асет не вдається додати до проєкту.</h3>
+<p>Причину вказано в його підказці. Не можна додати асети, збережені новішою версією рушія, ніж ваша, або ті, що потребують коду плагіна, який не ввімкнено. Відсутня залежність блокує імпорт, поки ввімкнено <span class="ui">Include dependencies</span>; у діалозі імпорту цей параметр можна вимкнути. Не зберігайте такі асети, доки не додасте відсутній пакет.</p>
+
+<h3 id="library_readonly">Чому я не можу перейменувати або видалити асет бібліотеки?</h3>
+<p>Асети бібліотек доступні лише для читання, доки ви не додасте їх до проєкту, тому ці пункти меню приховано. Спершу додайте асет, а потім працюйте з його копією в проєкті.</p>
+
+<h3 id="slow_scan">Індексування великої бібліотеки триває довго.</h3>
+<p>Бібліотеки індексуються у фоні; під час наступних запусків незмінені файли беруться з кешу. <span class="menu"><span class="ui">Content Browser Plus</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> зупиняє індексування (пункт видно, лише поки воно триває). Пізніше скористайтеся <span class="ui">Rescan Library</span>.</p>
+
+
+
+<h2 id="performance">Продуктивність</h2>
+
+<h3 id="slow_scroll">Content Browser працює повільно.</h3>
+<ol class="steps">
+  
+  
+  <li>Щоб виключити оформлення рядків плагіна з підозрюваних, введіть у консолі <code>ContentBrowserPlus.RowDecorations.Enable 0</code>. Нові рядки тоді залишаються такими, якими їх будує рушій; згодом поверніть значення 1.</li>
+</ol>
+
+<h2 id="support">Підтримка</h2>
+
+
+
+
+
+<h3 id="logs">Які рядки журналу допоможуть?</h3>
+<p>У <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span> відфільтруйте за категоріями плагіна: <code>LogContentBrowserPlus</code> і <code>LogExternalLibrariesPlus</code>. Не публікуйте журнали повністю: вони можуть містити коди входу лаунчера.</p>
+
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>Назад</span>External Libraries</a></nav>
+    </article>
+    <footer class="foot">Content Browser Plus, плагін для Unreal Editor від Double Cat Punch. Лише для редактора: жодна його частина не працює в упакованій грі чи на сервері.</footer>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p>На цій сторінці</p>
+    <ul><li><a href="#install_menus">Встановлення й меню</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#performance">Продуктивність</a></li><li><a href="#support">Підтримка</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_uk.js"></script>
+<script src="../site/site.js" data-copy="Копіювати" data-copied="Скопійовано" data-close="Закрити"></script>
+</body>
+</html>

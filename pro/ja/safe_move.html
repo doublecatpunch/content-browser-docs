@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="safe_move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Move &amp; Rename · Content Browser Pro</title>
+<meta name="description" content="事前の計画、検証、自動ロールバック、元に戻す機能付きで、アセットとフォルダを移動、名前変更します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../safe_move.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/safe_move.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/safe_move.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/safe_move.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/safe_move.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/safe_move.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/safe_move.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/safe_move.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/safe_move.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/safe_move.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/safe_move.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html" aria-current="page">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Safe Move &amp; Rename</h1>
+        <p class="lead">事前の計画、検証、自動ロールバック、元に戻す機能付きで、アセットとフォルダを移動、名前変更します。</p>
+      </header>
+      <h2 id="where">場所</h2>
+<ul>
+  <li>コンテンツ ブラウザ (アセット ビューまたはフォルダ ツリー) でアセットやフォルダを右クリック: <span class="ui">Content Browser Pro</span> セクションの <span class="ui">Safe Move / Rename...</span>。アセットとフォルダは一緒に選択できます。選択内で移動できるものがない場合、この項目は非表示になります。</li>
+  <li>アセットやフォルダをフォルダにドラッグ: エンジンの Move Here と Copy Here の隣にある <span class="ui">Safe Move Here</span>。そのフォルダを移動先として計画が開き、すでにそこにあるアイテムは除外されます。</li>
+  <li>コンテンツ ブラウザのツールバー: <span class="ui">Undo Last Safe Move...</span> と <span class="ui">Recent Safe Moves</span> がある <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>。</li>
+</ul>
+<p>移動できるのは、プロジェクトのコンテンツとプロジェクト プラグインだけです。エディタがまだアセットを検出している間は、ダイアログの代わりに通知が表示されます。検出が完了してからやり直してください。</p>
+
+<h2 id="plan">移動や名前変更を計画する</h2>
+<ol class="steps">
+  <li><span class="ui">Safe Move / Rename...</span> を開きます。<span class="ui">Execute</span> を押すまで、ダイアログは何も変更しません。</li>
+  <li>左側で移動先を選びます (<a href="#destination">移動先</a> を参照)。アセットやフォルダが 1 つの場合は、<span class="ui">Name:</span> ボックス (フォルダの場合は <span class="ui">Folder name:</span>) に新しい名前を入力することもできます。名前変更は、同じフォルダ内での移動です。</li>
+  <li>各タブと、<span class="ui">Blockers</span> と <span class="ui">Warnings</span> のリストを確認します。計画は変更のたびに作り直され、ステータス行に <span class="ui">Ready: 3 assets move, 5 referencers, 1 warning.</span> (件数は例) または実行できない理由が表示されます。</li>
+  <li>未保存の変更があるパッケージごとに、<span class="ui">Save</span> または <span class="ui">Skip</span> を選択します (<a href="#save-or-skip">Save または Skip</a> を参照)。</li>
+  <li><span class="ui">Execute</span> を押します。ブロッカーが残っている間は無効のままです。<span class="ui">Cancel</span> または <kbd>Esc</kbd> では、何も変更せずにダイアログを閉じます。</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_plan.png" width="1006" height="500" alt="Safe Move の計画ウィンドウ。移動先のフォルダ ツリー、オプション、/Game/Archive へ移動する 8 個のプロップを一覧表示する Moves タブ、およびフォルダ・リファレンサ・マップ・スキップされたアセット・関連アセットのタブがあります" loading="lazy" decoding="async">
+<figcaption>実行前の Safe Move の計画。</figcaption>
+</figure>
+
+<h3 id="destination">移動先</h3>
+<ul>
+  <li><strong>パス ボックス</strong>: フォルダ (<code>/Game/Env/Props</code>)、コンテンツ ブラウザのパス (<code>/All/Game/Env/Props</code>)、またはアセットのパスやコピーしたリファレンス (そのアセットのフォルダを意味します) を入力するか貼り付けます。<kbd>Enter</kbd> を押すと適用されます (Execute でも適用されます)。まだ存在しないフォルダは、移動時に作成されます。ボックスで使用できない値については、入力中にその下に説明が表示されます。</li>
+  <li><span class="ui">Recent</span>: アセットを移動した、現在も存在する最近の 10 個のフォルダ。<span class="ui">Clear Recent Destinations</span> でリストを消去します。リストはユーザーごと、プロジェクトごとです。</li>
+  <li><span class="ui">New Folder</span>: 移動先フォルダ内にフォルダを作成し、ツリー自体の New Folder と同様にツリー上で名前を付けます。新しいフォルダが移動先になります。</li>
+  <li><strong>フォルダ ツリー</strong>: フォルダをクリックすると、そのフォルダが移動先になります。</li>
+</ul>
+
+<h3 id="tabs">計画に表示される内容</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>タブまたはリスト</th><th>表示内容</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Moves</span></td><td>移動するすべてのアセット (From、To、Class、Notes 付き)。フォルダの内容、サブフォルダ、マップの <code>_BuiltData</code>、ローカライズされたバリアントも含まれます。</td></tr>
+    <tr><td><span class="ui">Folders</span></td><td>移動するすべてのフォルダ: 要求したフォルダとそのサブフォルダ。</td></tr>
+    <tr><td><span class="ui">Referencers</span></td><td>移動対象外で、移動するアセットを参照しているすべてのパッケージ。その種類、状態、誰が保存するかが表示されます: <span class="ui">The rename</span>、<span class="ui">Safe Move's
+      resave</span>、または <span class="ui">Not saved: keeps the redirector</span>。</td></tr>
+    <tr><td><span class="ui">Maps</span></td><td>移動の影響を受けるすべてのマップ: World Partition、開いているか、未保存の変更、移動するアセットを参照しているアクタ。</td></tr>
+    <tr><td><span class="ui">Related</span></td><td>移動するアセットが使用しているもので、一緒に移動できるもの (<a href="#related">関連アセット</a> を参照)。</td></tr>
+    <tr><td><span class="ui">Config Files</span></td><td>計画に含まれる場合のみ: 移動するアセットを指定しているプロジェクト設定 (<a href="#config">コンフィグ ファイル</a> を参照)。</td></tr>
+    <tr><td><span class="ui">Skipped</span></td><td>要求のうち、その場に留まるすべてのもの。移動するはずだった場所と理由が表示されます。</td></tr>
+  </tbody>
+</table></div>
+<p>列ヘッダーをクリックすると並べ替えられます。検索ボックスと <span class="ui">Needs attention only</span> (未保存の変更、リダイレクタ、読み取り専用ファイル、リビジョン コントロールの問題、その場に留まるアイテム) で行をフィルタします。フィルタが計画を変えることはありません。移動を選択すると、Referencers がそのリファレンサに絞り込まれます。<span class="ui">Copy Plan</span> は計画を Markdown としてコピーします。<span class="ui">Refresh</span> は、たとえばファイルの保存やチェックアウト、マップを閉じたあとに、計画を作り直します。</p>
+
+<h3 id="choose">移動するものを選ぶ</h3>
+<ul>
+  <li><span class="ui">Moves</span> と <span class="ui">Folders</span> の各行にはチェックボックスがあり、最初はチェックが入っています。アセットのチェックを外すとその場に残り、フォルダのチェックを外すと中身ごと残ります。チェックを外したアイテムは、理由とともにグレー表示で一覧に残ります。</li>
+  <li><span class="ui">Check All</span>、<span class="ui">Check None</span>、<span class="ui">Invert</span> は、表示中の行に対して機能します。<kbd>Space</kbd> で選択した行を切り替えます。</li>
+  <li>マップとそのビルド データは 1 つの単位です。ローカライズされたバリアントにはチェックボックスがなく、ソース アセットに従います。</li>
+</ul>
+
+<h3 id="related">関連アセット</h3>
+<p><span class="ui">Related</span> タブには、移動するアセットが使用しているもの (テクスチャ、マテリアル、メッシュ、データ) が、3 ステップ先まで、最大 300 アセット一覧表示されます。チェックを入れない限り、そこにあるものは移動しません。</p>
+<ul>
+  <li><span class="ui">Used only by what moves</span>: 移動するもの以外には使用されていないため、移動しても参照が残りません。<span class="ui">Select All Exclusive</span> でこのグループにチェックを入れます。</li>
+  <li><span class="ui">Also used by other assets</span>: <span class="ui">Others</span> はほかのリファレンサの数、<span class="ui">Also used by</span> は最初のリファレンサの名前です。</li>
+  <li><span class="ui">Stays where it is</span>: それらが使用しているその他すべてのもの。<span class="ui">Why</span> に理由 (例: <span class="ui">Engine content</span>、<span class="ui">Already in the destination</span>) が表示されます。エンジン コンテンツは <span class="ui">Show engine content</span> で表示されます。</li>
+</ul>
+<p>チェックを入れたアセットは、<span class="ui">Used by</span> のアセットとの相対位置に基づく <span class="ui">Suggested destination</span> に移動します。マテリアルの隣にあったテクスチャは、再びその隣に移動します。マップ、リダイレクタ、エンジン コンテンツ、別のコンテンツ ルートにあるアセットが提示されることはありません。見つかるのは保存済みのファイルが参照しているものだけです。新しいアセットは保存してから、Safe Move を開き直してください。一緒に移動できない行はグレー表示になり、理由が示されます。</p>
+
+<h3 id="config">コンフィグ ファイル</h3>
+<p>プロジェクト設定 (Game Default Map、Editor Startup Map、Default GameMode、Game Instance Class、Maps To Cook、独自の C++ クラスの設定) で指定されているアセットは、その値がプロジェクトの <code>Config/Default*.ini</code> ファイルのいずれかにある場合に移動できます。<span class="ui">Rewrite Config References</span> がオンの場合、移動時にファイルをチェックアウトしてバックアップし、値を書き換えて読み直します。ステータス列には <span class="ui">Will
+rewrite</span> またはできない理由が表示されます。Safe Move が書き換えられない値 (C++ コードで設定されたもの、エンジン、プラグイン、プラットフォームの <code>.ini</code> ファイル内のもの、構造体内のもの、読み取り専用ファイル内のもの) は、移動をブロックします。Maps To Cook のような書き換えられないテキストの設定には警告だけが出るので、手動で修正してください。Undo で値は元に書き戻されます。</p>
+
+<h3 id="options">オプション</h3>
+<p><span class="ui">Fix Up Redirectors</span>、<span class="ui">Resave Referencers</span>、<span class="ui">Delete Empty Source Folders</span> の初期値は、ユーザーの <a href="#settings">設定</a> に従います。<span class="ui">Move Localized Variants</span> の初期値は <span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor</span><span class="sep" aria-hidden="true">›</span><span class="ui">Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Manage Localized Variants Alongside Source Asset</span></span> に従います。オフの場合、バリアントはその場に残り、それぞれについて警告が表示されます。Fix Up Redirectors をオンにすると、Resave Referencers もオンになります。</p>
+
+<h3 id="save-or-skip">Save または Skip</h3>
+<p><span class="ui">Unsaved changes</span> リストには、移動で書き込まれる、未保存の変更があるすべてのパッケージが表示されます。選択しない限り何も保存されず、選択していないパッケージは移動をブロックします。<span class="ui">Save All</span> と <span class="ui">Skip All</span> で、すべての行を設定します。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>パッケージの種類</th><th>Save</th><th>Skip</th></tr></thead>
+  <tbody>
+    <tr><td>移動するアセット</td><td>すべての未保存の変更とともに、新しいパスに保存されます。</td><td>移動しません。</td></tr>
+    <tr><td>エンジンの名前変更が保存するリファレンサ</td><td>すべての未保存の変更とともに保存されます。</td><td>それが参照するアセットは移動しません。</td></tr>
+    <tr><td>Safe Move だけが再保存するリファレンサ</td><td>名前変更のあとに再保存されます。</td><td>再保存されず、残されたリダイレクタを指したままになります。</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="row-actions">行のアクション</h3>
+<p>行を右クリックすると (Shift と Ctrl で複数選択)、<span class="ui">Copy Rows</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>。ヘッダー行付きのタブ区切り)、<span class="ui">Copy Path</span>、<span class="ui">Copy Old -&gt; New</span>、<span class="ui">Copy Message</span> (Blockers、Warnings)、<span class="ui">Browse to Asset</span> (フォルダの場合は <span class="ui">Browse to Folder</span>)、<span class="ui">Show Referencers of Selection</span>、<span class="ui">Show Moves of Selection</span>、<span class="ui">Exclude</span> と <span class="ui">Include</span>、Related では <span class="ui">Move Along</span> と <span class="ui">Leave Where It Is</span> を使用できます。ダイアログはモーダルなので、Browse to Asset は先に確認を求めます。<span class="ui">Close and Browse</span> はダイアログを閉じて (計画は保持されません) アイテムを選択します。元に戻す/やり直しの計画では提供されません。</p>
+
+<h2 id="execute">実行と結果</h2>
+<ol class="steps">
+  <li>Execute は計画を作り直します。計画を確認したあとにプロジェクトが変更されていた場合は拒否されるので、新しい計画を確認して再度実行してください。</li>
+  <li>チェックと読み込みの間は、<span class="ui">Cancel</span> 付きの進行状況ウィンドウが表示されます。そこで Cancel を押しても何も変更されません。移動がプロジェクトの変更を始めると、ウィンドウの Cancel はなくなります。</li>
+  <li>すべてが 1 回の名前変更で移動します。各アセットは新しいパスで確認されます。確認に失敗すると、すべてが元に戻され、通知には復元できなかったものとその場所が表示されます。</li>
+  <li>オプションに応じて、エンジンが保存しないリファレンサ (マップ、World Partition のアクタ) が再保存され、どこからも使われなくなったリダイレクタが削除され、空になった移動元のフォルダが削除されます。フォルダの色は移動したフォルダに追従します。</li>
+</ol>
+<figure class="shot">
+<img src="../images/safe_move_result.png" width="358" height="100" alt="Safe Move 後の通知: 8 個のアセットを /Game/Archive に移動し、1 個のリファレンサを保存したことを示し、Undo、Show Moved、Copy Result ボタンがあります" loading="lazy" decoding="async">
+<figcaption><span class="ui">Undo</span> がある Safe Move の結果。</figcaption>
+</figure>
+<p>移動後の通知には、<span class="ui">Undo</span>、<span class="ui">Show Moved</span> (移動したものをコンテンツ ブラウザで選択)、<span class="ui">Copy Result</span> (結果を Markdown としてコピーし、アウトプット ログにも出力) があります。移動でリダイレクタが残り、<a href="redirectors.html">Redirector Dashboard</a> がオンの場合は、<span class="ui">Fix Redirectors (2)...</span> (件数は例) でそれらの計画を開きます。移動直後、コンテンツ ブラウザは移動したものを選択します (200 アセットを超える場合は、その大半が移動したフォルダを開きます)。</p>
+<div class="note"><a href="journal.html#settings">Operation Journal の設定</a> でパッケージのバックアップがオンの場合、移動したアセットと再保存したリファレンサのファイルは、移動前にバックアップされます。</div>
+
+<h2 id="undo">元に戻す/やり直し</h2>
+<ul>
+  <li>通知の <span class="ui">Undo</span> (既定では 30 秒間表示されます)。</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Undo Last Safe Move...</span></span>: まだ元に戻していない最新の移動 (再起動後も可)。</li>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span><span class="sep" aria-hidden="true">›</span><span class="ui">Recent Safe Moves</span></span>: まだ元に戻していない最近の 5 つの移動 (名前とローカル時刻付き)。Operation Journal がオンの間は、リストの最後に <span class="ui">Show All in Operation Journal</span> があります。</li>
+  <li><a href="journal.html">Operation Journal</a>: Undo、および元に戻した移動の Redo。</li>
+</ul>
+<p><span class="ui">Undo Safe Move</span> ダイアログには、元に戻るもの (<span class="ui">Asset</span>、<span class="ui">Now at</span>、<span class="ui">Moves back to</span>) が一覧表示され、今すぐ元に戻せない場合はその理由が表示されます。未保存の変更だけが元に戻す操作をブロックしている場合、ボタンは <span class="ui">Save and Undo</span> になり、それらのパッケージをすべての未保存の変更とともに保存します。</p>
+<p>Undo は逆向きの Safe Move で、通常の移動と同様に計画と確認が行われます。移動元のフォルダを作り直し、移動で作成したフォルダが空であれば削除し、コンフィグ値を書き戻します。次の場合、Undo は拒否されます。</p>
+<ul>
+  <li>移動したアセットが移動後に変更された (Safe Move 以外で保存された編集、削除)。</li>
+  <li>移動したアセットが、エディタの Rename (<kbd>F2</kbd>) やドラッグ アンド ドロップで再び名前変更または移動された。メッセージに戻し方が示されます (例: <span class="ui">Safe Move / Rename...</span> で戻してから、<span class="ui">Recent Safe Moves</span> から元に戻す)。</li>
+  <li>古いパスに新しいものがある、または逆向きの計画にブロッカー (開いているマップ、Play In Editor など) がある。</li>
+</ul>
+<p>同じアセットを移動した新しい移動がある場合は、先にそちらを元に戻してください。やり直しは、移動の要求をすべてのチェック付きで計画し直し、新しい移動 <span class="ui">Redo: Move SM_Chair to /Game/Env</span> (名前は例) として実行します。</p>
+
+<h2 id="blocked">ブロックされるものとその理由</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>ブロックされるもの</th><th>対処方法</th></tr></thead>
+  <tbody>
+    <tr><td>エンジン コンテンツ、エンジンとともにインストールされたプラグイン、External Libraries のアイテム、プロジェクトの書き込みポリシーで読み取り専用になっているフォルダ</td><td>移動できるのは、プロジェクトのコンテンツとプロジェクト プラグインだけです。</td></tr>
+    <tr><td>エディタで開いているマップ</td><td>先に別のマップを開いてください。開いているマップが参照するアセットは移動できます。</td></tr>
+    <tr><td>すべてのアクタを読み込まずに読み込まれた World Partition マップ</td><td>エディタを再起動してから移動してください。</td></tr>
+    <tr><td>別のコンテンツ フォルダにアクタがあるマップ (External Data Layers、Content Bundles)、またはアクタ ファイルがロックされている、最新でない、読み取り専用のマップ</td><td>サポートされていないか、先にリビジョン コントロールの状態を修正する必要があります。</td></tr>
+    <tr><td>C++ クラスのデフォルトが参照しているアセット (Safe Move が書き換える値を除く)</td><td>参照を手動で変更してから、アセットを移動してください。</td></tr>
+    <tr><td>Play In Editor またはシミュレートの実行中</td><td>先に停止してください。</td></tr>
+    <tr><td>アセットの検出がまだ実行中</td><td>完了するまで待ってください。</td></tr>
+    <tr><td>リビジョン コントロールが接続されていない。移動元が他のユーザーにチェックアウトされている、最新リビジョンでない、競合している、削除用にマークされている、読み取り専用</td><td>先に接続する、最新リビジョンを取得する、解決する、または元に戻してください。</td></tr>
+    <tr><td>リビジョン コントロール下での大文字と小文字だけの名前変更、またはアクタを別ファイルに保存するマップの大文字と小文字だけの名前変更</td>
+      <td>別の名前に変更してから、もう一度名前を変更してください。</td></tr>
+    <tr><td>移動先にすでに何かがある、2 つのアイテムの移動先が同じ</td><td>別の名前やフォルダを選ぶか、2 段階で移動してください。</td></tr>
+    <tr><td>コンテンツ ルート、<code>Collections</code> フォルダや <code>Developers</code> フォルダ、マップのアクタ ファイルを保持するフォルダ、リダイレクタ、C++ クラス、クック済みのパッケージ</td><td>これらは移動できません。リダイレクタは移動する代わりに修正してください。マップのアクタ フォルダはマップと一緒に移動します。</td></tr>
+    <tr><td>1023 文字を超える新しいパス、またはシステムの上限 (長いパスが有効でない Windows では 260 文字) を超えるディスク上の新しいファイル パス</td><td>短い名前やフォルダを使用してください。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span>。最初の 4 つは、ダイアログのオプションの初期値です。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Fix Up Redirectors</span></td><td>オン</td><td>移動で残ったリダイレクタを、何からも参照されなくなった時点で削除します (先にリファレンサが再保存されます)。</td></tr>
+    <tr><td><span class="ui">Resave Referencers</span></td><td>オン</td><td>エンジンの名前変更が保存しないリファレンサ (マップ、World Partition のアクタ) を再保存し、新しいパスを指すようにします。</td></tr>
+    <tr><td><span class="ui">Delete Empty Source Folders</span></td><td>オン</td><td>移動したフォルダのうち、移動後に空になったものを削除します。何らかのファイルが残っているフォルダは保持されます。</td></tr>
+    <tr><td><span class="ui">Select Dependencies Used Only by the Moved Assets</span></td><td>オフ</td><td>ダイアログが最初に一覧表示するとき、移動するアセットだけが使用している関連アセットにチェックを入れます。共有されているものに自動でチェックが入ることはありません。</td></tr>
+    <tr><td><span class="ui">Browse to Moved Assets</span></td><td>オン</td><td>移動後と、その元に戻す操作のあとに、移動したものをコンテンツ ブラウザで選択します。オフ: コンテンツ ブラウザはそのままで、Show Moved は引き続き使用できます。</td></tr>
+    <tr><td><span class="ui">Undo Notification Duration</span></td><td>30 秒</td><td>Undo 付きの通知を表示しておく時間 (0: 閉じるまで。最大 600 秒)。</td></tr>
+  </tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Safe Move</span></span> (<code>Config/DefaultEditor.ini</code> に保存され、ソース コントロールで共有されます)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Allow Redirector Fix-Up</span></td><td>オン</td><td>オフ: 移動ですべてのリダイレクタを残し、すべての計画にその旨が表示されます。古いパスをまだ参照している可能性のある複数のブランチやストリームで作業するチーム向けです。</td></tr>
+  </tbody>
+</table></div>
+<p>Safe Move は <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> でオフにできます (<a href="general.html">機能スイッチ</a> を参照)。ブループリントと Python: <a href="scripting.html#safe_move">スクリプト</a> を参照してください。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>パターンや正規表現による名前変更はありません。1 回の名前変更につき 1 つの名前です。</li>
+  <li>開いているマップは移動できません。開いている World Partition マップの読み込まれていないアクタは再保存されず、リダイレクタを参照したままになります。</li>
+  <li>このセッションで編集したアセットを移動すると、エディタの元に戻す履歴 (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) がクリアされることがあります。計画で警告されます。</li>
+  <li>関連アセット: 最大 300 個、3 ステップまで。リダイレクタの先にある依存関係はたどりません。</li>
+  <li>コンフィグ ファイル: 書き換えられるのはプロジェクトの <code>Config/Default*.ini</code> ファイルだけで、エンジン、プラグイン、プラットフォーム、<code>Saved/Config</code> のファイルが書き換えられることはありません。</li>
+  <li>通知や Undo ダイアログからの Undo では Skip を選べません。表示されたパッケージを保存するか、Operation Journal の <span class="ui">Undo with Plan...</span> を使用してください。</li>
+  <li>ジャーナルにもう保持されていない移動 (その保持期間の設定を参照) は元に戻せません。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="external_libraries.html"><span>前へ</span>External Libraries</a><a class="next" href="tags.html"><span>次へ</span>Tag Manager</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#plan">移動や名前変更を計画する</a></li><li><a href="#execute">実行と結果</a></li><li><a href="#undo">元に戻す/やり直し</a></li><li><a href="#blocked">ブロックされるものとその理由</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

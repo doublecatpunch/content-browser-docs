@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="unused_assets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Assets と隔離 · Content Browser Pro</title>
+<meta name="description" content="ビルドでどこからも使われていないアセットを見つけ、その理由を確認し、元に戻せる形で隔離し、バックアップ後に削除します。">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="メニュー"><span></span><span></span><span></span><b class="sr">メニュー</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>日本語</span></summary>
+      <ul><li><a href="../unused_assets.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/unused_assets.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/unused_assets.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/unused_assets.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="../ko/unused_assets.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/unused_assets.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/unused_assets.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/unused_assets.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/unused_assets.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/unused_assets.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/unused_assets.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="自動" data-light="ライト" data-dark="ダーク" title="テーマ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">自動</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="一致する項目はありません"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">はじめに</p><ul><li><a href="index.html">概要</a></li><li><a href="menus.html">各機能の場所</a></li></ul><p class="nav-group">機能</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html" aria-current="page">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs と Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">リファレンス</p><ul><li><a href="general.html">スイッチとバッジ</a></li><li><a href="scripting.html">スクリプトと CI</a></li><li><a href="troubleshooting.html">トラブルシューティング</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Unused Assets と隔離</h1>
+        <p class="lead">ビルドでどこからも使われていないアセットを見つけ、その理由を確認し、元に戻せる形で隔離し、バックアップ後に削除します。</p>
+      </header>
+      <p>Unused Assets は、クックで取り込まれないプロジェクトのアセットを、<span class="ui">High</span>、<span class="ui">Medium</span>、<span class="ui">Low</span> の評価付きで一覧表示します。その場で削除されるものはありません。まず隔離し、あとでパージします。</p>
+
+<h2 id="where">場所</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Actions</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets...</span></span> で <span class="ui">Unused Assets</span> タブを開きます。同じサブメニューの <span class="ui">Quarantine...</span> では、Quarantine ページを開きます。</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> でタブを開きます。</li>
+  <li>プロジェクトのフォルダを 1 つ右クリック: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Find Unused Assets in Folder</span></span> で、そのフォルダとサブフォルダを対象にタブを開きます。</li>
+  <li>アセットを右クリック: <span class="ui">Unused Assets</span> サブメニューに <span class="ui">Why Is This Used?</span>、<span class="ui">Quarantine...</span>、<span class="ui">Treat as Used</span>、<span class="ui">Restore from Quarantine...</span> があります。</li>
+</ul>
+<p>この機能には Safe Move &amp; Rename が必要です。それをオフにすると、Unused Assets もオフになります (<a href="general.html">機能スイッチ</a>)。タブを開くだけではスキャンは行われません。</p>
+
+<h2 id="how-it-decides">判定の仕組み</h2>
+<p>スキャンは<em>クック ルート</em>、つまりクックが自ら取り込むものから始まります。マップ リスト、常にクックするフォルダ (プロジェクトと有効なプラグインのもの)、ゲームのデフォルト、Asset Manager のルール、コンフィグのソフト パス、C++ クラスのデフォルト、Game Feature のデータ、そしてユーザーの <span class="ui">Always Used Folders</span> と <span class="ui">Always Used Assets</span> です。スキャンはクックがたどるもの (ハード参照とソフト参照、マップのアクタ、ローカライズされたバリアント、バンドル) をたどり、Directories to never cook で止まります。アセットを名前で指定するテキストは、より弱い根拠です。<a href="project_index.html">Project Index</a> が見つけたコンフィグ行とコード行、CSV/JSON のソース ファイルを伴う DataTable と StringTable、クックしない Primary Asset Label がこれに当たります。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>ルール</th><th>信頼度</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Unreferenced</span></td><td>High</td><td>クックが取り込むもののどれもそれを使用しておらず、名前で指定するものもなく、すべての根拠が揃っていました。安全に隔離できます。</td></tr>
+    <tr><td><span class="ui">Unreferenced</span></td><td>Medium</td><td>同上ですが、一部の根拠が欠けていました (下記参照)。マップは名前で開けるため、常に Medium です。</td></tr>
+    <tr><td><span class="ui">Weakly used</span></td><td>Medium</td><td>コンフィグ、コード、テーブル、ラベルがそれを名前で指定しているか、クックが取り込まないマップだけがそれを使用しています。理由に記載されたファイルと行を確認してください。</td></tr>
+    <tr><td><span class="ui">Orphan localized variant</span></td><td>Medium</td><td>ソース アセットがもう存在しない、ローカライズされたバリアント。</td></tr>
+    <tr><td><span class="ui">Editor only</span></td><td>Low</td><td>エディタだけが使用しています (エディタ ツール、エディタ設定、またはクックされるアセットのエディタ専用の参照)。クックされることはありません。</td></tr>
+  </tbody>
+</table></div>
+<p>エディタ ツールは <span class="ui">Editor tool</span> として一覧表示され、残されます。クックされないコンテンツを参照しているクックされるアセットは、<span class="ui">References never-cooked content</span> として一覧表示されます (ハード参照の場合はエラーです。ビルドからそれが欠落します)。</p>
+<p><strong>High が 1 つもない理由。</strong>High には完全な根拠が必要です。そうでない場合、<span class="ui">Why nothing is High</span> バナーに各問題と対処方法が表示されます。考えられる原因は次のとおりです。Project Index がオフまたは最新でない。スクリプト ファイル (<code>.py</code>、<code>.json</code>、<code>.csv</code>、<code>.lua</code>、<code>.js</code>、<code>.ts</code>) が検索対象外の場所にある (<span class="ui">Search .py files too</span> をクリック)。<span class="ui">Read DataTables</span> がオフ。検出がまだ実行中。アセットを指定している可能性のあるファイルが <span class="ui">Max File Size KB</span> より大きいか、読み取れない。一部のクック ルールを読み取れなかった (<span class="ui">Roots</span> ページにどれかが表示されます)。有効な Game Feature プラグインがマウントされていない。プロジェクトがすべてをクックする (Cook everything がオン、またはマップが 1 つも登録されていない)、またはそうかどうかが判断できない。コードが ModifyCook デリゲートをバインドしている。</p>
+<p><strong>サイズ</strong>は、ディスク上のパッケージに、マップのビルド データとアクタを加えたものです。仮想化されたペイロードは含みません。<strong>一覧表示されないもの:</strong> リダイレクタ、マップのアクタ パッケージとビルド データ、Primary Asset Label、隔離済みのコンテンツとクックされないコンテンツ、<span class="ui">Ignored Folders</span>、プロジェクト外のもの。</p>
+
+<h2 id="scan">スキャンして結果を確認する</h2>
+<ol class="steps">
+  <li>タブを開き、<span class="ui">Scan</span> をクリックします。スキャンは進行状況バー付きでバックグラウンドで実行されます。<span class="ui">Cancel</span> を押すと前回の結果が維持されます。Play In Editor 中は拒否されます。</li>
+  <li>ステータス行には、Project Index の状態と最後のスキャンが表示されます。変更があると <span class="ui">Content changed since the scan: scan again to rate it anew.</span> が表示されます。</li>
+  <li><span class="ui">Candidates</span>、<span class="ui">Quarantine</span>、<span class="ui">Roots</span> の各ページ (それぞれ件数付き。例: <span class="ui">Candidates (34)</span>) を使用します。</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_results.png" width="966" height="626" alt="未使用のアセットをサイズと理由とともに一覧表示する、スキャン後の Unused Assets タブ" loading="lazy" decoding="async">
+<figcaption><span class="ui">Unused Assets</span> タブのスキャン結果。</figcaption>
+</figure>
+<p>各ページには、検索、重大度フィルタ、並べ替え可能な列、<kbd>Ctrl</kbd>+<kbd>C</kbd>、<span class="ui">Export...</span> (JSON、JUnit XML、CSV)、<kbd>F5</kbd> (Candidates と Roots: 再スキャン、Quarantine: リストの再読み込み) があります。互いに参照し合う候補はグループ化されます。まとめて隔離してください。行をダブルクリックするとアセットが選択されます。<span class="ui">Roots</span> は、各クック ルートを <span class="ui">Source</span>、<span class="ui">Setting</span>、<span class="ui">File</span>、<span class="ui">Keeps</span> (それを経由して到達するパッケージ) とともに一覧表示します。</p>
+
+<h2 id="why-used">Why Is This Used?</h2>
+<p>アセットを 1 つ右クリックして <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Why Is This Used?</span></span> を選択するか、Candidates の行のメニューを使用します。ウィンドウには、ステータス (例: <span class="ui">Used: the cook takes it</span>)、<span class="ui">Root</span> (クック ルート、プロジェクトのルール、またはそれを名前で指定するテキスト)、そこからアセットまでの各ステップが表示されます。パッケージをクリックすると選択されます。スキャンがない場合は、先にバックグラウンドでスキャンが実行されます。</p>
+<figure class="shot">
+<img src="../images/unused_why_used.png" width="756" height="340" alt="アセットを使用中のままにしている参照のチェーンを示す Why Is This Used? ウィンドウ" loading="lazy" decoding="async">
+<figcaption>使用中のアセットに対する <span class="ui">Why Is This Used?</span>。</figcaption>
+</figure>
+
+<h2 id="treat-as-used">Treat as Used</h2>
+<p>どのチェックでも検出できない名前でコードが読み込むコンテンツの場合: 候補を選択して <span class="ui">Treat Selected as Used</span> (またはメニューの <span class="ui">Treat as Used</span>) をクリックします。アセットはチーム ルール <span class="ui">Always Used Assets</span> (<code>Config/DefaultEditor.ini</code>。チェックアウトまたは追加用にマーク) に追加され、それが使用するものとともに候補から外れます。通知には <span class="ui">Undo</span> と <span class="ui">Open Rules</span> が表示されます。</p>
+
+<h2 id="quarantine">隔離</h2>
+<ol class="steps">
+  <li>候補を選択して <span class="ui">Quarantine Selected...</span> をクリックするか、<span class="ui">Quarantine All High...</span> (フィルタの表示に関係なく、High のすべての候補) をクリックするか、アセットを右クリックして <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine...</span></span> を選択します。</li>
+  <li>隔離できないアセット (リダイレクタ、エンジン コンテンツ、長すぎるパス) は理由とともに示されます。前回のスキャンで使用されていると判定されたアセットや、スキャン後にコンテンツが変更された場合は、先に確認を求められます。</li>
+  <li><span class="ui">Quarantine 12 Assets</span> のような Safe Move のレビューに、何がどこへ移動するかが表示されます。<span class="ui">Quarantine</span> または <span class="ui">Cancel</span> をクリックします。</li>
+</ol>
+<figure class="shot">
+<img src="../images/unused_quarantine.png" width="1016" height="386" alt="隔離されたアセットを Restore と Purge のアクションとともに一覧表示する隔離ページ" loading="lazy" decoding="async">
+<figcaption>隔離ページ。</figcaption>
+</figure>
+<p>アセットは、フォルダ構成を保ったまま、そのコンテンツ ルートの隔離フォルダに移動します。<code>/Game/Props/SM_Chair</code> は <code>/Game/_Quarantine/2026-11-23/Props/SM_Chair</code> に移動します (今日の日付。そこで移動先がすでに使われている場合、バッチは <code>2026-11-23_2</code>、<code>_3</code>... に入ります)。プラグインのアセットはそのプラグイン内に留まります。設定が隔離先を指すように書き換えられることはありません。隔離のたびに、各アセットの移動元の記録が <code>Config/ContentBrowserPro/Unused/Quarantine/</code> に書き込まれます。これはソース コントロール用のチーム データなので、移動と一緒にサブミットしてください。リビジョン コントロールによって残されたリダイレクタは、何からも参照されていなければ削除されます (それ以外: <a href="redirectors.html">Redirector Dashboard</a>)。</p>
+
+<h2 id="restore">復元</h2>
+<p><span class="ui">Quarantine</span> ページでアセットを選択し、<span class="ui">Restore Selected...</span> をクリックします (または行のメニューの <span class="ui">Restore...</span>、あるいは右クリックして <span class="menu"><span class="ui">Unused Assets</span><span class="sep" aria-hidden="true">›</span><span class="ui">Restore from Quarantine...</span></span>)。レビュー後、アセットは記録に従って元の場所に戻ります。手動で隔離フォルダに移動したアセットには記録がないため、パージはできますが復元はできません。<span class="ui">Forget</span> は、もう存在しないアセットの記録を削除します。</p>
+
+<h2 id="purge">パージ</h2>
+<ul>
+  <li><span class="ui">Purge Due Assets (5)...</span> は、<span class="ui">Purge After (Days)</span> より古い記録済みのアセットをすべて提示します。</li>
+  <li><span class="ui">Purge Selected Now...</span> と <span class="ui">Purge Now...</span> は、経過日数に関係なく選択したアセットを対象とします。</li>
+</ul>
+<ol class="steps">
+  <li><span class="ui">Purge Quarantined Assets</span> ダイアログには、すべてのアセットがサイズ、経過日数、理由とともに一覧表示され、削除できない場合はその理由も示されます (そのような行にはチェックを入れられません)。</li>
+  <li><span class="ui">Delete 5 Assets</span> をクリックします。すべてのファイルがバックアップされ、エディタの削除機能で削除されます (リビジョン コントロール下では削除用にマーク)。1 つでも失敗すると、すべてが元に戻されます。</li>
+</ol>
+<p>パージされないもの: パージ対象外のものから参照されているアセット、開いているアセットや未保存のアセット、他のユーザーがロックまたはチェックアウトしているファイル、最新リビジョンでないファイル、自分がチェックアウトしているファイル (Git: 変更済み)、追加したがサブミットしていないファイル、World Partition マップ。</p>
+<p>バックアップは、削除するまで <code>Saved/ContentBrowserPro/_Core/Backups/</code> に残ります。<span class="ui">Backups of Purged Assets...</span> で <span class="ui">Backups of Deleted Assets</span> (<span class="ui">Delete Selected Backups...</span>、<span class="ui">Keep for 90 More Days</span>) を開きます。古いバックアップは、エディタ起動時に <span class="ui">Review...</span> で提示されます。</p>
+
+<h2 id="exclude-from-builds">隔離フォルダをビルドから除外する</h2>
+<p>クックされるものが使用している隔離済みのアセットは、引き続きクックに取り込まれます。<span class="ui">Exclude Quarantine from Builds...</span> (Quarantine ページ) は、<code>Config/DefaultGame.ini</code> の Directories to never cook に追加する正確な行を表示し、隔離済みのアセットをまだ使用しているクック対象のアセットについて警告します。<span class="ui">Add to Directories To Never Cook</span> でそれらを書き込みます。</p>
+
+<h2 id="undo">元に戻す</h2>
+<p>Quarantine、Restore、Purge、Treat as Used、Exclude from Builds は、それぞれ <span class="ui">Undo</span> 付きの <a href="journal.html">Operation Journal</a> の 1 つの操作となり、再起動後も元に戻せます。パージを元に戻すと、ファイルと記録がバックアップから復元されます。パージと除外がジャーナルからやり直されることはありません。</p>
+<p>スクリプト: <a href="scripting.html#unused_assets">Python とブループリントからの Unused Assets</a>。CI レポート: <a href="scripting.html#cmd-unused">コマンドレット</a>。</p>
+
+<h2 id="settings">設定</h2>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span>。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Read DataTables</span></td><td>オン</td><td>DataTable、StringTable、およびそのソース ファイルを読み取ります。オフ: 高速になりますが、High は 1 つもなくなります。</td></tr>
+    <tr><td><span class="ui">Include Plugin Content</span></td><td>オン</td><td>プロジェクト独自のプラグインの未使用アセットも一覧表示します。</td></tr>
+  </tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Unused Assets</span></span> (<code>Config/DefaultEditor.ini</code> に保存)。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Always Used Folders</span></td><td>なし</td><td>これらのフォルダ内のアセットと、それらが使用するものは、使用中とみなされます。</td></tr>
+    <tr><td><span class="ui">Always Used Assets</span></td><td>なし</td><td>個々のアセットについての同様の設定。<span class="ui">Treat as Used</span> はここに追加します。</td></tr>
+    <tr><td><span class="ui">Ignored Folders</span></td><td>なし</td><td>一覧表示されません (サンドボックス、作業中のものなど)。ルートにもなりません。</td></tr>
+  </tbody>
+</table></div>
+<p>チーム ルール: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Quarantine</span></span>。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>設定</th><th>既定値</th><th>説明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Quarantine Folder</span></td><td><code>/Game/_Quarantine</code></td><td>隔離されたアセットの移動先。日ごとにサブフォルダが作られます。変更しても、すでにそこにあるアセットは移動されません。</td></tr>
+    <tr><td><span class="ui">Purge After (Days)</span></td><td>30</td><td><span class="ui">Purge Due Assets</span> で提示されるまでアセットが隔離フォルダに留まる期間 (0: すぐに)。</td></tr>
+  </tbody>
+</table></div>
+<p>ユーザーごと: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Operation Journal</span></span>: <span class="ui">Keep Backups of Deleted Assets (Days)</span>、既定値 90。</p>
+
+<h2 id="limits">制限事項</h2>
+<ul>
+  <li>クック ルートはクックを実行せずに割り出されます。コマンドラインで指定されたマップ、起動時にコードが読み込むパッケージ、ModifyCook による追加は把握できません。それらは Always Used に登録してください。</li>
+  <li>実行時に組み立てられる名前や、Data Asset とブループリント内の文字列は検出されません。</li>
+  <li>マップが High になることはありません。</li>
+  <li>最後のスキャンはメモリ内にのみ保持されます。再起動後は再スキャンしてください。</li>
+  <li>Directories to never cook が適用されるのは、Cook by the Book だけです。</li>
+  <li>コマンドレットはレポートのみを行います。隔離とパージは、エディタ内またはスクリプトから実行します。</li>
+</ul>
+      <nav class="pager"><a class="prev" href="tags.html"><span>前へ</span>Tag Manager</a><a class="next" href="project_index.html"><span>次へ</span>Project Index</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro は Double Cat Punch による Unreal Editor 用プラグインです。エディタ専用で、パッケージ化したゲームやサーバーでは一切動作しません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p>このページの内容</p>
+    <ul><li><a href="#where">場所</a></li><li><a href="#how-it-decides">判定の仕組み</a></li><li><a href="#scan">スキャンして結果を確認する</a></li><li><a href="#why-used">Why Is This Used?</a></li><li><a href="#treat-as-used">Treat as Used</a></li><li><a href="#quarantine">隔離</a></li><li><a href="#restore">復元</a></li><li><a href="#purge">パージ</a></li><li><a href="#exclude-from-builds">隔離フォルダをビルドから除外する</a></li><li><a href="#undo">元に戻す</a></li><li><a href="#settings">設定</a></li><li><a href="#limits">制限事項</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_ja.js"></script>
+<script src="../site/site.js" data-copy="コピー" data-copied="コピーしました" data-close="閉じる"></script>
+</body>
+</html>

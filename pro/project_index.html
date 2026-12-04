@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-page="project_index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Index · Content Browser Pro</title>
+<meta name="description" content="See disk sizes, sizes with hard references, reference counts and config or code mentions for every asset and folder.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>English</span></summary>
+      <ul><li><a href="project_index.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="uk/project_index.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="zh_cn/project_index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="ja/project_index.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/project_index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="es/project_index.html" hreflang="es" lang="es">Español</a></li><li><a href="pt_br/project_index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="de/project_index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/project_index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="pl/project_index.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="tr/project_index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Auto" data-light="Light" data-dark="Dark" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Auto</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="No matches"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Get started</p><ul><li><a href="index.html">Overview</a></li><li><a href="menus.html">Where things are</a></li></ul><p class="nav-group">Features</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html" aria-current="page">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs &amp; Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="general.html">Switches &amp; badges</a></li><li><a href="scripting.html">Scripting &amp; CI</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Project Index</h1>
+        <p class="lead">See disk sizes, sizes with hard references, reference counts and config or code mentions for every asset and folder.</p>
+      </header>
+      <p>The Project Index keeps numbers about every package of your project content and adds them up per folder. It updates in the background and keeps a cache, so the numbers are there right after the editor starts. Unused Assets and Dependency Insights use it.</p>
+
+<h2 id="where">Where to find it</h2>
+<ul>
+  <li><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index...</span></span> opens the view on the Content Browser's current folder.</li>
+  <li><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> opens the view.</li>
+  <li>Right-click a folder: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span>, and <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span> (in the <span class="ui">Data</span> section).</li>
+  <li>Right-click an asset: <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Show in Project Index</span></span> opens the view on its folder with the asset selected.</li>
+</ul>
+<p>These entries are offered for project content only: <code>/Game</code>, the project's own plugins and other content folders inside the project folder. Engine and engine-plugin content is not indexed.</p>
+
+<h2 id="what-it-counts">What it counts</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Number</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Disk Size</span></td><td>Size of the package's <code>.uasset</code> or <code>.umap</code> file. Virtualized payloads are not counted.</td></tr>
+    <tr><td><span class="ui">Virtualized</span></td><td>Raw size of the payloads stored in a virtualization backend. Shown only when the folder has such packages; not part of Disk Size.</td></tr>
+    <tr><td><span class="ui">Total Size</span></td><td>Size with hard references: the package plus everything it hard-references, each package counted once, engine content included.</td></tr>
+    <tr><td><span class="ui">Hard Deps</span> / <span class="ui">Soft Deps</span></td><td>Packages it references directly, hard or soft.</td></tr>
+    <tr><td><span class="ui">Missing</span></td><td>Direct references to content packages that do not exist (deleted, renamed without a redirector, or in a plugin that is not mounted).</td></tr>
+    <tr><td><span class="ui">Hard Refs</span> / <span class="ui">Soft Refs</span></td><td>Indexed packages that reference it directly.</td></tr>
+    <tr><td><span class="ui">String Refs</span></td><td>Lines in the project's config and source files that name it (comments not counted).</td></tr>
+  </tbody>
+</table></div>
+<p>Folder totals add up the packages and Disk Size of the folder and its subfolders, its size with hard references, and the string references into it. A World Partition map's actor packages show <span class="ui">-</span> as their total: they are counted in their map's total.</p>
+<p>The index shows what is saved on disk: an unsaved change counts once you save it.</p>
+
+<h3 id="size-map">Compared with Size Map</h3>
+<p><span class="ui">Total Size</span> matches the Disk Size total of the editor's Size Map (with its default dependency setting) for files as saved. The index does not report memory sizes, and it does not load assets.</p>
+
+<h2 id="string-references">String references</h2>
+<p>Config files and C++ code often name assets by path, for example <code>GameDefaultMap=/Game/Maps/L_Start.L_Start</code>. The index finds those lines, with file and line, in:</p>
+<ul>
+  <li>the project's <code>Config</code> and <code>Source</code> folders, and the same folders under <code>Platforms/&lt;Platform&gt;/</code>;</li>
+  <li>the <code>Config</code> and <code>Source</code> folders (also under <code>Platforms/&lt;Platform&gt;/</code>) of every project plugin, wherever it lives, and for a plugin outside the project folder also its <code>Content/Python</code>, <code>Content/Script</code>, <code>Content/Scripts</code> and <code>Content/JavaScript</code> folders;</li>
+  <li>the folders and extensions your team adds in the settings below.</li>
+</ul>
+<p>Each reference has a kind: <span class="ui">Package</span> (it exists), <span class="ui">Folder</span> (it names a content folder) or <span class="ui">Missing</span> (nothing by that name, for example a deleted asset still named in a config file). A line inside a comment is listed as, for example, <span class="ui">Package (in comment)</span> and is not counted in <span class="ui">String Refs</span>.</p>
+<p>Folders named <code>Binaries</code>, <code>Intermediate</code>, <code>Saved</code>, <code>DerivedDataCache</code>, <code>.git</code>, <code>.vs</code>, <code>.svn</code>, <code>.p4</code> and <code>.idea</code> are skipped, and so are files larger than <span class="ui">Max File Size KB</span>.</p>
+
+<h2 id="view">Use the Project Index view</h2>
+<ol class="steps">
+  <li>Open the view. Type a folder (for example <code>/Game/Props</code>) and press <kbd>Enter</kbd>, or click <span class="ui">Use Content Browser Folder</span>.</li>
+  <li>Read the state line: <span class="ui">Up to date</span>, <span class="ui">Scanning</span> with a progress bar and <span class="ui">Cancel</span>, <span class="ui">Updating</span>, <span class="ui">Waiting for the asset discovery</span>, or <span class="ui">Not built yet</span> with <span class="ui">Build Now</span>. It also shows how many packages are indexed and when the numbers changed (<span class="ui">from the cache</span> until they are checked).</li>
+  <li>Read the totals (<span class="ui">Packages</span>, <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span>, <span class="ui">String references</span>) and the <span class="ui">Subfolders</span> list (largest first, with their <span class="ui">Share</span>). Double-click a subfolder to open it.</li>
+  <li>In the packages list, click a column header to sort; type in <span class="ui">Filter by name, type or subfolder</span> to filter. Hover a header for the column's full meaning.</li>
+  <li>Select a package to see its <span class="ui">String References</span> below: <span class="ui">File</span>, <span class="ui">Line</span>, <span class="ui">Text</span>, <span class="ui">Kind</span>.</li>
+  <li>Double-click a package to show it in the Content Browser. The right-click menu has <span class="ui">Browse to Asset</span> and <span class="ui">Copy Package Path</span>.</li>
+</ol>
+<figure class="shot">
+<img src="images/index_view.png" width="986" height="626" alt="The Project Index view with folder sizes, asset counts and reference columns" loading="lazy" decoding="async">
+<figcaption>The <span class="ui">Project Index</span> view.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Refresh</span></td><td>Checks every package again and reads only what changed.</td></tr>
+    <tr><td><span class="ui">Rescan</span></td><td>Builds the whole index again, ignoring the cache. The current numbers stay until it is done.</td></tr>
+    <tr><td><span class="ui">Rescan Folder from Disk</span></td><td>Reads the folder shown from disk again (see below), then checks every package.</td></tr>
+    <tr><td><span class="ui">Cancel</span></td><td>Stops a running scan. The numbers from before stay (after a cancelled first scan there are none), and the state says <span class="ui">Scan cancelled</span> until the next <span class="ui">Refresh</span>, <span class="ui">Rescan</span> or editor start.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rescan-folder">Rescan Project Folder (network drives)</h2>
+<p>On a network share the editor may not notice files that others add, change or delete. Right-click the folder that changed › <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Rescan Project Folder</span></span>, or click <span class="ui">Rescan Folder from Disk</span> in the view. The folder and its subfolders are read from disk again: new files appear, assets whose files are gone disappear, and the index checks every package. A notification says how long it took and how many assets there were before and after.</p>
+<ul>
+  <li>The editor waits while the folder is read, and this cannot be cancelled: on a slow share pick the folder that changed rather than <code>/Game</code>.</li>
+  <li>It is disabled while the editor is still discovering assets; the tooltip says why.</li>
+  <li>External Libraries have their own rescan (<a href="external_libraries.html">External Libraries</a>).</li>
+</ul>
+
+<h2 id="tooltip">Asset tooltips</h2>
+<p>With <a href="rich_hover.html">Rich Hover</a> on, asset tooltips in the Content Browser and the Content Drawer get a section with <span class="ui">Disk Size</span>, <span class="ui">With Hard References</span> (for example <span class="ui">34.5 MiB (120 packages)</span>) and <span class="ui">Used by</span> (for example <span class="ui">3 hard, 1 soft</span>, plus the number of string references when config or code names the asset).</p>
+<figure class="shot">
+<img src="images/index_tooltip.png" width="768" height="484" alt="An asset's hover card with its Project Index rows: disk size, what uses it and the size with hard references" loading="lazy" decoding="async">
+<figcaption>The Project Index rows of an asset's card. <span class="ui">Max Auto Load Size MB</span> was raised so this large mesh shows its live preview (<a href="rich_hover.html#settings">Rich Hover settings</a>).</figcaption>
+</figure>
+
+<h2 id="updates">When it updates</h2>
+<ul>
+  <li><strong>First start:</strong> after the editor has discovered the project's assets, the whole project is scanned in the background. A notification shows the progress with <span class="ui">Cancel</span>.</li>
+  <li><strong>Later starts:</strong> the cached numbers show at once; only packages whose files changed since the last session (for example after a source control sync) are read again.</li>
+  <li><strong>While you work:</strong> saves, renames, moves, deletions and new assets update their packages, and the totals that depend on them, a fraction of a second later. Edited config and source files are searched again a few seconds after they change.</li>
+  <li>Dependency counts of a saved package update once the Asset Registry has read the file again, usually within a second or two.</li>
+  <li>Loading or opening assets never triggers an update.</li>
+</ul>
+<p>The cache is per user, in <code>Saved/ContentBrowserPro/Index/ProjectIndex.bin</code>. It is never shared or meant for source control. After an engine update it is built again once, in the background.</p>
+<p>Scripting: <a href="scripting.html#project_index">Project Index from Python and Blueprint</a>. Building the cache on a build machine: <a href="scripting.html#cmd-index">commandlets</a>.</p>
+
+<h2 id="settings">Settings</h2>
+<p>Per user: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Update at Startup</span></td><td>On</td><td>Checks the index when the editor starts. Off: it is checked when you open the view, click <span class="ui">Refresh</span> or a script asks.</td></tr>
+    <tr><td><span class="ui">Show Scan Notification</span></td><td>On</td><td>Shows the notification with <span class="ui">Cancel</span> for scans longer than a second.</td></tr>
+  </tbody>
+</table></div>
+<p>Team rules: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Index</span></span> (saved in <code>Config/DefaultEditor.ini</code>).</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Additional Folders</span></td><td>None</td><td>More folders to search for string references, relative to the project folder (for example <code>Content/Python</code>). Folders outside the project are skipped.</td></tr>
+    <tr><td><span class="ui">File Extensions</span></td><td><code>ini, h, hpp, inl, c, cc, cpp</code></td><td>The file types searched. Add <code>py</code> for Python scripts.</td></tr>
+    <tr><td><span class="ui">Max File Size KB</span></td><td>4096</td><td>Larger files are skipped (16 to 65536).</td></tr>
+  </tbody>
+</table></div>
+<p>The feature can be switched off: <a href="general.html">Feature switches</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>No memory sizes, and no property values.</li>
+  <li>Disk Size excludes virtualized payloads; their raw (uncompressed) size is shown on its own.</li>
+  <li>String references: paths built at run time (joined strings, macros, format templates) are not seen, nor paths written without their root (<code>(Path="Maps")</code>), nor files outside the searched folders. Engine paths are not listed.</li>
+  <li>Referencer counts count project content only.</li>
+  <li>World Partition maps: the actors' own references are not in the map's total, as in Size Map.</li>
+  <li>A project with a few assets that hard-reference most of it makes the first scan longer; it runs in the background and can be cancelled.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="unused_assets.html"><span>Previous</span>Unused Assets</a><a class="next" href="redirectors.html"><span>Next</span>Redirector Dashboard</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, an Unreal Editor plugin by Double Cat Punch. Editor only: nothing of it runs in a packaged game or on a server.</footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#where">Where to find it</a></li><li><a href="#what-it-counts">What it counts</a></li><li><a href="#string-references">String references</a></li><li><a href="#view">Use the Project Index view</a></li><li><a href="#rescan-folder">Rescan Project Folder (network drives)</a></li><li><a href="#tooltip">Asset tooltips</a></li><li><a href="#updates">When it updates</a></li><li><a href="#settings">Settings</a></li><li><a href="#limits">Limits</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="site/search_en.js"></script>
+<script src="site/site.js" data-copy="Copy" data-copied="Copied" data-close="Close"></script>
+</body>
+</html>

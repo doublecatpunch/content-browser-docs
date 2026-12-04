@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" data-page="troubleshooting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solución de problemas y preguntas frecuentes · Content Browser Pro</title>
+<meta name="description" content="Respuestas a preguntas y problemas habituales, y qué enviar con una solicitud de soporte.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menú"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Español</span></summary>
+      <ul><li><a href="../troubleshooting.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/troubleshooting.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/troubleshooting.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/troubleshooting.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/troubleshooting.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/troubleshooting.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt_br/troubleshooting.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/troubleshooting.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/troubleshooting.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/troubleshooting.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/troubleshooting.html" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Automático" data-light="Claro" data-dark="Oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Automático</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Sin resultados"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Primeros pasos</p><ul><li><a href="index.html">Descripción general</a></li><li><a href="menus.html">Dónde está cada cosa</a></li></ul><p class="nav-group">Funciones</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Tabs y Drag Selection</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Referencia</p><ul><li><a href="general.html">Interruptores e insignias</a></li><li><a href="scripting.html">Scripting y CI</a></li><li><a href="troubleshooting.html" aria-current="page">Solución de problemas</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"></div>
+        <h1>Solución de problemas y preguntas frecuentes</h1>
+        <p class="lead">Respuestas a preguntas y problemas habituales, y qué enviar con una solicitud de soporte.</p>
+      </header>
+      <h2 id="install_menus">Instalación y menús</h2>
+
+<h3 id="no_button">No veo el botón Content Browser Pro.</h3>
+<p>Comprueba que el plugin esté activado en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> y reinicia el editor. El botón está en la barra de herramientas del Explorador de contenido. El plugin funciona en Windows y solo en el editor.</p>
+
+<h3 id="missing_entry" data-edition="pro">Falta una entrada de menú o un panel.</h3>
+<p data-edition="pro">Probablemente la función está desactivada. Abre <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span></span> y actívala; su estado te indica si necesita otra función, por ejemplo <span class="ui">Unused Assets</span> necesita <span class="ui">Safe Move &amp; Rename</span>. Muchas entradas del menú contextual también aparecen solo con una selección adecuada (una carpeta, solo mapas, solo recursos del proyecto): <a href="menus.html">Dónde está cada cosa</a> enumera las condiciones. Las entradas menos usadas están en el submenú <span class="ui">Inspect</span>.</p>
+
+<h3 id="restart">¿Cuándo tengo que reiniciar el editor?</h3>
+<p>Después de activar o desactivar el plugin (cualquiera de las dos ediciones) en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span>.</p>
+<p data-edition="pro">Los interruptores de funciones se aplican al instante; una entrada que necesita reiniciar lo indica con «(restart the editor to apply)».</p>
+
+<h3 id="plus_and_pro">Las dos ediciones están activadas a la vez.</h3>
+<p data-edition="pro">En ese caso Plus permanece inactivo y muestra una notificación con un enlace <span class="ui">Open Plugins</span>: Pro ya incluye todo lo que hace Plus. Desactiva Content Browser Plus en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Plugins</span></span> y reinicia. Tus bibliotecas y tu historial de importación de Plus se importan a Pro; consulta <a href="index.html#editions">Ediciones</a>.</p>
+
+
+<h3 id="reset_settings">¿Cómo restablezco la configuración de una función?</h3>
+<p>Abre su página en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span></span> y haz clic en <span class="ui">Reset to Defaults</span>. <span class="ui">Export...</span> guarda antes los valores de una página si quieres conservarlos.</p>
+<p data-edition="pro">Las reglas del equipo en Project Settings no se pueden restablecer: revierte <code>Config/DefaultEditor.ini</code> en el control de código fuente.</p>
+
+<h3 id="docs_tab">La documentación no se abre en el editor.</h3>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Documentation</span><span class="sep" aria-hidden="true">›</span><span class="ui">In the Editor</span></span> muestra estas páginas en una pestaña del editor con el navegador web integrado del editor. La entrada no está disponible, y su descripción emergente explica el motivo, cuando el editor se ejecuta sin renderizado (<code>-NullRHI</code>), con <code>-nocef</code> o con el navegador integrado desactivado (<code>[Browser] bEnabled=False</code> en la configuración del motor). <span class="ui">In a Web Browser</span> abre en su lugar las mismas páginas desde la carpeta del plugin en tu navegador web predeterminado.</p>
+
+<h2 id="external_libraries">External Libraries</h2>
+
+<h3 id="library_empty">Una biblioteca no muestra recursos.</h3>
+<ol class="steps">
+  <li>Comprueba la carpeta en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span></span>.</li>
+  <li>Haz clic derecho en la carpeta de la biblioteca dentro de <span class="ui">External Libraries</span> y elige <span class="ui">Rescan Library</span>.</li>
+</ol>
+
+<h3 id="cannot_import">No se puede añadir un recurso al proyecto.</h3>
+<p>Su descripción emergente explica el motivo. No se pueden añadir recursos guardados con un motor más reciente que el tuyo, ni los que necesitan código de un plugin que no está activado. Una dependencia que falta bloquea la importación mientras <span class="ui">Include dependencies</span> está activado; puedes desactivarlo en el diálogo de importación. No guardes esos recursos antes de añadir el paquete que falta.</p>
+
+<h3 id="library_readonly">¿Por qué no puedo renombrar ni eliminar un recurso de una biblioteca?</h3>
+<p>Los recursos de las bibliotecas son de solo lectura hasta que los añades al proyecto, por eso esas entradas de menú están ocultas. Añade primero el recurso y luego trabaja con la copia del proyecto.</p>
+
+<h3 id="slow_scan">Indexar una biblioteca grande tarda mucho.</h3>
+<p>Las bibliotecas se indexan en segundo plano; en los inicios posteriores, los archivos sin cambios se leen de una caché. <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">External Libraries</span><span class="sep" aria-hidden="true">›</span><span class="ui">Cancel Indexing</span></span> detiene la indexación (la entrada solo aparece mientras se está indexando). Usa <span class="ui">Rescan Library</span> más tarde.</p>
+
+<section data-edition="pro">
+<h2 id="pro_features">Funciones Pro</h2>
+
+<h3 id="locked_files">Otra persona tiene bloqueado un archivo del equipo.</h3>
+<p>El plugin no escribe un archivo del equipo que otro usuario tiene bloqueado; el mensaje indica el archivo y el usuario, y no se cambia nada. Pídele que lo envíe o lo desbloquee y repite el cambio. Tampoco se escribe un archivo de solo lectura que no se puede desproteger (sin conexión). Consulta <a href="general.html#team_data">Datos del equipo y control de código fuente</a>.</p>
+
+<h3 id="git_submit">Mis datos del equipo no aparecen en Submit Content (Git, Subversion).</h3>
+<p>Usa <span class="ui">Submit Content Browser Pro Data...</span> en el menú de control de revisiones de la barra de estado o en el menú <span class="ui">Tools</span>. Con Git, haz push del commit después.</p>
+
+<h3 id="undo">¿Cómo deshago una operación de Content Browser Pro?</h3>
+<p>Usa el botón Undo de la notificación, el <a href="journal.html">Operation Journal</a> o <kbd>Ctrl</kbd>+<kbd>Z</kbd> en un Explorador de contenido o en la pestaña Operation Journal cuando el propio editor no tenga nada que deshacer: el plugin te ofrece entonces en una notificación su última operación de esta sesión (de hasta 30 minutos de antigüedad). El ajuste es <span class="ui">Offer Undo on Ctrl+Z When the Editor Has Nothing to Undo</span>, en la página Operation Journal.</p>
+
+<h3 id="no_badges">No veo insignias.</h3>
+<p>Las insignias aparecen en los recursos del proyecto solo en las vistas Tile y List, no en la vista Column ni en los recursos de External Libraries. Comprueba que los proveedores estén activados en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>. Algunas insignias necesitan antes que Project Index esté actualizado.</p>
+
+<h3 id="search_typing" data-edition="pro">El cuadro de búsqueda del Content Browser ignora lo que escribo (UE 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.9:</strong> cuando se abre una pestaña con su propia barra de estado, el editor reconstruye sus barras de herramientas, y un cuadro de búsqueda del Content Browser que tenía el foco del teclado puede seguir pareciendo enfocado mientras ignora lo que escribes. Una pestaña de <a href="actor_palette.html">Actor Palette</a> es una de ellas. Haz clic en otro lugar y luego de nuevo en el cuadro de búsqueda.</p>
+
+<h3 id="details_dropdown" data-edition="pro">Un desplegable del panel Details se cierra cuando aparece una tarjeta de Rich Hover (UE 5.8, 5.9).</h3>
+<p data-edition="pro"><strong>UE 5.8, 5.9:</strong> el editor reconstruye el panel Details de un actor seleccionado cuando el material base de uno de sus materiales con parámetros de Custom Primitive Data termina de compilar shaders nuevos. La vista previa en vivo de una tarjeta de <a href="rich_hover.html">Rich Hover</a> de un material que comparte ese material base, o de una malla que usa uno, puede iniciar esa compilación, así que un desplegable abierto en ese panel Details puede cerrarse aproximadamente medio segundo después de que aparezca la tarjeta. Vuelve a abrir el desplegable o deselecciona antes el actor. En UE 5.7 esas tarjetas se muestran como sus miniaturas, así que allí no ocurre.</p>
+</section>
+
+<h2 id="performance">Rendimiento</h2>
+
+<h3 id="slow_scroll">El Explorador de contenido va lento.</h3>
+<ol class="steps">
+  <li data-edition="pro">Abre <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>, haz clic en <span class="ui">Reset Counters</span>, desplázate y observa las columnas <span class="ui">Total (ms)</span> y <span class="ui">Max (ms)</span>. Vuelve a cerrar la pestaña: mientras está visible se actualiza cada segundo.</li>
+  <li data-edition="pro">Desactiva el proveedor de insignias o de marcas de carpeta que más cueste en <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Badges</span></span>, o desactiva la función en <span class="ui">Features</span>.</li>
+  <li>Para descartar las decoraciones de filas del plugin, escribe <code>ContentBrowserPro.RowDecorations.Enable 0</code> en la consola. Las filas nuevas se quedan entonces tal como las crea el motor; después vuelve a ponerlo en 1.</li>
+</ol>
+
+<h2 id="support">Soporte</h2>
+
+<h3 id="copy_diagnostics" data-edition="pro">¿Qué debo enviar con una solicitud de soporte?</h3>
+<p data-edition="pro">Abre <span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Diagnostics...</span></span>, haz clic en <span class="ui">Copy Diagnostics</span> y pega el informe. Contiene versiones, funciones, ajustes modificados y líneas recientes del registro del plugin; se eliminan los tokens de inicio de sesión y el nombre de tu carpeta de usuario, y no se envía nada a ninguna parte.</p>
+<p data-edition="pro">El informe también puede contener nombres de proyectos, carpetas y assets. Los GitHub Issues son públicos: lee el informe antes de publicarlo allí y quita los nombres que no puedas compartir.</p>
+
+<h3 id="logs">¿Qué líneas del registro sirven de ayuda?</h3>
+<p>En <span class="menu"><span class="ui">Window</span><span class="sep" aria-hidden="true">›</span><span class="ui">Output Log</span></span>, filtra por las categorías del plugin: <code>LogContentBrowserPro</code> y <code>LogExternalLibraries</code>. No publiques archivos de registro completos: pueden contener códigos de inicio de sesión del launcher.</p>
+<p data-edition="pro">Las funciones Pro escriben su registro en <code>LogCBProCore</code>, <code>LogCBProSafeMove</code>, <code>LogCBProTags</code>, <code>LogCBProUnused</code>, <code>LogCBProIndex</code>, <code>LogCBProRedirects</code>, <code>LogCBProFavorites</code>, <code>LogCBProValidator</code>, <code>LogCBProAssetZoo</code>, <code>LogCBProJournal</code>, <code>LogCBProWorkspaces</code>, <code>LogCBProDeps</code>, <code>LogCBProSmartSearch</code>, <code>LogCBProPreview</code>, <code>LogCBProPalette</code> y <code>LogCBProNavigation</code>.</p>
+      <nav class="pager"><a class="prev" href="scripting.html"><span>Anterior</span>Scripting y CI</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, un plugin de Unreal Editor de Double Cat Punch. Solo para el editor: ninguna parte de él se ejecuta en un juego empaquetado ni en un servidor.</footer>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <ul><li><a href="#install_menus">Instalación y menús</a></li><li><a href="#external_libraries">External Libraries</a></li><li><a href="#pro_features">Funciones Pro</a></li><li><a href="#performance">Rendimiento</a></li><li><a href="#support">Soporte</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_es.js"></script>
+<script src="../site/site.js" data-copy="Copiar" data-copied="Copiado" data-close="Cerrar"></script>
+</body>
+</html>

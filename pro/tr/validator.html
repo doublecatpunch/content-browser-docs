@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="validator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming &amp; Structure Validator · Content Browser Pro</title>
+<meta name="description" content="Varlık ve klasör adlarını ekibinizin adlandırma kurallarına göre denetleyin, uyarılar alın ve adları bir plan ve Undo ile düzeltin.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("cbp-theme"),h=/[?&]theme=(dark|light)(&|$)/.exec(location.search);if(h)sessionStorage.setItem("cbp-theme-hint",h[1]);if(!t)t=sessionStorage.getItem("cbp-theme-hint");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" title="Menü"><span></span><span></span><span></span><b class="sr">Menü</b></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="4" width="8" height="7" rx="1.5"/><rect x="2.5" y="13" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5" class="accent"/></svg><span>Content Browser Pro</span></a>
+  <div class="top-tools">
+    <details class="lang">
+      <summary title="Dil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span>Türkçe</span></summary>
+      <ul><li><a href="../validator.html" hreflang="en" lang="en">English</a></li><li><a href="../uk/validator.html" hreflang="uk" lang="uk">Українська</a></li><li><a href="../zh_cn/validator.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../ja/validator.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/validator.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../es/validator.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt_br/validator.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/validator.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/validator.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../pl/validator.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../tr/validator.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul>
+    </details>
+    <button class="theme" type="button" data-auto="Otomatik" data-light="Açık" data-dark="Koyu" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-label">Otomatik</span></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Content Browser Pro">
+    <div class="search">
+      <input type="search" id="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false">
+      <kbd class="search-key">/</kbd>
+      <ol class="results" id="results" hidden data-none="Eşleşme yok"></ol>
+    </div>
+    <div class="nav-list"><p class="nav-group">Başlarken</p><ul><li><a href="index.html">Genel bakış</a></li><li><a href="menus.html">Her şey nerede</a></li></ul><p class="nav-group">Özellikler</p><ul><li><a href="external_libraries.html">External Libraries</a></li><li><a href="safe_move.html">Safe Move &amp; Rename</a></li><li><a href="tags.html">Tag Manager</a></li><li><a href="unused_assets.html">Unused Assets</a></li><li><a href="project_index.html">Project Index</a></li><li><a href="redirectors.html">Redirector Dashboard</a></li><li><a href="favorites.html">Asset Favorites</a></li><li><a href="validator.html" aria-current="page">Naming Validator</a></li><li><a href="asset_zoo.html">Asset Zoo</a></li><li><a href="journal.html">Operation Journal</a></li><li><a href="tabs.html">Sekmeler ve sürükleyerek seçim</a></li><li><a href="dependencies.html">Dependency Insights</a></li><li><a href="smart_search.html">Smart Search</a></li><li><a href="fuzzy_search.html">Fuzzy Search</a></li><li><a href="rich_hover.html">Rich Hover</a></li><li><a href="actor_palette.html">Actor Palette</a></li></ul><p class="nav-group">Başvuru</p><ul><li><a href="general.html">Anahtarlar ve rozetler</a></li><li><a href="scripting.html">Betikler ve CI</a></li><li><a href="troubleshooting.html">Sorun giderme</a></li></ul></div>
+  </nav>
+  <main id="main">
+    <article class="doc">
+      <header class="doc-head">
+        <div class="badges"><span class="badge pro">Pro</span><span class="badge">UE 5.7–5.9</span></div>
+        <h1>Naming &amp; Structure Validator</h1>
+        <p class="lead">Varlık ve klasör adlarını ekibinizin adlandırma kurallarına göre denetleyin, uyarılar alın ve adları bir plan ve Undo ile düzeltin.</p>
+      </header>
+      <p>Her denetim yalnızca Asset Registry verilerini okur: Validator bir varlığın adını denetlemek için onu asla yüklemez.</p>
+
+<h2 id="where">Nerede bulunur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Nerede</th><th>Girdiler</th></tr></thead>
+<tbody>
+<tr><td>Content Browser araç çubuğu düğmesi <span class="ui">Content Browser Pro</span></td><td><span class="menu"><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Ana menü</td><td><span class="menu"><span class="ui">Tools</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span></td></tr>
+<tr><td>Klasör sağ tık menüsü, <span class="ui">Content Browser Pro</span> bölümü</td><td><span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> (birden fazla klasör için <span class="ui">Check Naming in Folders</span>)</td></tr>
+<tr><td>Uyarı bildirimleri</td><td>adı kurallara uymayan bir varlığı kaydettikten, içe aktardıktan veya yeniden adlandırdıktan sonra</td></tr>
+<tr><td>Ayarlar</td><td><span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (ekip kuralları), <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> (size özel)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rules">Kurallar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Kural</th><th>Yeniden adlandırmayla düzelir</th><th>Neyi denetler</th></tr></thead>
+<tbody>
+<tr><td>Prefix</td><td>Evet</td><td>Ad, varlık sınıfının öneklerinden biriyle başlar (doku için <code>T_</code>, static mesh için <code>SM_</code>). Yanlış bir sınıfın öneki değiştirilir.</td></tr>
+<tr><td>Suffix</td><td>Evet</td><td>Ad, sınıfının gerektirdiği sonekle biter (Sound Cue için <code>_Cue</code>).</td></tr>
+<tr><td>Characters</td><td>Evet</td><td>Fab Safe karakter kümesiyle: yalnızca İngilizce harfler, rakamlar ve alt çizgiler.</td></tr>
+<tr><td>Casing</td><td>Evet</td><td>PascalCase. En fazla 4 harfli parçalar tamamen büyük harf olabilir (<code>HUD</code>); <code>v3</code> gibi sürüm parçaları geçer.</td></tr>
+<tr><td>Underscores</td><td>Evet</td><td>Çift alt çizgi yok; başta veya sonda alt çizgi yok.</td></tr>
+<tr><td>Path Length</td><td>Hayır</td><td>Yol, sınırdan uzun değildir (aşağıya bakın).</td></tr>
+<tr><td>Folder</td><td>Hayır</td><td>Bir sınıfın varlıkları, belirli bir ada sahip bir klasörün altında bulunur. Yalnızca özel kurallar.</td></tr>
+<tr><td>Folder Name</td><td>Yalnızca işaretlediğiniz klasörler</td><td>Klasör adları PascalCase'tir.</td></tr>
+</tbody>
+</table></div>
+<figure class="shot">
+<img src="../images/validator_rules.png" width="780" height="684" alt="Project Settings içindeki Validator sayfası, Preset değeri Custom: üç sınıf kuralı, BP_ öneki ve Component sonekiyle açılmış Actor Component Blueprint kuralı, ardından Max Path Length'e kadar genel denetimler" loading="lazy" decoding="async">
+<figcaption><span class="menu"><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span> içindeki sınıf kuralları.</figcaption>
+</figure>
+<ul>
+<li>Beklenen ad, düzeltilebilir kuralları sırayla uygular: <code>rock_diffuse</code>, <code>T_Rock_Diffuse</code> olur;
+<code>Crate</code>, <code>SM_Crate</code> olur.</li>
+<li>Sınıfı için kural olmayan bir varlık önek veya sonek bulgusu almaz.</li>
+<li><strong>Yol uzunluğu</strong> Fab'in saydığı gibi sayılır: <code>Content/</code> + içerik kökünün altındaki yol +
+<code>.uasset</code> veya <code>.umap</code>. <code>/Game/Props/SM_Chair</code> 29 sayılır. Aktörlerini ayrı dosyalarda saklayan bir harita
+en uzun harici dosyasıyla, build verisi olan bir harita ise <code>_BuiltData</code> dosyasıyla ölçülür.</li>
+<li><strong>Motorun adlandırdığı klasörler</strong>, motora ait kısımları için işaretlenmez: <code>__</code> ile başlayan klasörler
+(<code>__ExternalActors__</code> gibi) atlanır ve <code>&lt;Map&gt;_sharedassets</code> içinde yalnızca
+haritanın kısmı denetlenir.</li>
+<li>Her zaman atlananlar: redirector'lar, External Libraries, karantina klasörü, motor içeriği ve bir haritanın build verisi
+paketi.</li>
+</ul>
+
+<h2 id="presets">Hazır ayarlar</h2>
+<p>Bunları <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span><span class="sep" aria-hidden="true">›</span><span class="ui">Preset</span></span> içinde seçin.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Hazır ayar</th><th>Kurallar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Allar Style</span> (varsayılan)</td><td>Sınıfa göre önekler ve sonekler (Allar UE5 stil kılavuzuna göre), Casing, Underscores, Folder Name ve Fab Safe karakterleri. Yol sınırı yok, klasör kuralı yok. <code>SM_</code> ve <code>C_</code> kabul edilir; haritalar önek kuralı almaz.</td></tr>
+<tr><td><span class="ui">Fab Ready</span></td><td>Varlık ve klasör adları için Fab Safe karakterleri ve en fazla 140 karakterlik yollar (Fab 170'e izin verir; 140 bir yeniden adlandırmaya yer bırakır). Başka bir şey yok.</td></tr>
+<tr><td><span class="ui">Custom</span></td><td>Kendi <span class="ui">Custom Rules</span> kurallarınız. Bunlar boşken Custom'ı seçmek, başlangıç olarak onları daha önce seçili olan hazır ayarla doldurur.</td></tr>
+</tbody>
+</table></div>
+<p>Custom Rules şunları içerir: sınıf kuralları (varlık sınıfı, isteğe bağlı Blueprint türü ve üst sınıf, önekler, sonekler), klasör kuralları,
+karakter kümesi, büyük/küçük harf, alt çizgi ve klasör adı denetimleri, <span class="ui">Max All-Caps Part Length</span>,
+<span class="ui">Max Path Length</span> (0: sınır yok) ve her kural için bir önem derecesi.</p>
+
+<h2 id="checks">Kaydetme, içe aktarma ve yeniden adlandırmada uyarılar</h2>
+<p>Adı kurallara uymayan bir varlığı kaydettiğinizde, içe aktardığınızda (yeniden içe aktarma hariç) veya yeniden adlandırdığınızda bir bildirim varlıkları listeler,
+örneğin <span class="ui">3 assets break the naming rules</span>; her varlık için <code>crate -&gt; SM_Crate (Prefix, Casing)</code>
+gibi bir satır gösterir. Düğmeleri:</p>
+<ul>
+<li><span class="ui">Open Report</span>: bu varlıkların adlandırma raporu.</li>
+<li><span class="ui">Fix...</span>: bir yeniden adlandırmanın düzeltebileceği varlıklar için Fix iletişim kutusu (yalnızca <a href="safe_move.html">Safe Move &amp; Rename</a> açıkken).</li>
+<li><span class="ui">Settings...</span>: Validator'ın Project Settings sayfası.</li>
+<li><span class="ui">Stop Warning</span>: <span class="ui">Show Warnings</span> ayarınızı kapatır.</li>
+</ul>
+<div class="note">Bu denetimler yalnızca uyarır. Bir kaydetme, içe aktarma veya yeniden adlandırma asla engellenmez; yalnızca <span class="ui">Block
+Submit</span>, Data Validation üzerinden engeller.</div>
+<p>İlk bildirim, geçerli kuralların adını verir. Diğer Content Browser Pro işlemlerinin, Undo ve Redo'nun yaptığı yeniden adlandırmalar
+uyarı vermez. Önem derecesi Info olarak ayarlanmış bir kuralın bulguları da uyarı vermez; raporda görünürler.</p>
+
+<h2 id="rename_on_import">Rename on Import</h2>
+<p><span class="ui">Rename on Import</span> ekip kuralı açıkken yeni içe aktarmalar, her içe aktarma bittikten sonra beklenen adlara
+yeniden adlandırılır: <code>crate</code>, <code>SM_Crate</code> olarak gelir.</p>
+<ul>
+<li>Yeniden adlandırmalar Safe Move &amp; Rename üzerinden yapılır: referanslar düzeltilir ve yeniden adlandırmalar
+<span class="ui">Undo</span> içeren tek bir işlemdir. İçe aktarılan varlıklar yeni adlarıyla kaydedilir.</li>
+<li>Her içe aktarma için bir bildirim, yeniden adlandırmaları ve kaydedilen paketleri <span class="ui">Undo</span>,
+<span class="ui">Open Report</span> ve <span class="ui">Settings...</span> ile birlikte listeler.</li>
+<li>Play In Editor'ün, iletişim kutularının ve varlık keşfinin bitmesini bekler; diğer beklemeler en fazla 5 dakikayla sınırlıdır.</li>
+<li>Safe Move &amp; Rename'in açık olmasını gerektirir.</li>
+<li>Kapsam dışı: yeniden içe aktarmalar, var olan bir varlığın üzerine içe aktarmalar, External Libraries içe aktarmaları, Fab paketleri.</li>
+<li>Kapalıyken içe aktarma uyarısında, ayarı açan bir <span class="ui">Rename Imports Automatically...</span> düğmesi
+bulunur.</li>
+</ul>
+
+<h2 id="data_validation">Data Validation ve Block Submit</h2>
+<p><span class="ui">Use in Data Validation</span> açıkken <span class="ui">Content Browser Pro Naming
+Validator</span> doğrulayıcısı kuralları motorun Data Validation sistemine bildirir: <span class="ui">Validate Assets</span>, Validate
+Changelist, Submit Content denetimi ve cook doğrulaması. İhlal edilen her kural için bir mesaj, kuralı ve beklenen
+adı belirtir.</p>
+<ul>
+<li><span class="ui">Enforcement</span> = <span class="ui">Warn</span> (varsayılan): Warning ve Error bulguları uyarıdır,
+Info bulguları Info olarak kalır; varlık geçerli kalır.</li>
+<li><span class="ui">Enforcement</span> = <span class="ui">Block Submit</span>: Warning ve Error bulguları hata olarak
+bildirilir, bu yüzden Submit Content changelist'i reddeder. Info bulguları Info olarak kalır.</li>
+<li>Klasör adları Data Validation'a bildirilmez, yalnızca adlandırma raporunda görünür.</li>
+<li>Data Validation, doğruladığı varlıkları kendisi yükler (motorun davranışı).</li>
+</ul>
+
+<h2 id="report">Naming raporu</h2>
+<p><span class="menu"><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Panels</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming Report</span></span>, Included Folders için <span class="ui">Naming</span> sekmesini
+açar; <span class="menu"><span class="ui">Inspect</span><span class="sep" aria-hidden="true">›</span><span class="ui">Check Naming in Folder</span></span> ise sekmeyi seçili klasörler ve
+alt klasörleri için açar.</p>
+<figure class="shot">
+<img src="../images/validator_report.png" width="986" height="296" alt="Adları kurallara uymayan varlıkları önerilen adlarla listeleyen Naming Report" loading="lazy" decoding="async">
+<figcaption><span class="ui">Naming Report</span>.</figcaption>
+</figure>
+<ul>
+<li>Üst kısım geçerli kuralları (<span class="ui">Rules: Allar-style rules</span>), kapsamı,
+<span class="ui">Fix All Shown...</span> ve <span class="ui">Settings...</span> düğmelerini gösterir.</li>
+<li>Listede arama, önem derecesi filtreleri, gruplama ve Severity, Rule, Item, Message,
+<span class="ui">Class</span>, <span class="ui">Expected Name</span> ve <span class="ui">Path</span> (yol
+uzunluğu) sütunları bulunur; <span class="ui">Fixable</span> sütunu siz gösterene kadar gizlidir.</li>
+<li>Satır eylemleri: <span class="ui">Rename to Expected Name...</span> ve <span class="ui">Naming Rules...</span>.</li>
+<li><span class="ui">Export...</span>, raporun tamamını JSON, JUnit XML veya CSV olarak yazar.</li>
+<li>Sekme açıkken varlık değişikliklerini izler. Boş klasörler hiçbir zaman denetlenmez.</li>
+</ul>
+
+<h2 id="fix_all">Tümünü düzeltme</h2>
+<ol class="steps">
+<li>Sekmede <span class="ui">Fix All Shown...</span>, satırlarda <span class="ui">Rename to Expected Name...</span>
+veya bir uyarıda <span class="ui">Fix...</span> düğmesine tıklayın. <span class="ui">Fix Asset Names</span> iletişim kutusu açılır; henüz hiçbir şey
+değişmez.</li>
+<li>Planı denetleyin: her varlık satırı yeni adı ve durumuyla birlikte işaretlidir. Dışarıda bırakmak istediğiniz satırların işaretini kaldırın
+(<span class="ui">Check All</span>, <span class="ui">Check None</span>, <span class="ui">Invert</span>).</li>
+<li>Bölümleri okuyun: <span class="ui">Unsaved Changes</span> (paket başına <span class="ui">Save</span> veya
+<span class="ui">Skip</span>, <span class="ui">Save All</span>, <span class="ui">Skip All</span>),
+<span class="ui">To Rename</span>, <span class="ui">Left Out</span>, <span class="ui">Refused by Safe Move &amp; Rename</span>,
+<span class="ui">Not Fixed Automatically</span>, <span class="ui">Referencers to Save</span>,
+<span class="ui">Referencers Not Saved</span>, <span class="ui">Blockers</span>, <span class="ui">Warnings</span> ve
+<span class="ui">Notes</span>.
+<span class="ui">Copy Plan</span>, planı Markdown olarak kopyalar.</li>
+<li><span class="ui">Fix 3 Assets</span> düğmesine tıklayın (sayı değişir). Proje değiştiyse iletişim kutusu yeni planı gösterir
+ve bir tıklama daha bekler.</li>
+<li>Sonuç bildirimi <span class="ui">Undo</span> ve <span class="ui">Copy Result</span> seçeneklerini sunar.</li>
+</ol>
+<ul>
+<li>Alınmış bir ad, <span class="ui">Name Collisions</span> ayarına göre bir numara alır (<code>SM_Crate_1</code>) veya atlanır.</li>
+<li>Kaynak kontrolü açıkken yalnızca büyük/küçük harfi değiştiren bir yeniden adlandırma reddedilir.</li>
+<li>Düzeltmeyi bildirimden veya <a href="journal.html">Operation Journal</a>'dan geri alın; paketlerde kaydedilmemiş değişiklikler varsa Save and Undo
+ile. <kbd>Ctrl</kbd>+<kbd>Z</kbd> bir düzeltmeyi geri almaz.</li>
+<li>Path Length ve Folder bulguları hiçbir zaman otomatik olarak düzeltilmez.</li>
+</ul>
+
+<h3 id="folder_renames">Klasör yeniden adlandırmaları</h3>
+<p><span class="ui">Folders (a rename moves everything inside)</span> bölümü, adları klasör kurallarına uymayan klasörleri,
+her birinin taşıyacağı varlıklarla birlikte listeler. Bunlar <strong>varsayılan olarak işaretsizdir</strong>: yeniden adlandırmak için bir klasörü işaretleyin;
+düğme bu durumda örneğin <span class="ui">Fix 3 Assets and 1 Folder</span> olur.</p>
+<ul>
+<li>Klasör, geçici bir ad üzerinden iki taşımayla yeniden adlandırılır (<code>badFolder</code> -&gt;
+<code>badFolder_CaseFix</code> -&gt; <code>BadFolder</code>), çünkü Windows ve motor yalnızca büyük/küçük harf değişikliğini yok sayar.
+Önce varlık yeniden adlandırmaları, ardından klasörler çalışır; en derindekiler önce.</li>
+<li>Reddedilir ve nedeni satırda yazar: kaynak kontrolü açıkken; ayrıca redirector'lar, varlık olmayan dosyalar,
+harici aktörlü haritalar, yerelleştirilmiş varyantları olan varlıklar veya Validator'ın denetlemediği içerik barındıran klasörler için; ayrıca bir <code>&lt;Map&gt;_sharedassets</code>
+klasörü (bunun yerine haritayı yeniden adlandırın), yeni adı yanında zaten var olan bir klasör, boş bir klasör ve
+Safe Move &amp; Rename'in redirector düzeltmesi kapalıyken her klasör.</li>
+<li>Düzeltme, Undo içeren tek bir işlemdir; yinelenemez. Klasör renkleri de birlikte taşınır.</li>
+</ul>
+<p>Betik yazımı: bkz. <a href="scripting.html#validator">Betikler ve CI</a>. CI için komut satırı denetimi
+<a href="scripting.html#commandlets">Commandlet'ler</a> bölümünde açıklanır.</p>
+
+<h2 id="settings">Ayarlar</h2>
+<p>Ekip kuralları: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Project Settings</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>,
+<code>Config/DefaultEditor.ini</code> dosyasına kaydedilir.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Preset</span></td><td>Allar Style</td><td>Kurallar: Allar Style, Fab Ready veya Custom.</td></tr>
+<tr><td><span class="ui">Custom Rules</span></td><td>Boş</td><td>Projenin kendi kuralları; Preset, Custom olduğunda kullanılır.</td></tr>
+<tr><td><span class="ui">Included Folders</span></td><td><code>/Game</code></td><td>Alt klasörleriyle birlikte denetlenen klasörler.</td></tr>
+<tr><td><span class="ui">Excluded Folders</span></td><td><code>/Game/Developers</code></td><td>Bunların içinde olup hiçbir zaman denetlenmeyen klasörler.</td></tr>
+<tr><td><span class="ui">Check on Save</span></td><td>Açık</td><td>Kaydettiğiniz bir varlık kurallara uymadığında uyarır.</td></tr>
+<tr><td><span class="ui">Check on Import</span></td><td>Açık</td><td>Yeni bir içe aktarma kurallara uymadığında uyarır.</td></tr>
+<tr><td><span class="ui">Rename on Import</span></td><td>Kapalı</td><td>Yeni içe aktarmaları beklenen adlara yeniden adlandırır.</td></tr>
+<tr><td><span class="ui">Check on Rename</span></td><td>Açık</td><td>Yeniden adlandırdığınız veya taşıdığınız bir varlık kurallara uymadığında uyarır.</td></tr>
+<tr><td><span class="ui">Use in Data Validation</span></td><td>Açık</td><td>Kuralları motorun Data Validation sistemine bildirir.</td></tr>
+<tr><td><span class="ui">Enforcement</span></td><td>Warn</td><td>Warn veya Block Submit.</td></tr>
+<tr><td><span class="ui">Name Collisions</span></td><td>Add Number</td><td>Beklenen ad alınmışsa: <code>_1</code>, <code>_2</code>, ... ekler ya da varlığı atlar (Skip).</td></tr>
+<tr><td><span class="ui">Commandlet Fails On</span></td><td>Warning</td><td>Komut satırı denetimini başarısız kılan en düşük önem derecesi.</td></tr>
+</tbody>
+</table></div>
+<p>Kullanıcıya özel: <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Validator</span></span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ayar</th><th>Varsayılan</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Show Warnings</span></td><td>Açık</td><td>Kaydetme, içe aktarma ve yeniden adlandırmalarınız için uyarılar. Kapalı: rapor ve Data Validation yine denetler.</td></tr>
+<tr><td><span class="ui">Warning Seconds</span></td><td>8 sn (2–120)</td><td>Bir uyarının ne kadar süre kalacağı.</td></tr>
+</tbody>
+</table></div>
+<p>Özelliği <span class="menu"><span class="ui">Edit</span><span class="sep" aria-hidden="true">›</span><span class="ui">Editor Preferences</span><span class="sep" aria-hidden="true">›</span><span class="ui">Content Browser Pro</span><span class="sep" aria-hidden="true">›</span><span class="ui">Features</span><span class="sep" aria-hidden="true">›</span><span class="ui">Naming &amp;
+Structure Validator</span></span> içinde kapatın.</p>
+
+<h2 id="limits">Sınırlamalar</h2>
+<ul>
+<li>Kaydetme, içe aktarma ve yeniden adlandırmalar engellenemez; yalnızca uyarı verilir.</li>
+<li>Rename on Import, içe aktarmadan sonra yeniden adlandırır: varlıklar birkaç kare boyunca içe aktarıldıkları adlarla var olur. Yeniden adlandırılan
+içe aktarmaları sormadan kaydeder.</li>
+<li>Path Length ve Folder bulguları otomatik olarak düzeltilmez; klasör adları yalnızca siz işaretlediğinizde düzeltilir.</li>
+<li>Kaynak kontrolü açıkken klasör yeniden adlandırmaları ve yalnızca büyük/küçük harf değiştiren varlık yeniden adlandırmaları reddedilir.</li>
+<li>Boş klasörler hiçbir zaman denetlenmez. Kuralı olmayan bir sınıfın varlıkları önek veya sonek bulgusu almaz.</li>
+<li>Çok büyük projelerde açık bir Naming sekmesinin bir değişiklikten sonra yeniden oluşturulması birkaç yüz milisaniye sürebilir; gerekmediğinde
+kapatın.</li>
+</ul>
+      <nav class="pager"><a class="prev" href="favorites.html"><span>Önceki</span>Asset Favorites</a><a class="next" href="asset_zoo.html"><span>Sonraki</span>Asset Zoo</a></nav>
+    </article>
+    <footer class="foot">Content Browser Pro, Double Cat Punch tarafından geliştirilen bir Unreal Editor eklentisidir. Yalnızca editör içindir: hiçbir parçası paketlenmiş bir oyunda veya sunucuda çalışmaz.</footer>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p>Bu sayfada</p>
+    <ul><li><a href="#where">Nerede bulunur</a></li><li><a href="#rules">Kurallar</a></li><li><a href="#presets">Hazır ayarlar</a></li><li><a href="#checks">Kaydetme, içe aktarma ve yeniden adlandırmada uyarılar</a></li><li><a href="#rename_on_import">Rename on Import</a></li><li><a href="#data_validation">Data Validation ve Block Submit</a></li><li><a href="#report">Naming raporu</a></li><li><a href="#fix_all">Tümünü düzeltme</a></li><li><a href="#settings">Ayarlar</a></li><li><a href="#limits">Sınırlamalar</a></li></ul>
+  </aside>
+</div>
+<div class="scrim" hidden></div>
+<script src="../site/search_tr.js"></script>
+<script src="../site/site.js" data-copy="Kopyala" data-copied="Kopyalandı" data-close="Kapat"></script>
+</body>
+</html>
